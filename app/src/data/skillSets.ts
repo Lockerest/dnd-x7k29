@@ -3449,5 +3449,322 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Mini-boss guarding the Fleshsmith's workshop (before the Remade Triumvirate), for a level 3-4 party: HP 950, AC 16, size 3x3, speed 6, can't be knocked prone. His first work: sewn onto a spider's body to save her life, screaming ever since. Roll a d6: 1 Spear Lunge, 2 Many Arms, 3 Twin Shield Guard, 4 Flesh Mending, 5 Bile Burst, 6 Scream of the Remade. At 475 HP her seams burst: she drops both shields, her AC drops to 14 and she rolls twice each turn."
     }
+  ],
+  "Caves of Ifstrid: Cloaker (elite)": [
+    {
+      "name": "Tail Hook",
+      "dice": "1d8",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one hero up to 2 squares away with its hooked tail. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Living Shroud",
+      "dice": "1d6",
+      "range": 1,
+      "target": "s",
+      "text": "It wraps itself over one adjacent hero's head and body: attack roll. Dodge only. On a hit: damage, and the hero is blinded and can't move; they take 1d6 (x10) at the start of each of their turns. While it holds them, half of any damage dealt to the Cloaker also hits the wrapped hero. They tear free with a STR check against 10 + its attack bonus (an action). It holds one hero at a time: if it already holds one, it uses Tail Hook instead. On a miss: nothing."
+    },
+    {
+      "name": "Unnerving Moan",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage, no attack roll. Every hero within 6 squares makes a WIS save against 10 + its attack bonus or has disadvantage on attack rolls until the end of their next turn. Can't be dodged or parried. On a success: nothing."
+    },
+    {
+      "name": "Shadow Copies",
+      "dice": "0",
+      "range": 1,
+      "target": "s",
+      "text": "No damage. Two shadow copies of it appear around it. When an attack hits the Cloaker, roll a d6: on 1-2 it hits a copy instead and that copy vanishes. It can't use this again while a copy remains: it uses Tail Hook instead."
+    },
+    {
+      "name": "Cloak in the Dark",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite ambusher of the Drow Queen's caves, for a level 3-4 party: HP 400, AC 14, size 2x2, speed 8, flies. Roll a d4: 1 Tail Hook, 2 Living Shroud, 3 Unnerving Moan, 4 Shadow Copies. AMBUSH: it starts hidden on a wall or the ceiling, looking like a hanging cloak, and gets a free surprise round. HATES LIGHT: it has disadvantage on attacks while within 2 squares of a lit torch or fire."
+    }
+  ],
+  "Caves of Ifstrid: Basilisk (elite)": [
+    {
+      "name": "Crushing Jaws",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Tongue Lash",
+      "dice": "1d8",
+      "range": 3,
+      "target": "s",
+      "text": "Attack roll vs one hero up to 3 squares away. Dodge only. On a hit: damage, and the hero is pulled to a free square next to it. On a miss: nothing."
+    },
+    {
+      "name": "Petrifying Gaze",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage, no attack roll. Every hero within 6 squares who can see it makes a CON save against 10 + its attack bonus. First fail: STIFFENING (slowed, half movement). A second fail while stiffening: turned to STONE for 2 rounds (can't act; an adjacent ally can break the crust early as an action). Stiffening ends after a turn without failing. AVERTING: at the start of their turn a hero may look away: the gaze can't touch them, but they have disadvantage on attacks against it and it has advantage against them until their next turn. Can't be dodged or parried."
+    },
+    {
+      "name": "Spine Volley",
+      "dice": "2d6",
+      "range": 2,
+      "target": "a",
+      "text": "No attack roll: it shakes the spikes off its back. Every hero within 2 squares makes a DEX save against 10 + its attack bonus: full damage on a fail, half on a success. Dodge only."
+    },
+    {
+      "name": "Spiked Tail Sweep",
+      "dice": "2d8",
+      "range": 2,
+      "target": "a",
+      "text": "Its heavy attack: the tail sweeps every hero within 2 squares, one attack roll per hero. A parry still takes half. On a hit: damage, and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing for that hero."
+    },
+    {
+      "name": "Stone Crunch",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "A bite vs one adjacent hero who is stiffening or turned to stone: attack roll with advantage. Can't be parried. If no adjacent hero is stiffening or stone, it uses Crushing Jaws instead."
+    },
+    {
+      "name": "Warden of Stone",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite of the Drow Queen's caves, the drow's gate beast; its lair is full of stone statues of past intruders. For a level 3-4 party: HP 500, AC 15, size 2x2, speed 6, can't be pushed or knocked prone. Roll a d6: 1 Crushing Jaws, 2 Tongue Lash, 3 Petrifying Gaze, 4 Spine Volley, 5 Spiked Tail Sweep, 6 Stone Crunch."
+    }
+  ],
+  "Caves of Ifstrid: The Drider Exile (guardian)": [
+    {
+      "name": "Scimitar Cut",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Her light attack: attack roll vs one adjacent hero. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Dual Blades",
+      "dice": "1d8",
+      "range": 1,
+      "target": "a",
+      "text": "Her heavy attack: scimitar and dagger, two attack rolls (1d8 each) on one adjacent hero or split between two. Each can be parried on its own. On a miss: nothing for that strike."
+    },
+    {
+      "name": "Poisoned Edge",
+      "dice": "1d8",
+      "range": 1,
+      "target": "s",
+      "text": "Attack roll vs one adjacent hero. Can be parried (beaten parry: no damage, no venom). On a hit: damage, and a CON save against 10 + her attack bonus or slowed (half movement) until the end of their next turn. If the hero was already slowed, a failed save paralyses them instead until the end of their next turn (no actions; attacks against them have advantage). On a miss: nothing."
+    },
+    {
+      "name": "Web Net",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. A 2x2 silk net up to 6 squares away: every hero in it makes a DEX save against 10 + her attack bonus or is restrained until they break free (STR check, as an action). Fire burns the net away. Dodge only. On a success: nothing."
+    },
+    {
+      "name": "Exile's Darkness",
+      "dice": "0",
+      "range": 8,
+      "target": "a",
+      "text": "No damage. A 3x3 cloud of magical darkness up to 8 squares away for 2 rounds (mark it as a Void danger zone). Heroes inside are blinded; torches and fire don't light it. She sees through it and has advantage on attacks against heroes inside. Only one cloud at a time."
+    },
+    {
+      "name": "Leg Barrage",
+      "dice": "2d8",
+      "range": 1,
+      "target": "a",
+      "text": "No attack roll: her spider legs stab everything around her. Every adjacent hero makes a DEX save against 10 + her attack bonus: full damage on a fail, half on a success. Dodge only."
+    },
+    {
+      "name": "The Fallen Favourite",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Guardian on the way to the Drow Queen: once her favourite, turned into a drider for failing her. For a level 3-4 party: HP 1,100, AC 16, size 3x3, speed 8, climbs walls, can't be knocked prone. Roll a d6: 1 Scimitar Cut, 2 Dual Blades, 3 Poisoned Edge, 4 Web Net, 5 Exile's Darkness, 6 Leg Barrage. At 550 HP she screams the Queen's name: from then on she rolls twice each turn. As she dies she curses the Queen (a lore drop of your choice)."
+    }
+  ],
+  "Caves of Ifstrid: Drow Warrior (female)": [
+    {
+      "name": "Twin Daggers",
+      "dice": "1d8",
+      "range": 1,
+      "target": "s",
+      "text": "Her light attack: attack roll vs one adjacent hero with both daggers. Can be parried. On a miss: nothing. She sees in the dark. Roll a d4 for her turn: 1-2 Twin Daggers, 3 Venom Kiss, 4 Dark Step."
+    },
+    {
+      "name": "Venom Kiss",
+      "dice": "1d6",
+      "range": 1,
+      "target": "s",
+      "text": "A poisoned blade: attack roll vs one adjacent hero. Can be parried (beaten parry: no damage, no venom). On a hit: damage, and a CON save against 10 + her attack bonus or slowed (half movement) until the end of their next turn. If the hero was already slowed, a failed save paralyses them instead until the end of their next turn (no actions; attacks against them have advantage). On a miss: nothing."
+    },
+    {
+      "name": "Dark Step",
+      "dice": "0",
+      "range": 6,
+      "target": "s",
+      "text": "No damage. She steps into a shadow and comes out next to one hero within 6 squares who isn't in bright light (a lit torch or fire within 2 squares of them counts as bright light). This movement never gives free attacks. Her next attack has advantage. If every hero is in bright light, she uses Twin Daggers instead."
+    }
+  ],
+  "Caves of Ifstrid: Drow Warrior (male)": [
+    {
+      "name": "Curved Blade",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: attack roll vs one adjacent hero with the long curved sword. Can be parried. On a miss: nothing. He sees in the dark. Roll a d4 for his turn: 1-2 Curved Blade, 3 Hamstring Cut, 4 Blade Ward."
+    },
+    {
+      "name": "Hamstring Cut",
+      "dice": "1d8",
+      "range": 1,
+      "target": "s",
+      "text": "Attack roll vs one adjacent hero with the curved dagger. Can be parried (beaten parry: no damage, no slow). On a hit: damage, and the hero is slowed (half movement) until the end of their next turn, no save. If they were already slowed, they fall prone instead. On a miss: nothing. Sets up the female warriors' Venom Kiss."
+    },
+    {
+      "name": "Blade Ward",
+      "dice": "0",
+      "range": 1,
+      "target": "s",
+      "text": "No damage. He guards one adjacent drow ally: attacks against that ally have disadvantage until the start of his next turn. If no drow ally is next to him, he uses Curved Blade instead."
+    }
+  ],
+  "Caves of Ifstrid: Drow Priestess (elite)": [
+    {
+      "name": "Serpent Scourge",
+      "dice": "1d8",
+      "range": 2,
+      "target": "s",
+      "text": "Her light attack: attack roll vs one hero up to 2 squares away; the snake heads bite. Can be parried (beaten parry: no damage, no venom). On a hit: damage, and a CON save against 10 + her attack bonus or slowed (half movement) until the end of their next turn. If the hero was already slowed, a failed save paralyses them instead until the end of their next turn (no actions; attacks against them have advantage). On a miss: nothing."
+    },
+    {
+      "name": "Scourge Frenzy",
+      "dice": "1d6",
+      "range": 2,
+      "target": "a",
+      "text": "Her heavy attack: three snake heads strike at once. Three attack rolls (1d6 each), split as you like between heroes within 2 squares. Each can be parried. No venom on these. On a miss: nothing for that strike."
+    },
+    {
+      "name": "Dark Blessing",
+      "dice": "0",
+      "range": 6,
+      "target": "s",
+      "text": "No damage. One drow ally within 6 squares regains 2d6 x10 HP and has advantage on its next attack. If no drow ally is hurt, she uses Serpent Scourge instead."
+    },
+    {
+      "name": "Kneel",
+      "dice": "0",
+      "range": 6,
+      "target": "s",
+      "text": "No damage. She commands one hero within 6 squares: WIS save against 10 + her attack bonus or they fall prone. Can't be dodged or parried. On a success: nothing."
+    },
+    {
+      "name": "Voice of the Queen",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite of the Drow Queen's caves, her voice among the warriors, for a level 3-4 party: HP 380, AC 14, size 1x1, speed 6, sees in the dark. Roll a d4: 1 Serpent Scourge, 2 Scourge Frenzy, 3 Dark Blessing, 4 Kneel. She stays behind the warriors. When she dies, every drow within 6 squares loses heart: disadvantage on its next attack."
+    }
+  ],
+  "Caves of Ifstrid: Drow Arachnomancer (mini-boss)": [
+    {
+      "name": "Hooked Knife",
+      "dice": "1d8",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: attack roll vs one adjacent hero. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Swarm Bolt",
+      "dice": "1d10",
+      "range": 6,
+      "target": "s",
+      "text": "A spell: attack roll vs one hero up to 6 squares away with a bolt of spiders. Dodge only. On a hit: damage, and a CON save against 10 + his attack bonus or slowed (half movement) until the end of their next turn. If the hero was already slowed, a failed save paralyses them instead until the end of their next turn (no actions; attacks against them have advantage). On a miss: nothing."
+    },
+    {
+      "name": "Crawling Carpet",
+      "dice": "2d6",
+      "range": 6,
+      "target": "a",
+      "text": "A 3x3 zone of spiders up to 6 squares away for 2 rounds (mark it as a Poison danger zone). A hero who starts their turn inside makes a DEX save against 10 + his attack bonus: full damage on a fail, half on a success. Fire burns the zone away (an action). Dodge only. Only one carpet at a time."
+    },
+    {
+      "name": "Spiders Under the Skin",
+      "dice": "2d6",
+      "range": 6,
+      "target": "s",
+      "text": "No attack roll: one hero within 6 squares makes a CON save against 10 + his attack bonus. On a fail, at the start of their next turn they take the damage and are slowed until the end of that turn. Can't be dodged or parried. On a success: nothing."
+    },
+    {
+      "name": "Brood Swarm",
+      "dice": "0",
+      "range": 2,
+      "target": "a",
+      "text": "No damage. 2 Spider Swarms rise on free squares next to him (at most 4 on the map; if 4 are already out, he uses Swarm Bolt instead). Each swarm: HP 60, AC 12, size 1x1, speed 6; bite 1d6 vs an adjacent hero, attack roll, can be parried; on a hit, CON save or slowed. They act right after him."
+    },
+    {
+      "name": "Scatter",
+      "dice": "0",
+      "range": 8,
+      "target": "s",
+      "text": "No damage. He bursts into spiders and re-forms on a free square up to 8 squares away (this movement never gives free attacks). His next attack has advantage."
+    },
+    {
+      "name": "Master of the Swarm",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Mini-boss of the Drow Queen's caves, a drow mage whose body is half spiders, for a level 3-4 party: HP 850, AC 15, size 1x1, speed 7. Roll a d6: 1 Hooked Knife, 2 Swarm Bolt, 3 Crawling Carpet, 4 Spiders Under the Skin, 5 Brood Swarm, 6 Scatter. At 425 HP his body comes apart: his AC drops to 13, but light and heavy attacks deal only half damage to him; fire and abilities deal full damage."
+    }
+  ],
+  "Caves of Ifstrid: Bulette (mini-boss)": [
+    {
+      "name": "Shark Bite",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Claw Rake",
+      "dice": "2d8",
+      "range": 1,
+      "target": "a",
+      "text": "Its heavy attack: both front claws, one attack roll per adjacent hero. A parry still takes half. On a miss: nothing for that hero."
+    },
+    {
+      "name": "Deadly Leap",
+      "dice": "3d6",
+      "range": 6,
+      "target": "a",
+      "text": "No attack roll: it leaps up to 6 squares and lands on a 3x3 area (this movement never gives free attacks). Every hero under it makes a DEX save against 10 + its attack bonus: fail, full damage and knocked prone; success, half damage and pushed to the nearest free square. Dodge only."
+    },
+    {
+      "name": "Burrow",
+      "dice": "0",
+      "range": 20,
+      "target": "s",
+      "text": "No damage. It dives underground and can't be targeted. Announce \"the ground trembles under [hero]\" and mark that hero's square (it chooses a hero standing on the ground: one on a rock ledge or climbing can't be chosen). Its next turn is always Erupt."
+    },
+    {
+      "name": "Erupt",
+      "dice": "2d10",
+      "range": 20,
+      "target": "a",
+      "text": "Only on the turn after Burrow: it bursts up under the marked square. Every hero in the 3x3 around it makes a DEX save against 10 + its attack bonus: fail, full damage and knocked prone; success, half damage. Dodge only. After erupting it is exposed: attacks against it have advantage until its next turn."
+    },
+    {
+      "name": "The Land Shark",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Mini-boss tunnelling through the Drow Queen's caves, for a level 3-4 party: HP 1,000, AC 17, size 3x3, speed 8, burrow 6, can't be knocked prone. Roll a d6: 1 Shark Bite, 2 Claw Rake, 3 Deadly Leap, 4 Burrow (then Erupt next turn), 5 Shark Bite, 6 Claw Rake. TREMORSENSE: it senses anyone on the ground; heroes on rock ledges or climbing can't be targeted by Burrow. At 500 HP its armour cracks: AC drops to 15, but it Burrows every other turn (alternate a Burrow turn, an Erupt turn, then a rolled turn)."
+    }
   ]
 }

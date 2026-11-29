@@ -71,7 +71,7 @@ the game's identity, art style and working habits the same from one chat to the 
   background, and keep talking with him while they run; push as soon as they pass. Don't wait
   for the "Deploy to GitHub Pages" run: say it's pushed and move on to the next enemy.
 
-## Status (late Nov 2026, version 1.32.0)
+## Status (late Nov 2026, version 1.33.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -93,12 +93,12 @@ the game's identity, art style and working habits the same from one chat to the 
 - Region names (Norse): Niflheim (Frozen North, Aethelric), Svartalfheim (Caves of Ifstrid, Arachne),
   Vanaheim (the Wilds, Kernunos), Jotunheim (Sky, Nameless King), Muspelheim (Odi'ram), Ginnungagap
   (the Void, Xibalba), Alfheim (Izat'al's golden city).
-- Caves of Ifstrid enemies in progress: All-seeing Ooze (elite), Mapinguari Demon (2x2 common),
-  Arachnid Priestess, Arachne's Sentinel (elite, 2x2), Spiderwere, Cursed Drider (elite, 2x2),
-  Arachnophobic Horror (mini-boss), Ghostweb Specter, Arthropod Myrmidon (elite), Dark Elf Arachneborn
-  (elite squad), the Fleshsmith's Daughter (mini-boss) done. Arachne's main region is complete; still to do: the
-  Drow Queen's area (drow warriors, Arachnomancer or Bulette, maybe the Giant Spider) and a caves guardian. Spider
+- Caves of Ifstrid enemies DONE: All-seeing Ooze, Mapinguari Demon, Arachnid Priestess, Arachne's Sentinel,
+  Spiderwere, Cursed Drider, Arachnophobic Horror (mini-boss), Ghostweb Specter, Arthropod Myrmidon, Dark Elf
+  Arachneborn, the Fleshsmith's Daughter (mini-boss); the Drow Queen's area: Cloaker, Basilisk (elites), the Drider
+  Exile (guardian), Drow Warriors (female, male), Drow Priestess (elite), Drow Arachnomancer and Bulette
+  (mini-bosses). The Giant Spider sculpt is kept only for the Drow Queen's phase 2 (never a regular enemy). Spider
   venom slows, and a failed save while already slowed paralyses (pale, milky venom; never vivid green).
-- Next: the rest of the Caves of Ifstrid (Web of Tyranny, the Remade / Cult of the Fleshsmith, the Drow bundle),
-  then the other regions, story, encounters, balance, cutscenes (one per main-boss phase change), French
+- Next: Kernunos's region (the Wilds: Gladeborn – Trials of Kernunos, Gravebound: Throne of Flesh, the Corrupted
+  Idol), then the other regions, story, encounters, balance, cutscenes (one per main-boss phase change), French
   (if his friends want it), solo mode last.

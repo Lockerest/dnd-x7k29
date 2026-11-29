@@ -89,6 +89,14 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Arthropod Myrmidon (elite)': { name: 'Arthropod Myrmidon', max: 450, ac: 16, sz: 1, ab: 5, spd: 7, rk: 'n' },
     'Dark Elf Arachneborn (elite, groups of 2-3)': { name: 'Dark Elf Arachneborn', max: 400, ac: 16, sz: 2, ab: 5, spd: 7, rk: 'n' },
     "The Fleshsmith's Daughter (mini-boss)": { name: "The Fleshsmith's Daughter", max: 950, ac: 16, sz: 3, ab: 5, spd: 6, rk: 'u' },
+    'Cloaker (elite)': { name: 'Cloaker', max: 400, ac: 14, sz: 2, ab: 5, spd: 8, rk: 'n' },
+    'Basilisk (elite)': { name: 'Basilisk', max: 500, ac: 15, sz: 2, ab: 5, spd: 6, rk: 'n' },
+    'The Drider Exile (guardian)': { name: 'The Drider Exile', max: 1100, ac: 16, sz: 3, ab: 5, spd: 8, rk: 'u' },
+    'Drow Warrior (female)': { name: 'Drow Warrior', max: 220, ac: 15, sz: 1, ab: 5, spd: 7, rk: 'n' },
+    'Drow Warrior (male)': { name: 'Drow Warrior', max: 240, ac: 15, sz: 1, ab: 5, spd: 6, rk: 'n' },
+    'Drow Priestess (elite)': { name: 'Drow Priestess', max: 380, ac: 14, sz: 1, ab: 5, spd: 6, rk: 'n' },
+    'Drow Arachnomancer (mini-boss)': { name: 'Drow Arachnomancer', max: 850, ac: 15, sz: 1, ab: 5, spd: 7, rk: 'u' },
+    'Bulette (mini-boss)': { name: 'Bulette', max: 1000, ac: 17, sz: 3, ab: 5, spd: 8, rk: 'u' },
   },
 }
 

@@ -167,6 +167,7 @@ npm run build
    Two more Caves of Ifstrid enemies, each with its own move icons and sounds: the Dark Elf Arachneborn (elite squad of 2-3; blind, they flank and herd heroes, and can't sense a hero who stands still) and the Fleshsmith's Daughter (mini-boss; many arms, mends herself with corpses, her seams burst at half HP) (1.30.0).
    Region music: the GM picks a background track on the Dice card (Frozen North snowy forest, Calden's Keep inside, Desidia's dream-wing, Caves of Ifstrid); it loops on the GM's screen, fades out and pauses while a boss theme plays, and fades back in after (1.31.0).
    The Thief class is now the Assassin, and its level 1 Pilfer is now Garrote (a wire grab from behind: restrained, silenced, bleeds each turn), with its own icon and sound; heroes, boards and equipped abilities saved before load as Assassin and Garrote (1.32.0).
+   The Drow Queen's caves, finishing the Caves of Ifstrid, each with its own move icons and sounds: Cloaker (elite ambusher that wraps a hero), Basilisk (elite; petrifying gaze, look away or turn to stone), the Drider Exile (guardian; the Queen's fallen favourite), Drow Warriors (female: venom and shadow steps; male: hamstring cuts and guarding), Drow Priestess (elite healer with a snake scourge), Drow Arachnomancer (mini-boss; spider swarms) and the Bulette (mini-boss; burrows and erupts under the party) (1.33.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

@@ -421,6 +421,57 @@ export const SKILL_ICONS: Record<string, string> = {
   bile_burst: 'd747d2a2-9443-46c9-9afb-b4238206806a.jpg',
   scream_of_the_remade: '2da7a9f8-62e1-4db9-ae95-421c9878ee70.jpg',
   her_father_s_masterpiece: '11fe067c-1a5c-4000-a29b-c61e8f1a970a.jpg',
+  // Caves of Ifstrid: Cloaker (elite).
+  tail_hook: 'dfbb1c45-d635-49f3-8bf8-b4ba1542035d.jpg',
+  living_shroud: '5a999de0-a9ff-4c53-af2f-9e52f6146fa7.jpg',
+  unnerving_moan: '674b3c69-49bb-4a59-b979-8485f5643d2d.jpg',
+  shadow_copies: '74e77b8f-9e33-4899-9248-087bfc577732.jpg',
+  cloak_in_the_dark: 'dbb9dd35-744c-48b3-ac7d-3a451f1ff541.jpg',
+  // Caves of Ifstrid: Basilisk (elite).
+  crushing_jaws: '56d25252-94e6-4df0-bc18-662525f26c65.jpg',
+  tongue_lash: '3d2d4bdc-853a-4910-a3de-9541659a83f1.jpg',
+  petrifying_gaze: 'cb3ae833-da23-4f87-bd9e-fbb2191b7434.jpg',
+  spine_volley: '81aec39a-b164-40a6-b08b-31b180e91283.jpg',
+  spiked_tail_sweep: '690bd333-82c9-41b1-a932-ed8bb97dc1cc.jpg',
+  stone_crunch: 'b5aee3a1-5d2e-4f68-b2b4-1333fa2f903c.jpg',
+  warden_of_stone: '2751b7c4-928e-44d0-abf6-55178923ab3b.jpg',
+  // Caves of Ifstrid: The Drider Exile (guardian).
+  scimitar_cut: 'c14fa921-ac9e-406f-82bb-6640eae6056c.jpg',
+  dual_blades: '025155d4-f55f-453d-a1c2-710995cf130a.jpg',
+  poisoned_edge: '9e22054a-0543-4b1d-9ae5-dbeaa5d4bc62.jpg',
+  web_net: '2d7839c8-4e3d-414f-a34d-268587508a93.jpg',
+  exile_s_darkness: '0871c0d8-e3d3-4c64-b8cf-2a3170010851.jpg',
+  leg_barrage: '3011a0f4-5106-4bc3-a5e9-7f2794a68a54.jpg',
+  the_fallen_favourite: '43532d27-aced-4296-858f-9173835930c8.jpg',
+  // Caves of Ifstrid: Drow Warrior (female).
+  twin_daggers: '3d1b3075-dc24-4062-a477-23251c7e7c84.jpg',
+  venom_kiss: 'c9e07bb9-b1f4-4021-91d5-e95ad892bf60.jpg',
+  dark_step: 'cd773cb1-501b-4ff2-bcf1-7a7d22965b9e.jpg',
+  // Caves of Ifstrid: Drow Warrior (male).
+  curved_blade: 'af54c5a0-c61e-4f42-9160-e5e308b3f314.jpg',
+  hamstring_cut: 'e7b5d5e0-197d-424c-87c0-a37290b65a13.jpg',
+  blade_ward: 'bf5a6da0-42d8-4f80-9b92-468e51aba60e.jpg',
+  // Caves of Ifstrid: Drow Priestess (elite).
+  serpent_scourge: 'e9a1c152-9b3c-4c7c-8177-5180c3aae664.jpg',
+  scourge_frenzy: '15ae7ed2-d598-49d5-a7a3-be07d375894f.jpg',
+  dark_blessing: '000a3548-abf9-4c13-add7-cda1f201996a.jpg',
+  kneel: 'cd68d715-111a-4726-b477-b809709e32ff.jpg',
+  voice_of_the_queen: '3245b796-15e0-46b4-ae3d-aa1732d592ab.jpg',
+  // Caves of Ifstrid: Drow Arachnomancer (mini-boss).
+  hooked_knife: '6cc84a48-2545-47d1-9848-223b892b21e7.jpg',
+  swarm_bolt: '15ee96fd-30d5-45f4-8c12-9e74bb19daf8.jpg',
+  crawling_carpet: '720927da-68b3-46e1-8384-aa06b212659b.jpg',
+  spiders_under_the_skin: '309dd6bf-8a2f-494c-bbed-03131b81509a.jpg',
+  brood_swarm: '853cebd5-7f99-42cb-a26a-6e275d037d6e.jpg',
+  scatter: '88548d8a-4db0-4b87-aaea-5d1e833e0c95.jpg',
+  master_of_the_swarm: 'ac45d0a3-a41b-4f27-b22a-402a2a30ac4c.jpg',
+  // Caves of Ifstrid: Bulette (mini-boss).
+  shark_bite: '6d5ea989-2bad-46be-80b8-795c825929bb.jpg',
+  claw_rake: 'ae3ead4a-ddd2-45f5-b76c-a6bc274602a0.jpg',
+  deadly_leap: 'd3ed69b1-213a-46c0-aa59-b1685fc733a2.jpg',
+  burrow: '1b09f760-5db5-463f-af09-78de66761787.jpg',
+  erupt: 'ffc6546e-e1a3-433a-9e56-45edc0372cbf.jpg',
+  the_land_shark: 'cae4a527-59f2-4c98-97e9-2e3b22ea569e.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
