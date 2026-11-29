@@ -132,9 +132,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Harpy Margravine (mini-boss)': { name: 'Harpy Margravine', max: 1300, ac: 16, sz: 2, ab: 7, spd: 0, rk: 'u' },
     "Harpy Hatchling (Margravine's egg)": { name: 'Harpy Hatchling', max: 90, ac: 12, sz: 1, ab: 7, spd: 6, rk: 'n' },
     'The Wailing Matron (Harpy Brood guardian)': { name: 'The Wailing Matron', max: 1800, ac: 17, sz: 3, ab: 7, spd: 0, rk: 'u' },
-    'Brood Harpy (diver)': { name: 'Brood Harpy', max: 260, ac: 15, sz: 1, ab: 7, spd: 10, rk: 'n' },
-    'Brood Harpy (bone)': { name: 'Brood Harpy', max: 300, ac: 14, sz: 1, ab: 7, spd: 8, rk: 'n' },
-    'Brood Harpy (bell)': { name: 'Brood Harpy', max: 280, ac: 14, sz: 1, ab: 7, spd: 8, rk: 'n' },
+    'Brood Harpy': { name: 'Brood Harpy', max: 280, ac: 15, sz: 1, ab: 7, spd: 10, rk: 'n' },
   },
 }
 

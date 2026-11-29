@@ -5290,7 +5290,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Guardian of the Harpy Brood's rookery on the summit of a giant's mountain in the Sky, for a level 6-7 party of 4: HP 1,800, AC 17, size 3x3, attack +7, speed 0 (she clings to her nest; can't be pushed, pulled or knocked prone). She is the Wailing Matron, the oldest harpy and the Margravine's mother: she watched the gods leave, and her neck grew long from centuries of straining toward their empty city in the clouds. She wears a priestess's crown from its temple and screams names nobody remembers. Roll a d6: 1 Nest Talons, 2 Serpent Lunge, 3 Wailing Head, 4 Bell Crown, 5 The Brood Takes Wing, 6 Rookery Gale. THE STRETCHED NECK: her neck now lies stretched in a straight line from her to the head until the start of her next turn (mark it). Any hero next to that line can attack the neck (her AC): each hit on it deals +2d6. If the heroes deal 200 or more to the neck in one round, she is staggered: on her next turn she only pulls her head back (no roll). Bait the head, then cut the neck. At 900 HP she tears free of the nest and takes wing: speed 6 (flies), and Serpent Lunge reaches 6 squares. HATCHLING: HP 90, AC 12, size 1, flies 6, attack +7; pecks one adjacent hero for 1d8 (attack roll, can be parried, a miss does nothing). Hatchlings come back after an altar rest; she stays dead."
     }
   ],
-  "The Sky: Brood Harpy (diver)": [
+  "The Sky: Brood Harpy": [
     {
       "name": "Hooked Talons",
       "dice": "1d10",
@@ -5313,29 +5313,6 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "It seizes one adjacent size-1 hero: attack roll. Dodge only. On a hit: damage and a STR save against 10 + its attack bonus or it carries them up to 3 squares and drops them: 1d8 fall damage more and they land prone. Dropped over a cliff edge = a real fall (GM). A hero who pinned its wing can't be snatched. On a miss: nothing."
     },
     {
-      "name": "Aloft",
-      "dice": "0",
-      "range": 20,
-      "target": "a",
-      "text": "Passive, no action (never rolled). Brood Harpy (diver), normal enemy of the Sky (the Margravine's brood, starved scavengers of the gods' empty city in the sky; groups of 2-4), for a level 6 party of 4: HP 260, AC 15, speed 10, size 1, flies. Roll a d4: 1 Hooked Talons, 2 Stoop, 3 Snatch and Drop, 4 Hooked Talons. ALOFT: at the start of each of its turns it takes off; while aloft only ranged attacks, spells and reach weapons can hit it. It lands next to its target to attack and stays landed (normal target) until its next turn. PIN THE WING: a hero next to a landed harpy can grab a wing (an action, STR check against 10 + its attack bonus): it can't take off on its next turn. Ground them, then kill them. Comes back after an altar rest. GM applies it."
-    }
-  ],
-  "The Sky: Brood Harpy (bone)": [
-    {
-      "name": "Bone Club",
-      "dice": "1d12",
-      "range": 1,
-      "target": "s",
-      "text": "Its light attack: attack roll vs one adjacent hero with a long yellowed bone. Can be parried. On a miss: nothing."
-    },
-    {
-      "name": "Skull Crack",
-      "dice": "2d8",
-      "range": 1,
-      "target": "s",
-      "text": "Its heavy attack: an overhead blow with the bone at one adjacent hero. Attack roll. A parry still takes half. On a hit: damage and a CON save against 10 + its attack bonus or disadvantage on their next attack roll (ringing head). On a miss: nothing."
-    },
-    {
       "name": "Carrion Beak",
       "dice": "2d10",
       "range": 1,
@@ -5347,37 +5324,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "Passive, no action (never rolled). Brood Harpy (bone), normal enemy of the Sky (the Margravine's brood, starved scavengers of the gods' empty city in the sky; groups of 2-4), for a level 6 party of 4: HP 300, AC 14, speed 8, size 1, flies. Roll a d4: 1 Bone Club, 2 Skull Crack, 3 Carrion Beak, 4 Bone Club. ALOFT: at the start of each of its turns it takes off; while aloft only ranged attacks, spells and reach weapons can hit it. It lands next to its target to attack and stays landed (normal target) until its next turn. PIN THE WING: a hero next to a landed harpy can grab a wing (an action, STR check against 10 + its attack bonus): it can't take off on its next turn. Ground them, then kill them. Comes back after an altar rest. GM applies it."
-    }
-  ],
-  "The Sky: Brood Harpy (bell)": [
-    {
-      "name": "Hooked Talons",
-      "dice": "1d10",
-      "range": 1,
-      "target": "s",
-      "text": "Its light attack: attack roll vs one adjacent hero with its hooked talons. Can be parried. On a miss: nothing."
-    },
-    {
-      "name": "Storm Bell",
-      "dice": "2d8",
-      "range": 6,
-      "target": "s",
-      "text": "It rings the stolen temple bell and golden lightning answers, striking one hero within 6 squares. No attack roll: DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. A hero who takes damage is Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
-    },
-    {
-      "name": "Alarm Bell",
-      "dice": "0",
-      "range": 20,
-      "target": "a",
-      "text": "No damage. It rings the bell wildly: one more Brood Harpy (GM's pick of pose) flies in at the edge of the board and acts from next round. Once per fight: after that it uses Storm Bell instead. Kill the bell-ringer first."
-    },
-    {
-      "name": "Aloft",
-      "dice": "0",
-      "range": 20,
-      "target": "a",
-      "text": "Passive, no action (never rolled). Brood Harpy (bell), normal enemy of the Sky (the Margravine's brood, starved scavengers of the gods' empty city in the sky; groups of 2-4), for a level 6 party of 4: HP 280, AC 14, speed 8, size 1, flies. Roll a d4: 1 Hooked Talons, 2 Storm Bell, 3 Alarm Bell, 4 Storm Bell. ALOFT: at the start of each of its turns it takes off; while aloft only ranged attacks, spells and reach weapons can hit it. It lands next to its target to attack and stays landed (normal target) until its next turn. PIN THE WING: a hero next to a landed harpy can grab a wing (an action, STR check against 10 + its attack bonus): it can't take off on its next turn. Ground them, then kill them. The bell is a temple bell stolen from the sky city; ringing it calls down the Nameless King's lightning. Comes back after an altar rest. GM applies it."
+      "text": "Passive, no action (never rolled). Brood Harpy, normal enemy of the Sky (the Margravine's brood, starved scavengers of the gods' empty city in the sky; groups of 2-4), for a level 6 party of 4: HP 280, AC 15, speed 10, size 1, flies. Roll a d4: 1 Hooked Talons, 2 Stoop, 3 Snatch and Drop, 4 Carrion Beak. ALOFT: at the start of each of its turns it takes off; while aloft only ranged attacks, spells and reach weapons can hit it. It lands next to its target to attack and stays landed (normal target) until its next turn. PIN THE WING: a hero next to a landed harpy can grab a wing (an action, STR check against 10 + its attack bonus): it can't take off on its next turn. Ground them, then kill them. Its three sculpted poses are the same enemy. Comes back after an altar rest. GM applies it."
     }
   ]
 }
