@@ -4848,5 +4848,125 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound, the secret area in Kernunos's forest): a Fleshgrafted Bailiff (the mace, the one with the screaming face), a dead jailer still enforcing a king nobody remembers, its body patched with stolen flesh. For a level 5 party: HP 550, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d4: 1 Mace Blow, 2 Grafted Grasp, 3 Beat into Submission, 4 Wailing Helm. GRAFTED FLESH: at the start of each of its turns it heals 30 HP as the stitches pull its wounds shut, unless it took fire damage since its last turn (fire sears the grafts). Bring fire, or out-damage it. Comes back after an altar rest."
     }
+  ],
+  "The Wilds: Fleshgrafted Warden (sickle, elite)": [
+    {
+      "name": "Sickle Hand",
+      "dice": "1d10",
+      "range": 3,
+      "target": "s",
+      "text": "Its light attack: the huge raised hand brings the sickle down on one hero up to 3 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Harvest of Limbs",
+      "dice": "2d8",
+      "range": 2,
+      "target": "a",
+      "text": "Its heavy attack: the sickle sweeps through every hero in front of it within 2 squares, one attack roll per hero, while its other arms flail. A parry still takes half. On a miss: nothing for that hero."
+    },
+    {
+      "name": "Clutching Arms",
+      "dice": "1d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its many small arms grab one adjacent hero. Attack roll. Dodge only. On a hit: damage and held (restrained) until they pass a STR check against 10 + its attack bonus (an action). While a hero is held, its Sickle Hand against that hero has advantage. On a miss: nothing."
+    },
+    {
+      "name": "Many Hands",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound): a Fleshgrafted Warden (the sickle), dead courtiers sewn into one robed body, still guarding the king's halls. For a level 5 party: HP 650, AC 15, size 2x2, speed 4, can't be knocked prone. MANY HANDS: it rolls the d4 TWICE each turn and does both (one after the other): 1 Sickle Hand, 2 Harvest of Limbs, 3 Clutching Arms, 4 Sickle Hand. The first time it takes 150+ damage from a single hit, or any fire damage, a cluster of its arms tears off or burns away: from then on it rolls only once per turn. Hit it hard or burn it early. Comes back after an altar rest."
+    }
+  ],
+  "The Wilds: Fleshgrafted Warden (great claws, elite)": [
+    {
+      "name": "Great Claw",
+      "dice": "1d10",
+      "range": 3,
+      "target": "s",
+      "text": "Its light attack: one enormous many-fingered hand rakes one hero up to 3 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Closing Hands",
+      "dice": "2d8",
+      "range": 2,
+      "target": "s",
+      "text": "Its heavy attack: both great hands close on one hero up to 2 squares away. Attack roll. Dodge only. On a hit: damage and crushed (restrained) until the end of their next turn. On a miss: nothing."
+    },
+    {
+      "name": "Sweep of Claws",
+      "dice": "1d10",
+      "range": 3,
+      "target": "a",
+      "text": "No attack roll: the great hands sweep low around it. Every hero within 3 squares makes a DEX save against 10 + its attack bonus: fail, full damage and knocked prone; success, half. Dodge only."
+    },
+    {
+      "name": "Many Hands",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound): a Fleshgrafted Warden (the crowned one with the great claws), dead courtiers sewn into one robed body, still guarding the king's halls. For a level 5 party: HP 650, AC 15, size 2x2, speed 4, can't be knocked prone. MANY HANDS: it rolls the d4 TWICE each turn and does both (one after the other): 1 Great Claw, 2 Closing Hands, 3 Sweep of Claws, 4 Great Claw. The first time it takes 150+ damage from a single hit, or any fire damage, a cluster of its arms tears off or burns away: from then on it rolls only once per turn. Hit it hard or burn it early. Comes back after an altar rest."
+    }
+  ],
+  "The Wilds: Fleshgrafted Warden (sceptre, elite)": [
+    {
+      "name": "Sceptre Strike",
+      "dice": "1d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: the gold sceptre strikes one hero up to 2 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Fist of Many",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its heavy attack: the fist of fused fingers smashes one adjacent hero. Attack roll. A parry still takes half. On a hit: damage, pushed 3 squares, and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Royal Decree",
+      "dice": "0",
+      "range": 4,
+      "target": "a",
+      "text": "No damage. It bangs the sceptre and shouts the dead king's decree. Every hero within 4 squares chooses: kneel (drop prone, no damage) or defy it with a WIS save against 10 + its attack bonus: fail, knocked prone and frightened of it until the end of their next turn; success, nothing. Can't be dodged or parried. (Cadmus himself demands the same.)"
+    },
+    {
+      "name": "Many Hands",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound): a Fleshgrafted Warden (the herald with the sceptre), dead courtiers sewn into one robed body, still guarding the king's halls. For a level 5 party: HP 650, AC 15, size 2x2, speed 4, can't be knocked prone. MANY HANDS: it rolls the d4 TWICE each turn and does both (one after the other): 1 Sceptre Strike, 2 Fist of Many, 3 Royal Decree, 4 Sceptre Strike. The first time it takes 150+ damage from a single hit, or any fire damage, a cluster of its arms tears off or burns away: from then on it rolls only once per turn. Hit it hard or burn it early. Comes back after an altar rest."
+    }
+  ],
+  "The Wilds: Fleshgrafted Warden (banner, elite)": [
+    {
+      "name": "Banner Spike",
+      "dice": "1d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: the spiked banner pole thrusts at one hero up to 2 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Rally the Court",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. It raises the king's banner: every other Gravebound creature within 6 squares heals 30 HP and has advantage on its next attack. If it's alone, it uses Banner Spike instead. Kill the standard-bearer first."
+    },
+    {
+      "name": "Reaching Mass",
+      "dice": "1d8",
+      "range": 2,
+      "target": "a",
+      "text": "The writhing mass of arms on its side snatches at up to 2 heroes within 2 squares. Each makes a STR save against 10 + its attack bonus: fail, the damage and pulled next to it and held (restrained) until the end of their next turn; success, nothing. Dodge only."
+    },
+    {
+      "name": "Many Hands",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound): a Fleshgrafted Warden (the standard-bearer with the banner), dead courtiers sewn into one robed body, still guarding the king's halls. For a level 5 party: HP 650, AC 15, size 2x2, speed 4, can't be knocked prone. MANY HANDS: it rolls the d4 TWICE each turn and does both (one after the other): 1 Banner Spike, 2 Rally the Court, 3 Reaching Mass, 4 Banner Spike. The first time it takes 150+ damage from a single hit, or any fire damage, a cluster of its arms tears off or burns away: from then on it rolls only once per turn. Hit it hard or burn it early. Comes back after an altar rest."
+    }
   ]
 }

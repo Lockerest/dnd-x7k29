@@ -841,7 +841,20 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "grafted_grasp": "d20b95b3-a16f-484a-a847-87cf7731e6cc",
   "beat_into_submission": "b4ff8299-4848-459b-b670-d2e1caa0c261",
   "wailing_helm": "fd51e8f7-f1ee-4611-ab8f-338d5b7f407e",
-  "grafted_flesh": "cf443d8c-b721-43e3-9e05-61e92f37002a"
+  "grafted_flesh": "cf443d8c-b721-43e3-9e05-61e92f37002a",
+  "sickle_hand": "7f9d8a27-85b2-4b3d-ab72-9f0494927b73",
+  "harvest_of_limbs": "ff07ecd5-ede9-4f75-8796-fc35fc05f85a",
+  "clutching_arms": "cec5e550-fc75-46a0-baab-a3d3949fda50",
+  "great_claw": "b201ad59-b407-480a-9c9a-b4f53f90212e",
+  "closing_hands": "22ae4faa-79af-4747-9cf4-3e8c45b2d3e1",
+  "sweep_of_claws": "a0e19b21-016e-4c39-ae8a-4422e2f64f0f",
+  "sceptre_strike": "7ca77365-6223-49fc-8e08-66a2f615ec60",
+  "fist_of_many": "8e0d495e-7abb-4b25-a508-4e1181163865",
+  "royal_decree": "0b073fee-30ea-47df-ab88-5e40ee937780",
+  "banner_spike": "8f5fb2a5-af67-45aa-b4d0-b3fb41abd10a",
+  "rally_the_court": "284ea5d2-9787-497e-9a17-60c2619baeb8",
+  "reaching_mass": "174a2c83-91b1-4b9f-9c1f-5bab02488ce9",
+  "many_hands": "46b35e78-7549-4aa9-83a4-4d27ea749ff7"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`

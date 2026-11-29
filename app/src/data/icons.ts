@@ -607,6 +607,20 @@ export const SKILL_ICONS: Record<string, string> = {
   beat_into_submission: '799a0874-e855-4a01-846e-18c867138255.jpg',
   wailing_helm: '1db0c73b-1ec1-4845-b858-06e53797fbcb.jpg',
   grafted_flesh: '7900e2ef-93a8-40f0-95bd-7b99adfcb929.jpg',
+  // The Wilds, Gravebound: Fleshgrafted Wardens.
+  sickle_hand: '35a53250-894e-4cc2-b322-0c07deb70956.jpg',
+  harvest_of_limbs: 'e7cce83c-b985-4b9c-a770-9649ad73be62.jpg',
+  clutching_arms: '24166bb9-b25e-4781-af00-a85f62c0b865.jpg',
+  great_claw: '34129f98-1390-458d-9c8d-c6f767d430bd.jpg',
+  closing_hands: 'b5ef55af-42ff-43fe-a15b-95c16a3c512f.jpg',
+  sweep_of_claws: '2ba5787a-f1b8-491e-aa56-24de7f1814bf.jpg',
+  sceptre_strike: '7af9ff87-4a21-4500-813b-7c28d42bf8b4.jpg',
+  fist_of_many: '51e1e8bb-6c2e-4774-869c-f255c42ea2e3.jpg',
+  royal_decree: 'ebe115a7-be47-473f-b7e8-b6449544de85.jpg',
+  banner_spike: '6c6750b2-4bb0-4b0b-9029-a9a4d69513c2.jpg',
+  rally_the_court: '38f7d10e-860e-4321-b5f1-14289eceebef.jpg',
+  reaching_mass: '6872402c-2ce0-40b7-a871-cd3e5c447ddb.jpg',
+  many_hands: '4c13bd82-2b2c-402e-9905-8052a2d07ca9.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
