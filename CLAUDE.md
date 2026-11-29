@@ -175,8 +175,8 @@ the game's identity, art style and working habits the same from one chat to the 
   or 150 damage staggers), Many-Eyed Cherub (elite healer of the fallen court; Look Away from the Righteous Gaze). Herald,
   Seraphs and Cherub are Odi'ram's fallen angel court. Tenjin's secret area reuses these enemies (his call, Nov 29).
   All Muspelheim icons and sounds are in (1.37.1).
-  Open: the fire dragon (Archvillain welcome pack) is a scripted moment, not a fight: Odi'ram decapitates it as his fight
-  starts; he'll send the mini for a portrait prompt and a short GM card. The blacksmith and winged hammer demons (same pack)
-  were not sent yet.
+  Fire dragon (Archvillain welcome pack): scripted only, no move set; Odi'ram decapitates it as his fight starts (portrait
+  prompt given Nov 29). The blacksmith is an NPC (he prompts Gemini himself). The winged hammer demons are dropped.
+  Muspelheim is fully closed.
 - Then the other regions, story, encounters, balance, cutscenes (one per main-boss phase change), French
   (if his friends want it), solo mode last.
