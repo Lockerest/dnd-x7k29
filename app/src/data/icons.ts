@@ -635,6 +635,16 @@ export const SKILL_ICONS: Record<string, string> = {
   skull_mace: 'ca171435-d9da-4e54-9d57-4ab424f71f6a.jpg',
   grave_command: 'bfcc3282-ffec-4731-9932-b8cb1cab7a7a.jpg',
   bone_lock: 'cc5973ee-e440-4ea4-aa29-3e40e40ae093.jpg',
+  // The Wilds, Gravebound: Gravebound Watchmen.
+  notched_sword: 'cdb60bba-18e9-4e51-a2e9-dc4513a1f61f.jpg',
+  dead_man_s_grip: 'bd9f3eee-1bfe-488b-a957-2d12ff961189.jpg',
+  serrated_pike: '1a9781b3-1d7f-4d20-a3ac-da2ba89e1599.jpg',
+  pike_wall: 'd6983240-2bd1-422b-9763-62a2a76a2e24.jpg',
+  rusted_blade: '2bf6110b-e07a-4280-bccc-9dde42764368.jpg',
+  buckler_shove: '53e75ae3-9f2d-4701-af6e-a0c35994bba3.jpg',
+  hack_and_slash: 'a080dbc7-47e6-4656-9dbe-465defe8a533.jpg',
+  overhand_cleave: 'e531eb2a-d2d2-4b76-9b02-4669b337e385.jpg',
+  still_on_watch: 'e4ba3550-2165-4289-93fa-cd97cd31ac16.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

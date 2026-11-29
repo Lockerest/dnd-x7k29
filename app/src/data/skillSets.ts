@@ -5088,5 +5088,97 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Gravebound Reverend (the iron mask and skull mace), a skeletal priest of Cadmus's forgotten court, normal enemy for a level 5 party: HP 250, AC 14, speed 5, size 1. Roll a d4: 1 Skull Mace, 2 Grave Command, 3 Bone Lock, 4 Skull Mace. LAST RITES: once per fight, at the start of its turn, if a Gravebound creature (Bailiff, Warden or another Reverend) died within 6 squares of it since its last turn, it kneels and raises it with half its HP instead of rolling. Kill the priests first, or burn the bodies (30+ fire on a corpse stops it rising). Comes back after an altar rest. GM applies it."
     }
+  ],
+  "The Wilds: Gravebound Watchman (notched sword)": [
+    {
+      "name": "Notched Sword",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero with the long notched sword, with advantage if it is holding that hero. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Dead Man's Grip",
+      "dice": "1d6",
+      "range": 1,
+      "target": "s",
+      "text": "Its free hand clamps onto one adjacent hero. Attack roll. Dodge only. On a hit: damage and held (restrained) until they pass a STR check against 10 + its attack bonus (an action). On a miss: nothing."
+    },
+    {
+      "name": "Still on Watch",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Gravebound Watchman (the notched sword), a dead soldier of Cadmus's forgotten kingdom (Cadmus's Call the Guard raises these), normal enemy for a level 5 party: HP 200, AC 14, size 1, speed 5. Roll a d4: 1 Notched Sword, 2 Dead Man's Grip, 3 Notched Sword, 4 Notched Sword. STILL ON WATCH: the first time it drops to 0 HP, roll a d6: on 4-6 it drags itself back up at the start of its next turn with 50 HP. It stays down for good if the killing blow was fire or a critical hit. Comes back after an altar rest. GM applies it."
+    }
+  ],
+  "The Wilds: Gravebound Watchman (pike)": [
+    {
+      "name": "Serrated Pike",
+      "dice": "1d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one hero up to 2 squares away with the serrated pike. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Pike Wall",
+      "dice": "1d10",
+      "range": 2,
+      "target": "a",
+      "text": "It braces the pike. Until the start of its next turn, the first hero who moves into a square within 2 of it takes a pike thrust (its attack roll, the damage; can be parried) and stops moving. Several pike Watchmen side by side make a corridor deadly: go around, or come at them from range."
+    },
+    {
+      "name": "Still on Watch",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Gravebound Watchman (the pike), a dead soldier of Cadmus's forgotten kingdom (Cadmus's Call the Guard raises these), normal enemy for a level 5 party: HP 200, AC 14, size 1, speed 5. Roll a d4: 1 Serrated Pike, 2 Pike Wall, 3 Serrated Pike, 4 Serrated Pike. STILL ON WATCH: the first time it drops to 0 HP, roll a d6: on 4-6 it drags itself back up at the start of its next turn with 50 HP. It stays down for good if the killing blow was fire or a critical hit. Comes back after an altar rest. GM applies it."
+    }
+  ],
+  "The Wilds: Gravebound Watchman (sword and buckler)": [
+    {
+      "name": "Rusted Blade",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: the rusty sword comes down from overhead on one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Buckler Shove",
+      "dice": "1d6",
+      "range": 1,
+      "target": "s",
+      "text": "It shoves one adjacent hero with its small round shield. Attack roll. Can be parried (beaten parry: no damage, no push). On a hit: damage, pushed 1 square, and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing. It also has +1 AC against ranged attacks (the buckler; GM applies it)."
+    },
+    {
+      "name": "Still on Watch",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Gravebound Watchman (the sword and buckler), a dead soldier of Cadmus's forgotten kingdom (Cadmus's Call the Guard raises these), normal enemy for a level 5 party: HP 200, AC 14, size 1, speed 5. Roll a d4: 1 Rusted Blade, 2 Buckler Shove, 3 Rusted Blade, 4 Rusted Blade. STILL ON WATCH: the first time it drops to 0 HP, roll a d6: on 4-6 it drags itself back up at the start of its next turn with 50 HP. It stays down for good if the killing blow was fire or a critical hit. Comes back after an altar rest. GM applies it."
+    }
+  ],
+  "The Wilds: Gravebound Watchman (sword and axe)": [
+    {
+      "name": "Hack and Slash",
+      "dice": "1d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: a sword cut and an axe chop at one adjacent hero, each with its own attack roll and damage. Can be parried (one parry per hit). On a miss: nothing for that hit."
+    },
+    {
+      "name": "Overhand Cleave",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its heavy attack: the long axe comes down overhand on one adjacent hero. Attack roll. A parry still takes half. On a miss: nothing."
+    },
+    {
+      "name": "Still on Watch",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Gravebound Watchman (the sword and axe), a dead soldier of Cadmus's forgotten kingdom (Cadmus's Call the Guard raises these), normal enemy for a level 5 party: HP 200, AC 14, size 1, speed 5. Roll a d4: 1 Hack and Slash, 2 Overhand Cleave, 3 Hack and Slash, 4 Hack and Slash. STILL ON WATCH: the first time it drops to 0 HP, roll a d6: on 4-6 it drags itself back up at the start of its next turn with 50 HP. It stays down for good if the killing blow was fire or a critical hit. Comes back after an altar rest. GM applies it."
+    }
   ]
 }

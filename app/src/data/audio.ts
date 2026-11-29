@@ -867,7 +867,16 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "last_rites": "3c29afac-c2ce-432d-9d85-c1c6579f4a9b",
   "skull_mace": "663a2acf-67ef-4be9-8a33-f50ed8f998db",
   "grave_command": "b5b14f2b-64ba-473b-8546-031aeaf70869",
-  "bone_lock": "a3b69f0f-e70b-4837-94f8-7d4cfcedf887"
+  "bone_lock": "a3b69f0f-e70b-4837-94f8-7d4cfcedf887",
+  "notched_sword": "0280c01b-32ef-4257-93c5-2153fc3607f3",
+  "dead_man_s_grip": "201195d7-6c8e-4ab1-945d-831636260755",
+  "serrated_pike": "b1bdfa9f-44ff-4296-86d9-baea551bc13c",
+  "pike_wall": "589d2eae-429d-4528-9842-a777b830d6ea",
+  "rusted_blade": "62ca3b9d-5fed-4f27-860f-58a1fecae645",
+  "buckler_shove": "af5b76eb-4d05-4e6c-b113-6cc7988b60ad",
+  "hack_and_slash": "6a266828-9be2-42d3-a13c-84cf5b0ed73f",
+  "overhand_cleave": "b105dd12-ceca-4547-9681-bd0b4ba17aa5",
+  "still_on_watch": "fc1e1016-f064-45ee-8f47-3250bd0e0ea7"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
