@@ -5983,5 +5983,49 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Magma Mephit, normal enemy of Muspelheim (groups of 2-3), for a level 7-8 party of 4: HP 380, AC 15 (17 while perched), size 2, speed 4, flies 8, attack +8. The forge's gargoyles: they roost on the pumice pillars above Odi'ram's anvils and drip magma on whatever passes below. Roll a d4: 1 Lashing Tongue, 2 Magma Drip, 3 Wingtip Rake, 4 Molten Hail. HIGH PERCH: at the end of each of its turns it flies back up onto a pumice pillar within 8 squares (place 2-3 pillars where Mephits roost). While perched it has +2 AC (17) and only ranged attacks, spells and reach weapons can hit it. A pillar has 150 HP and AC 12 (any hero can attack it). When a pillar breaks with a Mephit on it, the Mephit falls: 1d10 damage, prone, and it can only crawl and fly back up on its next turn, so melee can reach it until then. A Bullman's Bull Rush that hits a pillar breaks it too. With no pillar left, it stays on the ground (AC 15). Bring them down: break the pillars, or bait a Bullman's charge into one. Comes back after an altar rest. GM applies it."
     }
+  ],
+  "Muspelheim: Ashfeather Seraph (elite)": [
+    {
+      "name": "Morningstar Swing",
+      "dice": "2d8",
+      "range": 2,
+      "target": "s",
+      "text": "His main attack: a sweeping blow of the morningstar at one hero up to 2 squares away. Attack roll; add 1d8 per Momentum. Can be parried (a beaten parry: no damage and his Momentum drops to 0; a parry otherwise still takes half). At 2+ Momentum it is fire: a hero who takes any damage gains 1 Ember. At 3 it hits every hero within 2 squares. Then +1 Momentum (max 3). On a miss: nothing, +1 Momentum. WINDING MOMENTUM: track Momentum (0-3). Each Morningstar Swing and Falling Star adds 1 after it lands or misses; Rising Star adds 2. Each point adds +1d8 to Morningstar Swing. At 2+ Momentum the head is red-hot: his morningstar hits are fire (Embers, and a parry's chip damage too). At 3, Morningstar Swing hits every hero within 2 squares of him (one attack roll each). It drops to 0 when a hero beats his attack with a Parry, or when he is knocked prone, stunned, or pushed. Parry the steel before it heats up. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Gauntlet Blow",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: an armoured fist at one adjacent hero. Attack roll. Can be parried. On a hit: damage and a STR save against 10 + his attack bonus or pushed 2 squares away (room to swing). On a miss: nothing."
+    },
+    {
+      "name": "Feather Gale",
+      "dice": "2d6",
+      "range": 2,
+      "target": "a",
+      "text": "No attack roll: his ash-grey wings beat once and a gale of ash hits every hero within 2 squares. STR save against 10 + his attack bonus: fail, full damage and pushed 2 squares away; success, half damage. Dodge only, can't be parried."
+    },
+    {
+      "name": "Falling Star",
+      "dice": "3d8",
+      "range": 6,
+      "target": "s",
+      "text": "He takes off, flies up to 6 squares (this movement never gives free attacks) and smashes the morningstar down on one hero, landing next to them. Attack roll. Dodge only (too heavy to parry). On a hit: damage (fire at 2+ Momentum: 1 Ember). Hit or miss: +1 Momentum. WINDING MOMENTUM: track Momentum (0-3). Each Morningstar Swing and Falling Star adds 1 after it lands or misses; Rising Star adds 2. Each point adds +1d8 to Morningstar Swing. At 2+ Momentum the head is red-hot: his morningstar hits are fire (Embers, and a parry's chip damage too). At 3, Morningstar Swing hits every hero within 2 squares of him (one attack roll each). It drops to 0 when a hero beats his attack with a Parry, or when he is knocked prone, stunned, or pushed. Parry the steel before it heats up. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Rising Star",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "No damage. He raises the morningstar and spins it until the head glows: +2 Momentum (max 3). Announce it: his next swing is coming hot. Ready a Parry or get out of reach. WINDING MOMENTUM: track Momentum (0-3). Each Morningstar Swing and Falling Star adds 1 after it lands or misses; Rising Star adds 2. Each point adds +1d8 to Morningstar Swing. At 2+ Momentum the head is red-hot: his morningstar hits are fire (Embers, and a parry's chip damage too). At 3, Morningstar Swing hits every hero within 2 squares of him (one attack roll each). It drops to 0 when a hero beats his attack with a Parry, or when he is knocked prone, stunned, or pushed. Parry the steel before it heats up."
+    },
+    {
+      "name": "Winding Momentum",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Ashfeather Seraph, elite enemy of Muspelheim (often in pairs in the armoury halls, near the Bright-Winged Herald's gate), for a level 7-8 party of 4: HP 780, AC 17, size 1, speed 6, flies 6, attack +8. A fallen angel of Odi'ram's court like the Herald; his feathers have not burned yet, they have turned to grey ash that still holds its shape. Roll a d6: 1 Morningstar Swing, 2 Gauntlet Blow, 3 Feather Gale, 4 Falling Star, 5 Morningstar Swing, 6 Rising Star. WINDING MOMENTUM: track Momentum (0-3). Each Morningstar Swing and Falling Star adds 1 after it lands or misses; Rising Star adds 2. Each point adds +1d8 to Morningstar Swing. At 2+ Momentum the head is red-hot: his morningstar hits are fire (Embers, and a parry's chip damage too). At 3, Morningstar Swing hits every hero within 2 squares of him (one attack roll each). It drops to 0 when a hero beats his attack with a Parry, or when he is knocked prone, stunned, or pushed. Parry the steel before it heats up. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    }
   ]
 }
