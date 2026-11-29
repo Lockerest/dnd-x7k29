@@ -5317,7 +5317,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "2d10",
       "range": 1,
       "target": "s",
-      "text": "It drives its long vulture beak into one adjacent prone hero: attack roll with advantage. Can't be parried. If no adjacent hero is prone, it uses Bone Club instead. Get up before it feeds."
+      "text": "It drives its long vulture beak into one adjacent prone hero: attack roll with advantage. Can't be parried. If no adjacent hero is prone, it uses Hooked Talons instead. Get up before it feeds."
     },
     {
       "name": "Bone Toss",
