@@ -4493,37 +4493,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Wildpact Wyrdstrider (the shieldwarden, ram helm, kite shield and sword): mortals who swore themselves to Kernunos and wear the skulls of his beasts. HP 320, AC 16, speed 6, size 1, normal enemy. Roll a d4: 1 Wyrd Blade, 2 Ram Charge, 3 Pact Guard, 4 Wyrd Blade. WYRD PASSING: when a Wyrdstrider dies, its pact flows to the others: every other Wyrdstrider within 6 squares heals 40 HP and has advantage on its next attack. Kill them together (area damage) or far apart. GM applies it."
     }
   ],
-  "The Wilds: Baby Cockatrice (screecher)": [
-    {
-      "name": "Toothed Peck",
-      "dice": "1d10",
-      "range": 1,
-      "target": "s",
-      "text": "Its light attack: attack roll vs one adjacent hero with its toothed beak. Can be parried. On a hit: damage, and a CON save against 10 + its attack bonus or the hero gains 1 Calcify (see Calcify). On a miss: nothing."
-    },
-    {
-      "name": "Wingleg Shove",
-      "dice": "1d8",
-      "range": 1,
-      "target": "s",
-      "text": "It shoves one adjacent hero with its feathered wing-legs. Attack roll. Can be parried. On a hit: damage and pushed 2 squares. On a miss: nothing."
-    },
-    {
-      "name": "Brood Screech",
-      "dice": "0",
-      "range": 3,
-      "target": "a",
-      "text": "No damage. It rears and screeches. Every hero within 3 squares makes a WIS save against 10 + its attack bonus or is frightened of it until the end of their next turn (can't move closer to it). The first time either chick screeches, the parent hears: if an adult Cockatrice lives in this part of the forest, it arrives at the edge of the fight 2 rounds later. Kill or silence the chicks fast."
-    },
-    {
-      "name": "Calcify",
-      "dice": "0",
-      "range": 20,
-      "target": "a",
-      "text": "GM rules. Baby Cockatrice (the screecher), normal enemy, for a level 4-5 party: HP 200, AC 13, speed 6, size 1. Roll a d4: 1 Toothed Peck, 2 Wingleg Shove, 3 Brood Screech, 4 Toothed Peck. CALCIFY (the cockatrice's touch, a stone curse, not Kernunos's rot): each Calcify on a hero gives -2 speed. At 3 Calcify the hero turns to stone until the end of their next turn (can't act or move; damage on them is halved), then all their Calcify clears. An adjacent ally can chip the crust off (an action: remove 1 Calcify). Stone can't rot: a Rotting hero who turns to stone stops taking rot damage while stone."
-    }
-  ],
-  "The Wilds: Baby Cockatrice (nest guard)": [
+  "The Wilds: Baby Cockatrice": [
     {
       "name": "Toothed Peck",
       "dice": "1d10",
@@ -4546,18 +4516,18 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No damage. It spits grey calcifying grit at one hero up to 4 squares away: CON save against 10 + its attack bonus or the hero gains 1 Calcify. Dodge only."
     },
     {
-      "name": "Clutch Guard",
+      "name": "Brood Screech",
       "dice": "0",
-      "range": 2,
+      "range": 3,
       "target": "a",
-      "text": "Passive, no action (never rolled). It never leaves its nest of eggs (mark a 1-square clutch next to it: AC 10, 30 HP). While a hero is within 2 squares of the clutch, its attacks against that hero have advantage. Smash the eggs and it goes into a frenzy: from then on it attacks twice per turn (two rolls) but its AC drops to 11. Lure it off, or break the eggs and weather the frenzy. GM applies it."
+      "text": "No damage. It rears and screeches. Every hero within 3 squares makes a WIS save against 10 + its attack bonus or is frightened of it until the end of their next turn (can't move closer to it). The first time a chick screeches, the parent hears: if an adult Cockatrice lives in this part of the forest, it arrives at the edge of the fight 2 rounds later. Kill or silence the chicks fast. Only once per fight: after that, it uses Toothed Peck instead."
     },
     {
       "name": "Calcify",
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Baby Cockatrice (the nest guard), normal enemy, for a level 4-5 party: HP 220, AC 13, speed 5, size 1. Roll a d4: 1 Toothed Peck, 2 Hatchling Lunge, 3 Grit Spit, 4 Toothed Peck. CLUTCH GUARD is always on (see its row). CALCIFY (the cockatrice's touch, a stone curse, not Kernunos's rot): each Calcify on a hero gives -2 speed. At 3 Calcify the hero turns to stone until the end of their next turn (can't act or move; damage on them is halved), then all their Calcify clears. An adjacent ally can chip the crust off (an action: remove 1 Calcify). Stone can't rot: a Rotting hero who turns to stone stops taking rot damage while stone."
+      "text": "GM rules. Baby Cockatrice, normal enemy (usually two at a time, often near a nest of eggs), for a level 4-5 party: HP 210, AC 13, speed 6, size 1. Roll a d4: 1 Toothed Peck, 2 Hatchling Lunge, 3 Grit Spit, 4 Brood Screech. CALCIFY (the cockatrice's touch, a stone curse, not Kernunos's rot): each Calcify on a hero gives -2 speed. At 3 Calcify the hero turns to stone until the end of their next turn (can't act or move; damage on them is halved), then all their Calcify clears. An adjacent ally can chip the crust off (an action: remove 1 Calcify). Stone can't rot: a Rotting hero who turns to stone stops taking rot damage while stone."
     }
   ]
 }

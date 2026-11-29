@@ -557,11 +557,9 @@ export const SKILL_ICONS: Record<string, string> = {
   wyrd_passing: 'c93c3f9a-86b3-4598-a187-7e0839150fda.jpg',
   // The Wilds: Baby Cockatrices (Calcify shared with the adult).
   toothed_peck: '851ca2b1-4927-4573-8a96-08088ddaec9e.jpg',
-  wingleg_shove: '587a6b94-fb54-436e-be60-eecfd07b29ac.jpg',
   brood_screech: 'd54e6b72-c1d9-4d91-9d88-c04b9f988982.jpg',
   hatchling_lunge: '9f469bfd-f6d6-4e74-8838-8ac734a7faef.jpg',
   grit_spit: '28a213c4-d82b-4ede-a081-cf360e1cb4bd.jpg',
-  clutch_guard: '0674f361-7114-4a5a-b68f-30dd00375fc9.jpg',
   calcify: '622ce593-7c9c-4d18-a100-f92612df0684.jpg',
 }
 
