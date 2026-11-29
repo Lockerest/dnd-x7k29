@@ -889,4 +889,6 @@ export const GOLDEN_ICONS: Record<string, string> = {
   snatch_and_drop: '29c5b260-c0bc-4c88-9e40-28f4a31679c7.jpg',
   carrion_beak: '89c656a7-48d9-4496-8567-4bceaf447f05.jpg',
   aloft: 'a1def344-e402-4531-be70-a03ed6776029.jpg',
+  bone_toss: 'f83167a1-6780-47f2-a2ae-85aafb03afba.jpg',
+  storm_bell: 'db081828-9fad-4702-ae0c-8c6d9730615d.jpg',
 }

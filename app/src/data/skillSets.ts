@@ -5320,11 +5320,25 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "It drives its long vulture beak into one adjacent prone hero: attack roll with advantage. Can't be parried. If no adjacent hero is prone, it uses Bone Club instead. Get up before it feeds."
     },
     {
+      "name": "Bone Toss",
+      "dice": "2d8",
+      "range": 6,
+      "target": "s",
+      "text": "It hurls its long bone at one hero within 6 squares (it can throw from aloft). Attack roll. Can be parried (a beaten parry knocks it aside: no damage). On a hit: damage. Hit or miss, the bone lands on the target's square: mark it. Until the harpy gets it back it has no bone, and a 5 on its d6 becomes Hooked Talons. To get it back it must spend its next turn swooping onto that square (it lands there, no attack). A hero who ends their move on the bone's square can pick it up or kick it off the edge (no action): then it's gone for the fight. Take the bone and it's one throw only."
+    },
+    {
+      "name": "Storm Bell",
+      "dice": "2d8",
+      "range": 6,
+      "target": "s",
+      "text": "It rings the small temple bell it stole from the sky city, and golden lightning answers, striking one hero within 6 squares. No attack roll: DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. A hero who takes damage is Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
+    },
+    {
       "name": "Aloft",
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "Passive, no action (never rolled). Brood Harpy, normal enemy of the Sky (the Margravine's brood, starved scavengers of the gods' empty city in the sky; groups of 2-4), for a level 6 party of 4: HP 280, AC 15, speed 10, size 1, flies. Roll a d4: 1 Hooked Talons, 2 Stoop, 3 Snatch and Drop, 4 Carrion Beak. ALOFT: at the start of each of its turns it takes off; while aloft only ranged attacks, spells and reach weapons can hit it. It lands next to its target to attack and stays landed (normal target) until its next turn. PIN THE WING: a hero next to a landed harpy can grab a wing (an action, STR check against 10 + its attack bonus): it can't take off on its next turn. Ground them, then kill them. Its three sculpted poses are the same enemy. Comes back after an altar rest. GM applies it."
+      "text": "Passive, no action (never rolled). Brood Harpy, normal enemy of the Sky (the Margravine's brood, starved scavengers of the gods' empty city in the sky; groups of 2-4), for a level 6 party of 4: HP 280, AC 15, speed 10, size 1, flies. Roll a d6: 1 Hooked Talons, 2 Stoop, 3 Snatch and Drop, 4 Carrion Beak, 5 Bone Toss, 6 Storm Bell. ALOFT: at the start of each of its turns it takes off; while aloft only ranged attacks, spells and reach weapons can hit it. It lands next to its target to attack and stays landed (normal target) until its next turn. PIN THE WING: a hero next to a landed harpy can grab a wing (an action, STR check against 10 + its attack bonus): it can't take off on its next turn. Ground them, then kill them. Its three sculpted poses are the same enemy; each one carries a long bone and a stolen temple bell. Comes back after an altar rest. GM applies it."
     }
   ]
 }
