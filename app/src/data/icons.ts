@@ -884,4 +884,13 @@ export const GOLDEN_ICONS: Record<string, string> = {
   the_brood_takes_wing: '48a30c4f-c07d-4e56-badb-ffbcc6234360.jpg',
   rookery_gale: 'ac797cdb-f199-4058-962d-11af68cdc682.jpg',
   the_stretched_neck: '6a5675fa-1ab2-47cf-9df4-c93dea75fe11.jpg',
+  hooked_talons: 'ae6d7b6d-b3e5-4764-8f9d-1df4390be32a.jpg',
+  stoop: '5d915935-b32d-45a3-9608-ecd83bb8bffc.jpg',
+  snatch_and_drop: '29c5b260-c0bc-4c88-9e40-28f4a31679c7.jpg',
+  bone_club: '5af825ca-b181-495c-a304-a64e8997c950.jpg',
+  skull_crack: '32f655c1-8f88-4da0-8093-bbb79d1df29d.jpg',
+  carrion_beak: '89c656a7-48d9-4496-8567-4bceaf447f05.jpg',
+  storm_bell: 'db081828-9fad-4702-ae0c-8c6d9730615d.jpg',
+  alarm_bell: '736e7244-daf9-4288-bf4b-206ed514aa76.jpg',
+  aloft: 'a1def344-e402-4531-be70-a03ed6776029.jpg',
 }

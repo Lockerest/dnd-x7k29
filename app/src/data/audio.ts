@@ -891,7 +891,16 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "bell_crown": "d04a8733-6187-47c1-b061-8d096f7aa7b7",
   "the_brood_takes_wing": "f5c93984-9444-40dd-a7a8-3d9b7c198abd",
   "rookery_gale": "0cd5bf08-5bd2-46bc-a25b-aac833b0c438",
-  "the_stretched_neck": "fea14f5c-dc8f-4968-a0da-79c3b4ebaa00"
+  "the_stretched_neck": "fea14f5c-dc8f-4968-a0da-79c3b4ebaa00",
+  "hooked_talons": "49268190-c31c-4085-adcf-f4dc1ace7273",
+  "stoop": "76070526-f9bb-4913-8011-c045a0e5e07e",
+  "snatch_and_drop": "d1933af0-ef67-4c39-82e9-2b64cfe958a3",
+  "bone_club": "5061977f-265e-424e-85ae-829b4e0082fd",
+  "skull_crack": "872cca4a-6889-41f0-8cd9-dbb8f94e1284",
+  "carrion_beak": "8d6f4d0e-2f6a-47d7-8b80-0b1941805df6",
+  "storm_bell": "02f84b3e-e1c2-4a62-9c8e-1c3f560e7b4e",
+  "alarm_bell": "fddce91c-05fc-425c-bbcf-7f29e26c32e6",
+  "aloft": "16d48579-050e-479d-b37b-0be28a675d14"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
