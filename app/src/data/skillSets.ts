@@ -6254,5 +6254,49 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Faceless Watcher with blades, normal enemy of Ginnungagap (groups of 2-3, often with the cleaver Watchers), for a level 8-9 party of 4: HP 420, AC 15, size 1, speed 6, flies 8, attack +9. Once an angel of Odi'ram's court; Izat'al cut its face away to make Yesod's eyes and threw the blind body into Ginnungagap. Now it keeps watch for Xibalba among the floating debris, listening, its open mouth still trying to drink the light it can't see. Roll a d6: 1 Long Blade Lunge, 2 Crossed Blades, 3 Hollow Inhale, 4 Plummet, 5 Long Blade Lunge, 6 Plummet. FACELESS: it has no eyes and hunts by sound. A hero is Heard if, since its last turn, they moved 2 or more squares (walking, flying, or pulled or pushed), attacked it, or cast a spell within 3 squares of it. Its attacks can only target Heard heroes (the nearest first); if no hero is Heard, it uses Listen instead. A hero it can't hear has advantage on their first attack against it each round (then they are Heard). Darkness, invisibility and stealth mean nothing to it; stillness does. An anchored hero isn't moved by pulls, so they stay quiet. Comes back after an altar rest. GM applies it. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
     }
+  ],
+  "Ginnungagap: Lidless Cherub": [
+    {
+      "name": "Stalk Lash",
+      "dice": "1d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: its twisted flesh stalk whips one hero up to 2 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Lidless Gaze",
+      "dice": "0",
+      "range": 10,
+      "target": "s",
+      "text": "No damage. Eye only. The great eye fixes on one hero it can see within 10 squares: that hero is Seen. Can't be dodged or parried (it's a look). If no hero is in its line of sight, it uses Void Glare on the nearest hero it can reach instead. EYE OR MAW: while the eye is open, Lidless Gaze can make one hero Seen (only one at a time; a new gaze moves it). Every Faceless Watcher treats a Seen hero as Heard, wherever they are and however still they stand. Seen ends when the hero ends their turn out of its line of sight (behind a pillar, floating debris or a wall) or when it splits open. SPLIT OPEN: a single hit of 100+ damage, a critical hit on it, or dropping to 200 HP tears the eye apart (swap in the maw mini): Seen ends at once and it can't Gaze again, its AC drops to 14, and from its next turn it rolls a d4 instead: 1 Maw Bite, 2 Starving Pull, 3 Maw Bite, 4 Stalk Lash. Close the eye, then mind the teeth. FACELESS (the Watchers' rule): a Faceless Watcher can only attack Heard heroes."
+    },
+    {
+      "name": "Void Glare",
+      "dice": "2d8",
+      "range": 10,
+      "target": "s",
+      "text": "Void move. Eye only. Its pupil opens wide and a thin violet beam of void pulls at one hero within 10 squares (a Seen hero first). Attack roll. Dodge only (a beam). On a hit: damage, pulled 2 squares toward it, and 1 Drag. On a miss: nothing. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    },
+    {
+      "name": "Maw Bite",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "Maw only. Its heavy attack: the split head lunges and its needle fangs close on one adjacent hero. Attack roll. A parry still takes half. On a miss: nothing."
+    },
+    {
+      "name": "Starving Pull",
+      "dice": "1d8",
+      "range": 4,
+      "target": "s",
+      "text": "Void move. Maw only. The maw gapes and inhales one hero within 4 squares. No attack roll: STR save against 10 + its attack bonus. Fail: damage, pulled to a free square next to it, 1 Drag, and its next Maw Bite against them has advantage. Success: half damage, not pulled. Dodge only, can't be parried. An anchored hero takes the damage but isn't pulled. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    },
+    {
+      "name": "Split Open",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Lidless Cherub, normal enemy of Ginnungagap (1-2, almost always with Faceless Watchers), for a level 8-9 party of 4: HP 400, AC 16 (eye) or 14 (maw), size 1, speed 2, hovers and flies 8, attack +9. Izat'al's first drafts of Yesod's eyes, grown from the faces she cut from the Watchers and given wings; the ones that saw wrong she threw into the void. They drift and stare, and the blind Watchers follow where they look. Some have rotted open into mouths. Roll a d6 while the eye is open: 1 Stalk Lash, 2 Lidless Gaze, 3 Void Glare, 4 Stalk Lash, 5 Void Glare, 6 Lidless Gaze. EYE OR MAW: while the eye is open, Lidless Gaze can make one hero Seen (only one at a time; a new gaze moves it). Every Faceless Watcher treats a Seen hero as Heard, wherever they are and however still they stand. Seen ends when the hero ends their turn out of its line of sight (behind a pillar, floating debris or a wall) or when it splits open. SPLIT OPEN: a single hit of 100+ damage, a critical hit on it, or dropping to 200 HP tears the eye apart (swap in the maw mini): Seen ends at once and it can't Gaze again, its AC drops to 14, and from its next turn it rolls a d4 instead: 1 Maw Bite, 2 Starving Pull, 3 Maw Bite, 4 Stalk Lash. Close the eye, then mind the teeth. FACELESS (the Watchers' rule): a Faceless Watcher can only attack Heard heroes. Comes back after an altar rest. GM applies it. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    }
   ]
 }
