@@ -66,10 +66,11 @@ the game's identity, art style and working habits the same from one chat to the 
   `npm run test:coverage` (100% coverage required), `npm run build`, `npx playwright test` (~10 min;
   can skip for a pure icon/sound swap).
 - Bump `APP_VERSION` in `app/src/config.ts` and add one line to README.md's version log.
-- Publish in batches of 3–4 enemies: build each one as he approves it, then commit and push the batch
-  together. Run the browser tests (`npx playwright test`) only once per batch, in the
-  background, and keep talking with him while they run; push as soon as they pass. Don't wait
-  for the "Deploy to GitHub Pages" run: say it's pushed and move on to the next enemy.
+- Publish once per region: build each enemy as he approves it, and push everything together only
+  when he says he's done with the region (or says he's stepping away). Then run the browser tests
+  normally (not in the background), wait for them to pass, and push before finishing the reply.
+  Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
+  for a long time, so remind him to say "push" before leaving.
 
 ## Status (late Nov 2026, version 1.33.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
