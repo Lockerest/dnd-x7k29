@@ -5895,5 +5895,56 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Ashmaw Hound, normal enemy of Muspelheim (packs of 2, often with the Bullman Overseer), for a level 7-8 party of 4: HP 420, AC 15, size 2, speed 10, attack +8. The forge's hunting dogs: their broken ribs open on a furnace where the heart should be, and they track heat the way other hounds track blood. Roll a d4: 1 Cinder Fang, 2 Hunting Leap, 3 Furnace Breath, 4 Worry the Prey. SCENT OF EMBERS: it always hunts the hero with the most Embers (ties: the nearest one); every attack and leap goes after them if it can reach them. When its bite (Cinder Fang or Worry the Prey) hits a hero who already has 3 or more Embers, that hero bursts at once (10% of their max HP, back to 0 Embers) and the hound heals 100 HP. Keep your Embers low, or let a tough hero carry the heat on purpose to pull the hounds onto them. The same lesson as Odi'ram's Furnace Heart: a burst feeds the fire. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
     }
+  ],
+  "Muspelheim: The Caldera Horror (guardian)": [
+    {
+      "name": "Magma Claw",
+      "dice": "2d8",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: a molten claw at one hero up to 2 squares away. Attack roll. Can be parried (the parry's chip damage is still fire). Fire: a hero who takes any damage gains 1 Ember. On a miss: nothing. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Hungering Arm",
+      "dice": "2d10",
+      "range": 2,
+      "target": "s",
+      "text": "The beast head on its arm lunges and bites one hero up to 2 squares away. Attack roll. Dodge only. On a hit: damage, 1 Ember, and the hero is held (restrained): they take 2d6 fire and gain 1 Ember at the start of each of their turns until they break free (STR check against 10 + its attack bonus, an action), an ally deals 100 damage to the Beast Arm in one round, or the arm is broken. One hero at a time: with someone held, it uses Magma Claw instead. Gone once the Beast Arm is broken (Magma Claw instead). On a miss: nothing. BREAK THE FACES: besides its body it has two extra heads, each a separate target with its own HP (track them on the sheet's notes): the SHOULDER FACE (250 HP, AC 16; its move is Second Mouth) and the BEAST ARM (300 HP, AC 16; its move is Hungering Arm). Area damage hits only the body. When a face is broken: its move is gone (that number on the d6 becomes Magma Claw), the body loses 150 HP at once, and the Horror is Staggered: it does nothing on its next turn. When both are broken, its crust splits: AC 14 for the rest of the fight. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Second Mouth",
+      "dice": "3d8",
+      "range": 5,
+      "target": "a",
+      "text": "No attack roll: the face on its shoulder vomits a 5-square line of magma. Each hero in the line makes a DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember. The line keeps burning for 2 rounds: anyone who starts their turn on it gains 1 Ember. Gone once the Shoulder Face is broken (Magma Claw instead). BREAK THE FACES: besides its body it has two extra heads, each a separate target with its own HP (track them on the sheet's notes): the SHOULDER FACE (250 HP, AC 16; its move is Second Mouth) and the BEAST ARM (300 HP, AC 16; its move is Hungering Arm). Area damage hits only the body. When a face is broken: its move is gone (that number on the d6 becomes Magma Claw), the body loses 150 HP at once, and the Horror is Staggered: it does nothing on its next turn. When both are broken, its crust splits: AC 14 for the rest of the fight. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Cinderstorm",
+      "dice": "2d6",
+      "range": 3,
+      "target": "a",
+      "text": "No attack roll: its torn wings beat once and a storm of burning ash blasts every hero within 3 squares. DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember and makes a STR save or is pushed 2 squares away from it (into lava = a real fall into fire: 2d10 more and 2 Embers, GM). EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Lava Wake",
+      "dice": "2d10",
+      "range": 6,
+      "target": "a",
+      "text": "No attack roll: it stamps its melting leg and the ground opens: a 3x3 area within 6 squares of it becomes lava for 2 rounds (mark it). Every hero in it now makes a DEX save against 10 + its attack bonus for half and gains 1 Ember if hit; anyone who starts their turn in it takes 2d10 and gains 2 Embers. Dodge only, can't be parried. It counts as a fire square (Pyre Imps can use it). EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Drink the Embers",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No attack roll, no save. All its mouths breathe in: every hero within 6 squares who has Embers takes 1d10 per Ember they have (x10 on the table as usual) and drops to 0 Embers. It heals the total damage dealt. Heroes with 0 Embers lose nothing. Cool down before you get close: the hotter you are, the more you feed it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Break the Faces",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Guardian of the caldera crossing, the last lava field before Odi'ram's throne-forge, for a level 7-8 party of 4: HP 2,100, AC 17 (14 once both faces are broken), size 3, speed 5, attack +8, can't be pushed or knocked prone. Odi'ram's own lava grew faces as it cooled; Izat'al chained it at his door like a dog. Wherever it walks it leaves molten footprints. Roll a d6: 1 Magma Claw, 2 Hungering Arm, 3 Second Mouth, 4 Cinderstorm, 5 Lava Wake, 6 Drink the Embers. BREAK THE FACES: besides its body it has two extra heads, each a separate target with its own HP (track them on the sheet's notes): the SHOULDER FACE (250 HP, AC 16; its move is Second Mouth) and the BEAST ARM (300 HP, AC 16; its move is Hungering Arm). Area damage hits only the body. When a face is broken: its move is gone (that number on the d6 becomes Magma Claw), the body loses 150 HP at once, and the Horror is Staggered: it does nothing on its next turn. When both are broken, its crust splits: AC 14 for the rest of the fight. Break the faces, keep your Embers low near it, and never fight it next to the lava. Stays dead. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    }
   ]
 }
