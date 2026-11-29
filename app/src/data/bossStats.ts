@@ -128,6 +128,10 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Gravebound Reverend': { name: 'Gravebound Reverend', max: 230, ac: 13, sz: 1, ab: 6, spd: 5, rk: 'n' },
     'Gravebound Watchman': { name: 'Gravebound Watchman', max: 200, ac: 14, sz: 1, ab: 6, spd: 5, rk: 'n' },
   },
+  'The Sky (Nameless King, level 6-7)': {
+    'Harpy Margravine (mini-boss)': { name: 'Harpy Margravine', max: 1300, ac: 16, sz: 2, ab: 7, spd: 0, rk: 'u' },
+    "Harpy Hatchling (Margravine's egg)": { name: 'Harpy Hatchling', max: 90, ac: 12, sz: 1, ab: 7, spd: 6, rk: 'n' },
+  },
 }
 
 /** The Stats menu: bosses first, then each region. Option values are "group|label". */

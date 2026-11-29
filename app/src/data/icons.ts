@@ -869,4 +869,12 @@ export const GOLDEN_ICONS: Record<string, string> = {
   twin_fang: 'c0157403-ca0e-4bd3-a273-b3b9a9d4e333.jpg',
   cascade_of_steel: '5ce2c80a-06af-4b22-bcb5-57d132e39c91.jpg',
   final_measure: 'ac171376-a9ac-4fa9-8593-359de14a248f.jpg',
+  taloned_caress: 'cd197990-c7e7-4fc1-9ef2-cf3bb7d50f57.jpg',
+  halo_bolt: '32cfb39b-1f15-442e-bb01-1bf72d05b00a.jpg',
+  wingstorm: '78978956-6dc1-44e1-b167-f8d5012c255c.jpg',
+  hatching_cry: '6f37e238-868f-40f7-91ad-6627ea157b50.jpg',
+  siren_of_the_peaks: '57f1c9ef-8913-485e-b3a1-bca8f8ea20bf.jpg',
+  crown_of_the_storm: 'cda1db59-ad92-4de4-a402-fb29bdc2da5d.jpg',
+  mother_s_plunge: 'd828c6e2-1c4d-4196-9ea4-fd1bab0a93ed.jpg',
+  the_margravine_s_clutch: '78b4d85c-cdcb-466d-a52d-d493bfb61d6a.jpg',
 }

@@ -5180,5 +5180,63 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Gravebound Watchman (the sword and axe), a dead soldier of Cadmus's forgotten kingdom (Cadmus's Call the Guard raises these), normal enemy for a level 5 party: HP 200, AC 14, size 1, speed 5. Roll a d4: 1 Hack and Slash, 2 Overhand Cleave, 3 Hack and Slash, 4 Hack and Slash. STILL ON WATCH: the first time it drops to 0 HP, roll a d6: on 4-6 it drags itself back up at the start of its next turn with 50 HP. It stays down for good if the killing blow was fire or a critical hit. Comes back after an altar rest. GM applies it."
     }
+  ],
+  "The Sky: Harpy Margravine (mini-boss)": [
+    {
+      "name": "Taloned Caress",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "Her light attack: attack roll vs one hero up to 2 squares away, a lazy rake of her long clawed fingers. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Halo Bolt",
+      "dice": "3d8",
+      "range": 8,
+      "target": "s",
+      "text": "The stolen halo on her crown flares and golden lightning leaps to one hero she can see within 8 squares. No attack roll: DEX save against 10 + her attack bonus for half. Dodge only, can't be parried. A hero who takes any damage is Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
+    },
+    {
+      "name": "Wingstorm",
+      "dice": "2d8",
+      "range": 4,
+      "target": "a",
+      "text": "Her great wings beat a gale in a 4-square cone. No attack roll: each hero inside makes a STR save against 10 + her attack bonus: fail, full damage, pushed 3 squares away and knocked prone (pushed off a cliff edge = fall damage); success, half damage and no push. Can't be parried or dodged, only resisted."
+    },
+    {
+      "name": "Hatching Cry",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "No damage. She shrieks over her clutch: one of her eggs cracks and a Hatchling climbs out on a free square next to it (stats in the GM rules); it acts right after her from next round. If no eggs are left, she uses Mother's Plunge instead."
+    },
+    {
+      "name": "Siren of the Peaks",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage, no attack roll. She sings a lilting harpy song: every hero within 6 squares makes a WIS save against 10 + her attack bonus or, on their next turn, spends their whole movement walking straight toward her (they can still act after). A hero who covers their ears (no action) succeeds automatically but has disadvantage on attacks until their next turn. Can't be dodged or parried."
+    },
+    {
+      "name": "Crown of the Storm",
+      "dice": "3d8",
+      "range": 20,
+      "target": "a",
+      "text": "Telegraphed: she lifts her head and the halo gathers the storm (announce it). At the start of her next turn golden lightning falls on every hero who is Stormmarked at that moment: the damage, no save, and they are Thunderstruck. A hero who grounded themselves before it falls is safe; if no one is Stormmarked, it fizzles. Can't be dodged or parried. Fizzles if she is stunned first. Never twice in a row (roll again). STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
+    },
+    {
+      "name": "Mother's Plunge",
+      "dice": "3d10",
+      "range": 8,
+      "target": "s",
+      "text": "Only once she has left the nest. She takes wing and drops on one hero within 8 squares: attack roll. On a hit: damage, knocked prone and pinned under her talons (restrained) until the end of her next turn or until they break free (STR check against 10 + her attack bonus, an action). Dodge only (too heavy to parry). On a miss: she lands next to them anyway."
+    },
+    {
+      "name": "The Margravine's Clutch",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Mini-boss of the Harpy Brood in the giants' mountains of the Sky, for a level 6 party of 4: HP 1,300, AC 16, size 2x2, attack +7. When the gods left their city in the sky, the harpies stripped the empty temples; the Margravine pulled a god's halo from a fallen statue and rules the mountain border as if she were divine. The halo draws the Nameless King's golden lightning, and she has learned to aim it. ON THE NEST (start of the fight): she lies on her nest of dead roots, speed 0, can't be pushed, pulled or knocked prone. 4 eggs lie around her (mark them; AC 10, 60 HP each; any hero can attack one). Roll a d6: 1 Taloned Caress, 2 Halo Bolt, 3 Wingstorm, 4 Hatching Cry, 5 Siren of the Peaks, 6 Crown of the Storm. HATCH OR SMASH: each egg the heroes break makes her scream: her next attack has advantage. When the last egg is gone (broken or hatched) she rises off the nest: she flies, speed 8, and 4 becomes Mother's Plunge. Smash the eggs and face her in the air sooner, or leave them and fight the brood. HATCHLING: HP 90, AC 12, size 1, flies 6, attack +7; on its turn it pecks one adjacent hero for 1d8 (attack roll, can be parried, a miss does nothing). Hatchlings come back after an altar rest; she stays dead."
+    }
   ]
 }
