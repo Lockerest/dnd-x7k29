@@ -6,8 +6,9 @@ the game's identity, art style and working habits the same from one chat to the 
 
 ## Working habits (Dionny's standing instructions)
 - Do everything and publish right away; no confirmation needed for routine work.
-- For NEW enemies or bosses, show the move list first (with HP/AC/size), then build after he agrees
-  or moves on. He sends mini photos one at a time; answer with the move list + a Gemini portrait prompt.
+- For NEW enemies or bosses: he sends mini photos one at a time. Reply with the Gemini portrait prompt
+  first, then the move list (HP/AC/size), and build it right away without asking for approval. He
+  reviews after the build and asks for changes if needed.
 - He makes portraits himself with Gemini and keeps them on his Discord; they are not in the app.
   He doesn't need to send results back unless something looks wrong.
 - Opportunity attacks stay manual. Players never see icons or "Golden" spoilers; only the GM does.
