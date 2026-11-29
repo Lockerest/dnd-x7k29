@@ -5414,5 +5414,93 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Guardian of the Giants' Stair, the last climb to the gods' empty city in the Sky, for a level 6-7 party of 4: HP 1,900, AC 17, size 3x3, speed 6 (climbs walls and cliffs), attack +7, can't be knocked prone. An ancient serpent that crawled up the mountain to feed on the Nameless King's golden lightning: the gold in its venom is the storm it has eaten. Roll a d6: 1 Vilefang Bite, 2 Tail Lash, 3 Hood Flare, 4 Crushing Coil, 5 Gilded Spit, 6 Stormfang Breath. CHARGE (track it, 0-3): Hood Flare gives it 1 Charge per Stormmarked hero it drinks from; at 950 HP or less it also gains 1 Charge at the end of every round. At 3 Charges, its next turn is always Stormfang Breath (no roll). The whole fight is about the Stormmarked: ground yourselves before it flares, and dodge out of the line when its hood blazes. Stays dead."
     }
+  ],
+  "The Sky: Azerian Bishop (monstrance, elite)": [
+    {
+      "name": "Monstrance Strike",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: it swings the heavy gold sunburst monstrance at one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "False Dawn",
+      "dice": "2d6",
+      "range": 3,
+      "target": "a",
+      "text": "The monstrance blazes with warm, false holy light in a 3-square cone. No attack roll: each hero inside makes a CON save against 10 + its attack bonus: fail, full damage and blinded until the end of their next turn (disadvantage on attacks, attacks on them have advantage); success, half damage. Dodge only."
+    },
+    {
+      "name": "Gild the Faithful",
+      "dice": "0",
+      "range": 6,
+      "target": "s",
+      "text": "No damage. Golden light flows over one hero within 6 squares: WIS save against 10 + its attack bonus or Gilded. Can't be dodged or parried. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts."
+    },
+    {
+      "name": "Anoint the Choir",
+      "dice": "3d8",
+      "range": 6,
+      "target": "s",
+      "text": "No attack. It pours golden oil over one ally within 6 squares (a cultist, or Aldrich): that ally heals the dice x10 and has +2 AC until the Bishop's next turn. With no wounded ally, it uses Gild the Faithful instead."
+    },
+    {
+      "name": "Blessing of Gold",
+      "dice": "0",
+      "range": 1,
+      "target": "s",
+      "text": "Before the reveal only (not rolled). The Bishop offers one hero a blessing: a gold thumbprint on the forehead. A hero who accepts gains 50 temporary HP for their next fight and a secret GOLD MARK (GM tracks it; the players only feel blessed). In Aldrich's fight, Devour heals him the full damage it deals to a hero with a Gold Mark (not half). A Gold Mark is lost only if the hero scrapes it off with a blade (1d6 damage, x10) after noticing it; refusing a blessing triggers the reveal."
+    },
+    {
+      "name": "The Congregation",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Azerian Bishop (monstrance), elite of the Congregation, Aldrich's cult in the golden palace above the rotting roots (his secret area in the Sky), for a level 7 party of 4: HP 600, AC 15, size 1, speed 5, attack +7. Roll a d4: 1 Monstrance Strike, 2 False Dawn, 3 Gild the Faithful, 4 Anoint the Choir. BEFORE THE REVEAL they are friendly hosts: they greet the party as pilgrims and offer the Blessing of Gold (never attack). THE REVEAL: the whole Congregation turns hostile when the party enters the choir hall, refuses a blessing, or scrapes the gold off one of the servants; from then on roll the d4. Its job is to keep the cult standing and gild the heroes: kill it first when Aldrich isn't in the fight. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts. Comes back after an altar rest."
+    }
+  ],
+  "The Sky: Azerian Bishop (tome, elite)": [
+    {
+      "name": "Tome Bash",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: it slams the heavy gold-bound book into one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Litany of Names",
+      "dice": "2d8",
+      "range": 4,
+      "target": "a",
+      "text": "It reads aloud the names of the gods Aldrich devoured: every hero within 4 squares makes a WIS save against 10 + its attack bonus: fail, full damage and Gilded; success, half damage. Can't be dodged or parried (it's sound). GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts."
+    },
+    {
+      "name": "Silencing Verse",
+      "dice": "1d8",
+      "range": 6,
+      "target": "s",
+      "text": "It reads one verse at one hero within 6 squares: WIS save against 10 + its attack bonus: fail, damage and silenced for 2 turns (no spells, no spoken or shouted abilities); success, nothing. Can't be dodged or parried."
+    },
+    {
+      "name": "Lead the Hymn",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. It leads the choir: every cultist within 6 squares has +2 to hit until the Bishop's next turn, and the gold on every Gilded hero within 6 squares cracks one turn early (at the end of their next turn). If no hero is Gilded, it uses Litany of Names instead."
+    },
+    {
+      "name": "Blessing of Gold",
+      "dice": "0",
+      "range": 1,
+      "target": "s",
+      "text": "Before the reveal only (not rolled). The Bishop offers one hero a blessing: a gold thumbprint on the forehead. A hero who accepts gains 50 temporary HP for their next fight and a secret GOLD MARK (GM tracks it; the players only feel blessed). In Aldrich's fight, Devour heals him the full damage it deals to a hero with a Gold Mark (not half). A Gold Mark is lost only if the hero scrapes it off with a blade (1d6 damage, x10) after noticing it; refusing a blessing triggers the reveal."
+    },
+    {
+      "name": "The Congregation",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Azerian Bishop (tome), elite of the Congregation, Aldrich's cult in the golden palace above the rotting roots (his secret area in the Sky), for a level 7 party of 4: HP 650, AC 15, size 1, speed 5, attack +7. Roll a d4: 1 Tome Bash, 2 Litany of Names, 3 Silencing Verse, 4 Lead the Hymn. BEFORE THE REVEAL they are friendly hosts: they greet the party as pilgrims and offer the Blessing of Gold (never attack). THE REVEAL: the whole Congregation turns hostile when the party enters the choir hall, refuses a blessing, or scrapes the gold off one of the servants; from then on roll the d4. Its job is to lead the hymn and make the gold crack sooner: kill it first when Aldrich is in the fight. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts. Comes back after an altar rest."
+    }
   ]
 }

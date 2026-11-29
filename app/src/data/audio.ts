@@ -908,7 +908,17 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "crushing_coil": "61889cef-e126-4076-99bc-bd8169e8ca68",
   "gilded_spit": "c79b47a2-034a-4230-8cbf-a30d7f3b275f",
   "stormfang_breath": "48bb1766-ed3d-491d-b518-0f7fc3483224",
-  "drinks_the_storm": "02bc8f7f-1531-4442-b308-3358effa705b"
+  "drinks_the_storm": "02bc8f7f-1531-4442-b308-3358effa705b",
+  "monstrance_strike": "f4b13b73-d143-4694-b338-663c7e345f9e",
+  "false_dawn": "e0b1a512-9fe8-4fa9-8f2c-58ec257fadd1",
+  "gild_the_faithful": "956a68fc-073e-4c83-a8f6-e832ff982b5b",
+  "anoint_the_choir": "ec64db16-3012-4eb3-a5bc-b138b0afd1aa",
+  "tome_bash": "bb134674-9fb4-4226-9d6d-27e7d759714b",
+  "litany_of_names": "68b84181-40f0-4da7-bd93-8a9bcf9307b0",
+  "silencing_verse": "af6ff049-f9b5-47ce-b1d9-7c921d731eff",
+  "lead_the_hymn": "cd60d07c-f4ac-4253-a9be-973a69a12df4",
+  "blessing_of_gold": "0c03fad8-1594-41d6-a9e9-ba8e4c98b267",
+  "the_congregation": "a7eeed50-edcd-4d72-9bfe-83b62a9568ab"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
