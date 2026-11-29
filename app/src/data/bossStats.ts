@@ -98,6 +98,12 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Drow Arachnomancer (mini-boss)': { name: 'Drow Arachnomancer', max: 850, ac: 15, sz: 1, ab: 5, spd: 7, rk: 'u' },
     'Bulette (mini-boss)': { name: 'Bulette', max: 1000, ac: 17, sz: 3, ab: 5, spd: 8, rk: 'u' },
   },
+  'The Wilds (Kernunos, level 4-6)': {
+    'Thornweave Dryad (claws)': { name: 'Thornweave Dryad', max: 280, ac: 15, sz: 1, ab: 6, spd: 7, rk: 'n' },
+    'Thornweave Dryad (root orb)': { name: 'Thornweave Dryad', max: 240, ac: 14, sz: 1, ab: 6, spd: 6, rk: 'n' },
+    'Thornweave Dryad (bow)': { name: 'Thornweave Dryad', max: 220, ac: 14, sz: 1, ab: 6, spd: 6, rk: 'n' },
+    'Thornweave Dryad (blades)': { name: 'Thornweave Dryad', max: 260, ac: 16, sz: 1, ab: 6, spd: 8, rk: 'n' },
+  },
 }
 
 /** The Stats menu: bosses first, then each region. Option values are "group|label". */

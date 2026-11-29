@@ -472,6 +472,22 @@ export const SKILL_ICONS: Record<string, string> = {
   burrow: '1b09f760-5db5-463f-af09-78de66761787.jpg',
   erupt: 'ffc6546e-e1a3-433a-9e56-45edc0372cbf.jpg',
   the_land_shark: 'cae4a527-59f2-4c98-97e9-2e3b22ea569e.jpg',
+  // The Wilds: Thornweave Dryads (claws, root orb, bow, blades; Heartwood Bond shared).
+  thorn_talons: '96715674-4cb3-406e-8929-afca40117555.jpg',
+  briar_rake: 'ad00732c-323b-4978-8a99-8dc3c6723b9a.jpg',
+  treestride: 'c9075820-1bca-4d79-87f2-107e461a488e.jpg',
+  heartwood_bond: '91ff8c53-ba44-4e8f-8e7d-5d8278c898a4.jpg',
+  thornshaft: 'a6b49fad-5a74-4895-8b92-cdab86f7601d.jpg',
+  rootbind_arrow: 'd86fa9c3-d231-4b5e-93c0-7b19a81d3c6e.jpg',
+  rotbloom_arrow: '87de1b26-4741-46e4-ad07-bee6c644e98e.jpg',
+  fade_into_the_canopy: '88115bcf-0e2d-4282-bddb-c15f763493da.jpg',
+  briar_orb: '1956df54-c8e2-48b3-8fa1-2c479c028932.jpg',
+  grasping_vines: '70fbe2c7-c8d6-4ce1-b7d2-1ed1e10e577b.jpg',
+  seed_a_sapling: 'c8b0aa60-3093-40c5-9297-4dfac3f5e6ee.jpg',
+  wilting_pulse: '9443a52c-7862-4fc1-8f9d-c348c86ae8c2.jpg',
+  sickle_flurry: 'd08d5303-05c5-41cc-bd65-3167cbd36db4.jpg',
+  leaping_reap: '174bdc62-6436-4ffc-9ab1-d53212f30e0d.jpg',
+  mantis_guard: '0a9b9355-7d52-4a09-be82-0e5fa46c2bd2.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

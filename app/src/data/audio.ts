@@ -718,7 +718,22 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "deadly_leap": "e1530f46-11f4-4902-9d01-520bcc0263a1",
   "burrow": "977d91b1-6512-4cca-92ef-dda3757276d8",
   "erupt": "5e608d45-2625-4da9-8671-985fba2fab53",
-  "the_land_shark": "8a93f785-84dc-4524-a79e-ca188bb78b24"
+  "the_land_shark": "8a93f785-84dc-4524-a79e-ca188bb78b24",
+  "thorn_talons": "a47c184e-13ec-439d-aee1-3ce68e76f905",
+  "briar_rake": "7895b11f-e156-40c8-9335-0478216a37fc",
+  "treestride": "711859ca-6e84-4db8-b5bb-b575f99de825",
+  "heartwood_bond": "a803dcd7-7248-4f61-b521-4dca8c412a2c",
+  "thornshaft": "cd81b931-3b28-4742-95b6-1844cf1b90c8",
+  "rootbind_arrow": "462866c5-3357-4056-a0d5-7051f0a546b2",
+  "rotbloom_arrow": "4a824a90-641e-49fb-8912-38a67b0c4dcf",
+  "fade_into_the_canopy": "58786e59-ecd9-4d1d-8049-d970783939ce",
+  "briar_orb": "2b438fd5-18a5-48a9-b0dc-5e9a49debbd1",
+  "grasping_vines": "800e16a7-38d2-40c6-834b-13b996d4bb2f",
+  "seed_a_sapling": "e27d4648-8f22-48b5-bdd9-d883a9703e6a",
+  "wilting_pulse": "75f6f13a-eb5d-4c4e-8ad7-803bd1246e1c",
+  "sickle_flurry": "637b7b8f-9fe7-4ad9-9d6c-a1b4f4182906",
+  "leaping_reap": "0b33fb06-5ffb-4dc1-84c5-b879300bb3f7",
+  "mantis_guard": "43621c47-76ef-4086-91f2-9128672db4ef"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`

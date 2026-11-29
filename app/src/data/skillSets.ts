@@ -3766,5 +3766,139 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Mini-boss tunnelling through the Drow Queen's caves, for a level 3-4 party: HP 1,000, AC 17, size 3x3, speed 8, burrow 6, can't be knocked prone. Roll a d6: 1 Shark Bite, 2 Claw Rake, 3 Deadly Leap, 4 Burrow (then Erupt next turn), 5 Shark Bite, 6 Claw Rake. TREMORSENSE: it senses anyone on the ground; heroes on rock ledges or climbing can't be targeted by Burrow. At 500 HP its armour cracks: AC drops to 15, but it Burrows every other turn (alternate a Burrow turn, an Erupt turn, then a rolled turn)."
     }
+  ],
+  "The Wilds: Thornweave Dryad (claws)": [
+    {
+      "name": "Thorn Talons",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Her light attack: attack roll vs one adjacent hero with her long thorn claws. Can be parried. On a miss: nothing. Roll a d4 for her turn: 1 Thorn Talons, 2 Briar Rake, 3 Treestride, 4 Thorn Talons."
+    },
+    {
+      "name": "Briar Rake",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "Her heavy attack: both claw hands rake one adjacent hero. Attack roll. A parry still takes half. On a hit: damage, and a CON save against 10 + her attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. On a miss: nothing."
+    },
+    {
+      "name": "Treestride",
+      "dice": "0",
+      "range": 8,
+      "target": "s",
+      "text": "No damage. She steps into a living tree or sapling within 1 square and out of another one up to 8 squares away, onto a free square next to a hero (never gives free attacks). Her next attack has advantage. If no tree is within 1 square of her, she uses Thorn Talons instead."
+    },
+    {
+      "name": "Heartwood Bond",
+      "dice": "0",
+      "range": 1,
+      "target": "a",
+      "text": "Passive, no action (never rolled). While she stands within 1 square of a living tree (or a sapling), she has +2 AC and heals 20 HP at the start of her turn. A tree that takes 50 fire damage withers and stops counting; a sapling dies to any fire. Pull her into the open or burn her tree. GM applies it."
+    }
+  ],
+  "The Wilds: Thornweave Dryad (root orb)": [
+    {
+      "name": "Briar Orb",
+      "dice": "1d12",
+      "range": 8,
+      "target": "s",
+      "text": "She hurls her woven ball of roots at one hero up to 8 squares away (it tears itself back to her hands). Attack roll. Dodge only. On a hit: damage and pushed 1 square away from her. On a miss: nothing. Roll a d4 for her turn: 1 Briar Orb, 2 Grasping Vines, 3 Seed a Sapling, 4 Wilting Pulse."
+    },
+    {
+      "name": "Grasping Vines",
+      "dice": "1d10",
+      "range": 6,
+      "target": "a",
+      "text": "No attack roll: vines burst from the ground in a 2x2 area up to 6 squares away. Each hero inside makes a STR save against 10 + her attack bonus: fail, full damage and restrained (STR check against the same number as an action to break free; any fire frees them at once); success, half damage and not held. Dodge only."
+    },
+    {
+      "name": "Seed a Sapling",
+      "dice": "0",
+      "range": 6,
+      "target": "s",
+      "text": "No damage. She plants a sapling on a free square up to 6 squares away (mark it: AC 10, 50 HP, dies to any fire). It counts as a living tree for every dryad's Heartwood Bond and Treestride. At most 2 of her saplings at once: with 2 up, she uses Briar Orb instead. Kill her or burn the saplings, or the open ground stops being safe."
+    },
+    {
+      "name": "Wilting Pulse",
+      "dice": "1d8",
+      "range": 3,
+      "target": "a",
+      "text": "No attack roll: Kernunos's rot leaks through her orb in a pulse. Every hero within 3 squares of her takes the damage and makes a CON save against 10 + her attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. Dodge only."
+    },
+    {
+      "name": "Heartwood Bond",
+      "dice": "0",
+      "range": 1,
+      "target": "a",
+      "text": "Passive, no action (never rolled). While she stands within 1 square of a living tree (or a sapling), she has +2 AC and heals 20 HP at the start of her turn. A tree that takes 50 fire damage withers and stops counting; a sapling dies to any fire. Pull her into the open or burn her tree. GM applies it."
+    }
+  ],
+  "The Wilds: Thornweave Dryad (bow)": [
+    {
+      "name": "Thornshaft",
+      "dice": "1d12",
+      "range": 12,
+      "target": "s",
+      "text": "Her light attack: a thorned arrow at one hero up to 12 squares away. Attack roll. Dodge only. On a miss: nothing. Roll a d4 for her turn: 1 Thornshaft, 2 Rootbind Arrow, 3 Rotbloom Arrow, 4 Thornshaft. If a hero starts their turn next to her, her next turn is always Fade into the Canopy instead (rush her)."
+    },
+    {
+      "name": "Rootbind Arrow",
+      "dice": "1d8",
+      "range": 12,
+      "target": "s",
+      "text": "Attack roll vs one hero up to 12 squares away. Dodge only. On a hit: damage, and the arrow sprouts roots: restrained until they pass a STR check against 10 + her attack bonus (an action) or an adjacent ally cuts them free (an action). On a miss: nothing."
+    },
+    {
+      "name": "Rotbloom Arrow",
+      "dice": "1d10",
+      "range": 10,
+      "target": "a",
+      "text": "No attack roll: the arrow's bud bursts in a 2x2 area up to 10 squares away. Each hero inside makes a CON save against 10 + her attack bonus: fail, full damage and Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. Success: half damage. Dodge only."
+    },
+    {
+      "name": "Fade into the Canopy",
+      "dice": "0",
+      "range": 6,
+      "target": "s",
+      "text": "No damage. She moves up to 6 squares to a free square next to a living tree or sapling (this movement never gives free attacks). Until her next turn, ranged attacks and spells against her have disadvantage. With nowhere to go, she uses Thornshaft instead."
+    },
+    {
+      "name": "Heartwood Bond",
+      "dice": "0",
+      "range": 1,
+      "target": "a",
+      "text": "Passive, no action (never rolled). While she stands within 1 square of a living tree (or a sapling), she has +2 AC and heals 20 HP at the start of her turn. A tree that takes 50 fire damage withers and stops counting; a sapling dies to any fire. Pull her into the open or burn her tree. GM applies it."
+    }
+  ],
+  "The Wilds: Thornweave Dryad (blades)": [
+    {
+      "name": "Sickle Flurry",
+      "dice": "1d8",
+      "range": 1,
+      "target": "s",
+      "text": "Her light attack: two quick cuts of her forearm blades at one adjacent hero, each with its own attack roll and damage. Can be parried (one parry per cut). On a miss: nothing. Roll a d4 for her turn: 1 Sickle Flurry, 2 Leaping Reap, 3 Mantis Guard, 4 Sickle Flurry."
+    },
+    {
+      "name": "Leaping Reap",
+      "dice": "2d10",
+      "range": 4,
+      "target": "s",
+      "text": "Her heavy attack: she leaps up to 4 squares (this movement never gives free attacks) and cuts one hero she lands next to. Attack roll. Dodge only. On a hit: damage, and a CON save against 10 + her attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. On a miss: nothing."
+    },
+    {
+      "name": "Mantis Guard",
+      "dice": "0",
+      "range": 1,
+      "target": "s",
+      "text": "No damage. She raises her blades. Until the start of her next turn, the first melee attack against her automatically misses and she counters that hero for 1d12 (her own attack roll; can be parried). Ranged attacks, spells and area damage ignore the guard; a weak hit can bait it out first."
+    },
+    {
+      "name": "Heartwood Bond",
+      "dice": "0",
+      "range": 1,
+      "target": "a",
+      "text": "Passive, no action (never rolled). While she stands within 1 square of a living tree (or a sapling), she has +2 AC and heals 20 HP at the start of her turn. A tree that takes 50 fire damage withers and stops counting; a sapling dies to any fire. Pull her into the open or burn her tree. GM applies it."
+    }
   ]
 }
