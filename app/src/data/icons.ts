@@ -877,4 +877,11 @@ export const GOLDEN_ICONS: Record<string, string> = {
   crown_of_the_storm: 'cda1db59-ad92-4de4-a402-fb29bdc2da5d.jpg',
   mother_s_plunge: 'd828c6e2-1c4d-4196-9ea4-fd1bab0a93ed.jpg',
   the_margravine_s_clutch: '78b4d85c-cdcb-466d-a52d-d493bfb61d6a.jpg',
+  nest_talons: 'b7a68ab6-1bdc-4a5a-8897-ad72350d378c.jpg',
+  serpent_lunge: '7e6412f9-39f7-47d9-94fa-3d8088eff079.jpg',
+  wailing_head: '7a48d520-a569-4ca1-b300-55554ab024ae.jpg',
+  bell_crown: '303da96d-e028-4728-8827-cba54958e4b5.jpg',
+  the_brood_takes_wing: '48a30c4f-c07d-4e56-badb-ffbcc6234360.jpg',
+  rookery_gale: 'ac797cdb-f199-4058-962d-11af68cdc682.jpg',
+  the_stretched_neck: '6a5675fa-1ab2-47cf-9df4-c93dea75fe11.jpg',
 }

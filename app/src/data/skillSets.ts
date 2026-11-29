@@ -5238,5 +5238,56 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Mini-boss of the Harpy Brood in the giants' mountains of the Sky, for a level 6 party of 4: HP 1,300, AC 16, size 2x2, attack +7. When the gods left their city in the sky, the harpies stripped the empty temples; the Margravine pulled a god's halo from a fallen statue and rules the mountain border as if she were divine. The halo draws the Nameless King's golden lightning, and she has learned to aim it. ON THE NEST (start of the fight): she lies on her nest of dead roots, speed 0, can't be pushed, pulled or knocked prone. 4 eggs lie around her (mark them; AC 10, 60 HP each; any hero can attack one). Roll a d6: 1 Taloned Caress, 2 Halo Bolt, 3 Wingstorm, 4 Hatching Cry, 5 Siren of the Peaks, 6 Crown of the Storm. HATCH OR SMASH: each egg the heroes break makes her scream: her next attack has advantage. When the last egg is gone (broken or hatched) she rises off the nest: she flies, speed 8, and 4 becomes Mother's Plunge. Smash the eggs and face her in the air sooner, or leave them and fight the brood. HATCHLING: HP 90, AC 12, size 1, flies 6, attack +7; on its turn it pecks one adjacent hero for 1d8 (attack roll, can be parried, a miss does nothing). Hatchlings come back after an altar rest; she stays dead."
     }
+  ],
+  "The Sky: The Wailing Matron (guardian)": [
+    {
+      "name": "Nest Talons",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Her light attack: attack roll vs one adjacent hero with the talons gripping the nest. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Serpent Lunge",
+      "dice": "2d10",
+      "range": 5,
+      "target": "s",
+      "text": "Her heavy attack: the head shoots out on its long neck and bites one hero up to 5 squares away. Attack roll. A parry still takes half. On a miss: nothing, but the head is left out there. THE STRETCHED NECK: her neck now lies stretched in a straight line from her to the head until the start of her next turn (mark it). Any hero next to that line can attack the neck (her AC): each hit on it deals +2d6. If the heroes deal 200 or more to the neck in one round, she is staggered: on her next turn she only pulls her head back (no roll)."
+    },
+    {
+      "name": "Wailing Head",
+      "dice": "2d8",
+      "range": 4,
+      "target": "a",
+      "text": "The head swings out and wails in a 4-square cone. No attack roll: each hero inside makes a CON save against 10 + her attack bonus: fail, full damage, deafened and disadvantage on their next attack roll; success, half damage. Dodge only (it's sound; can't be parried). THE STRETCHED NECK: her neck now lies stretched in a straight line from her to the head until the start of her next turn (mark it). Any hero next to that line can attack the neck (her AC): each hit on it deals +2d6. If the heroes deal 200 or more to the neck in one round, she is staggered: on her next turn she only pulls her head back (no roll)."
+    },
+    {
+      "name": "Bell Crown",
+      "dice": "2d8",
+      "range": 6,
+      "target": "s",
+      "text": "The bronze plaques of her temple crown rattle and golden lightning leaps to one hero within 6 squares: DEX save against 10 + her attack bonus for half. Then it jumps to the nearest other hero within 3 squares of the first: half the damage, same save. Dodge only, can't be parried. Every hero who takes damage is Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
+    },
+    {
+      "name": "The Brood Takes Wing",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "No damage. Two Hatchlings take off from the roots of her nest and land on free squares within 4 squares of her (Hatchling stats in her GM rules); they act right after her from next round. Never more than 4 Hatchlings at once: if the brood is full, she uses Bell Crown instead."
+    },
+    {
+      "name": "Rookery Gale",
+      "dice": "3d8",
+      "range": 3,
+      "target": "a",
+      "text": "Her huge wings snap open: every hero within 3 squares of her takes the damage. STR save against 10 + her attack bonus: fail, full damage, pushed 3 squares away and knocked prone (pushed off the summit's edge = fall damage); success, half damage and no push. Can't be parried or dodged, only resisted. Never twice in a row (roll again)."
+    },
+    {
+      "name": "The Stretched Neck",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Guardian of the Harpy Brood's rookery on the summit of a giant's mountain in the Sky, for a level 6-7 party of 4: HP 1,800, AC 17, size 3x3, attack +7, speed 0 (she clings to her nest; can't be pushed, pulled or knocked prone). She is the Wailing Matron, the oldest harpy and the Margravine's mother: she watched the gods leave, and her neck grew long from centuries of straining toward their empty city in the clouds. She wears a priestess's crown from its temple and screams names nobody remembers. Roll a d6: 1 Nest Talons, 2 Serpent Lunge, 3 Wailing Head, 4 Bell Crown, 5 The Brood Takes Wing, 6 Rookery Gale. THE STRETCHED NECK: her neck now lies stretched in a straight line from her to the head until the start of her next turn (mark it). Any hero next to that line can attack the neck (her AC): each hit on it deals +2d6. If the heroes deal 200 or more to the neck in one round, she is staggered: on her next turn she only pulls her head back (no roll). Bait the head, then cut the neck. At 900 HP she tears free of the nest and takes wing: speed 6 (flies), and Serpent Lunge reaches 6 squares. HATCHLING: HP 90, AC 12, size 1, flies 6, attack +7; pecks one adjacent hero for 1d8 (attack roll, can be parried, a miss does nothing). Hatchlings come back after an altar rest; she stays dead."
+    }
   ]
 }

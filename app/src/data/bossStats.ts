@@ -131,6 +131,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
   'The Sky (Nameless King, level 6-7)': {
     'Harpy Margravine (mini-boss)': { name: 'Harpy Margravine', max: 1300, ac: 16, sz: 2, ab: 7, spd: 0, rk: 'u' },
     "Harpy Hatchling (Margravine's egg)": { name: 'Harpy Hatchling', max: 90, ac: 12, sz: 1, ab: 7, spd: 6, rk: 'n' },
+    'The Wailing Matron (Harpy Brood guardian)': { name: 'The Wailing Matron', max: 1800, ac: 17, sz: 3, ab: 7, spd: 0, rk: 'u' },
   },
 }
 
