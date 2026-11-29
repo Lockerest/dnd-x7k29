@@ -891,4 +891,7 @@ export const GOLDEN_ICONS: Record<string, string> = {
   aloft: 'a1def344-e402-4531-be70-a03ed6776029.jpg',
   bone_toss: 'f83167a1-6780-47f2-a2ae-85aafb03afba.jpg',
   storm_bell: 'db081828-9fad-4702-ae0c-8c6d9730615d.jpg',
+  peck: '05a18cf7-537f-497b-b270-efb55b331a12.jpg',
+  gullet_bite: '85af66ea-0312-4ca2-87a3-64ae9f8e5aa8.jpg',
+  feed_me: '63715046-d655-47d9-bed1-c645676edb2f.jpg',
 }

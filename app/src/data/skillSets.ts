@@ -5208,7 +5208,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "No damage. She shrieks over her clutch: one of her eggs cracks and a Hatchling climbs out on a free square next to it (stats in the GM rules); it acts right after her from next round. If no eggs are left, she uses Mother's Plunge instead."
+      "text": "No damage. She shrieks over her clutch: one of her eggs cracks and a Hatchling climbs out on a free square next to it (Harpy Hatchling set); it acts right after her from next round. If no eggs are left, she uses Mother's Plunge instead."
     },
     {
       "name": "Siren of the Peaks",
@@ -5236,7 +5236,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Mini-boss of the Harpy Brood in the giants' mountains of the Sky, for a level 6 party of 4: HP 1,300, AC 16, size 2x2, attack +7. When the gods left their city in the sky, the harpies stripped the empty temples; the Margravine pulled a god's halo from a fallen statue and rules the mountain border as if she were divine. The halo draws the Nameless King's golden lightning, and she has learned to aim it. ON THE NEST (start of the fight): she lies on her nest of dead roots, speed 0, can't be pushed, pulled or knocked prone. 4 eggs lie around her (mark them; AC 10, 60 HP each; any hero can attack one). Roll a d6: 1 Taloned Caress, 2 Halo Bolt, 3 Wingstorm, 4 Hatching Cry, 5 Siren of the Peaks, 6 Crown of the Storm. HATCH OR SMASH: each egg the heroes break makes her scream: her next attack has advantage. When the last egg is gone (broken or hatched) she rises off the nest: she flies, speed 8, and 4 becomes Mother's Plunge. Smash the eggs and face her in the air sooner, or leave them and fight the brood. HATCHLING: HP 90, AC 12, size 1, flies 6, attack +7; on its turn it pecks one adjacent hero for 1d8 (attack roll, can be parried, a miss does nothing). Hatchlings come back after an altar rest; she stays dead."
+      "text": "GM rules. Mini-boss of the Harpy Brood in the giants' mountains of the Sky, for a level 6 party of 4: HP 1,300, AC 16, size 2x2, attack +7. When the gods left their city in the sky, the harpies stripped the empty temples; the Margravine pulled a god's halo from a fallen statue and rules the mountain border as if she were divine. The halo draws the Nameless King's golden lightning, and she has learned to aim it. ON THE NEST (start of the fight): she lies on her nest of dead roots, speed 0, can't be pushed, pulled or knocked prone. 4 eggs lie around her (mark them; AC 10, 60 HP each; any hero can attack one). Roll a d6: 1 Taloned Caress, 2 Halo Bolt, 3 Wingstorm, 4 Hatching Cry, 5 Siren of the Peaks, 6 Crown of the Storm. HATCH OR SMASH: each egg the heroes break makes her scream: her next attack has advantage. When the last egg is gone (broken or hatched) she rises off the nest: she flies, speed 8, and 4 becomes Mother's Plunge. Smash the eggs and face her in the air sooner, or leave them and fight the brood. HATCHLINGS: use the Harpy Hatchling set (HP 90, AC 12, size 1, walks 5; Feed Me calls her down on whoever ignores them). Hatchlings come back after an altar rest; she stays dead."
     }
   ],
   "The Sky: The Wailing Matron (guardian)": [
@@ -5273,7 +5273,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "No damage. Two Hatchlings take off from the roots of her nest and land on free squares within 4 squares of her (Hatchling stats in her GM rules); they act right after her from next round. Never more than 4 Hatchlings at once: if the brood is full, she uses Bell Crown instead."
+      "text": "No damage. Two Hatchlings take off from the roots of her nest and land on free squares within 4 squares of her (Harpy Hatchling set); they act right after her from next round. Never more than 4 Hatchlings at once: if the brood is full, she uses Bell Crown instead."
     },
     {
       "name": "Rookery Gale",
@@ -5287,7 +5287,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Guardian of the Harpy Brood's rookery on the summit of a giant's mountain in the Sky, for a level 6-7 party of 4: HP 1,800, AC 17, size 3x3, attack +7, speed 0 (she clings to her nest; can't be pushed, pulled or knocked prone). She is the Wailing Matron, the oldest harpy and the Margravine's mother: she watched the gods leave, and her neck grew long from centuries of straining toward their empty city in the clouds. She wears a priestess's crown from its temple and screams names nobody remembers. Roll a d6: 1 Nest Talons, 2 Serpent Lunge, 3 Wailing Head, 4 Bell Crown, 5 The Brood Takes Wing, 6 Rookery Gale. THE STRETCHED NECK: her neck now lies stretched in a straight line from her to the head until the start of her next turn (mark it). Any hero next to that line can attack the neck (her AC): each hit on it deals +2d6. If the heroes deal 200 or more to the neck in one round, she is staggered: on her next turn she only pulls her head back (no roll). Bait the head, then cut the neck. At 900 HP she tears free of the nest and takes wing: speed 6 (flies), and Serpent Lunge reaches 6 squares. HATCHLING: HP 90, AC 12, size 1, flies 6, attack +7; pecks one adjacent hero for 1d8 (attack roll, can be parried, a miss does nothing). Hatchlings come back after an altar rest; she stays dead."
+      "text": "GM rules. Guardian of the Harpy Brood's rookery on the summit of a giant's mountain in the Sky, for a level 6-7 party of 4: HP 1,800, AC 17, size 3x3, attack +7, speed 0 (she clings to her nest; can't be pushed, pulled or knocked prone). She is the Wailing Matron, the oldest harpy and the Margravine's mother: she watched the gods leave, and her neck grew long from centuries of straining toward their empty city in the clouds. She wears a priestess's crown from its temple and screams names nobody remembers. Roll a d6: 1 Nest Talons, 2 Serpent Lunge, 3 Wailing Head, 4 Bell Crown, 5 The Brood Takes Wing, 6 Rookery Gale. THE STRETCHED NECK: her neck now lies stretched in a straight line from her to the head until the start of her next turn (mark it). Any hero next to that line can attack the neck (her AC): each hit on it deals +2d6. If the heroes deal 200 or more to the neck in one round, she is staggered: on her next turn she only pulls her head back (no roll). Bait the head, then cut the neck. At 900 HP she tears free of the nest and takes wing: speed 6 (flies), and Serpent Lunge reaches 6 squares. HATCHLINGS: use the Harpy Hatchling set (HP 90, AC 12, size 1, walks 5; Feed Me calls her down on whoever ignores them). Hatchlings come back after an altar rest; she stays dead."
     }
   ],
   "The Sky: Brood Harpy": [
@@ -5339,6 +5339,29 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "range": 20,
       "target": "a",
       "text": "Passive, no action (never rolled). Brood Harpy, normal enemy of the Sky (the Margravine's brood, starved scavengers of the gods' empty city in the sky; groups of 2-4), for a level 6 party of 4: HP 280, AC 15, speed 10, size 1, flies. Roll a d6: 1 Hooked Talons, 2 Stoop, 3 Snatch and Drop, 4 Carrion Beak, 5 Bone Toss, 6 Storm Bell. ALOFT: at the start of each of its turns it takes off; while aloft only ranged attacks, spells and reach weapons can hit it. It lands next to its target to attack and stays landed (normal target) until its next turn. PIN THE WING: a hero next to a landed harpy can grab a wing (an action, STR check against 10 + its attack bonus): it can't take off on its next turn. Ground them, then kill them. Its three sculpted poses are the same enemy; each one carries a long bone and a stolen temple bell. Comes back after an altar rest. GM applies it."
+    }
+  ],
+  "The Sky: Harpy Hatchling": [
+    {
+      "name": "Peck",
+      "dice": "1d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its attack: attack roll vs one adjacent hero with its small hooked beak. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Gullet Bite",
+      "dice": "2d6",
+      "range": 1,
+      "target": "s",
+      "text": "It gapes impossibly wide and bites one adjacent prone hero: attack roll with advantage. Can't be parried. If no adjacent hero is prone, it uses Peck instead."
+    },
+    {
+      "name": "Feed Me",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive. Harpy Hatchling, an add of the Sky (it hatches from the Margravine's eggs and takes off from the Wailing Matron's nest; its tall pose is the same chick), for a level 6 party of 4: HP 90, AC 12, size 1, speed 5 (it can't fly yet: its wings are still wrapped), attack +7. Roll a d4: 1 Peck, 2 Peck, 3 Gullet Bite, 4 Peck. FEED ME: if it starts its turn with no hero next to it, it shrieks instead of rolling: the nearest adult (a Brood Harpy, the Margravine or the Matron) at once makes a free Stoop or Hooked Talons (Taloned Caress for the Margravine, Serpent Lunge for the Matron) at the hero closest to the chick, no movement needed. Stay on them or kill them fast; leaving them alone calls the adults down. Comes back after an altar rest. GM applies it."
     }
   ]
 }
