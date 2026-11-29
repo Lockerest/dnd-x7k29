@@ -73,7 +73,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.37.1)
+## Status (late Nov 2026, version 1.38.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -178,5 +178,20 @@ the game's identity, art style and working habits the same from one chat to the 
   Fire dragon (Archvillain welcome pack): scripted only, no move set; Odi'ram decapitates it as his fight starts (portrait
   prompt given Nov 29). The blacksmith is an NPC (he prompts Gemini himself). The winged hammer demons are dropped.
   Muspelheim is fully closed.
-- Then the other regions, story, encounters, balance, cutscenes (one per main-boss phase change), French
+- Ginnungagap (the Void, Xibalba's region, level 8-9, keys "Ginnungagap: ...", Stats group "Ginnungagap (Xibalba, level 8-9)") DONE (1.38.0).
+  Scale: normal 400-580 HP, elite 760-1,050, mini-boss 1,700-1,900, guardian 2,300-2,500; +9 to hit; AC 14-18.
+  Portraits: endless black, deep violet and purple cracks, faint distant starlight, floating debris, pale wrong-looking flesh of failed creations.
+  Minis: Bestiarum "Echoes of the Seraphim". Few enemies, deep lore, only two altars (suggested: after Tiferet and before Xibalba).
+  Gauntlet: Yesod -> 2-3 rooms -> Tiferet -> 3-4 rooms -> Zarael -> 1-2 rooms -> Xibalba (the three Seraphim are the "void 1-3" bosses).
+  Region rule VOID DRAG = Xibalba's gravity, so the region teaches her fight: a void move that hits (or a failed save vs one) = 1 Drag (max 3);
+  each Drag -1 square speed and +1 square on every pull; 3 = Held Down (prone, speed 0, attacks vs them have advantage until end of their next
+  turn, then 0). Anchor (half movement holding a pillar/chain/anchor stone) clears all Drag and stops pulls until their next turn; an ally's
+  action = -1. Every void move repeats the text in full. ("Weighted" is a hero class rule: don't use it.)
+  Done: Faceless Watchers (two sets: cleaver and shield, blades; FACELESS: only attack Heard heroes = moved 2+ squares incl. pulls, attacked
+  it, or cast within 3; Listen when none; faces were cut away to make Yesod's eyes), Lidless Cherub (Yesod's eye drafts; Lidless Gaze makes
+  one hero Seen = Heard by every Watcher; 100+ hit, crit or 200 HP = Split Open into the maw mini, AC 14, d4 maw moves), the Arch Watcher
+  (guardian, last room before Xibalba, warden of her gate wearing his brothers' eyes as a crown; THE HELD EYE: Cast the Eye makes an Eye-Well
+  that pulls 1 (2 below 1,200 HP); seize it, carry it (1 Drag a turn, can't anchor) and Feed Him His Eye = 300 + Held Down).
+  Offered, not decided: the Lidless Cherub minis could double as Yesod's 6 floating eyes. Void echo lines (audio) come later.
+- Next: Alfheim (Izat'al's golden city). Then the other regions, story, encounters, balance, cutscenes (one per main-boss phase change), French
   (if his friends want it), solo mode last.

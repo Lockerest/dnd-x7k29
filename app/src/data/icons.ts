@@ -794,6 +794,13 @@ export const SKILL_ICONS: Record<string, string> = {
   stalk_lash: '65b843b9-2bb3-4e36-b68d-84318f632153.jpg',
   starving_pull: 'bc99563e-046e-46c6-977f-867013907e6c.jpg',
   split_open: 'decc5ec7-156a-404d-b044-6e4fa3d489c6.jpg',
+  cast_the_eye: '4f921b6e-da2c-4151-a98a-9d5d530bc7dc.jpg',
+  call_the_eye: '4f921b6e-da2c-4151-a98a-9d5d530bc7dc.jpg',
+  gravemace_slam: '72c07d84-421b-4761-b7fc-79996f95c147.jpg',
+  the_held_eye: '451eb3c8-30ab-405a-b080-c25bd7d590c9.jpg',
+  crowned_mace: 'ca171435-d9da-4e54-9d57-4ab424f71f6a.jpg',
+  pommel_spike: '29a637f5-691f-4a91-9537-283f02c24d31.jpg',
+  tentacle_snare: '033705b6-3cdd-4beb-ba4d-759d2348306c.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

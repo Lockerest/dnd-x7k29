@@ -160,6 +160,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Faceless Watcher (cleaver and shield)': { name: 'Faceless Watcher', max: 480, ac: 17, sz: 1, ab: 9, spd: 6, rk: 'n' },
     'Faceless Watcher (blades)': { name: 'Faceless Watcher', max: 420, ac: 15, sz: 1, ab: 9, spd: 6, rk: 'n' },
     'Lidless Cherub': { name: 'Lidless Cherub', max: 400, ac: 16, sz: 1, ab: 9, spd: 8, rk: 'n' },
+    'The Arch Watcher (guardian)': { name: 'The Arch Watcher', max: 2400, ac: 17, sz: 2, ab: 9, spd: 6, rk: 'u' },
   },
 }
 
