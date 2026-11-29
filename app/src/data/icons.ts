@@ -568,6 +568,13 @@ export const SKILL_ICONS: Record<string, string> = {
   calcifying_breath: '08b1d64f-6735-4c1d-989c-fc41c7eedaa1.jpg',
   statue_smash: '8f479279-b7dc-4ac8-ba2f-4b238a47c59d.jpg',
   the_statue_garden: '745892e8-af5f-48bf-a1ea-2b6158acca1b.jpg',
+  // The Wilds: Dire Jackalope (mini-boss).
+  gnashing_bite: '3564a776-1685-4607-a18c-62de49339790.jpg',
+  clutching_tongue: 'c2bd00c6-f853-4d9a-ade3-36b3cba9b851.jpg',
+  warren_thump: 'f0faf72c-de0e-4f8c-a902-bbd95741b172.jpg',
+  spill_the_warren: 'd83ac208-d3de-486d-b789-16e1058978a0.jpg',
+  bounding_leap: '894ce905-59ba-488c-ae81-a00d9617791d.jpg',
+  mother_of_the_warren: 'f64d72ee-70c9-4183-a046-d2db05ed6811.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

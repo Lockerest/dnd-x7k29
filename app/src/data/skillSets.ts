@@ -4573,5 +4573,49 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Mini-boss of Kernunos's forest: the adult Cockatrice, for a level 5 party: HP 1,100, AC 15, size 3x3, speed 7, can't be knocked prone. Roll a d6: 1 Beak Crush, 2 Wing Rake, 3 Stone Shriek, 4 Calcifying Breath, 5 Statue Smash, 6 Beak Crush. Its lair is a garden of statues: as the forest rots, it turns its prey to stone so they won't rot, and hoards them. It comes when a Baby Cockatrice screeches (2 rounds later). PARENT'S FURY: if any of its chicks died in this fight, it arrives enraged: advantage on its first attack each turn. Kill the chicks quietly, or leave them be. At 550 HP it moults in a burst of grey feathers: AC drops to 13 but its speed becomes 9. CALCIFY (as the chicks): each Calcify on a hero gives -2 speed; at 3 Calcify the hero turns to stone until the end of their next turn (can't act or move; damage on them is halved), then all their Calcify clears. An adjacent ally can chip the crust off (an action: remove 1 Calcify). Stone can't rot: a Rotting hero who turns to stone stops taking rot damage while stone."
     }
+  ],
+  "The Wilds: Dire Jackalope (mini-boss)": [
+    {
+      "name": "Gnashing Bite",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero with its tusked maw, with advantage if the hero is held by its tongue. Can be parried, unless the hero is held. On a miss: nothing."
+    },
+    {
+      "name": "Clutching Tongue",
+      "dice": "1d10",
+      "range": 4,
+      "target": "s",
+      "text": "Its long tongue, ending in grasping fingers, shoots at one hero up to 4 squares away. Attack roll. Dodge only. On a hit: damage, pulled to a free square next to it and held (restrained) until they pass a STR check against 10 + its attack bonus (an action) or someone deals 50 damage to the tongue (AC 12). One hero held at a time: while holding one, it uses Gnashing Bite instead. On a miss: nothing."
+    },
+    {
+      "name": "Warren Thump",
+      "dice": "3d8",
+      "range": 2,
+      "target": "a",
+      "text": "No attack roll: it thumps the ground with its huge hind foot. Every hero within 2 squares makes a DEX save against 10 + its attack bonus: fail, full damage and knocked prone; success, half. Dodge only."
+    },
+    {
+      "name": "Spill the Warren",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "No damage. 3 Jackalope Kits pour out of its burrow holes (on free squares next to an open hole) and act right after it. Never more than 6 kits at once: with 6 up, or with every hole sealed, it uses Gnashing Bite instead."
+    },
+    {
+      "name": "Bounding Leap",
+      "dice": "2d10",
+      "range": 6,
+      "target": "a",
+      "text": "No attack roll: it leaps up to 6 squares and crashes down on a 3x3 area (never gives free attacks). Every hero under it makes a DEX save against 10 + its attack bonus: fail, full damage and knocked prone; success, half and pushed to the nearest free square. Dodge only."
+    },
+    {
+      "name": "Mother of the Warren",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Mini-boss of Kernunos's forest: the Dire Jackalope, bloated mother of a warren gorged on the forest's rotting dead, for a level 5 party: HP 1,000, AC 14, size 3x3, speed 8. Roll a d6: 1 Gnashing Bite, 2 Clutching Tongue, 3 Warren Thump, 4 Spill the Warren, 5 Bounding Leap, 6 Gnashing Bite. THE WARREN: mark 2 burrow holes on the map. A hole is sealed by collapsing it (STR check DC 15 as an action, or 50 damage to the hole) or by 30+ fire into it. Seal the holes and the kits stop coming. BURSTING BLISTERS: the first time it drops to 500 HP, its swollen blisters burst: every hero within 2 squares makes a CON save against 10 + its attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away."
+    }
   ]
 }

@@ -807,7 +807,13 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "stone_shriek": "5dd2f367-4316-47f9-bc73-a0763216b535",
   "calcifying_breath": "6e781364-8e44-4b16-b53b-e4adefe5c4f2",
   "statue_smash": "7271758f-bcd7-44ee-86f1-0f1d906366b7",
-  "the_statue_garden": "4ab6c6df-7f97-49b6-bcf5-f5e21bd42ba5"
+  "the_statue_garden": "4ab6c6df-7f97-49b6-bcf5-f5e21bd42ba5",
+  "gnashing_bite": "f4ecc07f-55c2-4be5-962e-e7104198d0f6",
+  "clutching_tongue": "29cce8fb-a4b7-43ac-90f7-d0d67ad318b6",
+  "warren_thump": "be216057-3e4e-42c2-890b-70b6d702e86d",
+  "spill_the_warren": "d677bfcd-f915-44d5-98d1-35414d7e5627",
+  "bounding_leap": "9453a5fd-4be2-4a8d-bca6-ae0b95e1003e",
+  "mother_of_the_warren": "b9937d8c-51ff-4f5a-90f6-7dff1df063ca"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
