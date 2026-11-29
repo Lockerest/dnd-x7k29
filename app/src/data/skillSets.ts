@@ -4224,5 +4224,153 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Guardian: the North Warden of Kernunos (the Juggernaut), an Oakendryad guarding the north gate of his forest, for a level 5 party: HP 1600, AC 17, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Scythe Arm, 3 Stoneclub Quake, 4 Blight Blossom, 5 Scythe Arm, 6 Oaken Stomp. The strongest of the four. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 800 HP the husk cracks and the petals can't close fully: from then on its AC is 15. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
     }
+  ],
+  "The Wilds: Miranil Gladehunter (hornblower, elite)": [
+    {
+      "name": "Axe Chop",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "His light attack: attack roll vs one hero up to 2 squares away with the long axe. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Felling Blow",
+      "dice": "2d10",
+      "range": 2,
+      "target": "s",
+      "text": "His heavy attack: the long axe falls on one hero up to 2 squares away. Attack roll. A parry still takes half. On a miss: nothing."
+    },
+    {
+      "name": "Trampling Charge",
+      "dice": "2d10",
+      "range": 8,
+      "target": "a",
+      "text": "No attack roll: he gallops in a straight line of at least 4 clear squares, up to 8 (never gives free attacks). Every hero in the line takes the damage and makes a DEX save against 10 + his attack bonus: fail, full damage and knocked prone; success, half. Dodge only. It needs room: if no straight line of 4 clear squares is open (trees, thickets, walls), he uses his light attack instead. Fight them among the trees."
+    },
+    {
+      "name": "Horn of the Hunt",
+      "dice": "0",
+      "range": 10,
+      "target": "a",
+      "text": "The rider's move, every turn (no roll, no damage). She blows her war horn: every ally within 10 squares (her mount included) may move up to 3 squares at once (never gives free attacks). Kill her first, or the whole fight speeds up."
+    },
+    {
+      "name": "Rider and Mount",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite: a Miranil Gladehunter of Kernunos's Wild Hunt (the Hornblower), a centaur with a small rider on his back, for a level 4-5 party. One 2x2 token, two HP pools. CENTAUR: HP 450, AC 15, speed 10. RIDER: HP 120, AC 15, rides on the token (heroes choose which one they attack). Each turn the centaur rolls a d4: 1 Axe Chop, 2 Felling Blow, 3 Trampling Charge, 4 Axe Chop; the rider also uses Horn of the Hunt every turn, no roll. RIDER AND MOUNT: kill the rider first and the centaur goes mad with grief (advantage on his attacks, but AC 13, and he always goes after her killer). Kill the centaur first and she falls prone and fights on foot (speed 5, still uses Horn of the Hunt). Both come back after an altar rest."
+    }
+  ],
+  "The Wilds: Miranil Gladehunter (lancer, elite)": [
+    {
+      "name": "Centaur Blade",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: attack roll vs one adjacent hero with the sword, from the gallop. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Antler Butt",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "His heavy attack: he rams one adjacent hero with his antlered helm. Attack roll. A parry still takes half. On a hit: damage, pushed 2 squares, and a STR save against 10 + his attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Trampling Charge",
+      "dice": "2d10",
+      "range": 8,
+      "target": "a",
+      "text": "No attack roll: he gallops in a straight line of at least 4 clear squares, up to 8 (never gives free attacks). Every hero in the line takes the damage and makes a DEX save against 10 + his attack bonus: fail, full damage and knocked prone; success, half. Dodge only. It needs room: if no straight line of 4 clear squares is open (trees, thickets, walls), he uses his light attack instead. Fight them among the trees."
+    },
+    {
+      "name": "Lance Thrust",
+      "dice": "1d10",
+      "range": 2,
+      "target": "s",
+      "text": "The rider's move, every turn (no roll): attack roll vs one hero up to 2 squares away with her long lance. Can be parried. On a miss: nothing. During a Trampling Charge her lance also strikes the first hero in the line for this damage (no extra roll; a successful DEX save avoids it)."
+    },
+    {
+      "name": "Rider and Mount",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite: a Miranil Gladehunter of Kernunos's Wild Hunt (the Lancer), a centaur with a small rider on his back, for a level 4-5 party. One 2x2 token, two HP pools. CENTAUR: HP 450, AC 15, speed 10. RIDER: HP 120, AC 15, rides on the token (heroes choose which one they attack). Each turn the centaur rolls a d4: 1 Centaur Blade, 2 Antler Butt, 3 Trampling Charge, 4 Centaur Blade; the rider also uses Lance Thrust every turn, no roll. RIDER AND MOUNT: kill the rider first and the centaur goes mad with grief (advantage on his attacks, but AC 13, and he always goes after her killer). Kill the centaur first and she falls prone and fights on foot (speed 5, still uses Lance Thrust). Both come back after an altar rest."
+    }
+  ],
+  "The Wilds: Miranil Gladehunter (skirmisher, elite)": [
+    {
+      "name": "Javelin Throw",
+      "dice": "1d12",
+      "range": 10,
+      "target": "s",
+      "text": "His light attack: a javelin at one hero up to 10 squares away. Attack roll. Dodge only. On a miss: nothing."
+    },
+    {
+      "name": "Rearing Hooves",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "His heavy attack: he rears and brings his front hooves down on one adjacent hero. Attack roll. Dodge only. On a hit: damage, and a STR save against 10 + his attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Trampling Charge",
+      "dice": "2d10",
+      "range": 8,
+      "target": "a",
+      "text": "No attack roll: he gallops in a straight line of at least 4 clear squares, up to 8 (never gives free attacks). Every hero in the line takes the damage and makes a DEX save against 10 + his attack bonus: fail, full damage and knocked prone; success, half. Dodge only. It needs room: if no straight line of 4 clear squares is open (trees, thickets, walls), he uses his light attack instead. Fight them among the trees."
+    },
+    {
+      "name": "Saddle Cut",
+      "dice": "1d8",
+      "range": 1,
+      "target": "s",
+      "text": "The rider's move, every turn (no roll): attack roll vs one adjacent hero with her short sword, with advantage if they're prone. Can be parried. On a miss: nothing. The hooves knock you down; she cuts."
+    },
+    {
+      "name": "Rider and Mount",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite: a Miranil Gladehunter of Kernunos's Wild Hunt (the Skirmisher), a centaur with a small rider on his back, for a level 4-5 party. One 2x2 token, two HP pools. CENTAUR: HP 450, AC 15, speed 10. RIDER: HP 120, AC 15, rides on the token (heroes choose which one they attack). Each turn the centaur rolls a d4: 1 Javelin Throw, 2 Rearing Hooves, 3 Trampling Charge, 4 Javelin Throw; the rider also uses Saddle Cut every turn, no roll. RIDER AND MOUNT: kill the rider first and the centaur goes mad with grief (advantage on his attacks, but AC 13, and he always goes after her killer). Kill the centaur first and she falls prone and fights on foot (speed 5, still uses Saddle Cut). Both come back after an altar rest."
+    }
+  ],
+  "The Wilds: Miranil Gladehunter (archer, elite)": [
+    {
+      "name": "Axe Haft",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: a jab with the haft of his great axe at one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Great Axe Cleave",
+      "dice": "2d10",
+      "range": 1,
+      "target": "a",
+      "text": "His heavy attack: the great axe sweeps through every hero in front of him within 1 square, one attack roll per hero. A parry still takes half. On a miss: nothing for that hero."
+    },
+    {
+      "name": "Trampling Charge",
+      "dice": "2d10",
+      "range": 8,
+      "target": "a",
+      "text": "No attack roll: he gallops in a straight line of at least 4 clear squares, up to 8 (never gives free attacks). Every hero in the line takes the damage and makes a DEX save against 10 + his attack bonus: fail, full damage and knocked prone; success, half. Dodge only. It needs room: if no straight line of 4 clear squares is open (trees, thickets, walls), he uses his light attack instead. Fight them among the trees."
+    },
+    {
+      "name": "Saddle Shot",
+      "dice": "1d10",
+      "range": 12,
+      "target": "s",
+      "text": "The rider's move, every turn (no roll): an arrow at one hero up to 12 squares away. Attack roll. Dodge only. On a miss: nothing. After she shoots, the pair may gallop up to 4 squares away (never gives free attacks). Hit and run: trap them in the trees."
+    },
+    {
+      "name": "Rider and Mount",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite: a Miranil Gladehunter of Kernunos's Wild Hunt (the Archer), a centaur with a small rider on his back, for a level 4-5 party. One 2x2 token, two HP pools. CENTAUR: HP 450, AC 15, speed 10. RIDER: HP 120, AC 15, rides on the token (heroes choose which one they attack). Each turn the centaur rolls a d4: 1 Axe Haft, 2 Great Axe Cleave, 3 Trampling Charge, 4 Axe Haft; the rider also uses Saddle Shot every turn, no roll. RIDER AND MOUNT: kill the rider first and the centaur goes mad with grief (advantage on his attacks, but AC 13, and he always goes after her killer). Kill the centaur first and she falls prone and fights on foot (speed 5, still uses Saddle Shot). Both come back after an altar rest."
+    }
   ]
 }

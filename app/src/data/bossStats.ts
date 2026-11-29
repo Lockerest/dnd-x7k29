@@ -111,6 +111,8 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Oakendryad, East Warden (guardian)': { name: 'Oakendryad, East Warden', max: 1550, ac: 16, sz: 3, ab: 6, spd: 5, rk: 'u' },
     'Oakendryad, South Warden (guardian)': { name: 'Oakendryad, South Warden', max: 1400, ac: 15, sz: 3, ab: 6, spd: 5, rk: 'u' },
     'Oakendryad, North Warden (guardian)': { name: 'Oakendryad, North Warden', max: 1600, ac: 17, sz: 3, ab: 6, spd: 5, rk: 'u' },
+    'Miranil Gladehunter: centaur (elite)': { name: 'Miranil Gladehunter', max: 450, ac: 15, sz: 2, ab: 6, spd: 10, rk: 'n' },
+    'Miranil Gladehunter: rider': { name: 'Gladehunter Rider', max: 120, ac: 15, sz: 1, ab: 6, spd: 5, rk: 'n' },
   },
 }
 

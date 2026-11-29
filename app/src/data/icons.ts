@@ -527,6 +527,21 @@ export const SKILL_ICONS: Record<string, string> = {
   stoneclub_quake: '612af673-9fd4-498b-873a-e50786f4467e.jpg',
   blight_blossom: '42117591-5936-4fb8-b0cb-f7441bdc7d3f.jpg',
   heart_in_the_bloom: '595c68c6-a56b-41ae-9e41-baf00b539769.jpg',
+  // The Wilds: Miranil Gladehunters (centaur + rider elites).
+  trampling_charge: '55b3b3ad-60bf-4d0a-b916-96818ec164ca.jpg',
+  rider_and_mount: '7f7d55c2-542f-4762-b9f0-83666a8ed82a.jpg',
+  axe_chop: 'fcd2cbea-524f-4289-a82f-a1815b29bc67.jpg',
+  felling_blow: 'd84c012b-d323-488c-960e-60ce481a6ccd.jpg',
+  horn_of_the_hunt: 'e483f616-ce7d-4d01-b29d-520ea6592f9f.jpg',
+  centaur_blade: '32861e63-6bb5-4511-9622-decceefa213f.jpg',
+  antler_butt: '64cc006a-cbef-4c62-a147-097d624fa913.jpg',
+  lance_thrust: '9af63402-674b-4d67-8862-1ef2f3504cb7.jpg',
+  javelin_throw: '0f206eb9-8c95-4992-be1b-62ef83c8ef52.jpg',
+  rearing_hooves: '10049e5e-f46e-48a0-8205-e85abc51433b.jpg',
+  saddle_cut: 'fc27fe6f-ac8a-4023-a185-d340ee43f7da.jpg',
+  axe_haft: 'ee3d1777-1990-4846-886d-73f8c09b8f69.jpg',
+  great_axe_cleave: '65135122-0c0f-41c3-b415-fb63b5ed6414.jpg',
+  saddle_shot: '22abd709-c3dd-4fa1-b9d9-48ddac1fea67.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

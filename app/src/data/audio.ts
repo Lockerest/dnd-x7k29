@@ -770,7 +770,21 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "seed_volley": "c42e8d5d-f790-4a9d-bfe0-9352a827fbbb",
   "stoneclub_quake": "cecccd5e-312e-439d-96c3-546a585f6b30",
   "blight_blossom": "e84bdacd-3580-430e-a45e-b413ea155f31",
-  "heart_in_the_bloom": "e421eaa4-80fe-4de9-9c32-d57592178211"
+  "heart_in_the_bloom": "e421eaa4-80fe-4de9-9c32-d57592178211",
+  "trampling_charge": "d16804d8-89ad-489a-8352-be29aee6da50",
+  "rider_and_mount": "b4b2699a-d08b-4856-bea7-516f858b7a4b",
+  "axe_chop": "09785924-7727-461c-8881-03a7c6e5dcf4",
+  "felling_blow": "ccaa8e10-525f-44ae-82c5-212db4c9d5dd",
+  "horn_of_the_hunt": "fcf19a42-5f24-44be-b036-2805e42af467",
+  "centaur_blade": "e45b747a-5bc1-4c96-9e52-eed9d0e98086",
+  "antler_butt": "d9e7072e-d3a6-472c-9041-fd1fc3cb8e6e",
+  "lance_thrust": "580dc140-1ab4-4669-9763-cc5889bd03c0",
+  "javelin_throw": "d034b824-40d0-4dfc-a8ea-89afd73dcea3",
+  "rearing_hooves": "af3a144b-a336-4ecb-9297-a2e7990beac0",
+  "saddle_cut": "59e1bfc7-7548-4b89-adba-088872f0e23c",
+  "axe_haft": "f418bae3-32dc-48b6-b17d-ce1dc3599c05",
+  "great_axe_cleave": "c3d2fec4-0491-4498-93e0-b92f3aa707b2",
+  "saddle_shot": "b8103f17-388f-4a3b-b8a7-f9963dcedd90"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
