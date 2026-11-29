@@ -6078,5 +6078,56 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Mini-boss of Muspelheim, the execution yard of Izat'al's armoury, for a level 7-8 party of 4: HP 1,500, AC 16, size 2, speed 6, attack +8, can't be knocked prone. Izat'al's executioner: he beheads the forge-slaves who fail at Odi'ram's anvils and wears their skulls on his belt; his two heads scream in turn, one in rage, one in judgment. Roll a d6: 1 Cleaving Chop, 2 Haft Sweep, 3 Twin-Throat Roar, 4 Chain Hook, 5 Raise the Axe, 6 Cleaving Chop. THE CONDEMNED: at the start of the fight he names one hero Condemned (the one with the lowest current HP); after that, every hero whose Embers burst becomes Condemned at once (it moves to them). Below 750 HP his second head wakes: he keeps two Condemned at once (the newest burst replaces the older of the two). Raise the Axe always targets a Condemned hero, and the Beheading Stroke follows on his next turn. THREE WAYS OUT: an ally adjacent to the Condemned can Stand In as their reaction (swap places and take the stroke instead; they may Parry it, a parry still takes half); dealing 150 damage to him between the raise and the stroke staggers him and the stroke is lost; or don't burst. Mark the Condemned with a token so the table can see it. Stays dead. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
     }
+  ],
+  "Muspelheim: Many-Eyed Cherub (elite)": [
+    {
+      "name": "Searing Touch",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Her light attack: a burning hand laid on one adjacent hero. Attack roll. Can be parried (the parry's chip damage is still fire). Fire: a hero who takes any damage gains 1 Ember. On a miss: nothing. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Six-Winged Sweep",
+      "dice": "2d6",
+      "range": 2,
+      "target": "a",
+      "text": "No attack roll: all six wings sweep around her. Every hero within 2 squares makes a STR save against 10 + her attack bonus: fail, full damage and pushed 2 squares away; success, half damage. Dodge only, can't be parried."
+    },
+    {
+      "name": "Open the Eyes",
+      "dice": "0",
+      "range": 10,
+      "target": "a",
+      "text": "No damage now. Every eye on her wings opens and burns (announce it to the table). Her next turn is always the Righteous Gaze (no roll). LOOK AWAY: Open the Eyes is always followed by the Righteous Gaze on her next turn. Before then, each hero can turn their back on her (no action; their attacks have disadvantage and they can't target her with anything that needs sight until her turn) or get behind full cover (a pillar, a wall, a big anvil). Those heroes take nothing. Every other hero within 10 squares who can see her is struck: dodging doesn't help, and the gaze can't be parried."
+    },
+    {
+      "name": "Righteous Gaze",
+      "dice": "4d8",
+      "range": 10,
+      "target": "a",
+      "text": "Never rolled: her turn after Open the Eyes. Every hero within 10 squares who can see her and didn't turn their back takes the damage and gains 2 Embers (fire). No attack roll, no save; dodging doesn't help and it can't be parried. Then her eyes close. LOOK AWAY: Open the Eyes is always followed by the Righteous Gaze on her next turn. Before then, each hero can turn their back on her (no action; their attacks have disadvantage and they can't target her with anything that needs sight until her turn) or get behind full cover (a pillar, a wall, a big anvil). Those heroes take nothing. Every other hero within 10 squares who can see her is struck: dodging doesn't help, and the gaze can't be parried. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Lament of the Court",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. She weeps ash and sings for the fallen court: every Bright-Winged Herald and Ashfeather Seraph within 6 squares of her heals 150 HP. If none is within 6 squares, she uses Pillar of Penance instead. Kill her first."
+    },
+    {
+      "name": "Pillar of Penance",
+      "dice": "2d10",
+      "range": 8,
+      "target": "s",
+      "text": "No attack roll: a pillar of fire falls on one hero within 8 squares. DEX save against 10 + her attack bonus for half. Dodge only, can't be parried. A hero who takes damage gains 1 Ember. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Look Away",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Many-Eyed Cherub, elite enemy of Muspelheim (the armoury's ruined chapel, often with the Ashfeather Seraphs or the Bright-Winged Herald), for a level 7-8 party of 4: HP 640, AC 15, size 1, speed 5, hovers and flies 8, attack +8. The watcher of Odi'ram's court, the eyes that kept his forge-fire; now she keeps watch for Izat'al and mourns the angels who fell beside her. Roll a d6: 1 Searing Touch, 2 Six-Winged Sweep, 3 Open the Eyes, 4 Lament of the Court, 5 Pillar of Penance, 6 Open the Eyes. LOOK AWAY: Open the Eyes is always followed by the Righteous Gaze on her next turn. Before then, each hero can turn their back on her (no action; their attacks have disadvantage and they can't target her with anything that needs sight until her turn) or get behind full cover (a pillar, a wall, a big anvil). Those heroes take nothing. Every other hero within 10 squares who can see her is struck: dodging doesn't help, and the gaze can't be parried. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    }
   ]
 }
