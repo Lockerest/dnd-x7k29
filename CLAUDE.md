@@ -73,7 +73,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.36.0)
+## Status (late Nov 2026, version 1.37.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -157,5 +157,28 @@ the game's identity, art style and working habits the same from one chat to the 
   altars; Snuff the Candles or the other sings it back), Church Elders (staff and censer: incense cloud; candle and bowl: Catch
   the Gold/Pass the Bowl), Church Choristers (singer = Aldrich's 4 choir members, Hold the Note; sword guard, Guard the Choir).
   Aldrich's card points to the Choristers and Gold Marks.
+- Muspelheim (Odi'ram's kingdom, level 7-8, keys "Muspelheim: ...", Stats group "Muspelheim (Odi'ram, level 7-8)") DONE (1.37.0).
+  Scale: normal 340-500 HP, elite 640-900, mini-boss 1,450-1,650, guardian 2,000-2,200; +8 to hit; AC 13-18.
+  Portraits: deep reds, ember orange, black obsidian and charcoal, glowing cracks, grey ash falling like snow; volcanic forges, lava
+  rivers; sad grandeur (a god's home turned into Izat'al's armoury). Tenjin's area: red crystal shard, red thunder.
+  Region rule EMBERS = Odi'ram's own rule, so the region teaches his fight: fire damage (parry chip included) = 1 Ember; 4 = burst
+  (10% max HP, no save, back to 0); -1 at round end without fire damage, -1 more ending the round on obsidian or in water. The
+  Ember-Eater ring works here too. Every fire move repeats the text in full. ("Ember Burst"/"Ember Warmth" are hero words.)
+  Done: the Bright-Winged Herald (mini-boss, armoury gate; Spread or Folded: AC 18/14, melee hits on spread wings give Embers;
+  Vigil Flame = small Primordial Slam), Slag Imp (Short Fuse 0-3, Detonate; bursts on death unless on obsidian/water; chains),
+  Pyre Imp (Ride the Fire: Lava Breach between fire squares), Coalgrin Imp (Hot Potato: Live Coal, throw it back to stun),
+  Bullman Overseer (elite; Bait the Charge: Lower the Horns then Bull Rush, stunned on walls/pillars; Drive the Slag whips Slag
+  Imps; breaks Mephit pillars), Ashmaw Hound (Scent of Embers: hunts the hottest hero, bite on 3+ Embers bursts them, heals 100),
+  Magma Mephit (High Perch on pumice pillars, 150 HP each), the Caldera Horror (guardian before Odi'ram's throne-forge; Break the
+  Faces: Shoulder Face 250, Beast Arm 300; Drink the Embers), Ashfeather Seraph (elite; Winding Momentum, a beaten parry resets
+  it), the Two-Throated Executioner (mini-boss; the Condemned = whoever last burst, Raise the Axe then Beheading Stroke; Stand In
+  or 150 damage staggers), Many-Eyed Cherub (elite healer of the fallen court; Look Away from the Righteous Gaze). Herald,
+  Seraphs and Cherub are Odi'ram's fallen angel court. Tenjin's secret area reuses these enemies (his call, Nov 29).
+  OWED (Creative Claw ran out of credits): icons for Ashmaw Hound, Caldera Horror, Magma Mephit, Ashfeather Seraph,
+  Two-Throated Executioner, Many-Eyed Cherub, Coalgrin Imp (42 moves); real sounds for the Executioner, Cherub and Coalgrin
+  sets and Seraph's rising_star/winding_momentum (they borrow other Muspelheim sounds now). When he tops up, make them all.
+  Open: the fire dragon (Archvillain welcome pack) is a scripted moment, not a fight: Odi'ram decapitates it as his fight
+  starts; he'll send the mini for a portrait prompt and a short GM card. The blacksmith and winged hammer demons (same pack)
+  were not sent yet.
 - Then the other regions, story, encounters, balance, cutscenes (one per main-boss phase change), French
   (if his friends want it), solo mode last.
