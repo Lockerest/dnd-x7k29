@@ -117,6 +117,8 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Wildpact Wyrdstrider (reaver)': { name: 'Wildpact Wyrdstrider', max: 300, ac: 14, sz: 1, ab: 6, spd: 6, rk: 'n' },
     'Wildpact Wyrdstrider (stag shield)': { name: 'Wildpact Wyrdstrider', max: 340, ac: 17, sz: 1, ab: 6, spd: 5, rk: 'n' },
     'Wildpact Wyrdstrider (shieldwarden)': { name: 'Wildpact Wyrdstrider', max: 320, ac: 16, sz: 1, ab: 6, spd: 6, rk: 'n' },
+    'Baby Cockatrice (screecher)': { name: 'Baby Cockatrice', max: 200, ac: 13, sz: 1, ab: 6, spd: 6, rk: 'n' },
+    'Baby Cockatrice (nest guard)': { name: 'Baby Cockatrice', max: 220, ac: 13, sz: 1, ab: 6, spd: 5, rk: 'n' },
   },
 }
 
