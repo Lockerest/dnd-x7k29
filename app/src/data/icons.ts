@@ -621,6 +621,17 @@ export const SKILL_ICONS: Record<string, string> = {
   rally_the_court: '38f7d10e-860e-4321-b5f1-14289eceebef.jpg',
   reaching_mass: '6872402c-2ce0-40b7-a871-cd3e5c447ddb.jpg',
   many_hands: '4c13bd82-2b2c-402e-9905-8052a2d07ca9.jpg',
+  // The Wilds, Gravebound: Gravebound Reverends.
+  staff_smite: 'bb91b5fb-3769-4240-bfab-17a0b9bf428a.jpg',
+  eye_of_the_throne: '20b27a1a-4a54-4953-939d-263be504c602.jpg',
+  deathly_glare: '8f617319-350f-4b41-a9a5-1802b098fad2.jpg',
+  ritual_dagger: 'b87398f2-cf13-4975-8827-29df75102409.jpg',
+  censer_smoke: 'aa4ce589-8fbb-44d2-91c4-b55260d54493.jpg',
+  thurible_swing: 'd32901fd-59e2-4dc5-a7d7-a00284bfe21d.jpg',
+  grave_claws: '51df6509-1da3-41ce-9ed2-362289db9ecf.jpg',
+  black_litany: 'b87eef46-e5c3-4cb3-8071-c9789ab1cb82.jpg',
+  communion_of_flesh: '45565c17-d96b-480f-87b3-fb750e309e19.jpg',
+  last_rites: '98eca6df-7ce0-4b78-a17a-648577520782.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

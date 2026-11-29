@@ -854,7 +854,17 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "banner_spike": "8f5fb2a5-af67-45aa-b4d0-b3fb41abd10a",
   "rally_the_court": "284ea5d2-9787-497e-9a17-60c2619baeb8",
   "reaching_mass": "174a2c83-91b1-4b9f-9c1f-5bab02488ce9",
-  "many_hands": "46b35e78-7549-4aa9-83a4-4d27ea749ff7"
+  "many_hands": "46b35e78-7549-4aa9-83a4-4d27ea749ff7",
+  "staff_smite": "57aebc14-ced6-48cc-88e9-e3df3eb0d066",
+  "eye_of_the_throne": "4d9850bd-0776-45cf-881c-963feb8b4086",
+  "deathly_glare": "5bbf069a-a4e6-48ef-8a31-8d7af2ccd628",
+  "ritual_dagger": "fffc2fd2-0816-46f4-836b-4b02078d0069",
+  "censer_smoke": "c82cab2b-c856-45ea-8064-93a1bfb6174f",
+  "thurible_swing": "659ed848-2141-415c-b1c3-9038c2789b0e",
+  "grave_claws": "9ec68cd8-5033-4ee4-8c41-0f28318bd787",
+  "black_litany": "3a07e3bf-5e2f-494c-9203-6aa0f172abc0",
+  "communion_of_flesh": "2a413df1-c617-41f1-be6e-ddb8a92e2ed4",
+  "last_rites": "3c29afac-c2ce-432d-9d85-c1c6579f4a9b"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`

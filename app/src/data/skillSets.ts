@@ -4968,5 +4968,95 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound): a Fleshgrafted Warden (the standard-bearer with the banner), dead courtiers sewn into one robed body, still guarding the king's halls. For a level 5 party: HP 650, AC 15, size 2x2, speed 4, can't be knocked prone. MANY HANDS: it rolls the d4 TWICE each turn and does both (one after the other): 1 Banner Spike, 2 Rally the Court, 3 Reaching Mass, 4 Banner Spike. The first time it takes 150+ damage from a single hit, or any fire damage, a cluster of its arms tears off or burns away: from then on it rolls only once per turn. Hit it hard or burn it early. Comes back after an altar rest."
     }
+  ],
+  "The Wilds: Gravebound Reverend (mitre)": [
+    {
+      "name": "Staff Smite",
+      "dice": "1d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: the eye-topped staff smites one hero up to 2 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Eye of the Throne",
+      "dice": "0",
+      "range": 8,
+      "target": "s",
+      "text": "No damage. The carved eye on its staff opens and marks one hero it can see within 8 squares: until the start of its next turn, every Gravebound creature has advantage on attacks against that hero. Breaking line of sight before it acts again doesn't help; killing it ends the mark at once."
+    },
+    {
+      "name": "Deathly Glare",
+      "dice": "2d8",
+      "range": 8,
+      "target": "s",
+      "text": "Its empty sockets blaze at one hero up to 8 squares away. No attack roll: WIS save against 10 + its attack bonus, half damage on a success. Can't be dodged or parried (it's a curse)."
+    },
+    {
+      "name": "Last Rites",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Gravebound Reverend (the mitre and eye staff), a skeletal priest of Cadmus's forgotten court, normal enemy for a level 5 party: HP 240, AC 13, speed 5, size 1. Roll a d4: 1 Staff Smite, 2 Eye of the Throne, 3 Deathly Glare, 4 Staff Smite. LAST RITES: once per fight, at the start of its turn, if a Gravebound creature (Bailiff, Warden or another Reverend) died within 6 squares of it since its last turn, it kneels and raises it with half its HP instead of rolling. Kill the priests first, or burn the bodies (30+ fire on a corpse stops it rising). Comes back after an altar rest. GM applies it."
+    }
+  ],
+  "The Wilds: Gravebound Reverend (censer)": [
+    {
+      "name": "Ritual Dagger",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero with the long ritual dagger. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Censer Smoke",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. Its censer fills a 3x3 area up to 6 squares away with grave incense for 2 rounds (mark it). Heroes inside are lightly blinded (disadvantage on ranged attacks and spells from or into it); Gravebound creatures that start their turn inside heal 20 HP. A strong wind spell or 30+ fire clears it."
+    },
+    {
+      "name": "Thurible Swing",
+      "dice": "1d8",
+      "range": 2,
+      "target": "a",
+      "text": "It swings the heavy censer on its rope through every hero within 2 squares, one attack roll per hero. Can be parried. On a hit: damage and pushed 1 square. On a miss: nothing for that hero."
+    },
+    {
+      "name": "Last Rites",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Gravebound Reverend (the censer and dagger), a skeletal priest of Cadmus's forgotten court, normal enemy for a level 5 party: HP 220, AC 13, speed 6, size 1. Roll a d4: 1 Ritual Dagger, 2 Censer Smoke, 3 Thurible Swing, 4 Ritual Dagger. LAST RITES: once per fight, at the start of its turn, if a Gravebound creature (Bailiff, Warden or another Reverend) died within 6 squares of it since its last turn, it kneels and raises it with half its HP instead of rolling. Kill the priests first, or burn the bodies (30+ fire on a corpse stops it rising). Comes back after an altar rest. GM applies it."
+    }
+  ],
+  "The Wilds: Gravebound Reverend (chalice)": [
+    {
+      "name": "Grave Claws",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: the thin extra arms under its robe claw one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Black Litany",
+      "dice": "1d8",
+      "range": 4,
+      "target": "a",
+      "text": "It reads from its book. Every hero within 4 squares makes a WIS save against 10 + its attack bonus: fail, the damage and disadvantage on attacks until the end of their next turn; success, nothing. Can't be dodged or parried. Interrupt it: a hero who hits it with a melee attack before its next turn makes it lose its place (its next roll is Grave Claws)."
+    },
+    {
+      "name": "Communion of Flesh",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. It drinks from the chalice: it and one Gravebound ally within 6 squares each heal 60 HP. If it is already at full HP and alone, it uses Black Litany instead."
+    },
+    {
+      "name": "Last Rites",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Gravebound Reverend (the book and chalice), a skeletal priest of Cadmus's forgotten court, normal enemy for a level 5 party: HP 220, AC 13, speed 5, size 1. Roll a d4: 1 Grave Claws, 2 Black Litany, 3 Communion of Flesh, 4 Grave Claws. LAST RITES: once per fight, at the start of its turn, if a Gravebound creature (Bailiff, Warden or another Reverend) died within 6 squares of it since its last turn, it kneels and raises it with half its HP instead of rolling. Kill the priests first, or burn the bodies (30+ fire on a corpse stops it rising). Comes back after an altar rest. GM applies it."
+    }
   ]
 }

@@ -125,6 +125,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Werewolf Kin': { name: 'Werewolf Kin', max: 260, ac: 14, sz: 1, ab: 6, spd: 9, rk: 'n' },
     'Fleshgrafted Bailiff (Gravebound elite)': { name: 'Fleshgrafted Bailiff', max: 550, ac: 16, sz: 2, ab: 6, spd: 5, rk: 'n' },
     'Fleshgrafted Warden (Gravebound elite)': { name: 'Fleshgrafted Warden', max: 650, ac: 15, sz: 2, ab: 6, spd: 4, rk: 'n' },
+    'Gravebound Reverend': { name: 'Gravebound Reverend', max: 230, ac: 13, sz: 1, ab: 6, spd: 5, rk: 'n' },
   },
 }
 
