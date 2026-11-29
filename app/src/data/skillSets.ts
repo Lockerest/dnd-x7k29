@@ -5576,5 +5576,72 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Choirmaster (hymnal), one of the mini-boss pair of the Congregation's choir hall (Aldrich's golden palace, his secret area in the Sky), for a level 7 party of 4: HP 700, AC 14, size 2x2 (its candle altar), speed 0 (it never leaves its altar; can't be pushed, pulled or knocked prone), attack +7. Roll a d4: 1 Hymnal Slam, 2 Requiem Verse, 3 Swell the Gold, 4 Molten Wax. They once sang to the gods of the sky city; now they sing to Aldrich's roots, and their hymn is what keeps the gold over the rot. Friendly hosts until the Congregation's reveal (see the Azerian Bishop), then they fight alongside the Bishops. SNUFF THE CANDLES: when one Choirmaster dies, the other sings it back at the end of its own next turn, with 350 HP, from the candles on the fallen one's altar. A hero next to that altar can snuff the candles (an action): then it stays dead. Kill both in the same round, or snuff the candles. When both are dead, the gilding peels off the whole hall and the black roots show. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts. Stays dead once both fall."
     }
+  ],
+  "The Sky: Church Elder (staff and censer)": [
+    {
+      "name": "Sunstaff Strike",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: it swings the gold-sunburst staff at one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Censer Chain",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "It whips the gold censer on its chain at one hero up to 2 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Incense of Gold",
+      "dice": "0",
+      "range": 4,
+      "target": "a",
+      "text": "No damage. The censer pours out a 3x3 cloud of golden incense centred up to 4 squares away (mark it) for 2 rounds. A hero who starts or ends their turn inside makes a WIS save against 10 + its attack bonus or is Gilded. Killing this Elder ends the cloud at once. Only one cloud per Elder: with one already out, it uses Censer Chain instead. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts."
+    },
+    {
+      "name": "Elder of the Congregation",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Church Elder (staff and censer), normal enemy of the Congregation, Aldrich's cult in the golden palace (his secret area in the Sky; groups of 2-3, often with a Bishop), for a level 7 party of 4: HP 320, AC 13, size 1, speed 4, attack +7. Roll a d4: 1 Sunstaff Strike, 2 Censer Chain, 3 Incense of Gold, 4 Sunstaff Strike. Friendly, frail old hosts until the Congregation's reveal (see the Azerian Bishop). Its gimmick is the gold incense cloud: stay out of it, or kill the Elder to clear it. Comes back after an altar rest."
+    }
+  ],
+  "The Sky: Church Elder (candle and bowl)": [
+    {
+      "name": "Candle Brand",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: it presses the lit candle into one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Votive Flame",
+      "dice": "2d6",
+      "range": 6,
+      "target": "s",
+      "text": "The candle flame stretches into a bolt of fire at one hero within 6 squares. Attack roll. Dodge only. On a miss: nothing. (Fire does nothing to Gilded gold.)"
+    },
+    {
+      "name": "Pass the Bowl",
+      "dice": "2d8",
+      "range": 6,
+      "target": "s",
+      "text": "No attack. It spends all its Tithe: one ally within 6 squares (a cultist, or Aldrich) heals 2d8 x10 for each Tithe spent (roll the dice once per Tithe). With no Tithe, it uses Votive Flame instead."
+    },
+    {
+      "name": "Catch the Gold",
+      "dice": "0",
+      "range": 4,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Each time a hero scrapes the gold off anyone (Gilded heroes, servants) within 4 squares of this Elder, it catches the falling flakes in its alms bowl: +1 Tithe (no limit; Pass the Bowl spends them). Kill it before you start scraping, or scrape out of its reach. GM tracks the Tithe."
+    },
+    {
+      "name": "Elder of the Congregation",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Church Elder (candle and bowl), normal enemy of the Congregation, Aldrich's cult in the golden palace (his secret area in the Sky; groups of 2-3, often with a Bishop), for a level 7 party of 4: HP 300, AC 13, size 1, speed 4, attack +7. Roll a d4: 1 Candle Brand, 2 Votive Flame, 3 Pass the Bowl, 4 Candle Brand. Friendly, frail old hosts until the Congregation's reveal (see the Azerian Bishop). Its gimmick is Catch the Gold: scraping near it feeds its healing bowl. Comes back after an altar rest."
+    }
   ]
 }

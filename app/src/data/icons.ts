@@ -919,4 +919,12 @@ export const GOLDEN_ICONS: Record<string, string> = {
   requiem_verse: '84423ae5-f474-4e62-b517-0ffd035ab385.jpg',
   swell_the_gold: 'e6f1689b-5666-403b-b06e-24e2b30b6249.jpg',
   snuff_the_candles: '341ef04d-969f-4771-b024-81f93afff59a.jpg',
+  sunstaff_strike: '80154dc9-3721-4ce4-ba9d-db07ef06d9ba.jpg',
+  censer_chain: '19f76b41-d317-41e5-81be-36d78af17704.jpg',
+  incense_of_gold: 'c2a30a62-9a5f-45c5-a5ea-d198d2e28f1e.jpg',
+  candle_brand: 'c71e7d34-39c1-4666-b2a1-6b2ca67ab62f.jpg',
+  votive_flame: 'f962ead0-b07e-443c-a345-6d97099fb1f6.jpg',
+  pass_the_bowl: 'ae344d58-cc93-477b-88a4-cc91437da065.jpg',
+  catch_the_gold: 'e36be0d8-f93f-4252-8aa7-29938f5880fa.jpg',
+  elder_of_the_congregation: '87461037-1408-4a67-9e16-3cebca85ba28.jpg',
 }
