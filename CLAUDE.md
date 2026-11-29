@@ -73,7 +73,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.37.0)
+## Status (late Nov 2026, version 1.37.1)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -174,9 +174,7 @@ the game's identity, art style and working habits the same from one chat to the 
   it), the Two-Throated Executioner (mini-boss; the Condemned = whoever last burst, Raise the Axe then Beheading Stroke; Stand In
   or 150 damage staggers), Many-Eyed Cherub (elite healer of the fallen court; Look Away from the Righteous Gaze). Herald,
   Seraphs and Cherub are Odi'ram's fallen angel court. Tenjin's secret area reuses these enemies (his call, Nov 29).
-  OWED (Creative Claw ran out of credits): icons for Ashmaw Hound, Caldera Horror, Magma Mephit, Ashfeather Seraph,
-  Two-Throated Executioner, Many-Eyed Cherub, Coalgrin Imp (42 moves); real sounds for the Executioner, Cherub and Coalgrin
-  sets and Seraph's rising_star/winding_momentum (they borrow other Muspelheim sounds now). When he tops up, make them all.
+  All Muspelheim icons and sounds are in (1.37.1).
   Open: the fire dragon (Archvillain welcome pack) is a scripted moment, not a fight: Odi'ram decapitates it as his fight
   starts; he'll send the mini for a portrait prompt and a short GM card. The blacksmith and winged hammer demons (same pack)
   were not sent yet.
