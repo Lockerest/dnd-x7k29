@@ -864,7 +864,10 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "grave_claws": "9ec68cd8-5033-4ee4-8c41-0f28318bd787",
   "black_litany": "3a07e3bf-5e2f-494c-9203-6aa0f172abc0",
   "communion_of_flesh": "2a413df1-c617-41f1-be6e-ddb8a92e2ed4",
-  "last_rites": "3c29afac-c2ce-432d-9d85-c1c6579f4a9b"
+  "last_rites": "3c29afac-c2ce-432d-9d85-c1c6579f4a9b",
+  "skull_mace": "663a2acf-67ef-4be9-8a33-f50ed8f998db",
+  "grave_command": "b5b14f2b-64ba-473b-8546-031aeaf70869",
+  "bone_lock": "a3b69f0f-e70b-4837-94f8-7d4cfcedf887"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`

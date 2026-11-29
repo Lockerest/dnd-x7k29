@@ -632,6 +632,9 @@ export const SKILL_ICONS: Record<string, string> = {
   black_litany: 'b87eef46-e5c3-4cb3-8071-c9789ab1cb82.jpg',
   communion_of_flesh: '45565c17-d96b-480f-87b3-fb750e309e19.jpg',
   last_rites: '98eca6df-7ce0-4b78-a17a-648577520782.jpg',
+  skull_mace: 'ca171435-d9da-4e54-9d57-4ab424f71f6a.jpg',
+  grave_command: 'bfcc3282-ffec-4731-9932-b8cb1cab7a7a.jpg',
+  bone_lock: 'cc5973ee-e440-4ea4-aa29-3e40e40ae093.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

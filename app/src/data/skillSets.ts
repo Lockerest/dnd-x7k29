@@ -5058,5 +5058,35 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Gravebound Reverend (the book and chalice), a skeletal priest of Cadmus's forgotten court, normal enemy for a level 5 party: HP 220, AC 13, speed 5, size 1. Roll a d4: 1 Grave Claws, 2 Black Litany, 3 Communion of Flesh, 4 Grave Claws. LAST RITES: once per fight, at the start of its turn, if a Gravebound creature (Bailiff, Warden or another Reverend) died within 6 squares of it since its last turn, it kneels and raises it with half its HP instead of rolling. Kill the priests first, or burn the bodies (30+ fire on a corpse stops it rising). Comes back after an altar rest. GM applies it."
     }
+  ],
+  "The Wilds: Gravebound Reverend (iron mask)": [
+    {
+      "name": "Skull Mace",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: the skull-topped mace-staff crushes down on one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Grave Command",
+      "dice": "0",
+      "range": 8,
+      "target": "a",
+      "text": "No damage. It points its staff and commands the dead: one Gravebound ally within 8 squares immediately makes its light attack against a hero of the Reverend's choice (moving up to 2 squares first if needed, never giving free attacks). If no ally is in range, it uses Bone Lock instead."
+    },
+    {
+      "name": "Bone Lock",
+      "dice": "0",
+      "range": 6,
+      "target": "s",
+      "text": "No damage. Its clawed hand clenches and one hero up to 6 squares away feels their bones seize: STR save against 10 + its attack bonus or restrained until the end of their next turn. Can't be dodged or parried (it's a curse). An ally adjacent to the hero can shake them loose (an action)."
+    },
+    {
+      "name": "Last Rites",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Gravebound Reverend (the iron mask and skull mace), a skeletal priest of Cadmus's forgotten court, normal enemy for a level 5 party: HP 250, AC 14, speed 5, size 1. Roll a d4: 1 Skull Mace, 2 Grave Command, 3 Bone Lock, 4 Skull Mace. LAST RITES: once per fight, at the start of its turn, if a Gravebound creature (Bailiff, Warden or another Reverend) died within 6 squares of it since its last turn, it kneels and raises it with half its HP instead of rolling. Kill the priests first, or burn the bodies (30+ fire on a corpse stops it rising). Comes back after an altar rest. GM applies it."
+    }
   ]
 }
