@@ -143,6 +143,9 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     "Church Chorister (singer, Aldrich's choir)": { name: 'Church Chorister', max: 150, ac: 12, sz: 1, ab: 7, spd: 0, rk: 'u' },
     'Church Chorister (sword)': { name: 'Church Chorister', max: 350, ac: 15, sz: 1, ab: 7, spd: 5, rk: 'n' },
   },
+  "Muspelheim (Odi'ram, level 7-8)": {
+    'The Bright-Winged Herald (mini-boss)': { name: 'The Bright-Winged Herald', max: 1550, ac: 18, sz: 1, ab: 8, spd: 6, rk: 'u' },
+  },
 }
 
 /** The Stats menu: bosses first, then each region. Option values are "group|label". */

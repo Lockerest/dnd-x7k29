@@ -5675,5 +5675,56 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Church Chorister (sword), the choir's guard, normal enemy of the Congregation (Aldrich's golden palace, his secret area in the Sky), for a level 7 party of 4: HP 350, AC 15, size 1, speed 5, attack +7. Roll a d4: 1 Choir Blade, 2 Overhead Cut, 3 Choir Blade, 4 Overhead Cut. GUARD THE CHOIR: once per round, when a hero attacks a singer (Church Chorister) within 2 squares of it, it steps in front: it moves next to the singer (no free attacks) and the attack hits it instead (roll against its AC). Pull it away or kill it before going for the choir. Friendly until the Congregation's reveal. Comes back after an altar rest. GM applies it."
     }
+  ],
+  "Muspelheim: The Bright-Winged Herald (mini-boss)": [
+    {
+      "name": "Herald's Cut",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: attack roll vs one adjacent hero, a fast cut of the longsword. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Herald's Verdict",
+      "dice": "2d12",
+      "range": 1,
+      "target": "s",
+      "text": "His heavy attack: a two-handed overhead blow of the burning longsword at one adjacent hero. Attack roll. A parry still takes half. Fire damage: a hero who takes any damage gains 1 Ember. On a miss: nothing. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Wingfire Sweep",
+      "dice": "2d8",
+      "range": 2,
+      "target": "a",
+      "text": "No attack roll: his smoke wings flare open and fire sweeps every hero within 2 squares of him. DEX save against 10 + his attack bonus for half. Dodge only, can't be parried. Fire: each hero who takes damage gains 1 Ember. His wings are now Spread (AC 14). EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Cinder Dive",
+      "dice": "2d10",
+      "range": 8,
+      "target": "s",
+      "text": "He takes off, flies up to 8 squares (this movement never gives free attacks) and dives sword-first onto one hero, landing next to them. Attack roll. Dodge only (too fast to parry). On a hit: damage and 1 Ember (fire). On a miss: he lands next to them anyway. His wings are now Spread (AC 14). EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Folded Wings",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "No damage now: his wings fold tight around him (AC 18 again). Until the start of his next turn, the first hero who hits him in melee is lashed by the smouldering wings: they take the damage, DEX save against 10 + his attack bonus for half, and gain 1 Ember (fire). Can't be parried. Ranged attacks and spells don't trigger it. If his wings are already Folded, he uses Herald's Cut instead. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Vigil Flame",
+      "dice": "4d8",
+      "range": 3,
+      "target": "a",
+      "text": "Telegraphed: he plants his longsword in the ground and kneels (announce it; he doesn't move or attack this turn). Next turn fire erupts in a ring 3 squares around him: every hero in it takes the damage, no save. Dodge only, can't be parried; leaving the ring avoids it. Heroes standing on a safe spot (black obsidian or water) are spared completely. Each hero who takes damage gains 1 Ember. His wings are now Spread (AC 14). Odi'ram's Primordial Slam works the same way: this is the lesson. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Spread or Folded",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Mini-boss of Muspelheim, guarding the gate of Izat'al's armoury (Odi'ram's old forge), for a level 7-8 party of 4: HP 1,550, AC 18 (Folded) or 14 (Spread), size 1, speed 6, flies, attack +8. Odi'ram's herald, first knight of the old god's court: the Golden Wave took his name and memory, and he keeps the gate for Izat'al now. His wings were living flame; now they are cooling smoke that only flares when he fights. Roll a d6: 1 Herald's Cut, 2 Herald's Verdict, 3 Wingfire Sweep, 4 Cinder Dive, 5 Folded Wings, 6 Vigil Flame. SPREAD OR FOLDED: he starts the fight with his wings Folded (AC 18). Wingfire Sweep, Cinder Dive and Vigil Flame leave them Spread: his AC drops to 14, and every hero who hits him in melee while they are Spread gains 1 Ember from the heat (no damage). Folded Wings closes them again (AC 18). Strike hard while the wings are open, and step onto obsidian to shed the Embers you pay for it. Stays dead. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    }
   ]
 }

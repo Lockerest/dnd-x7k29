@@ -707,6 +707,14 @@ export const SKILL_ICONS: Record<string, string> = {
   choir_blade: '32e31c79-711f-47a7-9ea9-3ca24b8415ce.jpg',
   overhead_cut: 'da1f0c46-773b-4b1d-98c2-d374724c8960.jpg',
   guard_the_choir: 'bd089b27-d95c-4603-aeb1-8e3a0312bf7a.jpg',
+  // Muspelheim: the Bright-Winged Herald (mini-boss).
+  herald_s_cut: '3e6e9ac0-90ac-48c2-9eda-0405b0bf5a5e.jpg',
+  herald_s_verdict: '2748ea38-ae10-4964-b330-05f25991cde8.jpg',
+  wingfire_sweep: 'cac9d769-692a-4c82-9033-14d8eb8b6884.jpg',
+  cinder_dive: 'aa721b50-a105-46fd-b603-02c8960a3c3c.jpg',
+  folded_wings: '4edaf99c-9450-4154-b795-2bb1581b8941.jpg',
+  vigil_flame: '62f083fc-d5aa-4753-a4fc-de89bca9e80c.jpg',
+  spread_or_folded: '85f30ea9-b43e-4f00-8126-de1409570dfe.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
