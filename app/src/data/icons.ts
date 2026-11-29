@@ -894,4 +894,11 @@ export const GOLDEN_ICONS: Record<string, string> = {
   peck: '05a18cf7-537f-497b-b270-efb55b331a12.jpg',
   gullet_bite: '85af66ea-0312-4ca2-87a3-64ae9f8e5aa8.jpg',
   feed_me: '63715046-d655-47d9-bed1-c645676edb2f.jpg',
+  vilefang_bite: '426f507a-c460-4d47-97f5-3e8af215bddc.jpg',
+  tail_lash: '940510ca-c72f-41c7-a9e2-ae01163b5cb6.jpg',
+  hood_flare: 'bef024d7-3133-4227-b73f-367508236ed5.jpg',
+  crushing_coil: '3353cad0-6cbf-463f-8fae-7166fa08af9f.jpg',
+  gilded_spit: '126cf46c-214b-4bc5-8ce3-30ce4523b556.jpg',
+  stormfang_breath: 'b37c94db-e3f5-41c5-9900-8094b3c6daa8.jpg',
+  drinks_the_storm: 'b482d560-d50a-4de1-91ca-5031f96958e8.jpg',
 }

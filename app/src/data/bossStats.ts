@@ -133,6 +133,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Harpy Hatchling': { name: 'Harpy Hatchling', max: 90, ac: 12, sz: 1, ab: 7, spd: 5, rk: 'n' },
     'The Wailing Matron (Harpy Brood guardian)': { name: 'The Wailing Matron', max: 1800, ac: 17, sz: 3, ab: 7, spd: 0, rk: 'u' },
     'Brood Harpy': { name: 'Brood Harpy', max: 280, ac: 15, sz: 1, ab: 7, spd: 10, rk: 'n' },
+    'Vilefang Basilisk (guardian)': { name: 'Vilefang Basilisk', max: 1900, ac: 17, sz: 3, ab: 7, spd: 6, rk: 'u' },
   },
 }
 

@@ -5363,5 +5363,56 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive. Harpy Hatchling, an add of the Sky (it hatches from the Margravine's eggs and takes off from the Wailing Matron's nest; its tall pose is the same chick), for a level 6 party of 4: HP 90, AC 12, size 1, speed 5 (it can't fly yet: its wings are still wrapped), attack +7. Roll a d4: 1 Peck, 2 Peck, 3 Gullet Bite, 4 Peck. FEED ME: if it starts its turn with no hero next to it, it shrieks instead of rolling: the nearest adult (a Brood Harpy, the Margravine or the Matron) at once makes a free Stoop or Hooked Talons (Taloned Caress for the Margravine, Serpent Lunge for the Matron) at the hero closest to the chick, no movement needed. Stay on them or kill them fast; leaving them alone calls the adults down. Comes back after an altar rest. GM applies it."
     }
+  ],
+  "The Sky: Vilefang Basilisk (guardian)": [
+    {
+      "name": "Vilefang Bite",
+      "dice": "2d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its heavy bite: attack roll vs one hero up to 2 squares away. A parry still takes half. On a hit: damage and a CON save against 10 + its attack bonus or Poisoned (its gold-black venom): disadvantage on attack rolls until the end of their second turn; an ally's action or any antidote ends it. On a miss: nothing."
+    },
+    {
+      "name": "Tail Lash",
+      "dice": "2d8",
+      "range": 3,
+      "target": "a",
+      "text": "No attack roll: its spined tail sweeps every hero within 3 squares of it. DEX save against 10 + its attack bonus: fail, full damage and knocked prone; success, half damage. Dodge only (too heavy to parry)."
+    },
+    {
+      "name": "Hood Flare",
+      "dice": "0",
+      "range": 8,
+      "target": "a",
+      "text": "No damage. Its hood snaps open and drinks the storm: every Stormmarked hero within 8 squares loses Stormmarked at once, and it gains 1 Charge for each (max 3). If no hero within 8 squares is Stormmarked, it uses Gilded Spit instead. Ground yourselves and it goes hungry. CHARGE (track it, 0-3): Hood Flare gives it 1 Charge per Stormmarked hero it drinks from; at 950 HP or less it also gains 1 Charge at the end of every round. At 3 Charges, its next turn is always Stormfang Breath (no roll). STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
+    },
+    {
+      "name": "Crushing Coil",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "It throws a coil around one adjacent hero: attack roll. Dodge only. On a hit: damage, and the hero is restrained and takes 2d8 again at the start of each of their turns until they break free (STR check against 10 + its attack bonus, an action) or it takes 200 damage in one round. Only one hero at a time: with someone already coiled, it uses Vilefang Bite instead. On a miss: nothing."
+    },
+    {
+      "name": "Gilded Spit",
+      "dice": "3d6",
+      "range": 6,
+      "target": "a",
+      "text": "No attack roll: it spits a 6-square line of gold-flecked black venom. Each hero in the line makes a DEX save against 10 + its attack bonus: fail, full damage and Poisoned (its gold-black venom): disadvantage on attack rolls until the end of their second turn; an ally's action or any antidote ends it. Success: half damage. Dodge only, can't be parried."
+    },
+    {
+      "name": "Stormfang Breath",
+      "dice": "6d10",
+      "range": 8,
+      "target": "a",
+      "text": "Telegraphed: its hood blazes gold the turn before (announce it and the 8-square line it faces). Next turn it breathes the eaten storm along that line: roll 2d10 per Charge it has (6d10 is the full 3 Charges), then its Charge drops to 0. DEX save against 10 + its attack bonus for half. Dodge only; leaving the line avoids it; can't be parried. Every hero who takes damage is Stormmarked. Fizzles (Charge kept) if it is stunned first. With 0 Charge it uses Hood Flare instead. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
+    },
+    {
+      "name": "Drinks the Storm",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Guardian of the Giants' Stair, the last climb to the gods' empty city in the Sky, for a level 6-7 party of 4: HP 1,900, AC 17, size 3x3, speed 6 (climbs walls and cliffs), attack +7, can't be knocked prone. An ancient serpent that crawled up the mountain to feed on the Nameless King's golden lightning: the gold in its venom is the storm it has eaten. Roll a d6: 1 Vilefang Bite, 2 Tail Lash, 3 Hood Flare, 4 Crushing Coil, 5 Gilded Spit, 6 Stormfang Breath. CHARGE (track it, 0-3): Hood Flare gives it 1 Charge per Stormmarked hero it drinks from; at 950 HP or less it also gains 1 Charge at the end of every round. At 3 Charges, its next turn is always Stormfang Breath (no roll). The whole fight is about the Stormmarked: ground yourselves before it flares, and dodge out of the line when its hood blazes. Stays dead."
+    }
   ]
 }
