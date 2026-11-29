@@ -146,6 +146,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
   "Muspelheim (Odi'ram, level 7-8)": {
     'The Bright-Winged Herald (mini-boss)': { name: 'The Bright-Winged Herald', max: 1550, ac: 18, sz: 1, ab: 8, spd: 6, rk: 'u' },
     'Slag Imp': { name: 'Slag Imp', max: 340, ac: 14, sz: 1, ab: 8, spd: 6, rk: 'n' },
+    'Pyre Imp': { name: 'Pyre Imp', max: 360, ac: 15, sz: 1, ab: 8, spd: 6, rk: 'n' },
   },
 }
 

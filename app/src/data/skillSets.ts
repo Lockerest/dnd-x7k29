@@ -5763,5 +5763,42 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Slag Imp, normal enemy of Muspelheim (groups of 2-4), for a level 7-8 party of 4: HP 340, AC 14, size 1, speed 6, attack +8. Born from the slag in Odi'ram's crucibles; Izat'al's smiths use them as living bellows and as siege charges. Roll a d4: 1 Burning Claws, 2 Fling Slag, 3 Stoke the Belly, 4 Burning Claws. SHORT FUSE: the star-shaped crack in its belly is its fuse. Track Fuse (0-3): it starts at 0 and gains 1 at the end of each of its turns. At Fuse 3, its next turn is always Detonate (no roll). If it drops to 0 HP first, it bursts anyway: 1d10 per Fuse (0 Fuse = only a puff of smoke) to every hero within 1 square, DEX save against 10 + its attack bonus for half; each hero who takes damage gains 1 Ember. Killed while standing on black obsidian or in water, it fizzles out: no burst. Any burst or Detonate that catches another Slag Imp gives that imp +1 Fuse (chain reactions). Kill them early, away from your friends, and spread out so one blast doesn't light the next. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
     }
+  ],
+  "Muspelheim: Pyre Imp": [
+    {
+      "name": "Searing Talons",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: it swoops in and rakes one adjacent hero with flaming talons. Attack roll. Can be parried (the parry's chip damage is still fire). Fire: a hero who takes any damage gains 1 Ember. On a miss: nothing. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Flame Spit",
+      "dice": "2d6",
+      "range": 4,
+      "target": "a",
+      "text": "No attack roll: it spits a 4-square line of fire. Each hero in the line makes a DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Lava Breach",
+      "dice": "2d8",
+      "range": 8,
+      "target": "a",
+      "text": "It dives into a fire square within its reach and erupts from another fire square up to 8 squares away, next to a hero if it can. Every hero adjacent to where it bursts out takes the damage, DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember, and its next attack has advantage. If there is no fire square on the field, it uses Searing Talons instead. RIDE THE FIRE: fire squares are lava, burning slag (the Slag Imps' Fling Slag), and any burning zone on the field. It can sink into any fire square it touches and burst out of another fire square up to 8 squares away (Lava Breach). With no fire square on the field, it can't: it fights on its wings alone. Fight it away from the lava, and kill the Slag Imps before their puddles become its doors. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Fan the Flames",
+      "dice": "0",
+      "range": 4,
+      "target": "a",
+      "text": "No damage. It beats its wings like a forge bellows: every hero within 4 squares of it who has 2 or more Embers gains 1 more. If none has 2 or more, it uses Flame Spit instead. Cool down before it gets the chance. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Ride the Fire",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Pyre Imp, normal enemy of Muspelheim (groups of 2-3, often with Slag Imps), for a level 7-8 party of 4: HP 360, AC 15, size 1, speed 6, flies 8, attack +8. The Slag Imp's lean, winged cousin, born in the lava itself; it swims through fire like water. Roll a d4: 1 Searing Talons, 2 Flame Spit, 3 Lava Breach, 4 Fan the Flames. RIDE THE FIRE: fire squares are lava, burning slag (the Slag Imps' Fling Slag), and any burning zone on the field. It can sink into any fire square it touches and burst out of another fire square up to 8 squares away (Lava Breach). With no fire square on the field, it can't: it fights on its wings alone. Fight it away from the lava, and kill the Slag Imps before their puddles become its doors. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    }
   ]
 }

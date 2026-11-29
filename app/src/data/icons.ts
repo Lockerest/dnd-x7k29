@@ -721,6 +721,12 @@ export const SKILL_ICONS: Record<string, string> = {
   stoke_the_belly: 'c921d332-156b-4dda-93b0-44fa45e24cd9.jpg',
   detonate: '9ff76131-422c-496c-880d-408b0e66243a.jpg',
   short_fuse: '24734d6b-e9ba-4f7b-82b0-771da661483e.jpg',
+  // Muspelheim: Pyre Imp.
+  searing_talons: '3f0b41dc-037f-43cb-bbe3-1b072dcf6ee5.jpg',
+  flame_spit: 'a31d72bf-30b6-4c9f-b7fc-5e4f595584e3.jpg',
+  lava_breach: '781319c5-b9ed-4e44-b987-cf5376d3d200.jpg',
+  fan_the_flames: '880804a3-6efa-4a04-9dbf-09c2d3665220.jpg',
+  ride_the_fire: '137ab75f-fb9d-4459-b4d6-320c208a89d5.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
