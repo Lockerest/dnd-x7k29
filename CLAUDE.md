@@ -73,7 +73,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.35.0)
+## Status (late Nov 2026, version 1.36.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -128,5 +128,26 @@ the game's identity, art style and working habits the same from one chat to the 
   iron mask, chalice; Last Rites raises a fallen Gravebound once; burn bodies), Gravebound Watchmen (notched sword,
   pike, sword and buckler, sword and axe; Still on Watch: may stand up once with 50 HP unless fire/crit). Note: two
   kinds of "Warden" exist (Oakendryad gate Wardens, Fleshgrafted Wardens); rename the latter to Courtiers if confusing.
+- The Sky (Jotunheim, level 6-7, keys "The Sky: ...", Stats group "The Sky (Nameless King, level 6-7)") DONE (1.36.0).
+  Scale: normal 280-420 HP, elite ~600-750, mini-boss 1,200-1,400, guardian 1,700-1,900; +7 to hit; AC 12-17.
+  Portraits: cold slate rock, snow on the peaks, grey-blue storm clouds, golden-yellow lightning, pale ruined marble; thin
+  air and wind. Harpy sculpts are bare-chested: ask Gemini for a thin skin-tone bodysuit (or very fine chainmail).
+  Region rule STORMMARKED (the Nameless King's golden lightning): golden lightning has advantage on a marked hero (and
+  disadvantage on their saves) for 2 turns; lightning on a marked hero = Thunderstruck (2d6 more, jumps to every hero within
+  1 square); grounding (kneel on bare stone, half movement, or an ally's action) clears it. Spread out (opposite of Rotting).
+  Every storm move repeats the text in full. ("Charged"/"Overcharge" are hero words: don't use them.)
+  Harpy Brood: Harpy Margravine (mini-boss; Hatch or Smash: 4 eggs, off the nest when all gone), the Wailing Matron (the
+  "Harpy Brood" sculpt, guardian; Stretched Neck: punish the neck after head moves), Brood Harpy (ONE set for all three poses:
+  he said same enemy unless weapons differ; Aloft/Pin the Wing, Bone Toss once unless retrieved, Storm Bell), Harpy Hatchling
+  (add; Feed Me calls the adults if ignored), Vilefang Basilisk (guardian of the Giants' Stair; Drinks the Storm: Hood Flare
+  eats Stormmarked for Charges, Stormfang Breath 2d10 per Charge). Alithrax stays the halfway boss.
+  Aldrich's area (the Congregation, same "The Sky:" tab): dark rotting roots up to a lavish golden palace hiding decay.
+  Rule GILDED (gold that hides rot): half of each hit is hidden, comes due doubled at the end of their 2nd turn; an ally scrapes
+  it off (action); fire does nothing. The cult are FALSE FRIENDS: Blessing of Gold (+50 temp HP, secret Gold Mark; Aldrich's
+  Devour heals full damage from marked heroes) until the reveal (choir hall entered, a blessing refused, or a servant's gold
+  scraped). Azerian Bishops (monstrance, tome; elites), Choirmasters (conductor, hymnal; mini-boss pair rooted to candle
+  altars; Snuff the Candles or the other sings it back), Church Elders (staff and censer: incense cloud; candle and bowl: Catch
+  the Gold/Pass the Bowl), Church Choristers (singer = Aldrich's 4 choir members, Hold the Note; sword guard, Guard the Choir).
+  Aldrich's card points to the Choristers and Gold Marks.
 - Then the other regions, story, encounters, balance, cutscenes (one per main-boss phase change), French
   (if his friends want it), solo mode last.
