@@ -6166,5 +6166,93 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Coalgrin Imp, normal enemy of Muspelheim (1-3, with Slag Imps and Pyre Imps), for a level 7-8 party of 4: HP 340, AC 15, size 1, speed 7, attack +8. The third imp of the forge: it never stops grinning and loves pranks that end in burns; it steals live coals from Odi'ram's anvils and sticks them on people. Roll a d4: 1 Burning Slap, 2 Live Coal, 3 Flicker Swap, 4 Molten Grin. HOT POTATO: a hero hit by Live Coal holds the coal (one coal per imp; a new one replaces its old one). The holder gains 1 Ember at the end of each of their turns while they hold it. No action: they can pass it to an adjacent ally. As an action they can throw it back at any imp within 6 squares: attack roll with their own bonus; on a hit the imp takes 2d10 fire and is stunned until the end of its next turn, and the coal is gone; on a miss it lands and burns out. An imp whose coal is thrown back can't use Live Coal until it is gone. Throw it back. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
     }
+  ],
+  "Ginnungagap: Faceless Watcher (cleaver and shield)": [
+    {
+      "name": "Slab Cleave",
+      "dice": "2d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its heavy attack: the huge stone-slab cleaver comes down on one Heard hero up to 2 squares away. Attack roll. A parry still takes half (it's a slab of stone). On a miss: nothing."
+    },
+    {
+      "name": "Hooked Pommel",
+      "dice": "1d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: it reverses the cleaver and catches one Heard hero up to 2 squares away with the iron hook on its pommel. Attack roll. Can be parried (a beaten parry: no damage, no pull). On a hit: damage and pulled to a free square next to it (they stay Heard). On a miss: nothing."
+    },
+    {
+      "name": "Hollow Inhale",
+      "dice": "2d8",
+      "range": 4,
+      "target": "a",
+      "text": "Void move. Its round mouth gapes and drinks in the void: a 4-square cone aimed at the last sound it heard (it can catch heroes who aren't Heard). No attack roll: each hero in the cone makes a STR save against 10 + its attack bonus. Fail: full damage, pulled 2 squares toward it and 1 Drag. Success: half damage, not pulled. Dodge only, can't be parried. An anchored hero takes the damage but isn't pulled. Every hero it pulls is Heard. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    },
+    {
+      "name": "Shield Shove",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "It slams the round shield into one adjacent Heard hero. Attack roll. Can be parried (a beaten parry: no damage, no push). On a hit: damage and pushed 2 squares (so they stay Heard); pushed into a wall, a pillar or floating debris, they fall prone. On a miss: nothing."
+    },
+    {
+      "name": "Listen",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. Never rolled: its turn when no hero is Heard. It tilts its faceless head and drifts up to its speed toward the last place it heard a hero. Until its next turn, any hero within 6 squares who moves even 1 square is Heard, and its next attack against them has advantage. Stand still and let it pass. FACELESS: it has no eyes and hunts by sound. A hero is Heard if, since its last turn, they moved 2 or more squares (walking, flying, or pulled or pushed), attacked it, or cast a spell within 3 squares of it. Its attacks can only target Heard heroes (the nearest first); if no hero is Heard, it uses Listen instead. A hero it can't hear has advantage on their first attack against it each round (then they are Heard). Darkness, invisibility and stealth mean nothing to it; stillness does. An anchored hero isn't moved by pulls, so they stay quiet."
+    },
+    {
+      "name": "Faceless",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Faceless Watcher with cleaver and shield, normal enemy of Ginnungagap (groups of 2-3, often with the blade Watchers), for a level 8-9 party of 4: HP 480, AC 17, size 1, speed 6, flies 6, attack +9. Once an angel of Odi'ram's court; Izat'al cut its face away to make Yesod's eyes and threw the blind body into Ginnungagap. Now it keeps watch for Xibalba among the floating debris, listening, its open mouth still trying to drink the light it can't see. Roll a d6: 1 Slab Cleave, 2 Hooked Pommel, 3 Hollow Inhale, 4 Shield Shove, 5 Slab Cleave, 6 Hooked Pommel. FACELESS: it has no eyes and hunts by sound. A hero is Heard if, since its last turn, they moved 2 or more squares (walking, flying, or pulled or pushed), attacked it, or cast a spell within 3 squares of it. Its attacks can only target Heard heroes (the nearest first); if no hero is Heard, it uses Listen instead. A hero it can't hear has advantage on their first attack against it each round (then they are Heard). Darkness, invisibility and stealth mean nothing to it; stillness does. An anchored hero isn't moved by pulls, so they stay quiet. Comes back after an altar rest. GM applies it. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    }
+  ],
+  "Ginnungagap: Faceless Watcher (blades)": [
+    {
+      "name": "Long Blade Lunge",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: a long thrust of the straight blade at one Heard hero up to 2 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Crossed Blades",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its heavy attack: the long blade and the short blade cut across one adjacent Heard hero, two attack rolls with their own damage. A parry still takes half of each. On a miss: nothing for that cut."
+    },
+    {
+      "name": "Hollow Inhale",
+      "dice": "2d8",
+      "range": 4,
+      "target": "a",
+      "text": "Void move. Its round mouth gapes and drinks in the void: a 4-square cone aimed at the last sound it heard (it can catch heroes who aren't Heard). No attack roll: each hero in the cone makes a STR save against 10 + its attack bonus. Fail: full damage, pulled 2 squares toward it and 1 Drag. Success: half damage, not pulled. Dodge only, can't be parried. An anchored hero takes the damage but isn't pulled. Every hero it pulls is Heard. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    },
+    {
+      "name": "Plummet",
+      "dice": "2d10",
+      "range": 8,
+      "target": "s",
+      "text": "Void move. It beats its wings once, rises, and drops on one Heard hero within 8 squares, landing next to them far heavier than it should: the void pulls it down. Attack roll. Dodge only (too fast and heavy to parry). On a hit: damage, a STR save against 10 + its attack bonus or knocked prone, and 1 Drag. On a miss: it lands next to them anyway, and the crash is loud: every hero within 2 squares of it is Heard. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    },
+    {
+      "name": "Listen",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. Never rolled: its turn when no hero is Heard. It tilts its faceless head and drifts up to its speed toward the last place it heard a hero. Until its next turn, any hero within 6 squares who moves even 1 square is Heard, and its next attack against them has advantage. Stand still and let it pass. FACELESS: it has no eyes and hunts by sound. A hero is Heard if, since its last turn, they moved 2 or more squares (walking, flying, or pulled or pushed), attacked it, or cast a spell within 3 squares of it. Its attacks can only target Heard heroes (the nearest first); if no hero is Heard, it uses Listen instead. A hero it can't hear has advantage on their first attack against it each round (then they are Heard). Darkness, invisibility and stealth mean nothing to it; stillness does. An anchored hero isn't moved by pulls, so they stay quiet."
+    },
+    {
+      "name": "Faceless",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Faceless Watcher with blades, normal enemy of Ginnungagap (groups of 2-3, often with the cleaver Watchers), for a level 8-9 party of 4: HP 420, AC 15, size 1, speed 6, flies 8, attack +9. Once an angel of Odi'ram's court; Izat'al cut its face away to make Yesod's eyes and threw the blind body into Ginnungagap. Now it keeps watch for Xibalba among the floating debris, listening, its open mouth still trying to drink the light it can't see. Roll a d6: 1 Long Blade Lunge, 2 Crossed Blades, 3 Hollow Inhale, 4 Plummet, 5 Long Blade Lunge, 6 Plummet. FACELESS: it has no eyes and hunts by sound. A hero is Heard if, since its last turn, they moved 2 or more squares (walking, flying, or pulled or pushed), attacked it, or cast a spell within 3 squares of it. Its attacks can only target Heard heroes (the nearest first); if no hero is Heard, it uses Listen instead. A hero it can't hear has advantage on their first attack against it each round (then they are Heard). Darkness, invisibility and stealth mean nothing to it; stillness does. An anchored hero isn't moved by pulls, so they stay quiet. Comes back after an altar rest. GM applies it. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    }
   ]
 }

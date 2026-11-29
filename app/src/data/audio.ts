@@ -1005,7 +1005,16 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "live_coal": "7bf11d23-a70d-42b7-8c5b-e58acf5d1a89",
   "flicker_swap": "e283c6b9-9857-426e-9471-ac68aadaa774",
   "molten_grin": "f5b82229-27aa-44d9-aa51-dc99ddaffd03",
-  "hot_potato": "a8e4746c-d0b6-4fe6-8b04-57e0f7439c6e"
+  "hot_potato": "a8e4746c-d0b6-4fe6-8b04-57e0f7439c6e",
+  "slab_cleave": "be9a5dc9-ce30-4191-b630-8ee3181da655",
+  "hooked_pommel": "4fc0fd9f-f046-4f26-8130-7714242d1a51",
+  "hollow_inhale": "1be42f68-2e7a-49b4-a12e-f6e84cc59397",
+  "shield_shove": "04902bce-028c-4354-946a-ff2a14cb1050",
+  "listen": "faf7b357-667b-48c4-aca9-a252ff13f61b",
+  "faceless": "d8186c67-d407-41d1-afa1-d71998ff5bc9",
+  "long_blade_lunge": "c2fe3d06-af8e-4c94-b75d-2561d003b68b",
+  "crossed_blades": "2ce74536-6b02-4a7d-aae0-d5c8b1a4e513",
+  "plummet": "8c7e1440-8076-4ffb-937a-aefcf27a4508"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`

@@ -156,6 +156,10 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Many-Eyed Cherub (elite)': { name: 'Many-Eyed Cherub', max: 640, ac: 15, sz: 1, ab: 8, spd: 5, rk: 'n' },
     'Coalgrin Imp': { name: 'Coalgrin Imp', max: 340, ac: 15, sz: 1, ab: 8, spd: 7, rk: 'n' },
   },
+  'Ginnungagap (Xibalba, level 8-9)': {
+    'Faceless Watcher (cleaver and shield)': { name: 'Faceless Watcher', max: 480, ac: 17, sz: 1, ab: 9, spd: 6, rk: 'n' },
+    'Faceless Watcher (blades)': { name: 'Faceless Watcher', max: 420, ac: 15, sz: 1, ab: 9, spd: 6, rk: 'n' },
+  },
 }
 
 /** The Stats menu: bosses first, then each region. Option values are "group|label". */
