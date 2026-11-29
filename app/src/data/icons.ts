@@ -727,6 +727,15 @@ export const SKILL_ICONS: Record<string, string> = {
   lava_breach: '781319c5-b9ed-4e44-b987-cf5376d3d200.jpg',
   fan_the_flames: '880804a3-6efa-4a04-9dbf-09c2d3665220.jpg',
   ride_the_fire: '137ab75f-fb9d-4459-b4d6-320c208a89d5.jpg',
+  // Muspelheim: Bullman Overseer (elite).
+  hammer_fist: 'c7e9f931-3dc6-4f85-8760-16dcf668a416.jpg',
+  slaver_s_lash: '3a606023-4fcd-4290-8f17-66db30271779.jpg',
+  lower_the_horns: '392ec6ad-deb7-4af5-86dc-ea2890824e50.jpg',
+  bull_rush: 'ce615d03-0af9-49eb-b292-90bb7c1b5963.jpg',
+  burning_bellow: '89df01fa-c834-4e86-a180-7ed14f06ebc8.jpg',
+  drive_the_slag: '384f2a4d-0f4a-4c9a-9a43-0abc01f03ff2.jpg',
+  hoof_stamp: 'e234918a-be93-4b68-b5c2-2e97fc5c1376.jpg',
+  bait_the_charge: 'ac0c245b-081c-4906-8172-1494dec869f8.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

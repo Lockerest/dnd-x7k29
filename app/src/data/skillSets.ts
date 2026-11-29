@@ -5800,5 +5800,63 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Pyre Imp, normal enemy of Muspelheim (groups of 2-3, often with Slag Imps), for a level 7-8 party of 4: HP 360, AC 15, size 1, speed 6, flies 8, attack +8. The Slag Imp's lean, winged cousin, born in the lava itself; it swims through fire like water. Roll a d4: 1 Searing Talons, 2 Flame Spit, 3 Lava Breach, 4 Fan the Flames. RIDE THE FIRE: fire squares are lava, burning slag (the Slag Imps' Fling Slag), and any burning zone on the field. It can sink into any fire square it touches and burst out of another fire square up to 8 squares away (Lava Breach). With no fire square on the field, it can't: it fights on its wings alone. Fight it away from the lava, and kill the Slag Imps before their puddles become its doors. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
     }
+  ],
+  "Muspelheim: Bullman Overseer (elite)": [
+    {
+      "name": "Hammer Fist",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: a chain-wrapped fist at one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Slaver's Lash",
+      "dice": "2d6",
+      "range": 4,
+      "target": "s",
+      "text": "His spiked whip cracks at one hero within 4 squares. Attack roll. Can be parried (a beaten parry: no damage, no pull). On a hit: damage, and a STR save against 10 + his attack bonus or pulled to a free square next to him. On a miss: nothing."
+    },
+    {
+      "name": "Lower the Horns",
+      "dice": "0",
+      "range": 8,
+      "target": "s",
+      "text": "No damage now. He paws the ground and lowers his horns at one hero within 8 squares: announce a straight 8-square line from him through that hero, 2 squares wide (his size). Next turn is always Bull Rush along that line (no roll), even if the hero moves. BAIT THE CHARGE: Lower the Horns always comes the turn before Bull Rush. He charges in a straight line and stops at the end of it, or at the first wall, black obsidian pillar, anvil, forge or other large solid object in the way. If he slams into one, he takes 2d10 himself and is Stunned until the end of his next turn: AC 11, attacks against him have advantage, he does nothing on that turn. A lava edge stops him without stunning him. Stand in front of a pillar and roll away at the last moment."
+    },
+    {
+      "name": "Bull Rush",
+      "dice": "3d10",
+      "range": 8,
+      "target": "a",
+      "text": "Never rolled: his turn after Lower the Horns. He charges along the announced line (this movement never gives free attacks). Every hero in the line makes a DEX save against 10 + his attack bonus: fail, full damage and knocked prone; success, half damage. Dodge only (far too heavy to parry); leaving the line before his turn avoids it. BAIT THE CHARGE: Lower the Horns always comes the turn before Bull Rush. He charges in a straight line and stops at the end of it, or at the first wall, black obsidian pillar, anvil, forge or other large solid object in the way. If he slams into one, he takes 2d10 himself and is Stunned until the end of his next turn: AC 11, attacks against him have advantage, he does nothing on that turn. A lava edge stops him without stunning him. Stand in front of a pillar and roll away at the last moment."
+    },
+    {
+      "name": "Burning Bellow",
+      "dice": "2d8",
+      "range": 2,
+      "target": "a",
+      "text": "No attack roll: he roars and his flaming mane flares, blasting every hero within 2 squares. DEX save against 10 + his attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Drive the Slag",
+      "dice": "0",
+      "range": 4,
+      "target": "a",
+      "text": "No damage. He cracks his whip on a Slag Imp within 4 squares: it gains +1 Fuse at once and runs up to 4 squares toward the nearest hero (opportunity attacks as normal). At Fuse 3, its next turn is Detonate. If no Slag Imp is within 4 squares, he uses Slaver's Lash instead."
+    },
+    {
+      "name": "Hoof Stamp",
+      "dice": "2d8",
+      "range": 1,
+      "target": "a",
+      "text": "No attack roll: he stamps his shackled hoof and the floor cracks around him. Every adjacent hero makes a STR save against 10 + his attack bonus: fail, full damage and knocked prone; success, half damage. Dodge only, can't be parried."
+    },
+    {
+      "name": "Bait the Charge",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Bullman Overseer, elite enemy of Muspelheim (Izat'al's slave-driver in the forges, often with Slag Imps), for a level 7-8 party of 4: HP 820, AC 15, size 2, speed 7 (9 at 410 HP or less), attack +8, can't be knocked prone. Still in chains himself, he whips the imps and the forge-slaves to work Odi'ram's anvils. Roll a d6: 1 Hammer Fist, 2 Slaver's Lash, 3 Lower the Horns, 4 Burning Bellow, 5 Drive the Slag, 6 Hoof Stamp. BAIT THE CHARGE: Lower the Horns always comes the turn before Bull Rush. He charges in a straight line and stops at the end of it, or at the first wall, black obsidian pillar, anvil, forge or other large solid object in the way. If he slams into one, he takes 2d10 himself and is Stunned until the end of his next turn: AC 11, attacks against him have advantage, he does nothing on that turn. A lava edge stops him without stunning him. Stand in front of a pillar and roll away at the last moment. Comes back after an altar rest. GM applies it."
+    }
   ]
 }
