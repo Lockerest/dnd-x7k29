@@ -72,7 +72,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.34.1)
+## Status (late Nov 2026, version 1.35.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -106,7 +106,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Exile (guardian), Drow Warriors (female, male), Drow Priestess (elite), Drow Arachnomancer and Bulette
   (mini-bosses). The Giant Spider sculpt is kept only for the Drow Queen's phase 2 (never a regular enemy). Spider
   venom slows, and a failed save while already slowed paralyses (pale, milky venom; never vivid green).
-- The Wilds (Vanaheim, level 4-6, keys "The Wilds: ...", Stats group "The Wilds (Kernunos, level 4-6)") IN PROGRESS.
+- The Wilds (Vanaheim, level 4-6, keys "The Wilds: ...", Stats group "The Wilds (Kernunos, level 4-6)") DONE (1.35.0).
   Scale: normal 220-350 HP, elite ~450-600, mini-boss 1,000-1,100, guardian 1,400-1,600; +6 to hit; AC 13-17.
   Region rule ROTTING (Kernunos's vivid green rot, opposite of Arachne's venom): 1d6 at the start of each turn and no
   healing for 2 turns; rot on a Rotting hero becomes Blight (2d6 at once, disadvantage on CON saves); an ally's action
@@ -121,6 +121,11 @@ the game's identity, art style and working habits the same from one chat to the 
   3 = stone for a turn, stone stops rot), Jackalope and Dire Jackalope (mini-boss; 2 burrow holes, spills Jackalopes;
   the sleeping kit-pile mini is only a burrow marker), Werewolf Kin and Werewolf Kin Alpha (mini-boss; Unfinished
   Change at 500 HP). These Bestiarum beasts (Wilds of Doaden) moved to the Wilds; Alithrax stays in the Sky.
-  Next in the Wilds: Gravebound: Throne of Flesh (Cadmus's forgotten court), then CLAUDE.md "region done" + push.
+  Gravebound (Cadmus's forgotten kingdom, secret area, same "The Wilds:" tab): Fleshgrafted Bailiffs (cleaver, poleaxe,
+  flail, mace; elites; Grafted Flesh heals 30/turn unless burned), Fleshgrafted Wardens (sickle, great claws, sceptre,
+  banner; elites; Many Hands = two d4 rolls a turn until a 150+ hit or fire), Gravebound Reverends (mitre, censer,
+  iron mask, chalice; Last Rites raises a fallen Gravebound once; burn bodies), Gravebound Watchmen (notched sword,
+  pike, sword and buckler, sword and axe; Still on Watch: may stand up once with 50 HP unless fire/crit). Note: two
+  kinds of "Warden" exist (Oakendryad gate Wardens, Fleshgrafted Wardens); rename the latter to Courtiers if confusing.
 - Then the other regions, story, encounters, balance, cutscenes (one per main-boss phase change), French
   (if his friends want it), solo mode last.
