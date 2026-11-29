@@ -98,6 +98,14 @@ the game's identity, art style and working habits the same from one chat to the 
   Xibalba; beaten, not necessarily killed) is when a weapon gets its name and a piece of the hero's lost
   past returns: they don't know why they were imprisoned (lives before capture wiped; they still remember
   everything since). Inspired by Phantom Blade Zero.
+- World plan (Nov 29): only two real settlements, the village by the prison in Niflheim and Izat'al's golden city in
+  Alfheim. NPCs: Fateweaver and Thubacane (Svartalfheim), Sorana the Eldritch giantess (Vanaheim), the Noctis
+  sisters Seraphin and Veserin (Kutan Sculpts, winged horned giantesses) in Jotunheim, who reveal the Nameless
+  King's past. Jotunheim stays sparse: Harpy Brood line (hatchlings, harpies, brood mother, elder blue brood
+  mother), Alithrax, Aldrich's Congregation; more lore than fights. Rescale's Unchained Dynasty oni army
+  (Immortals, boar-riding Vanguard, Oni Colossus, the Immortal General on a beast) is planned for Alfheim as
+  Izat'al's soldiers, armed with weapons Odi'ram was forced to forge; the Immortal General fits as her right hand
+  (Alfheim's halfway boss).
 - Region names (Norse): Niflheim (Frozen North, Aethelric), Svartalfheim (Caves of Ifstrid, Arachne),
   Vanaheim (the Wilds, Kernunos), Jotunheim (Sky, Nameless King), Muspelheim (Odi'ram), Ginnungagap
   (the Void, Xibalba), Alfheim (Izat'al's golden city).
