@@ -834,6 +834,7 @@ export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
 
 /** Region music: loops in the background on the GM's screen (picked on the Dice card) and steps aside for boss themes. */
 export const REGION_TRACKS: ThemeInfo[] = [
+  { key: 'altar', name: 'Altar (rest)', id: 'fbc596e6-abef-4233-92a1-49354891be3c' },
   { key: 'frozennorth', name: 'Frozen North (snowy forest)', id: 'd0e7fd41-d0ee-42c7-a0eb-dde3460510e3' },
   { key: 'caldenskeep', name: "Calden's Keep (inside)", id: 'd8687c79-54d9-4ff2-a039-98351f4246fe' },
   { key: 'dreamwing', name: "Desidia's dream-wing", id: '76cd4df7-953d-4c3a-9b80-b65da49fa36d' },

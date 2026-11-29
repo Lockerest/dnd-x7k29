@@ -141,7 +141,7 @@ describe('region music on the Dice card', () => {
     render(<DicePanel {...props} dm />)
     const sel = screen.getByLabelText('Region music')
     expect(sel).toHaveValue('ifstrid')
-    expect(within(sel).getAllByRole('option').map((o) => o.textContent)).toEqual(['No region music', 'Frozen North (snowy forest)', "Calden's Keep (inside)", "Desidia's dream-wing", 'Caves of Ifstrid'])
+    expect(within(sel).getAllByRole('option').map((o) => o.textContent)).toEqual(['No region music', 'Altar (rest)', 'Frozen North (snowy forest)', "Calden's Keep (inside)", "Desidia's dream-wing", 'Caves of Ifstrid'])
     fireEvent.change(sel, { target: { value: 'caldenskeep' } })
     fireEvent.change(sel, { target: { value: '' } })
     expect(pick.mock.calls).toEqual([['caldenskeep'], [null]])
