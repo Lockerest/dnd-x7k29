@@ -4721,5 +4721,132 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Werewolf Kin, normal enemy (packs of 3, often with the Werewolf Kin Alpha), for a level 4-5 party: HP 260, AC 14, size 1, speed 9. Roll a d4: 1 Snapping Bite, 2 Crippling Bite, 3 Flank Rake, 4 Snapping Bite. RUN WITH THE PACK: while another Kin or the Alpha is within 3 squares of it, it has +2 to its attack rolls. When the Alpha dies, every Kin loses this and flees on its next turn (it runs away at full speed and leaves the fight). Fight back to back, split the pack, and kill the Alpha to break them. GM applies it."
     }
+  ],
+  "The Wilds: Fleshgrafted Bailiff (cleaver, elite)": [
+    {
+      "name": "Falchion Chop",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero with the great rusty cleaver. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Shoulder Barge",
+      "dice": "1d10",
+      "range": 2,
+      "target": "s",
+      "text": "It steps in and rams one hero within 2 squares with its armoured shoulder. Attack roll. Can be parried (beaten parry: no damage, no push). On a hit: damage, pushed 2 squares, and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Bailiff's Sentence",
+      "dice": "3d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its heavy attack, the king's sentence: the cleaver falls on one adjacent hero who is prone or restrained. Attack roll with advantage. Can't be parried. If no adjacent hero is prone or restrained, it uses Falchion Chop instead. Get up before it raises the blade."
+    },
+    {
+      "name": "Grafted Flesh",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound, the secret area in Kernunos's forest): a Fleshgrafted Bailiff (the cleaver, the executioner), a dead jailer still enforcing a king nobody remembers, its body patched with stolen flesh. For a level 5 party: HP 550, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d4: 1 Falchion Chop, 2 Shoulder Barge, 3 Bailiff's Sentence, 4 Falchion Chop. GRAFTED FLESH: at the start of each of its turns it heals 30 HP as the stitches pull its wounds shut, unless it took fire damage since its last turn (fire sears the grafts). Bring fire, or out-damage it. Comes back after an altar rest."
+    }
+  ],
+  "The Wilds: Fleshgrafted Bailiff (poleaxe, elite)": [
+    {
+      "name": "Halberd Chop",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one hero up to 2 squares away with the poleaxe. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Bailiff's Hook",
+      "dice": "1d10",
+      "range": 3,
+      "target": "s",
+      "text": "It hooks one hero up to 3 squares away with the back of the poleaxe. Attack roll. Dodge only. On a hit: damage, dragged 2 squares toward it (no free attacks), and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing. No one leaves the king's court."
+    },
+    {
+      "name": "Poleaxe Sweep",
+      "dice": "2d10",
+      "range": 2,
+      "target": "a",
+      "text": "Its heavy attack: a low sweep through every hero in front of it within 2 squares, one attack roll per hero. A parry still takes half. On a miss: nothing for that hero."
+    },
+    {
+      "name": "Grafted Flesh",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound, the secret area in Kernunos's forest): a Fleshgrafted Bailiff (the poleaxe, the warden of the doors), a dead jailer still enforcing a king nobody remembers, its body patched with stolen flesh. For a level 5 party: HP 550, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d4: 1 Halberd Chop, 2 Bailiff's Hook, 3 Poleaxe Sweep, 4 Halberd Chop. GRAFTED FLESH: at the start of each of its turns it heals 30 HP as the stitches pull its wounds shut, unless it took fire damage since its last turn (fire sears the grafts). Bring fire, or out-damage it. Comes back after an altar rest."
+    }
+  ],
+  "The Wilds: Fleshgrafted Bailiff (flail, elite)": [
+    {
+      "name": "Flail Lash",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: the spiked iron bar on its chain lashes one hero up to 2 squares away. Attack roll. Dodge only (the chain wraps around a parry). On a miss: nothing."
+    },
+    {
+      "name": "Chain Coil",
+      "dice": "1d8",
+      "range": 3,
+      "target": "s",
+      "text": "It whips the chain around one hero up to 3 squares away. Attack roll. Dodge only. On a hit: damage and bound (restrained) until they pass a STR check against 10 + its attack bonus (an action); while it holds a hero it can't use Whirling Flail. On a miss: nothing."
+    },
+    {
+      "name": "Whirling Flail",
+      "dice": "2d8",
+      "range": 2,
+      "target": "a",
+      "text": "No attack roll: it whirls the flail around itself. Every hero within 2 squares makes a DEX save against 10 + its attack bonus: fail, full damage; success, half. Dodge only. If it's holding a hero with Chain Coil, it uses Flail Lash instead."
+    },
+    {
+      "name": "Grafted Flesh",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound, the secret area in Kernunos's forest): a Fleshgrafted Bailiff (the flail, the sack-hooded gaoler), a dead jailer still enforcing a king nobody remembers, its body patched with stolen flesh. For a level 5 party: HP 550, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d4: 1 Flail Lash, 2 Chain Coil, 3 Whirling Flail, 4 Flail Lash. GRAFTED FLESH: at the start of each of its turns it heals 30 HP as the stitches pull its wounds shut, unless it took fire damage since its last turn (fire sears the grafts). Bring fire, or out-damage it. Comes back after an altar rest."
+    }
+  ],
+  "The Wilds: Fleshgrafted Bailiff (mace, elite)": [
+    {
+      "name": "Mace Blow",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero with the flanged mace. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Grafted Grasp",
+      "dice": "1d8",
+      "range": 2,
+      "target": "s",
+      "text": "Its stolen, too-long hand grabs one hero up to 2 squares away. Attack roll. Dodge only. On a hit: damage, pulled next to it and held (restrained) until they pass a STR check against 10 + its attack bonus (an action) or someone deals 50 damage to the arm (AC 13). One hero held at a time. On a miss: nothing."
+    },
+    {
+      "name": "Beat into Submission",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its heavy attack: it beats the hero it holds with the mace. Attack roll with advantage. Can't be parried. If it isn't holding anyone, it uses Mace Blow instead. Free your friend from the grasp before this lands."
+    },
+    {
+      "name": "Wailing Helm",
+      "dice": "0",
+      "range": 3,
+      "target": "a",
+      "text": "No damage. The face fused inside its helm screams. Every hero within 3 squares makes a WIS save against 10 + its attack bonus or is frightened of it until the end of their next turn (can't move closer to it). Can't be dodged or parried."
+    },
+    {
+      "name": "Grafted Flesh",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound, the secret area in Kernunos's forest): a Fleshgrafted Bailiff (the mace, the one with the screaming face), a dead jailer still enforcing a king nobody remembers, its body patched with stolen flesh. For a level 5 party: HP 550, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d4: 1 Mace Blow, 2 Grafted Grasp, 3 Beat into Submission, 4 Wailing Helm. GRAFTED FLESH: at the start of each of its turns it heals 30 HP as the stitches pull its wounds shut, unless it took fire damage since its last turn (fire sears the grafts). Bring fire, or out-damage it. Comes back after an altar rest."
+    }
   ]
 }

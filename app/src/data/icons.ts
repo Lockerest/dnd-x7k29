@@ -592,6 +592,21 @@ export const SKILL_ICONS: Record<string, string> = {
   crippling_bite: '8e95dbb0-12a3-4809-8e58-575065f8515d.jpg',
   flank_rake: 'c385e30f-fef1-4bde-96e4-432a331e277d.jpg',
   run_with_the_pack: 'c22a6e7d-5a75-487a-81cb-0422c98f757e.jpg',
+  // The Wilds, Gravebound (Cadmus's forgotten kingdom): Fleshgrafted Bailiffs.
+  falchion_chop: 'bd2fbc73-5189-486b-99d5-9cb65624d92f.jpg',
+  shoulder_barge: '15351af1-848d-485b-80da-39d666487e8d.jpg',
+  bailiff_s_sentence: '5d0368bb-1821-4c43-85d7-a88716a79740.jpg',
+  halberd_chop: '0cfe431c-5c0f-4ad4-8ab0-80662614dbdd.jpg',
+  bailiff_s_hook: '916bc174-1356-43b7-a91f-bc54655e20f6.jpg',
+  poleaxe_sweep: '6b205262-6d4a-4bb7-9549-0a9944db72d6.jpg',
+  flail_lash: 'ae30b861-3b07-4521-b594-3358390f82e9.jpg',
+  chain_coil: '71367c34-7647-4683-8501-bf6dfaf1bd2b.jpg',
+  whirling_flail: 'f0f32254-e60f-42a5-b7b3-ea659fd88b1d.jpg',
+  mace_blow: '29a637f5-691f-4a91-9537-283f02c24d31.jpg',
+  grafted_grasp: 'b14f8776-886b-4c35-b0fe-5e586ab6cf56.jpg',
+  beat_into_submission: '799a0874-e855-4a01-846e-18c867138255.jpg',
+  wailing_helm: '1db0c73b-1ec1-4845-b858-06e53797fbcb.jpg',
+  grafted_flesh: '7900e2ef-93a8-40f0-95bd-7b99adfcb929.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

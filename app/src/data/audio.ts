@@ -827,7 +827,21 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "snapping_bite": "fa90a495-b2a1-4e72-9378-e64a451d30b5",
   "crippling_bite": "c2750c30-1471-4e6d-8749-415eb9d35285",
   "flank_rake": "71ab1ae2-1825-41fe-a1f5-551501078dcd",
-  "run_with_the_pack": "d986c464-a5b7-4b11-b846-7f9f02b6230d"
+  "run_with_the_pack": "d986c464-a5b7-4b11-b846-7f9f02b6230d",
+  "falchion_chop": "1334463b-b6f9-482d-9b1d-2fd6059c0154",
+  "shoulder_barge": "d468038f-becc-461d-bbd2-46c277ce736f",
+  "bailiff_s_sentence": "86fcb4e5-56f2-4a7f-b11c-e0f71eef9bc8",
+  "halberd_chop": "25af1c0e-56f9-44ba-8b7b-532413958702",
+  "bailiff_s_hook": "ca750f32-51e8-4d99-844a-515ddcd0c66a",
+  "poleaxe_sweep": "a9d184a8-290d-4afb-a4dd-6df0f5eecaff",
+  "flail_lash": "103a5938-3981-4c64-8bba-881b233633d9",
+  "chain_coil": "6e1e341b-c43c-4da1-b910-49a2ec8c5c40",
+  "whirling_flail": "463fddf6-b0e4-4ff6-86e6-03ec186bc5e3",
+  "mace_blow": "27b5a338-743b-49a8-9a33-44859ae62de5",
+  "grafted_grasp": "d20b95b3-a16f-484a-a847-87cf7731e6cc",
+  "beat_into_submission": "b4ff8299-4848-459b-b670-d2e1caa0c261",
+  "wailing_helm": "fd51e8f7-f1ee-4611-ab8f-338d5b7f407e",
+  "grafted_flesh": "cf443d8c-b721-43e3-9e05-61e92f37002a"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
