@@ -4691,5 +4691,35 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Mini-boss of Kernunos's forest: the Werewolf Kin Alpha, leader of the pack, a man the forest's rot is forcing into a beast, for a level 5 party: HP 1,000, AC 15, size 2x2, speed 9. Roll a d6: 1 Raking Talons, 2 Gutting Swipe, 3 Bone-Crack Howl, 4 Throat Lunge, 5 Hunt the Weak, 6 Raking Talons. Werewolf Kin run with it. THE UNFINISHED CHANGE: when it first drops to 500 HP it convulses instead of acting (announce it: bones cracking, fur bursting through). If the party deals 100+ damage to it before its next turn, they break the change: it stays half-made, staggered (no reaction, attacks against it have advantage) until the end of its next turn, and the change never comes back. If not, it finishes changing: AC 17, size 3x3, and it rolls twice every turn for the rest of the fight. Burst it down when it convulses."
     }
+  ],
+  "The Wilds: Werewolf Kin": [
+    {
+      "name": "Snapping Bite",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Crippling Bite",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "It bites low at one adjacent hero's leg. Attack roll. Dodge only. On a hit: damage, and the hero's speed is halved until the end of their next turn (no running from the pack). On a miss: nothing."
+    },
+    {
+      "name": "Flank Rake",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its heavy attack: claws at one adjacent hero, with advantage if another Werewolf Kin or the Alpha is also next to that hero. A parry still takes half. On a miss: nothing."
+    },
+    {
+      "name": "Run with the Pack",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Werewolf Kin, normal enemy (packs of 3, often with the Werewolf Kin Alpha), for a level 4-5 party: HP 260, AC 14, size 1, speed 9. Roll a d4: 1 Snapping Bite, 2 Crippling Bite, 3 Flank Rake, 4 Snapping Bite. RUN WITH THE PACK: while another Kin or the Alpha is within 3 squares of it, it has +2 to its attack rolls. When the Alpha dies, every Kin loses this and flees on its next turn (it runs away at full speed and leaves the fight). Fight back to back, split the pack, and kill the Alpha to break them. GM applies it."
+    }
   ]
 }

@@ -823,7 +823,11 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "bone_crack_howl": "5fd21272-a8f6-47da-99af-82094345c1fd",
   "throat_lunge": "05cd604c-4dfa-4864-9a65-43e4783b5afd",
   "hunt_the_weak": "0a94788b-44c8-434a-8439-95faf4a4d082",
-  "the_unfinished_change": "319556ee-8b64-40f1-9858-02df1ff6463c"
+  "the_unfinished_change": "319556ee-8b64-40f1-9858-02df1ff6463c",
+  "snapping_bite": "fa90a495-b2a1-4e72-9378-e64a451d30b5",
+  "crippling_bite": "c2750c30-1471-4e6d-8749-415eb9d35285",
+  "flank_rake": "71ab1ae2-1825-41fe-a1f5-551501078dcd",
+  "run_with_the_pack": "d986c464-a5b7-4b11-b846-7f9f02b6230d"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
