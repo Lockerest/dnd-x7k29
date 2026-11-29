@@ -5502,5 +5502,79 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Azerian Bishop (tome), elite of the Congregation, Aldrich's cult in the golden palace above the rotting roots (his secret area in the Sky), for a level 7 party of 4: HP 650, AC 15, size 1, speed 5, attack +7. Roll a d4: 1 Tome Bash, 2 Litany of Names, 3 Silencing Verse, 4 Lead the Hymn. BEFORE THE REVEAL they are friendly hosts: they greet the party as pilgrims and offer the Blessing of Gold (never attack). THE REVEAL: the whole Congregation turns hostile when the party enters the choir hall, refuses a blessing, or scrapes the gold off one of the servants; from then on roll the d4. Its job is to lead the hymn and make the gold crack sooner: kill it first when Aldrich is in the fight. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts. Comes back after an altar rest."
     }
+  ],
+  "The Sky: Choirmaster (conductor, mini-boss pair)": [
+    {
+      "name": "Crescendo",
+      "dice": "2d8",
+      "range": 3,
+      "target": "a",
+      "text": "It throws both arms up and the hymn peaks: every hero within 3 squares of its altar takes the damage. CON save against 10 + its attack bonus: fail, full damage and pushed 2 squares away; success, half damage. Can't be dodged or parried (it's sound)."
+    },
+    {
+      "name": "Gilded Chorus",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. It leads the choir in a soft hymn and a golden haze settles: every hero within 6 squares makes a WIS save against 10 + its attack bonus or is Gilded. Can't be dodged or parried. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts."
+    },
+    {
+      "name": "Conduct the Faithful",
+      "dice": "0",
+      "range": 8,
+      "target": "s",
+      "text": "No damage. It conducts one cultist within 8 squares (a Bishop, or the other Choirmaster's next move): that cultist at once moves up to 3 squares (no free attacks against it) and makes its light attack; for the other Choirmaster, it rolls its d4 now. With no other cultist left, it uses Crescendo instead."
+    },
+    {
+      "name": "Molten Wax",
+      "dice": "2d6",
+      "range": 4,
+      "target": "a",
+      "text": "The candles on its altar flare and spill a 4-square line of hot wax. No attack roll: each hero in the line makes a DEX save against 10 + its attack bonus: fail, full damage and stuck (speed 0) until the end of their next turn as the wax hardens; success, half damage. Dodge only, can't be parried. Fire, an ally's action or the hero's own action frees them."
+    },
+    {
+      "name": "Snuff the Candles",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Choirmaster (conductor), one of the mini-boss pair of the Congregation's choir hall (Aldrich's golden palace, his secret area in the Sky), for a level 7 party of 4: HP 700, AC 14, size 2x2 (its candle altar), speed 0 (it never leaves its altar; can't be pushed, pulled or knocked prone), attack +7. Roll a d4: 1 Crescendo, 2 Gilded Chorus, 3 Conduct the Faithful, 4 Molten Wax. They once sang to the gods of the sky city; now they sing to Aldrich's roots, and their hymn is what keeps the gold over the rot. Friendly hosts until the Congregation's reveal (see the Azerian Bishop), then they fight alongside the Bishops. SNUFF THE CANDLES: when one Choirmaster dies, the other sings it back at the end of its own next turn, with 350 HP, from the candles on the fallen one's altar. A hero next to that altar can snuff the candles (an action): then it stays dead. Kill both in the same round, or snuff the candles. When both are dead, the gilding peels off the whole hall and the black roots show. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts. Stays dead once both fall."
+    }
+  ],
+  "The Sky: Choirmaster (hymnal, mini-boss pair)": [
+    {
+      "name": "Hymnal Slam",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: it swings the heavy gold hymnal at one hero adjacent to its altar. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Requiem Verse",
+      "dice": "2d8",
+      "range": 8,
+      "target": "s",
+      "text": "It sings one mournful verse at one hero within 8 squares: WIS save against 10 + its attack bonus: fail, full damage and Gilded; success, half damage. Can't be dodged or parried (it's sound). GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts."
+    },
+    {
+      "name": "Swell the Gold",
+      "dice": "2d6",
+      "range": 8,
+      "target": "a",
+      "text": "No attack roll, no save: the hymn swells and the gold on every Gilded hero within 8 squares tightens: add the damage to each one's hidden damage (it comes due when their gold cracks). If no hero is Gilded, it uses Requiem Verse instead. Scrape the gold off before it swells."
+    },
+    {
+      "name": "Molten Wax",
+      "dice": "2d6",
+      "range": 4,
+      "target": "a",
+      "text": "The candles on its altar flare and spill a 4-square line of hot wax. No attack roll: each hero in the line makes a DEX save against 10 + its attack bonus: fail, full damage and stuck (speed 0) until the end of their next turn as the wax hardens; success, half damage. Dodge only, can't be parried. Fire, an ally's action or the hero's own action frees them."
+    },
+    {
+      "name": "Snuff the Candles",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Choirmaster (hymnal), one of the mini-boss pair of the Congregation's choir hall (Aldrich's golden palace, his secret area in the Sky), for a level 7 party of 4: HP 700, AC 14, size 2x2 (its candle altar), speed 0 (it never leaves its altar; can't be pushed, pulled or knocked prone), attack +7. Roll a d4: 1 Hymnal Slam, 2 Requiem Verse, 3 Swell the Gold, 4 Molten Wax. They once sang to the gods of the sky city; now they sing to Aldrich's roots, and their hymn is what keeps the gold over the rot. Friendly hosts until the Congregation's reveal (see the Azerian Bishop), then they fight alongside the Bishops. SNUFF THE CANDLES: when one Choirmaster dies, the other sings it back at the end of its own next turn, with 350 HP, from the candles on the fallen one's altar. A hero next to that altar can snuff the candles (an action): then it stays dead. Kill both in the same round, or snuff the candles. When both are dead, the gilding peels off the whole hall and the black roots show. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts. Stays dead once both fall."
+    }
   ]
 }

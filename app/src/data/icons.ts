@@ -911,4 +911,12 @@ export const GOLDEN_ICONS: Record<string, string> = {
   lead_the_hymn: '0d782a77-1f74-4889-b7fb-2406a1a55786.jpg',
   blessing_of_gold: 'aa02abe6-c6bf-4d34-a1d0-24febf06c162.jpg',
   the_congregation: 'cb77d1fb-d773-44b1-a375-9dc9efe6cded.jpg',
+  crescendo: '1364f4cd-4ed8-4732-a8c0-6e3108ee5cad.jpg',
+  gilded_chorus: '095f7123-298c-40f0-ab81-3c8b13c990f2.jpg',
+  conduct_the_faithful: 'd98e60a4-6408-4c93-a0e6-61bab95128c7.jpg',
+  molten_wax: 'd35148de-b67e-4bca-a880-c173546e3f2d.jpg',
+  hymnal_slam: '39631be1-cfc0-4d04-ac00-fdb3e4c965c1.jpg',
+  requiem_verse: '84423ae5-f474-4e62-b517-0ffd035ab385.jpg',
+  swell_the_gold: 'e6f1689b-5666-403b-b06e-24e2b30b6249.jpg',
+  snuff_the_candles: '341ef04d-969f-4771-b024-81f93afff59a.jpg',
 }

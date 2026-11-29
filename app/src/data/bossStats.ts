@@ -136,6 +136,8 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Vilefang Basilisk (guardian)': { name: 'Vilefang Basilisk', max: 1900, ac: 17, sz: 3, ab: 7, spd: 6, rk: 'u' },
     'Azerian Bishop (monstrance, Congregation elite)': { name: 'Azerian Bishop', max: 600, ac: 15, sz: 1, ab: 7, spd: 5, rk: 'n' },
     'Azerian Bishop (tome, Congregation elite)': { name: 'Azerian Bishop', max: 650, ac: 15, sz: 1, ab: 7, spd: 5, rk: 'n' },
+    'Choirmaster (conductor, mini-boss pair)': { name: 'Choirmaster', max: 700, ac: 14, sz: 2, ab: 7, spd: 0, rk: 'u' },
+    'Choirmaster (hymnal, mini-boss pair)': { name: 'Choirmaster', max: 700, ac: 14, sz: 2, ab: 7, spd: 0, rk: 'u' },
   },
 }
 

@@ -918,7 +918,15 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "silencing_verse": "af6ff049-f9b5-47ce-b1d9-7c921d731eff",
   "lead_the_hymn": "cd60d07c-f4ac-4253-a9be-973a69a12df4",
   "blessing_of_gold": "0c03fad8-1594-41d6-a9e9-ba8e4c98b267",
-  "the_congregation": "a7eeed50-edcd-4d72-9bfe-83b62a9568ab"
+  "the_congregation": "a7eeed50-edcd-4d72-9bfe-83b62a9568ab",
+  "crescendo": "75979e6d-a074-417f-834e-f084db4ecade",
+  "gilded_chorus": "eb719bd6-45c9-40bc-9280-ec5c4c0217fc",
+  "conduct_the_faithful": "e948e8a1-dc19-4ff3-9d2b-c15a28af6fea",
+  "molten_wax": "808aa40e-2e9c-4f49-976c-ec650d6fd032",
+  "hymnal_slam": "108a7005-d17b-4625-8819-b5e12702c4ed",
+  "requiem_verse": "5899b6e3-5f1d-43a4-876e-8e3f12c17567",
+  "swell_the_gold": "a9f39db1-9a4f-4243-aec4-2ff8dc4556c0",
+  "snuff_the_candles": "d41083ec-f39d-4129-9d78-03590f0b6dd5"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
