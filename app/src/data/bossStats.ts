@@ -121,6 +121,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Cockatrice (mini-boss)': { name: 'Cockatrice', max: 1100, ac: 15, sz: 3, ab: 6, spd: 7, rk: 'u' },
     'Dire Jackalope (mini-boss)': { name: 'Dire Jackalope', max: 1000, ac: 14, sz: 3, ab: 6, spd: 8, rk: 'u' },
     Jackalope: { name: 'Jackalope', max: 250, ac: 14, sz: 1, ab: 6, spd: 8, rk: 'n' },
+    'Werewolf Kin Alpha (mini-boss)': { name: 'Werewolf Kin Alpha', max: 1000, ac: 15, sz: 2, ab: 6, spd: 9, rk: 'u' },
   },
 }
 

@@ -4647,5 +4647,49 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "s",
       "text": "Passive, no action (never rolled). Jackalope, normal enemy (often in packs of 3, near the Dire Jackalope's warren), for a level 4-5 party: HP 250, AC 14, size 1, speed 8. Roll a d4: 1 Sabre Bite, 2 Antler Pounce, 3 Spine Flick, 4 Sabre Bite. HIT AND HOP: after each of its attacks it hops 2 squares away (never gives free attacks). Corner it against a wall or a tree, or ready an attack for when it lands, and it can't hop. GM applies it."
     }
+  ],
+  "The Wilds: Werewolf Kin Alpha (mini-boss)": [
+    {
+      "name": "Raking Talons",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: its long arms rake one hero up to 2 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Gutting Swipe",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its heavy attack: an upward claw swipe at one adjacent hero. Attack roll. A parry still takes half. On a hit: damage, and a CON save against 10 + its attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. On a miss: nothing."
+    },
+    {
+      "name": "Bone-Crack Howl",
+      "dice": "0",
+      "range": 4,
+      "target": "a",
+      "text": "No damage. It howls, its jaw cracking: every hero within 4 squares makes a WIS save against 10 + its attack bonus or is frightened of it until the end of their next turn. Every Werewolf Kin within 10 squares may move up to 4 squares at once (no free attacks) and has advantage on its next attack. Can't be dodged or parried."
+    },
+    {
+      "name": "Throat Lunge",
+      "dice": "2d8",
+      "range": 3,
+      "target": "s",
+      "text": "It lunges up to 3 squares (never gives free attacks) and bites at one hero's throat. Attack roll. Dodge only. On a hit: damage, and a CON save against 10 + its attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. On a miss: nothing."
+    },
+    {
+      "name": "Hunt the Weak",
+      "dice": "1d12",
+      "range": 9,
+      "target": "s",
+      "text": "It runs up to 9 squares (never gives free attacks) to the hero with the lowest HP it can reach and rakes them: attack roll with advantage. Can be parried. On a miss: nothing. Keep your wounded close to the group."
+    },
+    {
+      "name": "The Unfinished Change",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Mini-boss of Kernunos's forest: the Werewolf Kin Alpha, leader of the pack, a man the forest's rot is forcing into a beast, for a level 5 party: HP 1,000, AC 15, size 2x2, speed 9. Roll a d6: 1 Raking Talons, 2 Gutting Swipe, 3 Bone-Crack Howl, 4 Throat Lunge, 5 Hunt the Weak, 6 Raking Talons. Werewolf Kin run with it. THE UNFINISHED CHANGE: when it first drops to 500 HP it convulses instead of acting (announce it: bones cracking, fur bursting through). If the party deals 100+ damage to it before its next turn, they break the change: it stays half-made, staggered (no reaction, attacks against it have advantage) until the end of its next turn, and the change never comes back. If not, it finishes changing: AC 17, size 3x3, and it rolls twice every turn for the rest of the fight. Burst it down when it convulses."
+    }
   ]
 }

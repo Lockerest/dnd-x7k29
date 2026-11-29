@@ -580,6 +580,13 @@ export const SKILL_ICONS: Record<string, string> = {
   antler_pounce: '7190a441-d1c2-40c1-a780-4c3207fc5c6e.jpg',
   spine_flick: 'f622bdb2-08fe-4262-9cfb-61805b468dfb.jpg',
   hit_and_hop: '998cf042-e8ac-4f63-b991-5ea948865741.jpg',
+  // The Wilds: Werewolf Kin Alpha (mini-boss).
+  raking_talons: '304bc3a9-aa0d-4d78-b345-2c2b958ce291.jpg',
+  gutting_swipe: '8dd2dd36-fe9c-44ee-be35-ea68a9746b32.jpg',
+  bone_crack_howl: '4dca1941-2d11-4db7-a209-3333d22b2fc8.jpg',
+  throat_lunge: '08f919f6-a3f0-4bdf-926d-002a504a39d7.jpg',
+  hunt_the_weak: 'd3626018-1585-41f3-945d-d6c61149580e.jpg',
+  the_unfinished_change: '5974213a-7a30-41cd-b64e-1290f3f5efa8.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
