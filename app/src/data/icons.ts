@@ -561,6 +561,13 @@ export const SKILL_ICONS: Record<string, string> = {
   hatchling_lunge: '9f469bfd-f6d6-4e74-8838-8ac734a7faef.jpg',
   grit_spit: '28a213c4-d82b-4ede-a081-cf360e1cb4bd.jpg',
   calcify: '622ce593-7c9c-4d18-a100-f92612df0684.jpg',
+  // The Wilds: Cockatrice (mini-boss).
+  beak_crush: '8be9021d-973f-4b31-b09f-a255ec6176d6.jpg',
+  wing_rake: 'cfece9a7-345d-490c-92be-9b24e77dab4d.jpg',
+  stone_shriek: 'e0b54c6d-8390-4de9-922d-74bebb3d6857.jpg',
+  calcifying_breath: '08b1d64f-6735-4c1d-989c-fc41c7eedaa1.jpg',
+  statue_smash: '8f479279-b7dc-4ac8-ba2f-4b238a47c59d.jpg',
+  the_statue_garden: '745892e8-af5f-48bf-a1ea-2b6158acca1b.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

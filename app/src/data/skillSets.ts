@@ -4529,5 +4529,49 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Baby Cockatrice, normal enemy (usually two at a time, often near a nest of eggs), for a level 4-5 party: HP 210, AC 13, speed 6, size 1. Roll a d4: 1 Toothed Peck, 2 Hatchling Lunge, 3 Grit Spit, 4 Brood Screech. CALCIFY (the cockatrice's touch, a stone curse, not Kernunos's rot): each Calcify on a hero gives -2 speed. At 3 Calcify the hero turns to stone until the end of their next turn (can't act or move; damage on them is halved), then all their Calcify clears. An adjacent ally can chip the crust off (an action: remove 1 Calcify). Stone can't rot: a Rotting hero who turns to stone stops taking rot damage while stone."
     }
+  ],
+  "The Wilds: Cockatrice (mini-boss)": [
+    {
+      "name": "Beak Crush",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one hero up to 2 squares away with its hooked beak. Can be parried. On a hit: damage, and a CON save against 10 + its attack bonus or the hero gains 1 Calcify. On a miss: nothing."
+    },
+    {
+      "name": "Wing Rake",
+      "dice": "2d10",
+      "range": 2,
+      "target": "a",
+      "text": "Its heavy attack: a clawed wing rakes through every hero in front of it within 2 squares, one attack roll per hero. A parry still takes half. On a miss: nothing for that hero."
+    },
+    {
+      "name": "Stone Shriek",
+      "dice": "0",
+      "range": 4,
+      "target": "a",
+      "text": "No damage. It shrieks: every hero within 4 squares makes a CON save against 10 + its attack bonus or gains 1 Calcify. Can't be dodged or parried (it's sound); covering your ears does nothing."
+    },
+    {
+      "name": "Calcifying Breath",
+      "dice": "3d8",
+      "range": 4,
+      "target": "a",
+      "text": "No attack roll: a 4-square cone of thick grey breath. Each hero inside makes a CON save against 10 + its attack bonus: fail, full damage and +1 Calcify; success, half damage. Dodge only. Never twice in a row (roll again)."
+    },
+    {
+      "name": "Statue Smash",
+      "dice": "3d8",
+      "range": 2,
+      "target": "s",
+      "text": "It stamps on one hero within 2 squares who is turned to stone: attack roll with advantage, and this damage is NOT halved by the stone. The hero is freed (all Calcify clears) but takes the full blow. If no hero is stone, it uses Wing Rake instead. Chip your friends free before it gets there."
+    },
+    {
+      "name": "The Statue Garden",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Mini-boss of Kernunos's forest: the adult Cockatrice, for a level 5 party: HP 1,100, AC 15, size 3x3, speed 7, can't be knocked prone. Roll a d6: 1 Beak Crush, 2 Wing Rake, 3 Stone Shriek, 4 Calcifying Breath, 5 Statue Smash, 6 Beak Crush. Its lair is a garden of statues: as the forest rots, it turns its prey to stone so they won't rot, and hoards them. It comes when a Baby Cockatrice screeches (2 rounds later). PARENT'S FURY: if any of its chicks died in this fight, it arrives enraged: advantage on its first attack each turn. Kill the chicks quietly, or leave them be. At 550 HP it moults in a burst of grey feathers: AC drops to 13 but its speed becomes 9. CALCIFY (as the chicks): each Calcify on a hero gives -2 speed; at 3 Calcify the hero turns to stone until the end of their next turn (can't act or move; damage on them is halved), then all their Calcify clears. An adjacent ally can chip the crust off (an action: remove 1 Calcify). Stone can't rot: a Rotting hero who turns to stone stops taking rot damage while stone."
+    }
   ]
 }
