@@ -4617,5 +4617,35 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Mini-boss of Kernunos's forest: the Dire Jackalope, bloated mother of a warren gorged on the forest's rotting dead, for a level 5 party: HP 1,000, AC 14, size 3x3, speed 8. Roll a d6: 1 Gnashing Bite, 2 Clutching Tongue, 3 Warren Thump, 4 Spill the Warren, 5 Bounding Leap, 6 Gnashing Bite. THE WARREN: mark 2 burrow holes on the map. A hole is sealed by collapsing it (STR check DC 15 as an action, or 50 damage to the hole) or by 30+ fire into it. Seal the holes and the kits stop coming. BURSTING BLISTERS: the first time it drops to 500 HP, its swollen blisters burst: every hero within 2 squares makes a CON save against 10 + its attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away."
     }
+  ],
+  "The Wilds: Jackalope": [
+    {
+      "name": "Sabre Bite",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero with its sabre fangs. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Antler Pounce",
+      "dice": "2d8",
+      "range": 4,
+      "target": "s",
+      "text": "Its heavy attack: it springs up to 4 squares (never gives free attacks) onto one hero. Attack roll. Dodge only. On a hit: damage, and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Spine Flick",
+      "dice": "1d8",
+      "range": 4,
+      "target": "s",
+      "text": "It arches its back and flicks bony spines at one hero up to 4 squares away. Attack roll. Dodge only. On a miss: nothing."
+    },
+    {
+      "name": "Hit and Hop",
+      "dice": "0",
+      "range": 2,
+      "target": "s",
+      "text": "Passive, no action (never rolled). Jackalope, normal enemy (often in packs of 3, near the Dire Jackalope's warren), for a level 4-5 party: HP 250, AC 14, size 1, speed 8. Roll a d4: 1 Sabre Bite, 2 Antler Pounce, 3 Spine Flick, 4 Sabre Bite. HIT AND HOP: after each of its attacks it hops 2 squares away (never gives free attacks). Corner it against a wall or a tree, or ready an attack for when it lands, and it can't hop. GM applies it."
+    }
   ]
 }

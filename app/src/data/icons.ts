@@ -575,6 +575,11 @@ export const SKILL_ICONS: Record<string, string> = {
   spill_the_warren: 'd83ac208-d3de-486d-b789-16e1058978a0.jpg',
   bounding_leap: '894ce905-59ba-488c-ae81-a00d9617791d.jpg',
   mother_of_the_warren: 'f64d72ee-70c9-4183-a046-d2db05ed6811.jpg',
+  // The Wilds: Jackalope.
+  sabre_bite: 'dc88b2a6-88f1-4803-9c36-f2b422761504.jpg',
+  antler_pounce: '7190a441-d1c2-40c1-a780-4c3207fc5c6e.jpg',
+  spine_flick: 'f622bdb2-08fe-4262-9cfb-61805b468dfb.jpg',
+  hit_and_hop: '998cf042-e8ac-4f63-b991-5ea948865741.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
