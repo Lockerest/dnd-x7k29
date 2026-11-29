@@ -1351,7 +1351,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Secret boss beneath the golden palace in the Sky mountains, for a level 7 party: HP 2,800, AC 17, size 3x3, slides 4 squares a turn (can't be pushed or pulled). Roll a d6 (1-6 in this order). Four hooded choir members stand around the arena (AC 12, 150 HP each, they don't attack): while they live, Hymn of the Choir heals him. At 0 HP the gods he devoured break through: phase 2."
+      "text": "GM rules. Secret boss beneath the golden palace in the Sky mountains, for a level 7 party: HP 2,800, AC 17, size 3x3, slides 4 squares a turn (can't be pushed or pulled). Roll a d6 (1-6 in this order). Four hooded choir members stand around the arena (AC 12, 150 HP each, they don't attack): while they live, Hymn of the Choir heals him. GOLD MARKS (the Congregation's Blessing of Gold): Devour heals him the full damage it deals to a hero with a Gold Mark, not half. At 0 HP the gods he devoured break through: phase 2."
     }
   ],
   "Aldrich: phase 2 (the gods break through)": [
