@@ -103,6 +103,10 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Thornweave Dryad (root orb)': { name: 'Thornweave Dryad', max: 240, ac: 14, sz: 1, ab: 6, spd: 6, rk: 'n' },
     'Thornweave Dryad (bow)': { name: 'Thornweave Dryad', max: 220, ac: 14, sz: 1, ab: 6, spd: 6, rk: 'n' },
     'Thornweave Dryad (blades)': { name: 'Thornweave Dryad', max: 260, ac: 16, sz: 1, ab: 6, spd: 8, rk: 'n' },
+    'Naelithir Gladeguard, West Warden (mini-boss)': { name: 'Naelithir Gladeguard', max: 1200, ac: 17, sz: 2, ab: 6, spd: 5, rk: 'u' },
+    'Naelithir Gladeguard, East Warden (mini-boss)': { name: 'Naelithir Gladeguard', max: 1200, ac: 17, sz: 2, ab: 6, spd: 5, rk: 'u' },
+    'Naelithir Gladeguard, South Warden (mini-boss)': { name: 'Naelithir Gladeguard', max: 1200, ac: 17, sz: 2, ab: 6, spd: 5, rk: 'u' },
+    'Naelithir Gladeguard, North Warden (mini-boss)': { name: 'Naelithir Gladeguard', max: 1200, ac: 17, sz: 2, ab: 6, spd: 5, rk: 'u' },
   },
 }
 

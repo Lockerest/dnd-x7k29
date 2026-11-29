@@ -3900,5 +3900,181 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). While she stands within 1 square of a living tree (or a sapling), she has +2 AC and heals 20 HP at the start of her turn. A tree that takes 50 fire damage withers and stops counting; a sapling dies to any fire. Pull her into the open or burn her tree. GM applies it."
     }
+  ],
+  "The Wilds: Naelithir Gladeguard, West Warden (mini-boss)": [
+    {
+      "name": "Thornspear Thrust",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "His light attack: attack roll vs one hero up to 2 squares away, the spear past the edge of his shield. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Impaling Lunge",
+      "dice": "2d10",
+      "range": 3,
+      "target": "s",
+      "text": "His heavy attack: a long lunge at one hero up to 3 squares away. Attack roll. A parry still takes half. On a hit: damage, and a CON save against 10 + his attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. On a miss: nothing."
+    },
+    {
+      "name": "Gladeguard Rush",
+      "dice": "2d10",
+      "range": 4,
+      "target": "a",
+      "text": "No attack roll: he charges 4 squares in a straight line behind his shield (never gives free attacks). Every hero in the line takes the damage, is pushed 2 squares aside and makes a STR save against 10 + his attack bonus or falls prone; success, half damage and still pushed. Dodge only."
+    },
+    {
+      "name": "Rootfast",
+      "dice": "1d12",
+      "range": 1,
+      "target": "a",
+      "text": "Roots grow from his boots: until the start of his next turn he can't be moved, and the first hero who moves into a square next to him takes a spear jab (attack roll, the damage; can be parried). No damage if nobody comes close."
+    },
+    {
+      "name": "Bark Bulwark",
+      "dice": "0",
+      "range": 1,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Attacks against him from his front (the side his shield faces) have disadvantage; from his sides and back they are normal. After each hero's turn, turn him to face the last hero who hit him. Split up and hit him from two sides. GM applies it."
+    },
+    {
+      "name": "Heartseed of the West",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Wall, guarding the west gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Thornspear Thrust, 2 Impaling Lunge, 3 Gladeguard Rush, 4 Rootfast, 5 Thornspear Thrust, 6 Thornspear Thrust. BARK BULWARK is always on (see its row). HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
+    }
+  ],
+  "The Wilds: Naelithir Gladeguard, East Warden (mini-boss)": [
+    {
+      "name": "Glaive Thrust",
+      "dice": "1d12",
+      "range": 3,
+      "target": "s",
+      "text": "His light attack: attack roll vs one hero up to 3 squares away. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Glaive Sweep",
+      "dice": "2d8",
+      "range": 2,
+      "target": "a",
+      "text": "His heavy attack: a wide arc through every hero in front of him within 2 squares, one attack roll per hero. A parry still takes half. On a miss: nothing for that hero."
+    },
+    {
+      "name": "Rootcall",
+      "dice": "0",
+      "range": 8,
+      "target": "s",
+      "text": "No damage. He points his open hand at one hero up to 8 squares away: roots burst up and grab them. STR save against 10 + his attack bonus or dragged up to 4 squares toward him (no free attacks) and restrained until they pass a STR check against the same number (an action). Any fire frees them at once. Dodge only."
+    },
+    {
+      "name": "Thicket Wall",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. A straight wall of thorns 4 squares long rises up to 6 squares away (not on a hero's square). It blocks movement and line of sight, has AC 10 and 100 HP, and burns away at once to 30+ fire. At most 2 walls at once: with 2 up, he uses Glaive Thrust instead. He reshapes the arena; bring fire."
+    },
+    {
+      "name": "Rotvine Lash",
+      "dice": "2d8",
+      "range": 4,
+      "target": "s",
+      "text": "The vines hanging from his armour whip one hero up to 4 squares away. Attack roll. Dodge only. On a hit: damage, and a CON save against 10 + his attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. On a miss: nothing."
+    },
+    {
+      "name": "Heartseed of the East",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Rootcaller, guarding the east gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Glaive Thrust, 2 Glaive Sweep, 3 Rootcall, 4 Thicket Wall, 5 Rotvine Lash, 6 Glaive Thrust.  HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
+    }
+  ],
+  "The Wilds: Naelithir Gladeguard, South Warden (mini-boss)": [
+    {
+      "name": "Gladeblade Cut",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: attack roll vs one adjacent hero with the curved sword. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Answering Blade",
+      "dice": "2d8",
+      "range": 1,
+      "target": "a",
+      "text": "No attack this turn: he raises his shield and waits. Until the start of his next turn, every melee attack that misses him gets a counter-cut at that hero (his attack roll, the damage; can be parried). Area damage and spells ignore the stance. Don't swing wildly at him."
+    },
+    {
+      "name": "Knotwood Slam",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Attack roll vs one adjacent hero with the shield. On a hit: damage, and a STR save against 10 + his attack bonus or pushed 2 squares and knocked prone. Can be parried (beaten parry: no damage, no push). On a miss: nothing."
+    },
+    {
+      "name": "Thrice-Cut",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Three fast cuts at one adjacent hero, each with its own attack roll and damage. Can be parried (one parry per cut). On a miss: nothing for that cut."
+    },
+    {
+      "name": "Rotting Edge",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "His heavy attack: the rotting edge of his sword at one adjacent hero. Attack roll. A parry still takes half. On a hit: damage, and a CON save against 10 + his attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. On a miss: nothing."
+    },
+    {
+      "name": "Heartseed of the South",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Duelist, guarding the south gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Gladeblade Cut, 2 Answering Blade, 3 Knotwood Slam, 4 Thrice-Cut, 5 Rotting Edge, 6 Gladeblade Cut.  HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
+    }
+  ],
+  "The Wilds: Naelithir Gladeguard, North Warden (mini-boss)": [
+    {
+      "name": "Staff Strike",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "His light attack: attack roll vs one hero up to 2 squares away with the thorned staff. Can be parried. On a miss: nothing. While the staff is planted (Plant the Staff) he strikes with his fist instead: same roll, range 1."
+    },
+    {
+      "name": "Grove's Call",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. 2 Thornweave Dryads (any pose; roll a d4: 1 claws, 2 root orb, 3 bow, 4 blades) step out of trees within 6 squares of him and act right after him. Never more than 2 of his dryads at once: with 2 up, he uses Thornburst instead."
+    },
+    {
+      "name": "Thornburst",
+      "dice": "3d8",
+      "range": 8,
+      "target": "a",
+      "text": "No attack roll: black thorns burst from the ground in a 3x3 area up to 8 squares away. Each hero inside makes a DEX save against 10 + his attack bonus: fail, full damage; success, half. Dodge only."
+    },
+    {
+      "name": "Plant the Staff",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. He plants his staff on a square next to him. While it stands, he and every ally within 6 squares heal 40 HP at the start of his turn. The staff has AC 14 and 100 HP and falls to 50+ fire; once it falls he must spend his next turn picking it up (no roll). If it's already planted, he uses Thornburst instead."
+    },
+    {
+      "name": "Withering Crown",
+      "dice": "2d8",
+      "range": 3,
+      "target": "a",
+      "text": "No attack roll: rot bleeds from his great horns in a ring. Every hero within 3 squares takes the damage and makes a CON save against 10 + his attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. Dodge only."
+    },
+    {
+      "name": "Heartseed of the North",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Eldest, guarding the north gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Staff Strike, 2 Grove's Call, 3 Thornburst, 4 Plant the Staff, 5 Withering Crown, 6 Staff Strike. He is the oldest of the four; his dryads fight to the last while he lives. HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
+    }
   ]
 }

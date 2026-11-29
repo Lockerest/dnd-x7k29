@@ -733,7 +733,31 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "wilting_pulse": "75f6f13a-eb5d-4c4e-8ad7-803bd1246e1c",
   "sickle_flurry": "637b7b8f-9fe7-4ad9-9d6c-a1b4f4182906",
   "leaping_reap": "0b33fb06-5ffb-4dc1-84c5-b879300bb3f7",
-  "mantis_guard": "43621c47-76ef-4086-91f2-9128672db4ef"
+  "mantis_guard": "43621c47-76ef-4086-91f2-9128672db4ef",
+  "thornspear_thrust": "00b8cb81-c071-40ad-bcba-cce12e41e217",
+  "impaling_lunge": "1e247bbf-b931-492f-b899-4558e4cbb2aa",
+  "gladeguard_rush": "db4cb86f-4777-4394-ba1a-c65b99c6de61",
+  "rootfast": "bc7918a8-094a-4766-b30c-071f7337a051",
+  "bark_bulwark": "c3e6d1ef-4c7a-4fba-94fd-f6218ba6ff9f",
+  "heartseed_of_the_west": "04f42318-70f0-4454-8c50-3d57dfe8172c",
+  "glaive_thrust": "21f54a4d-c647-4522-906c-00c72fee4393",
+  "glaive_sweep": "8fb1431e-99c7-4a06-8fdd-882a531f41be",
+  "rootcall": "6122f7ad-3145-4642-9d3a-7d3b260745ff",
+  "thicket_wall": "5b4d003a-5083-4587-80ab-43bc3f35304b",
+  "rotvine_lash": "dbf84b50-1be3-468a-b0c8-77b60ed44fb8",
+  "heartseed_of_the_east": "7e4f2ace-614b-445b-9032-2d0d08da75eb",
+  "gladeblade_cut": "f65e0bb6-258d-434e-b376-3e6d845e621f",
+  "answering_blade": "f2e1a987-e812-432e-bb38-a95d532ed793",
+  "knotwood_slam": "0f54b557-f3aa-4b7a-93dc-f54fc1d46c7d",
+  "thrice_cut": "73471a1d-76fe-4073-8cdb-abb005fcce27",
+  "rotting_edge": "5d33a840-c90e-400a-a6fe-6234c7502764",
+  "heartseed_of_the_south": "93c43d90-b702-4edc-a7a7-454b615e2a2c",
+  "staff_strike": "6c94c1bd-4f65-4022-a118-befc232c8ae8",
+  "grove_s_call": "d37647c5-7243-41fc-86cd-36c4dc614614",
+  "thornburst": "1b036e70-43b6-4cd4-a370-c8ae0a14c3b9",
+  "plant_the_staff": "e71eea7e-904b-4619-b975-79fa38567cdb",
+  "withering_crown": "f5e9ce69-e7fc-4a2f-a197-f60bea4ac5c1",
+  "heartseed_of_the_north": "e00de064-da41-4ca8-b893-6b4c37d961ce"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
