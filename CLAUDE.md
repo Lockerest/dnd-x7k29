@@ -91,6 +91,12 @@ the game's identity, art style and working habits the same from one chat to the 
 - Final balance pass (after all classes and minions are done, before the story): review every
   ability for a party of 4. Known worry: the Assassin's (class id thief) level 1 burst (Backstab 3d6 + its bonus
   2d6 + the sneak passive 2d6 = 7d6 at level 1) is too high.
+- Story idea (Nov 28): Thubacane, the enslaved master smith (Bestiarum Dark Denizens diorama, same pack as
+  the Fateweaver), is an NPC held by Arachne. He studies the heroes' weapons, works on them in secret and
+  says the truth will come "when the time is right". Each weapon tier (after Arachne, the Nameless King,
+  Xibalba; beaten, not necessarily killed) is when a weapon gets its name and a piece of the hero's lost
+  past returns: they don't know why they were imprisoned (lives before capture wiped; they still remember
+  everything since). Inspired by Phantom Blade Zero.
 - Region names (Norse): Niflheim (Frozen North, Aethelric), Svartalfheim (Caves of Ifstrid, Arachne),
   Vanaheim (the Wilds, Kernunos), Jotunheim (Sky, Nameless King), Muspelheim (Odi'ram), Ginnungagap
   (the Void, Xibalba), Alfheim (Izat'al's golden city).
