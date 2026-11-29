@@ -152,6 +152,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'The Caldera Horror (guardian)': { name: 'The Caldera Horror', max: 2100, ac: 17, sz: 3, ab: 8, spd: 5, rk: 'u' },
     'Magma Mephit': { name: 'Magma Mephit', max: 380, ac: 15, sz: 2, ab: 8, spd: 4, rk: 'n' },
     'Ashfeather Seraph (elite)': { name: 'Ashfeather Seraph', max: 780, ac: 17, sz: 1, ab: 8, spd: 6, rk: 'n' },
+    'The Two-Throated Executioner (mini-boss)': { name: 'The Two-Throated Executioner', max: 1500, ac: 16, sz: 2, ab: 8, spd: 6, rk: 'u' },
   },
 }
 

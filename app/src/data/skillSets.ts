@@ -6027,5 +6027,56 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Ashfeather Seraph, elite enemy of Muspelheim (often in pairs in the armoury halls, near the Bright-Winged Herald's gate), for a level 7-8 party of 4: HP 780, AC 17, size 1, speed 6, flies 6, attack +8. A fallen angel of Odi'ram's court like the Herald; his feathers have not burned yet, they have turned to grey ash that still holds its shape. Roll a d6: 1 Morningstar Swing, 2 Gauntlet Blow, 3 Feather Gale, 4 Falling Star, 5 Morningstar Swing, 6 Rising Star. WINDING MOMENTUM: track Momentum (0-3). Each Morningstar Swing and Falling Star adds 1 after it lands or misses; Rising Star adds 2. Each point adds +1d8 to Morningstar Swing. At 2+ Momentum the head is red-hot: his morningstar hits are fire (Embers, and a parry's chip damage too). At 3, Morningstar Swing hits every hero within 2 squares of him (one attack roll each). It drops to 0 when a hero beats his attack with a Parry, or when he is knocked prone, stunned, or pushed. Parry the steel before it heats up. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
     }
+  ],
+  "Muspelheim: The Two-Throated Executioner (mini-boss)": [
+    {
+      "name": "Cleaving Chop",
+      "dice": "2d10",
+      "range": 2,
+      "target": "s",
+      "text": "His heavy attack: a chop of the notched greataxe at one hero up to 2 squares away. Attack roll. A parry still takes half. On a miss: nothing."
+    },
+    {
+      "name": "Haft Sweep",
+      "dice": "2d6",
+      "range": 2,
+      "target": "a",
+      "text": "No attack roll: he sweeps the axe's long haft around him. Every hero within 2 squares makes a STR save against 10 + his attack bonus: fail, full damage and knocked prone; success, half damage. Can be parried (a parry still takes half and keeps you standing). A prone Condemned gets no save against the Beheading Stroke."
+    },
+    {
+      "name": "Twin-Throat Roar",
+      "dice": "2d8",
+      "range": 3,
+      "target": "a",
+      "text": "No attack roll: both heads roar and his burning mane flares, blasting every hero within 3 squares. DEX save against 10 + his attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember (and a hero who bursts becomes Condemned). EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Chain Hook",
+      "dice": "1d10",
+      "range": 4,
+      "target": "s",
+      "text": "He flings the chain hanging from his axe at one hero within 4 squares (a Condemned hero first). Attack roll. Dodge only. On a hit: damage and pulled to a free square next to him. On a miss: nothing."
+    },
+    {
+      "name": "Raise the Axe",
+      "dice": "0",
+      "range": 6,
+      "target": "s",
+      "text": "No damage now. He moves up to his speed toward a Condemned hero and raises the axe over them (announce it). Next turn is always the Beheading Stroke on that hero (no roll), wherever they are within his reach after he moves. With no Condemned hero, he names the hero with the lowest current HP first. THE CONDEMNED: at the start of the fight he names one hero Condemned (the one with the lowest current HP); after that, every hero whose Embers burst becomes Condemned at once (it moves to them). Below 750 HP his second head wakes: he keeps two Condemned at once (the newest burst replaces the older of the two). Raise the Axe always targets a Condemned hero, and the Beheading Stroke follows on his next turn. THREE WAYS OUT: an ally adjacent to the Condemned can Stand In as their reaction (swap places and take the stroke instead; they may Parry it, a parry still takes half); dealing 150 damage to him between the raise and the stroke staggers him and the stroke is lost; or don't burst."
+    },
+    {
+      "name": "Beheading Stroke",
+      "dice": "6d10",
+      "range": 2,
+      "target": "s",
+      "text": "Never rolled: his turn after Raise the Axe. He moves up to his speed and brings the axe down on the Condemned hero within 2 squares. No attack roll: DEX save against 10 + his attack bonus for half; a prone or restrained hero gets no save. Dodge only (unless an ally Stands In: they may Parry, a parry still takes half). If the hero is out of his reach after he moves, the stroke hits the ground: nothing. Lost if he was staggered (150 damage since the raise). THE CONDEMNED: at the start of the fight he names one hero Condemned (the one with the lowest current HP); after that, every hero whose Embers burst becomes Condemned at once (it moves to them). Below 750 HP his second head wakes: he keeps two Condemned at once (the newest burst replaces the older of the two). Raise the Axe always targets a Condemned hero, and the Beheading Stroke follows on his next turn. THREE WAYS OUT: an ally adjacent to the Condemned can Stand In as their reaction (swap places and take the stroke instead; they may Parry it, a parry still takes half); dealing 150 damage to him between the raise and the stroke staggers him and the stroke is lost; or don't burst."
+    },
+    {
+      "name": "The Condemned",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Mini-boss of Muspelheim, the execution yard of Izat'al's armoury, for a level 7-8 party of 4: HP 1,500, AC 16, size 2, speed 6, attack +8, can't be knocked prone. Izat'al's executioner: he beheads the forge-slaves who fail at Odi'ram's anvils and wears their skulls on his belt; his two heads scream in turn, one in rage, one in judgment. Roll a d6: 1 Cleaving Chop, 2 Haft Sweep, 3 Twin-Throat Roar, 4 Chain Hook, 5 Raise the Axe, 6 Cleaving Chop. THE CONDEMNED: at the start of the fight he names one hero Condemned (the one with the lowest current HP); after that, every hero whose Embers burst becomes Condemned at once (it moves to them). Below 750 HP his second head wakes: he keeps two Condemned at once (the newest burst replaces the older of the two). Raise the Axe always targets a Condemned hero, and the Beheading Stroke follows on his next turn. THREE WAYS OUT: an ally adjacent to the Condemned can Stand In as their reaction (swap places and take the stroke instead; they may Parry it, a parry still takes half); dealing 150 damage to him between the raise and the stroke staggers him and the stroke is lost; or don't burst. Mark the Condemned with a token so the table can see it. Stays dead. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    }
   ]
 }
