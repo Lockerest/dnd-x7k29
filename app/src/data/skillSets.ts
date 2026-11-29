@@ -4372,5 +4372,125 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Elite: a Miranil Gladehunter of Kernunos's Wild Hunt (the Archer), a centaur with a small rider on his back, for a level 4-5 party. One 2x2 token, two HP pools. CENTAUR: HP 450, AC 15, speed 10. RIDER: HP 120, AC 15, rides on the token (heroes choose which one they attack). Each turn the centaur rolls a d4: 1 Axe Haft, 2 Great Axe Cleave, 3 Trampling Charge, 4 Axe Haft; the rider also uses Saddle Shot every turn, no roll. RIDER AND MOUNT: kill the rider first and the centaur goes mad with grief (advantage on his attacks, but AC 13, and he always goes after her killer). Kill the centaur first and she falls prone and fights on foot (speed 5, still uses Saddle Shot). Both come back after an altar rest."
     }
+  ],
+  "The Wilds: Wildpact Wyrdstrider (dancer)": [
+    {
+      "name": "Wyrd Blade",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero with the sword. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Leaping Cut",
+      "dice": "2d8",
+      "range": 3,
+      "target": "s",
+      "text": "Its heavy attack: it leaps up to 3 squares (never gives free attacks) and cuts one hero it lands next to. Attack roll. Dodge only. On a miss: nothing."
+    },
+    {
+      "name": "Wild Dance",
+      "dice": "0",
+      "range": 4,
+      "target": "s",
+      "text": "No damage. It spins and skips up to 4 squares (never gives free attacks) and has +2 AC until the start of its next turn; its next attack has advantage. Pin it down: a hero who restrains it or knocks it prone cancels the dance."
+    },
+    {
+      "name": "Wyrd Passing",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Wildpact Wyrdstrider (the dancer, ram helm, sword and buckler): mortals who swore themselves to Kernunos and wear the skulls of his beasts. HP 260, AC 15, speed 7, size 1, normal enemy. Roll a d4: 1 Wyrd Blade, 2 Leaping Cut, 3 Wild Dance, 4 Wyrd Blade. WYRD PASSING: when a Wyrdstrider dies, its pact flows to the others: every other Wyrdstrider within 6 squares heals 40 HP and has advantage on its next attack. Kill them together (area damage) or far apart. GM applies it."
+    }
+  ],
+  "The Wilds: Wildpact Wyrdstrider (reaver)": [
+    {
+      "name": "Poleaxe Hook",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one hero up to 2 squares away. Can be parried. On a hit: damage, and a STR save against 10 + its attack bonus or hooked off their feet (knocked prone). On a miss: nothing."
+    },
+    {
+      "name": "Overhead Hew",
+      "dice": "2d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its heavy attack: the poleaxe comes straight down on one hero up to 2 squares away. Attack roll, with advantage if they're prone. A parry still takes half. On a miss: nothing."
+    },
+    {
+      "name": "Skull Butt",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "It rams one adjacent hero with its cracked goat skull, rot seeping from the bone. Attack roll. Dodge only. On a hit: damage, and a CON save against 10 + its attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. On a miss: nothing."
+    },
+    {
+      "name": "Wyrd Passing",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Wildpact Wyrdstrider (the reaver, goat skull, poleaxe): mortals who swore themselves to Kernunos and wear the skulls of his beasts. HP 300, AC 14, speed 6, size 1, normal enemy. Roll a d4: 1 Poleaxe Hook, 2 Overhead Hew, 3 Skull Butt, 4 Poleaxe Hook. WYRD PASSING: when a Wyrdstrider dies, its pact flows to the others: every other Wyrdstrider within 6 squares heals 40 HP and has advantage on its next attack. Kill them together (area damage) or far apart. GM applies it."
+    }
+  ],
+  "The Wilds: Wildpact Wyrdstrider (stag shield)": [
+    {
+      "name": "Spear Jab",
+      "dice": "1d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one hero up to 2 squares away, from behind its tall shield. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Antler Rush",
+      "dice": "2d8",
+      "range": 4,
+      "target": "s",
+      "text": "Its heavy attack: it runs up to 4 squares in a straight line and rams one hero with its great antlers. Attack roll. Dodge only. On a hit: damage and pushed 2 squares. On a miss: nothing."
+    },
+    {
+      "name": "Sun-Eye Flare",
+      "dice": "0",
+      "range": 3,
+      "target": "a",
+      "text": "No damage. The eye on its shield flares gold: every hero within 3 squares in front of it makes a CON save against 10 + its attack bonus or is blinded until the end of their next turn (disadvantage on attacks, attacks against them have advantage). Heroes beside or behind it are safe. Can't be dodged or parried."
+    },
+    {
+      "name": "Wyrd Passing",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Wildpact Wyrdstrider (the stag shield, antlered skull, spear and tower shield): mortals who swore themselves to Kernunos and wear the skulls of his beasts. HP 340, AC 17, speed 5, size 1, normal enemy. Roll a d4: 1 Spear Jab, 2 Antler Rush, 3 Sun-Eye Flare, 4 Spear Jab. WYRD PASSING: when a Wyrdstrider dies, its pact flows to the others: every other Wyrdstrider within 6 squares heals 40 HP and has advantage on its next attack. Kill them together (area damage) or far apart. GM applies it."
+    }
+  ],
+  "The Wilds: Wildpact Wyrdstrider (shieldwarden)": [
+    {
+      "name": "Wyrd Blade",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero with the sword. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Ram Charge",
+      "dice": "1d12",
+      "range": 3,
+      "target": "s",
+      "text": "It charges up to 3 squares behind its kite shield into one hero. Attack roll. Can be parried (beaten parry: no damage, no push). On a hit: damage, pushed 2 squares, and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Pact Guard",
+      "dice": "0",
+      "range": 1,
+      "target": "s",
+      "text": "No damage. It covers one adjacent ally with its shield: until the start of its next turn, attacks against that ally have disadvantage, and the first hit on that ally hits the Shieldwarden instead. Kill the guard first, or draw it away."
+    },
+    {
+      "name": "Wyrd Passing",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Wildpact Wyrdstrider (the shieldwarden, ram helm, kite shield and sword): mortals who swore themselves to Kernunos and wear the skulls of his beasts. HP 320, AC 16, speed 6, size 1, normal enemy. Roll a d4: 1 Wyrd Blade, 2 Ram Charge, 3 Pact Guard, 4 Wyrd Blade. WYRD PASSING: when a Wyrdstrider dies, its pact flows to the others: every other Wyrdstrider within 6 squares heals 40 HP and has advantage on its next attack. Kill them together (area damage) or far apart. GM applies it."
+    }
   ]
 }

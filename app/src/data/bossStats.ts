@@ -113,6 +113,10 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Oakendryad, North Warden (guardian)': { name: 'Oakendryad, North Warden', max: 1600, ac: 17, sz: 3, ab: 6, spd: 5, rk: 'u' },
     'Miranil Gladehunter: centaur (elite)': { name: 'Miranil Gladehunter', max: 450, ac: 15, sz: 2, ab: 6, spd: 10, rk: 'n' },
     'Miranil Gladehunter: rider': { name: 'Gladehunter Rider', max: 120, ac: 15, sz: 1, ab: 6, spd: 5, rk: 'n' },
+    'Wildpact Wyrdstrider (dancer)': { name: 'Wildpact Wyrdstrider', max: 260, ac: 15, sz: 1, ab: 6, spd: 7, rk: 'n' },
+    'Wildpact Wyrdstrider (reaver)': { name: 'Wildpact Wyrdstrider', max: 300, ac: 14, sz: 1, ab: 6, spd: 6, rk: 'n' },
+    'Wildpact Wyrdstrider (stag shield)': { name: 'Wildpact Wyrdstrider', max: 340, ac: 17, sz: 1, ab: 6, spd: 5, rk: 'n' },
+    'Wildpact Wyrdstrider (shieldwarden)': { name: 'Wildpact Wyrdstrider', max: 320, ac: 16, sz: 1, ab: 6, spd: 6, rk: 'n' },
   },
 }
 

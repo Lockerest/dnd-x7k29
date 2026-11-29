@@ -542,6 +542,19 @@ export const SKILL_ICONS: Record<string, string> = {
   axe_haft: 'ee3d1777-1990-4846-886d-73f8c09b8f69.jpg',
   great_axe_cleave: '65135122-0c0f-41c3-b415-fb63b5ed6414.jpg',
   saddle_shot: '22abd709-c3dd-4fa1-b9d9-48ddac1fea67.jpg',
+  // The Wilds: Wildpact Wyrdstriders.
+  wyrd_blade: 'd8493515-bcee-4a4b-bfcb-fe513047445a.jpg',
+  leaping_cut: '3f9fa023-e6e6-4683-87fe-62e54fdc6010.jpg',
+  wild_dance: 'e4de1a43-14e0-460f-80d3-d851416ba98d.jpg',
+  poleaxe_hook: '9b793a51-5a0f-4aef-817b-4b9062a5ae91.jpg',
+  overhead_hew: 'e2f933a5-c75a-4451-b21f-ea8c491dc50d.jpg',
+  skull_butt: 'f282e52c-fc98-4eb5-b4d3-a2ffeb692f5e.jpg',
+  spear_jab: 'dda28c97-a226-4ba6-890b-4c77ea076515.jpg',
+  antler_rush: '3a723b45-d180-4941-b733-a202fffd7ee7.jpg',
+  sun_eye_flare: '0f76f005-bd8f-4027-856f-09e895680e65.jpg',
+  ram_charge: '18cfef12-0bad-46b5-9c20-97d2f65bf27f.jpg',
+  pact_guard: '6af2a889-7bae-41aa-8701-6662b38fe740.jpg',
+  wyrd_passing: 'c93c3f9a-86b3-4598-a187-7e0839150fda.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

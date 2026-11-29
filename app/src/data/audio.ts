@@ -784,7 +784,19 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "saddle_cut": "59e1bfc7-7548-4b89-adba-088872f0e23c",
   "axe_haft": "f418bae3-32dc-48b6-b17d-ce1dc3599c05",
   "great_axe_cleave": "c3d2fec4-0491-4498-93e0-b92f3aa707b2",
-  "saddle_shot": "b8103f17-388f-4a3b-b8a7-f9963dcedd90"
+  "saddle_shot": "b8103f17-388f-4a3b-b8a7-f9963dcedd90",
+  "wyrd_blade": "e4f5e5a2-8f2e-4637-abf2-cbf20bc5224e",
+  "leaping_cut": "70eacaf8-d7ec-4f69-8555-a8d4bb3deb87",
+  "wild_dance": "a20e0adb-d0d2-48be-b214-23663ccd7417",
+  "poleaxe_hook": "02b48eab-6ffd-49c2-85e1-05dfae69dd1d",
+  "overhead_hew": "c0146fac-c6f5-4615-bd4f-b807de3cd939",
+  "skull_butt": "b88f7369-5c03-4339-bbeb-bbc2bbc2b2fb",
+  "spear_jab": "cd6b1c76-3a85-4b16-85ec-c0b8dc236a42",
+  "antler_rush": "f7180263-3c42-4df8-b597-07be8bc9e4da",
+  "sun_eye_flare": "299ff101-b4b6-4df8-835d-2482657ab40c",
+  "ram_charge": "5325e560-5566-4c83-a052-1970ee4fbb5d",
+  "pact_guard": "5f259ddc-b598-4e0e-87c0-cd90b1b5ca73",
+  "wyrd_passing": "29e30b27-df8c-41c0-990f-a1e2803d5f1d"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
