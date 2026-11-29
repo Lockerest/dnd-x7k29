@@ -5821,14 +5821,14 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 8,
       "target": "s",
-      "text": "No damage now. He paws the ground and lowers his horns at one hero within 8 squares: announce a straight 8-square line from him through that hero, 2 squares wide (his size). Next turn is always Bull Rush along that line (no roll), even if the hero moves. BAIT THE CHARGE: Lower the Horns always comes the turn before Bull Rush. He charges in a straight line and stops at the end of it, or at the first wall, black obsidian pillar, anvil, forge or other large solid object in the way. If he slams into one, he takes 2d10 himself and is Stunned until the end of his next turn: AC 11, attacks against him have advantage, he does nothing on that turn. A lava edge stops him without stunning him. Stand in front of a pillar and roll away at the last moment."
+      "text": "No damage now. He paws the ground and lowers his horns at one hero within 8 squares: announce a straight 8-square line from him through that hero, 2 squares wide (his size). Next turn is always Bull Rush along that line (no roll), even if the hero moves. BAIT THE CHARGE: Lower the Horns always comes the turn before Bull Rush. He charges in a straight line and stops at the end of it, or at the first wall, black obsidian pillar, anvil, forge or other large solid object in the way. If he slams into one, he takes 2d10 himself and is Stunned until the end of his next turn: AC 11, attacks against him have advantage, he does nothing on that turn. A lava edge stops him without stunning him. A Magma Mephit's pumice pillar breaks when he hits it (he is still stunned), and a Mephit perched on it falls. Stand in front of a pillar and roll away at the last moment."
     },
     {
       "name": "Bull Rush",
       "dice": "3d10",
       "range": 8,
       "target": "a",
-      "text": "Never rolled: his turn after Lower the Horns. He charges along the announced line (this movement never gives free attacks). Every hero in the line makes a DEX save against 10 + his attack bonus: fail, full damage and knocked prone; success, half damage. Dodge only (far too heavy to parry); leaving the line before his turn avoids it. BAIT THE CHARGE: Lower the Horns always comes the turn before Bull Rush. He charges in a straight line and stops at the end of it, or at the first wall, black obsidian pillar, anvil, forge or other large solid object in the way. If he slams into one, he takes 2d10 himself and is Stunned until the end of his next turn: AC 11, attacks against him have advantage, he does nothing on that turn. A lava edge stops him without stunning him. Stand in front of a pillar and roll away at the last moment."
+      "text": "Never rolled: his turn after Lower the Horns. He charges along the announced line (this movement never gives free attacks). Every hero in the line makes a DEX save against 10 + his attack bonus: fail, full damage and knocked prone; success, half damage. Dodge only (far too heavy to parry); leaving the line before his turn avoids it. BAIT THE CHARGE: Lower the Horns always comes the turn before Bull Rush. He charges in a straight line and stops at the end of it, or at the first wall, black obsidian pillar, anvil, forge or other large solid object in the way. If he slams into one, he takes 2d10 himself and is Stunned until the end of his next turn: AC 11, attacks against him have advantage, he does nothing on that turn. A lava edge stops him without stunning him. A Magma Mephit's pumice pillar breaks when he hits it (he is still stunned), and a Mephit perched on it falls. Stand in front of a pillar and roll away at the last moment."
     },
     {
       "name": "Burning Bellow",
@@ -5856,7 +5856,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "Passive, no action (never rolled). Bullman Overseer, elite enemy of Muspelheim (Izat'al's slave-driver in the forges, often with Slag Imps), for a level 7-8 party of 4: HP 820, AC 15, size 2, speed 7 (9 at 410 HP or less), attack +8, can't be knocked prone. Still in chains himself, he whips the imps and the forge-slaves to work Odi'ram's anvils. Roll a d6: 1 Hammer Fist, 2 Slaver's Lash, 3 Lower the Horns, 4 Burning Bellow, 5 Drive the Slag, 6 Hoof Stamp. BAIT THE CHARGE: Lower the Horns always comes the turn before Bull Rush. He charges in a straight line and stops at the end of it, or at the first wall, black obsidian pillar, anvil, forge or other large solid object in the way. If he slams into one, he takes 2d10 himself and is Stunned until the end of his next turn: AC 11, attacks against him have advantage, he does nothing on that turn. A lava edge stops him without stunning him. Stand in front of a pillar and roll away at the last moment. Comes back after an altar rest. GM applies it."
+      "text": "Passive, no action (never rolled). Bullman Overseer, elite enemy of Muspelheim (Izat'al's slave-driver in the forges, often with Slag Imps), for a level 7-8 party of 4: HP 820, AC 15, size 2, speed 7 (9 at 410 HP or less), attack +8, can't be knocked prone. Still in chains himself, he whips the imps and the forge-slaves to work Odi'ram's anvils. Roll a d6: 1 Hammer Fist, 2 Slaver's Lash, 3 Lower the Horns, 4 Burning Bellow, 5 Drive the Slag, 6 Hoof Stamp. BAIT THE CHARGE: Lower the Horns always comes the turn before Bull Rush. He charges in a straight line and stops at the end of it, or at the first wall, black obsidian pillar, anvil, forge or other large solid object in the way. If he slams into one, he takes 2d10 himself and is Stunned until the end of his next turn: AC 11, attacks against him have advantage, he does nothing on that turn. A lava edge stops him without stunning him. A Magma Mephit's pumice pillar breaks when he hits it (he is still stunned), and a Mephit perched on it falls. Stand in front of a pillar and roll away at the last moment. Comes back after an altar rest. GM applies it."
     }
   ],
   "Muspelheim: Ashmaw Hound": [
@@ -5945,6 +5945,43 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "range": 20,
       "target": "a",
       "text": "GM rules. Guardian of the caldera crossing, the last lava field before Odi'ram's throne-forge, for a level 7-8 party of 4: HP 2,100, AC 17 (14 once both faces are broken), size 3, speed 5, attack +8, can't be pushed or knocked prone. Odi'ram's own lava grew faces as it cooled; Izat'al chained it at his door like a dog. Wherever it walks it leaves molten footprints. Roll a d6: 1 Magma Claw, 2 Hungering Arm, 3 Second Mouth, 4 Cinderstorm, 5 Lava Wake, 6 Drink the Embers. BREAK THE FACES: besides its body it has two extra heads, each a separate target with its own HP (track them on the sheet's notes): the SHOULDER FACE (250 HP, AC 16; its move is Second Mouth) and the BEAST ARM (300 HP, AC 16; its move is Hungering Arm). Area damage hits only the body. When a face is broken: its move is gone (that number on the d6 becomes Magma Claw), the body loses 150 HP at once, and the Horror is Staggered: it does nothing on its next turn. When both are broken, its crust splits: AC 14 for the rest of the fight. Break the faces, keep your Embers low near it, and never fight it next to the lava. Stays dead. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    }
+  ],
+  "Muspelheim: Magma Mephit": [
+    {
+      "name": "Lashing Tongue",
+      "dice": "1d12",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: its long burning tongue lashes one hero up to 2 squares away (it can reach down from its perch). Attack roll. Can be parried (the parry's chip damage is still fire). Fire: a hero who takes any damage gains 1 Ember. On a miss: nothing. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Magma Drip",
+      "dice": "2d8",
+      "range": 4,
+      "target": "a",
+      "text": "No attack roll: it shakes its dripping wings over up to 2 heroes within 4 squares. Each makes a DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember, and their square keeps burning for 2 rounds (anyone who starts their turn there gains 1 Ember; it counts as a fire square for Pyre Imps). EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Wingtip Rake",
+      "dice": "2d8",
+      "range": 8,
+      "target": "s",
+      "text": "It drops from its perch, flies up to 8 squares (this movement never gives free attacks), rakes one hero with its wing claws and flies back up to a pillar. Attack roll. Dodge only (too fast to parry). On a hit: damage. On a miss: nothing. A hero who readied an attack can hit it as it passes. HIGH PERCH: at the end of each of its turns it flies back up onto a pumice pillar within 8 squares (place 2-3 pillars where Mephits roost). While perched it has +2 AC (17) and only ranged attacks, spells and reach weapons can hit it. A pillar has 150 HP and AC 12 (any hero can attack it). When a pillar breaks with a Mephit on it, the Mephit falls: 1d10 damage, prone, and it can only crawl and fly back up on its next turn, so melee can reach it until then. A Bullman's Bull Rush that hits a pillar breaks it too. With no pillar left, it stays on the ground (AC 15)."
+    },
+    {
+      "name": "Molten Hail",
+      "dice": "2d6",
+      "range": 8,
+      "target": "a",
+      "text": "No attack roll: it beats its wings and flings a hail of molten droplets over a 3x3 area within 8 squares. Each hero in it makes a DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "High Perch",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Magma Mephit, normal enemy of Muspelheim (groups of 2-3), for a level 7-8 party of 4: HP 380, AC 15 (17 while perched), size 2, speed 4, flies 8, attack +8. The forge's gargoyles: they roost on the pumice pillars above Odi'ram's anvils and drip magma on whatever passes below. Roll a d4: 1 Lashing Tongue, 2 Magma Drip, 3 Wingtip Rake, 4 Molten Hail. HIGH PERCH: at the end of each of its turns it flies back up onto a pumice pillar within 8 squares (place 2-3 pillars where Mephits roost). While perched it has +2 AC (17) and only ranged attacks, spells and reach weapons can hit it. A pillar has 150 HP and AC 12 (any hero can attack it). When a pillar breaks with a Mephit on it, the Mephit falls: 1d10 damage, prone, and it can only crawl and fly back up on its next turn, so melee can reach it until then. A Bullman's Bull Rush that hits a pillar breaks it too. With no pillar left, it stays on the ground (AC 15). Bring them down: break the pillars, or bait a Bullman's charge into one. Comes back after an altar rest. GM applies it."
     }
   ]
 }

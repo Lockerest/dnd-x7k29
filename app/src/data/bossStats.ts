@@ -150,6 +150,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Bullman Overseer (elite)': { name: 'Bullman Overseer', max: 820, ac: 15, sz: 2, ab: 8, spd: 7, rk: 'n' },
     'Ashmaw Hound': { name: 'Ashmaw Hound', max: 420, ac: 15, sz: 2, ab: 8, spd: 10, rk: 'n' },
     'The Caldera Horror (guardian)': { name: 'The Caldera Horror', max: 2100, ac: 17, sz: 3, ab: 8, spd: 5, rk: 'u' },
+    'Magma Mephit': { name: 'Magma Mephit', max: 380, ac: 15, sz: 2, ab: 8, spd: 4, rk: 'n' },
   },
 }
 
