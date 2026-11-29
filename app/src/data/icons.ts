@@ -488,7 +488,7 @@ export const SKILL_ICONS: Record<string, string> = {
   sickle_flurry: 'd08d5303-05c5-41cc-bd65-3167cbd36db4.jpg',
   leaping_reap: '174bdc62-6436-4ffc-9ab1-d53212f30e0d.jpg',
   mantis_guard: '0a9b9355-7d52-4a09-be82-0e5fa46c2bd2.jpg',
-  // The Wilds: the Four Wardens (Naelithir Gladeguard, mini-bosses).
+  // The Wilds: Naelithir Gladeguard knights (elites).
   thornspear_thrust: '94af4c5c-b0d1-4f01-af63-5ef5091946d6.jpg',
   impaling_lunge: '2c72bd80-02a5-4165-8a81-ae27bdcb875c.jpg',
   gladeguard_rush: 'b87ecac2-53d2-4164-af34-0195225ba715.jpg',
@@ -513,6 +513,20 @@ export const SKILL_ICONS: Record<string, string> = {
   plant_the_staff: '3ce79915-642f-494d-8317-0185f12a933c.jpg',
   withering_crown: '74d98926-7c8e-4c9c-933a-64e63886d673.jpg',
   heartseed_of_the_north: '667ff80a-bd2f-4751-835e-2a13c0c05dd0.jpg',
+  // The Wilds: the Four Wardens (Oakendryad guardians).
+  oaken_stomp: '342fe79d-4fc0-4a7b-b98b-a77375e3df99.jpg',
+  scythe_arm: 'a7bdc7d3-07bb-4cab-b347-4996bfc2c7c0.jpg',
+  thornvine_lash: '647690ae-b15a-49af-9ba6-aa6a2257f93c.jpg',
+  rot_pollen: '4027d446-7fb3-4bc5-a2d4-8fb921f630e1.jpg',
+  hammerfist: '916f948a-246d-49c6-a710-3066486b0c44.jpg',
+  crushing_grip: 'e5bc9bd3-876c-4af6-95b7-fa9a96cc0ec1.jpg',
+  nectar_lure: '6e13a65e-f5d0-44b4-8f3c-eb1895fb6ecd.jpg',
+  raking_claws: '9716f7a1-99eb-4736-abb1-139762c2078e.jpg',
+  boulder_hurl: '1c4a13cd-c752-4135-ac94-8f3a1c1c524f.jpg',
+  seed_volley: '341779d8-c684-40bf-b0a3-e96eb32cb608.jpg',
+  stoneclub_quake: '612af673-9fd4-498b-873a-e50786f4467e.jpg',
+  blight_blossom: '42117591-5936-4fb8-b0cb-f7441bdc7d3f.jpg',
+  heart_in_the_bloom: '595c68c6-a56b-41ae-9e41-baf00b539769.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

@@ -3901,7 +3901,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). While she stands within 1 square of a living tree (or a sapling), she has +2 AC and heals 20 HP at the start of her turn. A tree that takes 50 fire damage withers and stops counting; a sapling dies to any fire. Pull her into the open or burn her tree. GM applies it."
     }
   ],
-  "The Wilds: Naelithir Gladeguard, West Warden (mini-boss)": [
+  "The Wilds: Naelithir Gladeguard, West knight (elite)": [
     {
       "name": "Thornspear Thrust",
       "dice": "1d12",
@@ -3945,7 +3945,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Wall, guarding the west gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Thornspear Thrust, 2 Impaling Lunge, 3 Gladeguard Rush, 4 Rootfast, 5 Thornspear Thrust, 6 Thornspear Thrust. BARK BULWARK is always on (see its row). HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
     }
   ],
-  "The Wilds: Naelithir Gladeguard, East Warden (mini-boss)": [
+  "The Wilds: Naelithir Gladeguard, East knight (elite)": [
     {
       "name": "Glaive Thrust",
       "dice": "1d12",
@@ -3989,7 +3989,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Rootcaller, guarding the east gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Glaive Thrust, 2 Glaive Sweep, 3 Rootcall, 4 Thicket Wall, 5 Rotvine Lash, 6 Glaive Thrust.  HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
     }
   ],
-  "The Wilds: Naelithir Gladeguard, South Warden (mini-boss)": [
+  "The Wilds: Naelithir Gladeguard, South knight (elite)": [
     {
       "name": "Gladeblade Cut",
       "dice": "1d12",
@@ -4033,7 +4033,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Duelist, guarding the south gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Gladeblade Cut, 2 Answering Blade, 3 Knotwood Slam, 4 Thrice-Cut, 5 Rotting Edge, 6 Gladeblade Cut.  HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
     }
   ],
-  "The Wilds: Naelithir Gladeguard, North Warden (mini-boss)": [
+  "The Wilds: Naelithir Gladeguard, North knight (elite)": [
     {
       "name": "Staff Strike",
       "dice": "1d12",
@@ -4075,6 +4075,154 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "range": 20,
       "target": "a",
       "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Eldest, guarding the north gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Staff Strike, 2 Grove's Call, 3 Thornburst, 4 Plant the Staff, 5 Withering Crown, 6 Staff Strike. He is the oldest of the four; his dryads fight to the last while he lives. HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
+    }
+  ],
+  "The Wilds: Oakendryad, West Warden (guardian)": [
+    {
+      "name": "Oaken Stomp",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: a huge root-foot stamps on one adjacent hero. Attack roll. Can be parried. On a hit: damage, and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Scythe Arm",
+      "dice": "3d8",
+      "range": 2,
+      "target": "a",
+      "text": "Its heavy attack: the great scythe arm sweeps through every hero in front of it within 2 squares, one attack roll per hero. A parry still takes half. On a miss: nothing for that hero."
+    },
+    {
+      "name": "Thornvine Lash",
+      "dice": "1d12",
+      "range": 4,
+      "target": "s",
+      "text": "The thorny vines trailing from its claw lash one hero up to 4 squares away. Attack roll. Dodge only. On a hit: damage and pulled 2 squares toward it (no free attacks). On a miss: nothing."
+    },
+    {
+      "name": "Rot Pollen",
+      "dice": "3d8",
+      "range": 3,
+      "target": "a",
+      "text": "(Bloom) No attack roll: the great flower opens and blows a 3-square cone of pollen. Each hero inside makes a CON save against 10 + its attack bonus: fail, full damage and Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. Success: half damage. Dodge only. The flower stays open until its next turn."
+    },
+    {
+      "name": "Heart in the Bloom",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Guardian: the West Warden of Kernunos (the Reaper), an Oakendryad guarding the west gate of his forest, for a level 5 party: HP 1500, AC 16, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Scythe Arm, 3 Thornvine Lash, 4 Rot Pollen, 5 Scythe Arm, 6 Oaken Stomp. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 750 HP the husk cracks and the petals can't close fully: from then on its AC is 14. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
+    }
+  ],
+  "The Wilds: Oakendryad, East Warden (guardian)": [
+    {
+      "name": "Oaken Stomp",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: a huge root-foot stamps on one adjacent hero. Attack roll. Can be parried. On a hit: damage, and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Hammerfist",
+      "dice": "3d8",
+      "range": 2,
+      "target": "s",
+      "text": "Its heavy attack: the huge raised fist smashes down on one hero up to 2 squares away. Attack roll. A parry still takes half. On a hit: damage, pushed 2 squares, and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Crushing Grip",
+      "dice": "2d8",
+      "range": 2,
+      "target": "s",
+      "text": "Attack roll vs one hero up to 2 squares away. Dodge only. On a hit: damage, and the hero is held in its claw (restrained) and takes 2d8 again at the start of each of its turns, until they pass a STR check against 10 + its attack bonus (an action) or allies deal 100 damage to it. One hero held at a time: while holding one, it uses Hammerfist instead. On a miss: nothing."
+    },
+    {
+      "name": "Nectar Lure",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "(Bloom) No damage. The flower opens and a sweet golden scent spills out. Every hero within 6 squares makes a WIS save against 10 + its attack bonus or is lured: on their next turn they must spend their movement coming toward it. Taking any damage ends the lure. Can't be dodged or parried. The flower stays open until its next turn."
+    },
+    {
+      "name": "Heart in the Bloom",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Guardian: the East Warden of Kernunos (the Crusher), an Oakendryad guarding the east gate of his forest, for a level 5 party: HP 1550, AC 16, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Hammerfist, 3 Crushing Grip, 4 Nectar Lure, 5 Hammerfist, 6 Oaken Stomp. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 775 HP the husk cracks and the petals can't close fully: from then on its AC is 14. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
+    }
+  ],
+  "The Wilds: Oakendryad, South Warden (guardian)": [
+    {
+      "name": "Oaken Stomp",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: a huge root-foot stamps on one adjacent hero. Attack roll. Can be parried. On a hit: damage, and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Raking Claws",
+      "dice": "2d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its heavy attack: the long claws rake one hero up to 2 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Boulder Hurl",
+      "dice": "3d8",
+      "range": 10,
+      "target": "a",
+      "text": "No attack roll: it rips up a crystal boulder and hurls it at a 2x2 area up to 10 squares away. Each hero inside makes a DEX save against 10 + its attack bonus: fail, full damage and knocked prone; success, half. Dodge only. It can't throw while a hero is next to it: then it uses Raking Claws instead. Close in."
+    },
+    {
+      "name": "Seed Volley",
+      "dice": "1d12",
+      "range": 8,
+      "target": "a",
+      "text": "(Bloom) The flower opens and fires hard seeds at up to 3 heroes within 8 squares, one attack roll each. Dodge only. On a hit: damage, and a CON save against 10 + its attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. The flower stays open until its next turn."
+    },
+    {
+      "name": "Heart in the Bloom",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Guardian: the South Warden of Kernunos (the Hurler), an Oakendryad guarding the south gate of his forest, for a level 5 party: HP 1400, AC 15, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Raking Claws, 3 Boulder Hurl, 4 Seed Volley, 5 Boulder Hurl, 6 Raking Claws. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 700 HP the husk cracks and the petals can't close fully: from then on its AC is 13. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
+    }
+  ],
+  "The Wilds: Oakendryad, North Warden (guardian)": [
+    {
+      "name": "Oaken Stomp",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: a huge root-foot stamps on one adjacent hero. Attack roll. Can be parried. On a hit: damage, and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Scythe Arm",
+      "dice": "3d8",
+      "range": 2,
+      "target": "a",
+      "text": "Its heavy attack: the great scythe arm sweeps through every hero in front of it within 2 squares, one attack roll per hero. A parry still takes half. On a miss: nothing for that hero."
+    },
+    {
+      "name": "Stoneclub Quake",
+      "dice": "3d8",
+      "range": 2,
+      "target": "a",
+      "text": "No attack roll: the crystal-crusted club slams the ground. Every hero within 2 squares makes a DEX save against 10 + its attack bonus: fail, full damage and knocked prone; success, half. Dodge only."
+    },
+    {
+      "name": "Blight Blossom",
+      "dice": "4d8",
+      "range": 3,
+      "target": "a",
+      "text": "(Bloom) No attack roll: the flower bursts fully open and rot rolls out. Every hero within 3 squares makes a CON save against 10 + its attack bonus: fail, full damage and Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. Success: half damage. Dodge only. Never twice in a row (roll again). The flower stays open until its next turn."
+    },
+    {
+      "name": "Heart in the Bloom",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Guardian: the North Warden of Kernunos (the Juggernaut), an Oakendryad guarding the north gate of his forest, for a level 5 party: HP 1600, AC 17, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Scythe Arm, 3 Stoneclub Quake, 4 Blight Blossom, 5 Scythe Arm, 6 Oaken Stomp. The strongest of the four. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 800 HP the husk cracks and the petals can't close fully: from then on its AC is 15. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
     }
   ]
 }

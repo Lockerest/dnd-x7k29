@@ -757,7 +757,20 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "thornburst": "1b036e70-43b6-4cd4-a370-c8ae0a14c3b9",
   "plant_the_staff": "e71eea7e-904b-4619-b975-79fa38567cdb",
   "withering_crown": "f5e9ce69-e7fc-4a2f-a197-f60bea4ac5c1",
-  "heartseed_of_the_north": "e00de064-da41-4ca8-b893-6b4c37d961ce"
+  "heartseed_of_the_north": "e00de064-da41-4ca8-b893-6b4c37d961ce",
+  "oaken_stomp": "52356adc-9384-4076-a76c-eb49b570eb64",
+  "scythe_arm": "a951ffc8-73b4-4f7e-82d7-0077c7a0ff5d",
+  "thornvine_lash": "74c65ea2-9ea3-40e1-b503-3f6db6f2f5c5",
+  "rot_pollen": "d71faa4a-bd5b-46c3-aa99-57883ac13c04",
+  "hammerfist": "ce2d14e5-b900-47f5-8fde-db0df9a6b535",
+  "crushing_grip": "a8bbe122-9678-4b36-b0ca-34a460b5e2da",
+  "nectar_lure": "731b3eec-eb7b-42cb-92c6-fea222d91870",
+  "raking_claws": "cd8df585-5aa4-4e36-bfde-07d0b43d32e2",
+  "boulder_hurl": "dbf1829e-6f27-4dec-b8ab-c323deab3d7f",
+  "seed_volley": "c42e8d5d-f790-4a9d-bfe0-9352a827fbbb",
+  "stoneclub_quake": "cecccd5e-312e-439d-96c3-546a585f6b30",
+  "blight_blossom": "e84bdacd-3580-430e-a45e-b413ea155f31",
+  "heart_in_the_bloom": "e421eaa4-80fe-4de9-9c32-d57592178211"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
