@@ -4601,7 +4601,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "No damage. 3 Jackalope Kits pour out of its burrow holes (on free squares next to an open hole) and act right after it. Never more than 6 kits at once: with 6 up, or with every hole sealed, it uses Gnashing Bite instead."
+      "text": "No damage. 2 Jackalopes burst out of its burrow holes (on free squares next to an open hole) and act right after it. Never more than 4 of its Jackalopes at once: with 4 up, or with every hole sealed, it uses Gnashing Bite instead."
     },
     {
       "name": "Bounding Leap",
@@ -4615,7 +4615,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Mini-boss of Kernunos's forest: the Dire Jackalope, bloated mother of a warren gorged on the forest's rotting dead, for a level 5 party: HP 1,000, AC 14, size 3x3, speed 8. Roll a d6: 1 Gnashing Bite, 2 Clutching Tongue, 3 Warren Thump, 4 Spill the Warren, 5 Bounding Leap, 6 Gnashing Bite. THE WARREN: mark 2 burrow holes on the map. A hole is sealed by collapsing it (STR check DC 15 as an action, or 50 damage to the hole) or by 30+ fire into it. Seal the holes and the kits stop coming. BURSTING BLISTERS: the first time it drops to 500 HP, its swollen blisters burst: every hero within 2 squares makes a CON save against 10 + its attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away."
+      "text": "GM rules. Mini-boss of Kernunos's forest: the Dire Jackalope, bloated mother of a warren gorged on the forest's rotting dead, for a level 5 party: HP 1,000, AC 14, size 3x3, speed 8. Roll a d6: 1 Gnashing Bite, 2 Clutching Tongue, 3 Warren Thump, 4 Spill the Warren, 5 Bounding Leap, 6 Gnashing Bite. THE WARREN: mark 2 burrow holes on the map (the sleeping kit-pile mini works as a hole marker: her young, still too small to fight). A hole is sealed by collapsing it (STR check DC 15 as an action, or 50 damage to the hole) or by 30+ fire into it. Seal the holes and the kits stop coming. BURSTING BLISTERS: the first time it drops to 500 HP, its swollen blisters burst: every hero within 2 squares makes a CON save against 10 + its attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away."
     }
   ],
   "The Wilds: Jackalope": [
