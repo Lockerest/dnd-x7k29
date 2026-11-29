@@ -5726,5 +5726,42 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Mini-boss of Muspelheim, guarding the gate of Izat'al's armoury (Odi'ram's old forge), for a level 7-8 party of 4: HP 1,550, AC 18 (Folded) or 14 (Spread), size 1, speed 6, flies, attack +8. Odi'ram's herald, first knight of the old god's court: the Golden Wave took his name and memory, and he keeps the gate for Izat'al now. His wings were living flame; now they are cooling smoke that only flares when he fights. Roll a d6: 1 Herald's Cut, 2 Herald's Verdict, 3 Wingfire Sweep, 4 Cinder Dive, 5 Folded Wings, 6 Vigil Flame. SPREAD OR FOLDED: he starts the fight with his wings Folded (AC 18). Wingfire Sweep, Cinder Dive and Vigil Flame leave them Spread: his AC drops to 14, and every hero who hits him in melee while they are Spread gains 1 Ember from the heat (no damage). Folded Wings closes them again (AC 18). Strike hard while the wings are open, and step onto obsidian to shed the Embers you pay for it. Stays dead. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
     }
+  ],
+  "Muspelheim: Slag Imp": [
+    {
+      "name": "Burning Claws",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: flaming claws at one adjacent hero. Attack roll. Can be parried (the parry's chip damage is still fire). Fire: a hero who takes any damage gains 1 Ember. On a miss: nothing. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Fling Slag",
+      "dice": "2d6",
+      "range": 6,
+      "target": "s",
+      "text": "It scoops molten slag from its belly and hurls it at one hero within 6 squares. Attack roll. Dodge only (fire can't be parried). On a hit: damage and 1 Ember. Hit or miss, the slag splashes on the target's square and burns for 2 rounds: anyone who starts their turn there gains 1 Ember. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Stoke the Belly",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. It pounds its glowing belly: +1 Fuse at once (on top of the usual +1 at the end of its turn), then it runs up to its speed toward the biggest group of heroes (no free attacks avoided: opportunity attacks as normal). At Fuse 3, its next turn is Detonate. SHORT FUSE: the star-shaped crack in its belly is its fuse. Track Fuse (0-3): it starts at 0 and gains 1 at the end of each of its turns. At Fuse 3, its next turn is always Detonate (no roll). If it drops to 0 HP first, it bursts anyway: 1d10 per Fuse (0 Fuse = only a puff of smoke) to every hero within 1 square, DEX save against 10 + its attack bonus for half; each hero who takes damage gains 1 Ember. Killed while standing on black obsidian or in water, it fizzles out: no burst. Any burst or Detonate that catches another Slag Imp gives that imp +1 Fuse (chain reactions)."
+    },
+    {
+      "name": "Detonate",
+      "dice": "3d10",
+      "range": 2,
+      "target": "a",
+      "text": "Never rolled: its turn at Fuse 3. It runs up to its speed to the hero with the most other heroes within 2 squares of them, then bursts: every hero within 2 squares of it takes the damage, DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember. The imp dies (no second burst). If it reaches the blast while standing in water, it fizzles: no damage. SHORT FUSE: the star-shaped crack in its belly is its fuse. Track Fuse (0-3): it starts at 0 and gains 1 at the end of each of its turns. At Fuse 3, its next turn is always Detonate (no roll). If it drops to 0 HP first, it bursts anyway: 1d10 per Fuse (0 Fuse = only a puff of smoke) to every hero within 1 square, DEX save against 10 + its attack bonus for half; each hero who takes damage gains 1 Ember. Killed while standing on black obsidian or in water, it fizzles out: no burst. Any burst or Detonate that catches another Slag Imp gives that imp +1 Fuse (chain reactions). EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Short Fuse",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Slag Imp, normal enemy of Muspelheim (groups of 2-4), for a level 7-8 party of 4: HP 340, AC 14, size 1, speed 6, attack +8. Born from the slag in Odi'ram's crucibles; Izat'al's smiths use them as living bellows and as siege charges. Roll a d4: 1 Burning Claws, 2 Fling Slag, 3 Stoke the Belly, 4 Burning Claws. SHORT FUSE: the star-shaped crack in its belly is its fuse. Track Fuse (0-3): it starts at 0 and gains 1 at the end of each of its turns. At Fuse 3, its next turn is always Detonate (no roll). If it drops to 0 HP first, it bursts anyway: 1d10 per Fuse (0 Fuse = only a puff of smoke) to every hero within 1 square, DEX save against 10 + its attack bonus for half; each hero who takes damage gains 1 Ember. Killed while standing on black obsidian or in water, it fizzles out: no burst. Any burst or Detonate that catches another Slag Imp gives that imp +1 Fuse (chain reactions). Kill them early, away from your friends, and spread out so one blast doesn't light the next. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    }
   ]
 }

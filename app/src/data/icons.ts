@@ -715,6 +715,12 @@ export const SKILL_ICONS: Record<string, string> = {
   folded_wings: '4edaf99c-9450-4154-b795-2bb1581b8941.jpg',
   vigil_flame: '62f083fc-d5aa-4753-a4fc-de89bca9e80c.jpg',
   spread_or_folded: '85f30ea9-b43e-4f00-8126-de1409570dfe.jpg',
+  // Muspelheim: Slag Imp.
+  burning_claws: 'e59ac917-b7e1-42f8-a80b-3585d736800f.jpg',
+  fling_slag: 'fad9b526-395b-43ac-a957-9a2c057bc65d.jpg',
+  stoke_the_belly: 'c921d332-156b-4dda-93b0-44fa45e24cd9.jpg',
+  detonate: '9ff76131-422c-496c-880d-408b0e66243a.jpg',
+  short_fuse: '24734d6b-e9ba-4f7b-82b0-771da661483e.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
