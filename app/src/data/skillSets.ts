@@ -5858,5 +5858,42 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Bullman Overseer, elite enemy of Muspelheim (Izat'al's slave-driver in the forges, often with Slag Imps), for a level 7-8 party of 4: HP 820, AC 15, size 2, speed 7 (9 at 410 HP or less), attack +8, can't be knocked prone. Still in chains himself, he whips the imps and the forge-slaves to work Odi'ram's anvils. Roll a d6: 1 Hammer Fist, 2 Slaver's Lash, 3 Lower the Horns, 4 Burning Bellow, 5 Drive the Slag, 6 Hoof Stamp. BAIT THE CHARGE: Lower the Horns always comes the turn before Bull Rush. He charges in a straight line and stops at the end of it, or at the first wall, black obsidian pillar, anvil, forge or other large solid object in the way. If he slams into one, he takes 2d10 himself and is Stunned until the end of his next turn: AC 11, attacks against him have advantage, he does nothing on that turn. A lava edge stops him without stunning him. Stand in front of a pillar and roll away at the last moment. Comes back after an altar rest. GM applies it."
     }
+  ],
+  "Muspelheim: Ashmaw Hound": [
+    {
+      "name": "Cinder Fang",
+      "dice": "2d6",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: a burning bite at one adjacent hero (its prey if it can). Attack roll. Can be parried (the parry's chip damage is still fire). Fire: a hero who takes any damage gains 1 Ember. On a miss: nothing. SCENT OF EMBERS: it always hunts the hero with the most Embers (ties: the nearest one); every attack and leap goes after them if it can reach them. When its bite (Cinder Fang or Worry the Prey) hits a hero who already has 3 or more Embers, that hero bursts at once (10% of their max HP, back to 0 Embers) and the hound heals 100 HP. Keep your Embers low, or let a tough hero carry the heat on purpose to pull the hounds onto them. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Hunting Leap",
+      "dice": "2d8",
+      "range": 6,
+      "target": "s",
+      "text": "It leaps up to 6 squares (this movement never gives free attacks) onto its prey, the hero with the most Embers within reach, and lands next to them. Attack roll. Dodge only (too fast to parry). On a hit: damage and a STR save against 10 + its attack bonus or knocked prone. On a miss: it lands next to them anyway. SCENT OF EMBERS: it always hunts the hero with the most Embers (ties: the nearest one); every attack and leap goes after them if it can reach them. When its bite (Cinder Fang or Worry the Prey) hits a hero who already has 3 or more Embers, that hero bursts at once (10% of their max HP, back to 0 Embers) and the hound heals 100 HP. Keep your Embers low, or let a tough hero carry the heat on purpose to pull the hounds onto them."
+    },
+    {
+      "name": "Furnace Breath",
+      "dice": "2d8",
+      "range": 3,
+      "target": "a",
+      "text": "No attack roll: its broken ribs open and it breathes the furnace inside in a 3-square cone toward its prey. Each hero in the cone makes a DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Worry the Prey",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "It clamps onto one adjacent prone hero and shakes: attack roll with advantage. Can't be parried. Fire: a hero who takes any damage gains 1 Ember. If no adjacent hero is prone, it uses Cinder Fang instead. Get up before it feeds. SCENT OF EMBERS: it always hunts the hero with the most Embers (ties: the nearest one); every attack and leap goes after them if it can reach them. When its bite (Cinder Fang or Worry the Prey) hits a hero who already has 3 or more Embers, that hero bursts at once (10% of their max HP, back to 0 Embers) and the hound heals 100 HP. Keep your Embers low, or let a tough hero carry the heat on purpose to pull the hounds onto them. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Scent of Embers",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Ashmaw Hound, normal enemy of Muspelheim (packs of 2, often with the Bullman Overseer), for a level 7-8 party of 4: HP 420, AC 15, size 2, speed 10, attack +8. The forge's hunting dogs: their broken ribs open on a furnace where the heart should be, and they track heat the way other hounds track blood. Roll a d4: 1 Cinder Fang, 2 Hunting Leap, 3 Furnace Breath, 4 Worry the Prey. SCENT OF EMBERS: it always hunts the hero with the most Embers (ties: the nearest one); every attack and leap goes after them if it can reach them. When its bite (Cinder Fang or Worry the Prey) hits a hero who already has 3 or more Embers, that hero bursts at once (10% of their max HP, back to 0 Embers) and the hound heals 100 HP. Keep your Embers low, or let a tough hero carry the heat on purpose to pull the hounds onto them. The same lesson as Odi'ram's Furnace Heart: a burst feeds the fire. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    }
   ]
 }

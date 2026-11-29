@@ -148,6 +148,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Slag Imp': { name: 'Slag Imp', max: 340, ac: 14, sz: 1, ab: 8, spd: 6, rk: 'n' },
     'Pyre Imp': { name: 'Pyre Imp', max: 360, ac: 15, sz: 1, ab: 8, spd: 6, rk: 'n' },
     'Bullman Overseer (elite)': { name: 'Bullman Overseer', max: 820, ac: 15, sz: 2, ab: 8, spd: 7, rk: 'n' },
+    'Ashmaw Hound': { name: 'Ashmaw Hound', max: 420, ac: 15, sz: 2, ab: 8, spd: 10, rk: 'n' },
   },
 }
 
