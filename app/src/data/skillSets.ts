@@ -1351,7 +1351,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Secret boss beneath the golden palace in the Sky mountains, for a level 7 party: HP 2,800, AC 17, size 3x3, slides 4 squares a turn (can't be pushed or pulled). Roll a d6 (1-6 in this order). Four hooded choir members stand around the arena (AC 12, 150 HP each, they don't attack): while they live, Hymn of the Choir heals him. GOLD MARKS (the Congregation's Blessing of Gold): Devour heals him the full damage it deals to a hero with a Gold Mark, not half. At 0 HP the gods he devoured break through: phase 2."
+      "text": "GM rules. Secret boss beneath the golden palace in the Sky mountains, for a level 7 party: HP 2,800, AC 17, size 3x3, slides 4 squares a turn (can't be pushed or pulled). Roll a d6 (1-6 in this order). Four hooded choir members stand around the arena (the Church Chorister singer set: AC 12, 150 HP each, they don't attack; a silenced, grappled or prone one doesn't count): while they live, Hymn of the Choir heals him. For a harder fight, add the two sword Choristers (Church Chorister, sword set), who step in front of attacks on the choir. GOLD MARKS (the Congregation's Blessing of Gold): Devour heals him the full damage it deals to a hero with a Gold Mark, not half. At 0 HP the gods he devoured break through: phase 2."
     }
   ],
   "Aldrich: phase 2 (the gods break through)": [
@@ -5642,6 +5642,38 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "range": 20,
       "target": "a",
       "text": "GM rules. Church Elder (candle and bowl), normal enemy of the Congregation, Aldrich's cult in the golden palace (his secret area in the Sky; groups of 2-3, often with a Bishop), for a level 7 party of 4: HP 300, AC 13, size 1, speed 4, attack +7. Roll a d4: 1 Candle Brand, 2 Votive Flame, 3 Pass the Bowl, 4 Candle Brand. Friendly, frail old hosts until the Congregation's reveal (see the Azerian Bishop). Its gimmick is Catch the Gold: scraping near it feeds its healing bowl. Comes back after an altar rest."
+    }
+  ],
+  "The Sky: Church Chorister (singer, Aldrich's choir)": [
+    {
+      "name": "Hold the Note",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Church Chorister (singer): the four hooded choir members of Aldrich's fight (and the choir stalls of the Congregation's choir hall), for a level 7 party of 4: HP 150, AC 12, size 1, speed 0 (they kneel in their stalls), they never attack or roll. HOLD THE NOTE: while a singer lives it counts for Aldrich's Hymn of the Choir (he heals the dice x10 for each one counted). A singer that is silenced, grappled or knocked prone has its prayer broken: it doesn't count until the end of its next turn. Kill them, or just break the hymn. Outside Aldrich's fight they are the friendly choir before the Congregation's reveal, then scenery (they keep singing and never fight). Stay dead once killed."
+    }
+  ],
+  "The Sky: Church Chorister (sword)": [
+    {
+      "name": "Choir Blade",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: attack roll vs one adjacent hero with its old long sword. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Overhead Cut",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its heavy attack: a two-handed overhead chop at one adjacent hero. Attack roll. A parry still takes half. On a miss: nothing."
+    },
+    {
+      "name": "Guard the Choir",
+      "dice": "0",
+      "range": 2,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Church Chorister (sword), the choir's guard, normal enemy of the Congregation (Aldrich's golden palace, his secret area in the Sky), for a level 7 party of 4: HP 350, AC 15, size 1, speed 5, attack +7. Roll a d4: 1 Choir Blade, 2 Overhead Cut, 3 Choir Blade, 4 Overhead Cut. GUARD THE CHOIR: once per round, when a hero attacks a singer (Church Chorister) within 2 squares of it, it steps in front: it moves next to the singer (no free attacks) and the attack hits it instead (roll against its AC). Pull it away or kill it before going for the choir. Friendly until the Congregation's reveal. Comes back after an altar rest. GM applies it."
     }
   ]
 }

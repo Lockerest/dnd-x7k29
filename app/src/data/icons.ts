@@ -927,4 +927,8 @@ export const GOLDEN_ICONS: Record<string, string> = {
   pass_the_bowl: 'ae344d58-cc93-477b-88a4-cc91437da065.jpg',
   catch_the_gold: 'e36be0d8-f93f-4252-8aa7-29938f5880fa.jpg',
   elder_of_the_congregation: '87461037-1408-4a67-9e16-3cebca85ba28.jpg',
+  hold_the_note: '23d02aad-abc9-41ec-a19d-9338f870c611.jpg',
+  choir_blade: '32e31c79-711f-47a7-9ea9-3ca24b8415ce.jpg',
+  overhead_cut: 'da1f0c46-773b-4b1d-98c2-d374724c8960.jpg',
+  guard_the_choir: 'bd089b27-d95c-4603-aeb1-8e3a0312bf7a.jpg',
 }

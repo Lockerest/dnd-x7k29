@@ -140,6 +140,8 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Choirmaster (hymnal, mini-boss pair)': { name: 'Choirmaster', max: 700, ac: 14, sz: 2, ab: 7, spd: 0, rk: 'u' },
     'Church Elder (staff and censer)': { name: 'Church Elder', max: 320, ac: 13, sz: 1, ab: 7, spd: 4, rk: 'n' },
     'Church Elder (candle and bowl)': { name: 'Church Elder', max: 300, ac: 13, sz: 1, ab: 7, spd: 4, rk: 'n' },
+    "Church Chorister (singer, Aldrich's choir)": { name: 'Church Chorister', max: 150, ac: 12, sz: 1, ab: 7, spd: 0, rk: 'u' },
+    'Church Chorister (sword)': { name: 'Church Chorister', max: 350, ac: 15, sz: 1, ab: 7, spd: 5, rk: 'n' },
   },
 }
 
