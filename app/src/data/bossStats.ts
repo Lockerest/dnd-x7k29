@@ -154,6 +154,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Ashfeather Seraph (elite)': { name: 'Ashfeather Seraph', max: 780, ac: 17, sz: 1, ab: 8, spd: 6, rk: 'n' },
     'The Two-Throated Executioner (mini-boss)': { name: 'The Two-Throated Executioner', max: 1500, ac: 16, sz: 2, ab: 8, spd: 6, rk: 'u' },
     'Many-Eyed Cherub (elite)': { name: 'Many-Eyed Cherub', max: 640, ac: 15, sz: 1, ab: 8, spd: 5, rk: 'n' },
+    'Coalgrin Imp': { name: 'Coalgrin Imp', max: 340, ac: 15, sz: 1, ab: 8, spd: 7, rk: 'n' },
   },
 }
 

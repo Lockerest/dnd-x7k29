@@ -6129,5 +6129,42 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Many-Eyed Cherub, elite enemy of Muspelheim (the armoury's ruined chapel, often with the Ashfeather Seraphs or the Bright-Winged Herald), for a level 7-8 party of 4: HP 640, AC 15, size 1, speed 5, hovers and flies 8, attack +8. The watcher of Odi'ram's court, the eyes that kept his forge-fire; now she keeps watch for Izat'al and mourns the angels who fell beside her. Roll a d6: 1 Searing Touch, 2 Six-Winged Sweep, 3 Open the Eyes, 4 Lament of the Court, 5 Pillar of Penance, 6 Open the Eyes. LOOK AWAY: Open the Eyes is always followed by the Righteous Gaze on her next turn. Before then, each hero can turn their back on her (no action; their attacks have disadvantage and they can't target her with anything that needs sight until her turn) or get behind full cover (a pillar, a wall, a big anvil). Those heroes take nothing. Every other hero within 10 squares who can see her is struck: dodging doesn't help, and the gaze can't be parried. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
     }
+  ],
+  "Muspelheim: Coalgrin Imp": [
+    {
+      "name": "Burning Slap",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: a flaming slap at one adjacent hero. Attack roll. Can be parried (the parry's chip damage is still fire). Fire: a hero who takes any damage gains 1 Ember. On a miss: nothing. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Live Coal",
+      "dice": "1d10",
+      "range": 6,
+      "target": "s",
+      "text": "It pulls a live coal from an anvil and flicks it at one hero within 6 squares. Attack roll. Dodge only (fire can't be parried). On a hit: damage, 1 Ember, and the coal sticks: they are now holding it. On a miss: nothing. HOT POTATO: a hero hit by Live Coal holds the coal (one coal per imp; a new one replaces its old one). The holder gains 1 Ember at the end of each of their turns while they hold it. No action: they can pass it to an adjacent ally. As an action they can throw it back at any imp within 6 squares: attack roll with their own bonus; on a hit the imp takes 2d10 fire and is stunned until the end of its next turn, and the coal is gone; on a miss it lands and burns out. An imp whose coal is thrown back can't use Live Coal until it is gone. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Flicker Swap",
+      "dice": "0",
+      "range": 6,
+      "target": "s",
+      "text": "No damage. It vanishes in a puff of sparks and swaps places with one hero within 6 squares: WIS save against 10 + its attack bonus to resist. On a failed save they appear on its square (if that square is burning slag or lava, they take its effect at once: 1 Ember for slag, 2d10 and 2 Embers for lava). If they resist, it swaps with another imp within 6 squares instead, or does nothing. It always starts this turn standing next to the nastiest square it can find. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Molten Grin",
+      "dice": "2d6",
+      "range": 3,
+      "target": "a",
+      "text": "No attack roll: it opens its huge grin and spits molten rock in a 3-square cone. Each hero in it makes a DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Hot Potato",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Coalgrin Imp, normal enemy of Muspelheim (1-3, with Slag Imps and Pyre Imps), for a level 7-8 party of 4: HP 340, AC 15, size 1, speed 7, attack +8. The third imp of the forge: it never stops grinning and loves pranks that end in burns; it steals live coals from Odi'ram's anvils and sticks them on people. Roll a d4: 1 Burning Slap, 2 Live Coal, 3 Flicker Swap, 4 Molten Grin. HOT POTATO: a hero hit by Live Coal holds the coal (one coal per imp; a new one replaces its old one). The holder gains 1 Ember at the end of each of their turns while they hold it. No action: they can pass it to an adjacent ally. As an action they can throw it back at any imp within 6 squares: attack roll with their own bonus; on a hit the imp takes 2d10 fire and is stunned until the end of its next turn, and the coal is gone; on a miss it lands and burns out. An imp whose coal is thrown back can't use Live Coal until it is gone. Throw it back. Comes back after an altar rest. GM applies it. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    }
   ]
 }
