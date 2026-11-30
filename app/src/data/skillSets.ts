@@ -6613,5 +6613,146 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Immortal Vanguard with the bow, normal enemy of Alfheim (packs of 2-3, mixed weapons), for a level 9-10 party of 4: HP 480, AC 15, size 2, speed 9, attack +10. Immortal Vanguard, Izat'al's boar cavalry: hollow-eyed riders on black war boars in steel masks and red barding. The riders never speak and don't remember yesterday's patrol; only the boars still squeal, the last living fear in the golden city. Their weapons came from Odi'ram's anvils. Roll a d6: 1 Galloping Shot, 2 Gilded Arrow, 3 Riding Volley, 4 Tusk Gore (Galloping Shot if no hero is adjacent), 5 Boar Charge, 6 Gilded Arrow. MOMENTUM: a war boar is only deadly at speed. If it moved 4 or more squares in a straight line this turn before attacking, the attack deals 1d10 more and the target is pushed 1 square. HEMMED IN: if it starts its turn with no straight 4-square lane open (heroes, walls, pillars, columns or difficult terrain block every lane), it can't use Boar Charge or its charge move (roll again on a 2 or 4; Tusk Gore instead), and attacks against it have advantage until its next turn. GRAB THE TUSKS: a hero next to the boar can seize its tusks (an action, STR check against 10 + its attack bonus): it can't move on its next turn. Hem them in, and they are just a rider on a pig. It keeps its distance: it never ends its turn next to a hero if it can help it. Comes back after an altar rest. GM applies it."
     }
+  ],
+  "Alfheim: Immortal Shieldbearer": [
+    {
+      "name": "Immortal Cut",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: a short broad sword (or axe) cuts out from beside the shield at one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Rim Strike",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "It smashes the iron rim of its shield into one adjacent hero. Attack roll. Can be parried. On a hit: damage and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Locked Shields",
+      "dice": "0",
+      "range": 1,
+      "target": "a",
+      "text": "No damage. Only next to another Shieldbearer (otherwise Immortal Cut). Both lock shields until its next turn: their front AC rises to 20, heroes can't move through or past the line, and ranged attacks against Immortals behind the line have disadvantage. A hero who hits one of them from the side or back breaks the lock at once. SHIELD FRONT: its round shield faces the hero it last attacked (mark its facing). Attacks from its front have AC 18; from its sides or back, AC 14. Two Shieldbearers side by side can Lock Shields. Get around the wall."
+    },
+    {
+      "name": "Overhead Hack",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its heavy attack: it raises the blade over the shield and hacks down on one adjacent hero. Attack roll. A parry still takes half. On a hit or a miss, its shield is up and out of line: until its next turn its front AC is 14 too."
+    },
+    {
+      "name": "Shield Front",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Immortal Shieldbearer (sword or axe with a round shield), normal enemy (in lines of 2-4) of Alfheim, for a level 9-10 party of 4: HP 560, AC 18 front / 14 sides and back, size 1, speed 6, attack +10. Unchained Immortals, Izat'al's foot soldiers: horned steel helms, fur mantles, hollow eyes. They march her golden streets in perfect step, never speak and don't remember yesterday's battle, so every fight is their first. Their weapons came from Odi'ram's anvils. Roll a d6: 1 Immortal Cut, 2 Rim Strike, 3 Locked Shields, 4 Overhead Hack, 5 Immortal Cut, 6 Rim Strike. SHIELD FRONT: its round shield faces the hero it last attacked (mark its facing). Attacks from its front have AC 18; from its sides or back, AC 14. Two Shieldbearers side by side can Lock Shields. Get around the wall. Comes back after an altar rest. GM applies it."
+    }
+  ],
+  "Alfheim: Immortal Reaver": [
+    {
+      "name": "Halberd Thrust",
+      "dice": "2d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: it thrusts the long double axe-halberd (or spear) at one hero up to 2 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Reaver's Arc",
+      "dice": "2d10",
+      "range": 2,
+      "target": "a",
+      "text": "It spins the axe-halberd in a full circle: every hero within 2 squares. No attack roll: DEX save against 10 + its attack bonus for half. Can be parried (a parry still takes half). OVERCOMMIT: its two-handed weapon is heavy and it swings for the kill. After Reaver's Arc or Crushing Overhead (hit or miss) it is Overcommitted until its next turn: AC 11 and no reactions. Bait the big swing, then punish."
+    },
+    {
+      "name": "Halberd Hook",
+      "dice": "1d10",
+      "range": 2,
+      "target": "s",
+      "text": "It hooks one hero up to 2 squares away with the back spike. Attack roll. Dodge only. On a hit: damage, pulled 1 square toward it and a STR save against 10 + its attack bonus or knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Crushing Overhead",
+      "dice": "3d8",
+      "range": 2,
+      "target": "s",
+      "text": "Its heavy attack: it lifts the axe-halberd high and brings it down on one hero up to 2 squares away (a prone hero first). Attack roll. A parry still takes half. OVERCOMMIT: its two-handed weapon is heavy and it swings for the kill. After Reaver's Arc or Crushing Overhead (hit or miss) it is Overcommitted until its next turn: AC 11 and no reactions. Bait the big swing, then punish."
+    },
+    {
+      "name": "Overcommit",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Immortal Reaver (double axe-halberd, great axe or spear), normal enemy (1-2 behind the shield line) of Alfheim, for a level 9-10 party of 4: HP 520, AC 15, size 1, speed 6, attack +10. Unchained Immortals, Izat'al's foot soldiers: horned steel helms, fur mantles, hollow eyes. They march her golden streets in perfect step, never speak and don't remember yesterday's battle, so every fight is their first. Their weapons came from Odi'ram's anvils. Roll a d6: 1 Halberd Thrust, 2 Reaver's Arc, 3 Halberd Hook, 4 Crushing Overhead, 5 Halberd Thrust, 6 Reaver's Arc. OVERCOMMIT: its two-handed weapon is heavy and it swings for the kill. After Reaver's Arc or Crushing Overhead (hit or miss) it is Overcommitted until its next turn: AC 11 and no reactions. Bait the big swing, then punish. Comes back after an altar rest. GM applies it."
+    }
+  ],
+  "Alfheim: Immortal Archer": [
+    {
+      "name": "Immortal Shot",
+      "dice": "2d8",
+      "range": 15,
+      "target": "s",
+      "text": "Its light attack: one arrow from the heavy horn bow at the marked hero up to 15 squares away. Attack roll. Can be parried (a beaten parry knocks the arrow aside). On a miss: nothing."
+    },
+    {
+      "name": "Gilded Arrow",
+      "dice": "2d8",
+      "range": 12,
+      "target": "s",
+      "text": "Golden move. An arrow dipped in the Wave's gold, aimed at one hero up to 12 squares away. Attack roll. Can be parried (a parry still takes half, and gives no Fade). On a hit: damage and 1 Fade. The Hexblade takes the damage but never gains Fade. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    },
+    {
+      "name": "Staking Shot",
+      "dice": "1d10",
+      "range": 15,
+      "target": "s",
+      "text": "It shoots for the feet of the marked hero up to 15 squares away. Attack roll. Can be parried. On a hit: damage and the foot is pinned to the marble: speed 0 until the arrow is pulled out (an action, theirs or an ally's next to them). On a miss: nothing."
+    },
+    {
+      "name": "Arrow Rain",
+      "dice": "2d8",
+      "range": 15,
+      "target": "a",
+      "text": "It shoots high into the golden sky: a 3x3 area up to 15 squares away (around the marked hero, or where it last saw a hero hide). No attack roll: DEX save against 10 + its attack bonus for half. Dodge only. Works over walls and around columns: cover doesn't help."
+    },
+    {
+      "name": "Volley Order",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Immortal Archer (heavy horn bow), normal enemy (2-3 at the back) of Alfheim, for a level 9-10 party of 4: HP 460, AC 14, size 1, speed 6, attack +10. Unchained Immortals, Izat'al's foot soldiers: horned steel helms, fur mantles, hollow eyes. They march her golden streets in perfect step, never speak and don't remember yesterday's battle, so every fight is their first. Their weapons came from Odi'ram's anvils. Roll a d6: 1 Immortal Shot, 2 Gilded Arrow, 3 Staking Shot, 4 Arrow Rain, 5 Immortal Shot, 6 Gilded Arrow. VOLLEY ORDER: all Immortal Archers in a fight act on the same initiative count and shoot at the same hero: the one nearest to any other Immortal (announce the marked hero at the start of the round). A hero behind full cover (a column, a wall, a doorway) can't be marked: they pick the next nearest. Arrow Rain doesn't need sight. Use the columns. It steps back to stay 6+ squares from every hero when it can. Comes back after an altar rest. GM applies it."
+    }
+  ],
+  "Alfheim: Immortal War Drummer (elite)": [
+    {
+      "name": "Mallet Blow",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: he swings the heavy drum mallet at one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Golden Beat",
+      "dice": "2d8",
+      "range": 6,
+      "target": "a",
+      "text": "Golden move. Only while the drum stands. He strikes the drum once with all his weight and the Golden Wave answers in a ring: every hero within 6 squares of the drum makes a WIS save against 10 + his attack bonus. Fail: full damage and 1 Fade. Success: half damage. Dodge only, can't be parried. The Hexblade takes the damage but never gains Fade. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember. WAR DRUM: the drum stands beside him on its frame (mark it: AC 13, 200 HP). While the drum stands and he drummed on his last turn (Battle Rhythm or Golden Beat), every Immortal soldier within 8 squares (Shieldbearers, Reavers, Archers, Vanguard and Oni Colossi; not the General) has +2 to hit and +2 squares of speed, and each Fade they give heals them 100 HP instead of 50. BREAK THE RHYTHM: a hit of 100+ damage on him stops the beat until his next turn. SMASH THE DRUM: at 0 HP the drum is broken for the fight: the beat is gone for good, and Battle Rhythm and Golden Beat become Mallet Blow. Kill the drum first."
+    },
+    {
+      "name": "Battle Rhythm",
+      "dice": "0",
+      "range": 8,
+      "target": "a",
+      "text": "No damage. Only while the drum stands. He beats the march: every Immortal within 8 squares of the drum moves up to 3 squares at once (no attack), and Shieldbearers who end next to each other lock shields (as Locked Shields). WAR DRUM: the drum stands beside him on its frame (mark it: AC 13, 200 HP). While the drum stands and he drummed on his last turn (Battle Rhythm or Golden Beat), every Immortal soldier within 8 squares (Shieldbearers, Reavers, Archers, Vanguard and Oni Colossi; not the General) has +2 to hit and +2 squares of speed, and each Fade they give heals them 100 HP instead of 50. BREAK THE RHYTHM: a hit of 100+ damage on him stops the beat until his next turn. SMASH THE DRUM: at 0 HP the drum is broken for the fight: the beat is gone for good, and Battle Rhythm and Golden Beat become Mallet Blow. Kill the drum first."
+    },
+    {
+      "name": "War Drum",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Immortal War Drummer (the great drum on its frame), elite (one per army, behind the lines) of Alfheim, for a level 9-10 party of 4: HP 950, AC 15, size 2, speed 3, attack +10. Unchained Immortals, Izat'al's foot soldiers: horned steel helms, fur mantles, hollow eyes. They march her golden streets in perfect step, never speak and don't remember yesterday's battle, so every fight is their first. Their weapons came from Odi'ram's anvils. Roll a d6: 1 Battle Rhythm, 2 Golden Beat, 3 Mallet Blow, 4 Golden Beat, 5 Battle Rhythm, 6 Mallet Blow. WAR DRUM: the drum stands beside him on its frame (mark it: AC 13, 200 HP). While the drum stands and he drummed on his last turn (Battle Rhythm or Golden Beat), every Immortal soldier within 8 squares (Shieldbearers, Reavers, Archers, Vanguard and Oni Colossi; not the General) has +2 to hit and +2 squares of speed, and each Fade they give heals them 100 HP instead of 50. BREAK THE RHYTHM: a hit of 100+ damage on him stops the beat until his next turn. SMASH THE DRUM: at 0 HP the drum is broken for the fight: the beat is gone for good, and Battle Rhythm and Golden Beat become Mallet Blow. Kill the drum first. He doesn't leave the drum while it stands. Comes back after an altar rest. GM applies it."
+    }
   ]
 }

@@ -1056,7 +1056,25 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "shield_ram": "1cb39603-47f1-45a2-be7e-3ee0e8670ecb",
   "galloping_shot": "8df26464-e3a8-4a05-8774-0b97c650c4dd",
   "gilded_arrow": "1ebce0a0-a686-4251-a26a-0e658cd6b637",
-  "riding_volley": "ccbebb46-a15d-4a52-901b-dde4214a9b4a"
+  "riding_volley": "ccbebb46-a15d-4a52-901b-dde4214a9b4a",
+  "immortal_cut": "8885f291-00f9-42fd-94ee-ffbb28ae953b",
+  "rim_strike": "5b6a496f-f810-4bf7-8905-8a74a9120a64",
+  "locked_shields": "53be3679-9b2a-460c-a6c8-8851269900db",
+  "overhead_hack": "356ef90a-abde-4309-9303-491c9729e101",
+  "shield_front": "475689d6-140f-40d6-9dfb-8830528bd365",
+  "halberd_thrust": "1b9ad857-306a-4024-9e67-d97c56a25ae1",
+  "reaver_s_arc": "08cc5125-a27c-44f5-969f-92048568aa37",
+  "halberd_hook": "94ee17e5-cc74-4a99-b111-acd324b5ab37",
+  "crushing_overhead": "c016a0e1-c4e0-4fab-8004-f17568403645",
+  "overcommit": "fc6ba2ca-19bc-49df-ae65-8e72c2196800",
+  "immortal_shot": "4c1c8c46-57f5-4b5b-9acc-8b3d683a758d",
+  "staking_shot": "6b57fe6e-6878-4aa9-9278-c338080c7820",
+  "arrow_rain": "af3b5ddc-8108-4495-b54e-fcd9f6841a52",
+  "volley_order": "e7ca4a8f-735b-47ff-8ff6-0cd01da09dd5",
+  "mallet_blow": "2f5b166c-ebb1-410f-b338-319f00b78948",
+  "golden_beat": "7cc4fbed-e6e6-41b1-b64e-3139ab1fb1d2",
+  "battle_rhythm": "d1f56014-251e-4041-9dbe-1dbe1c37bab0",
+  "war_drum": "2c90b950-d6c6-409c-8f50-51705bff583c"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`

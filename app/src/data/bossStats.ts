@@ -169,6 +169,10 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Immortal Vanguard (axe)': { name: 'Immortal Vanguard', max: 580, ac: 16, sz: 2, ab: 10, spd: 9, rk: 'n' },
     'Immortal Vanguard (spear and shield)': { name: 'Immortal Vanguard', max: 540, ac: 17, sz: 2, ab: 10, spd: 9, rk: 'n' },
     'Immortal Vanguard (bow)': { name: 'Immortal Vanguard', max: 480, ac: 15, sz: 2, ab: 10, spd: 9, rk: 'n' },
+    'Immortal Shieldbearer': { name: 'Immortal Shieldbearer', max: 560, ac: 18, sz: 1, ab: 10, spd: 6, rk: 'n' },
+    'Immortal Reaver': { name: 'Immortal Reaver', max: 520, ac: 15, sz: 1, ab: 10, spd: 6, rk: 'n' },
+    'Immortal Archer': { name: 'Immortal Archer', max: 460, ac: 14, sz: 1, ab: 10, spd: 6, rk: 'n' },
+    'Immortal War Drummer (elite)': { name: 'Immortal War Drummer', max: 950, ac: 15, sz: 2, ab: 10, spd: 3, rk: 'n' },
   },
 }
 
