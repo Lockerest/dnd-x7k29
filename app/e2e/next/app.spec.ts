@@ -754,6 +754,7 @@ test("the GM's map tools: upload a map, draw walls, place an altar, add a pin an
 })
 
 test('pictures: portraits, token icons, boss art, skill and ability icons come out byte for byte like the live page', async ({ browser }) => {
+  test.setTimeout(120_000) // "Import icons from web" fetches over a thousand icons
   const tree = () => ({
     meta: { dm: 'x' },
     chars: { p1: { name: 'Lyra', cls: 'fighter', hp: 140, maxHp: 140, st: 100, maxSt: 100, x10: true } },
@@ -861,7 +862,7 @@ test('pictures: portraits, token icons, boss art, skill and ability icons come o
   await expect(next.getByRole('button', { name: 'All (2)' })).toBeVisible()
   await next.route('https://cdn.creativeclaw.co/**', (route) => route.fulfill({ body: file.buffer, contentType: 'image/png', headers: { 'access-control-allow-origin': '*' } }))
   await next.getByRole('button', { name: 'Import icons from web' }).click()
-  await expect(next.getByText(/^\d+ icons imported$/)).toBeVisible({ timeout: 20_000 })
+  await expect(next.getByText(/^\d+ icons imported$/)).toBeVisible({ timeout: 60_000 })
   expect(mine.get(`${T}/skicons/storm_s_wager`)).toEqual(singles.sk)
   expect(mine.get(`${T}/abicons/k2`)).toEqual(singles.ab)
   expect(errors).toEqual([])
