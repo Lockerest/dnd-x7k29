@@ -6488,5 +6488,130 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Oni Colossus with the rope, elite of Alfheim (often paired with the kanabo Colossus: one ropes, the other smashes), for a level 9-10 party of 4: HP 1,050, AC 16, size 2, speed 6, attack +10, can't be knocked prone. One of Izat'al's oni colossi, the heaviest of her army: a giant bound to the Wave, its eyes hollow, its armour and weapon forged by Odi'ram under the whip. It doesn't remember yesterday, only orders. Roll a d6: 1 Iron Fist, 2 Rope Lasso, 3 Haul, 4 Living Flail, 5 Hollow Roar, 6 Iron Fist. TETHER: Rope Lasso ties one hero to it (only one at a time). A Tethered hero can't move more than 5 squares away from it, and its Haul and Living Flail only work on them. Free them: cut the rope (any hero next to the Tethered hero or the oni attacks it: AC 15, 80 HP, a cut rope is gone until it throws again), a STR check against 10 + its attack bonus as an action, or anchor (a hero anchored to a pillar, chain or anchor stone can't be hauled). When nobody is Tethered, a 3 on its d6 is Rope Lasso and a 4 is Iron Fist. Comes back after an altar rest. GM applies it. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
     }
+  ],
+  "Alfheim: Immortal Vanguard (axe)": [
+    {
+      "name": "Riding Axe Chop",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "Its heavy attack: the rider chops down with his broad axe at one adjacent hero. Attack roll. A parry still takes half. On a miss: nothing."
+    },
+    {
+      "name": "Boar Charge",
+      "dice": "2d10",
+      "range": 9,
+      "target": "a",
+      "text": "Its boar lowers its masked head and charges up to 9 squares in a straight line, through heroes. Every hero in the path makes a DEX save against 10 + its attack bonus. Fail: full damage and knocked prone. Success: half damage. Dodge only, can't be parried. It ends its move past the last hero. Counts as 4+ squares for Momentum. MOMENTUM: a war boar is only deadly at speed. If it moved 4 or more squares in a straight line this turn before attacking, the attack deals 1d10 more and the target is pushed 1 square. HEMMED IN: if it starts its turn with no straight 4-square lane open (heroes, walls, pillars, columns or difficult terrain block every lane), it can't use Boar Charge or its charge move (roll again on a 2 or 4; Tusk Gore instead), and attacks against it have advantage until its next turn. GRAB THE TUSKS: a hero next to the boar can seize its tusks (an action, STR check against 10 + its attack bonus): it can't move on its next turn. Hem them in, and they are just a rider on a pig."
+    },
+    {
+      "name": "Tusk Gore",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "The boar jerks its tusks up into one adjacent hero. Attack roll. Can be parried. On a hit: damage, and with Momentum the hero is also knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Passing Cleave",
+      "dice": "2d8",
+      "range": 8,
+      "target": "a",
+      "text": "It rides up to 8 squares (around heroes, not through them) and the rider swings the axe low at every hero it passes next to (each hero once). DEX save against 10 + its attack bonus for each: fail, full damage; success, half. Can be parried (a parry still takes half). It ends its move where it chooses. If it rode 4+ squares in a straight line, the first hero takes Momentum's 1d10 more."
+    },
+    {
+      "name": "Momentum",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Immortal Vanguard with the axe, normal enemy of Alfheim (packs of 2-3, mixed weapons), for a level 9-10 party of 4: HP 580, AC 16, size 2, speed 9, attack +10. Immortal Vanguard, Izat'al's boar cavalry: hollow-eyed riders on black war boars in steel masks and red barding. The riders never speak and don't remember yesterday's patrol; only the boars still squeal, the last living fear in the golden city. Their weapons came from Odi'ram's anvils. Roll a d6: 1 Riding Axe Chop, 2 Boar Charge, 3 Tusk Gore, 4 Passing Cleave, 5 Boar Charge, 6 Riding Axe Chop. MOMENTUM: a war boar is only deadly at speed. If it moved 4 or more squares in a straight line this turn before attacking, the attack deals 1d10 more and the target is pushed 1 square. HEMMED IN: if it starts its turn with no straight 4-square lane open (heroes, walls, pillars, columns or difficult terrain block every lane), it can't use Boar Charge or its charge move (roll again on a 2 or 4; Tusk Gore instead), and attacks against it have advantage until its next turn. GRAB THE TUSKS: a hero next to the boar can seize its tusks (an action, STR check against 10 + its attack bonus): it can't move on its next turn. Hem them in, and they are just a rider on a pig. Comes back after an altar rest. GM applies it."
+    }
+  ],
+  "Alfheim: Immortal Vanguard (spear and shield)": [
+    {
+      "name": "Boarback Thrust",
+      "dice": "2d10",
+      "range": 2,
+      "target": "s",
+      "text": "Its light attack: the rider thrusts his long spear at one hero up to 2 squares away. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Couched Lance",
+      "dice": "3d10",
+      "range": 9,
+      "target": "s",
+      "text": "Charge move. It couches the spear behind the round shield and rides straight at one hero up to 9 squares away (it needs a straight lane of 4+ squares: if hemmed in, Boarback Thrust instead). Attack roll. Dodge only (too much weight behind it to parry). On a hit: damage, Momentum's 1d10 more, and pushed 2 squares and knocked prone. On a miss: it rides 2 squares past them."
+    },
+    {
+      "name": "Tusk Gore",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "The boar jerks its tusks up into one adjacent hero. Attack roll. Can be parried. On a hit: damage, and with Momentum the hero is also knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Shield Ram",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "It drives the boar's shoulder and the rider's round shield into one adjacent hero. Attack roll. Can be parried. On a hit: damage and pushed 2 squares (into a wall or pillar: 1d12 more). On a miss: nothing. It uses it to clear a lane for its charge."
+    },
+    {
+      "name": "Boar Charge",
+      "dice": "2d10",
+      "range": 9,
+      "target": "a",
+      "text": "Its boar lowers its masked head and charges up to 9 squares in a straight line, through heroes. Every hero in the path makes a DEX save against 10 + its attack bonus. Fail: full damage and knocked prone. Success: half damage. Dodge only, can't be parried. It ends its move past the last hero. Counts as 4+ squares for Momentum. MOMENTUM: a war boar is only deadly at speed. If it moved 4 or more squares in a straight line this turn before attacking, the attack deals 1d10 more and the target is pushed 1 square. HEMMED IN: if it starts its turn with no straight 4-square lane open (heroes, walls, pillars, columns or difficult terrain block every lane), it can't use Boar Charge or its charge move (roll again on a 2 or 4; Tusk Gore instead), and attacks against it have advantage until its next turn. GRAB THE TUSKS: a hero next to the boar can seize its tusks (an action, STR check against 10 + its attack bonus): it can't move on its next turn. Hem them in, and they are just a rider on a pig."
+    },
+    {
+      "name": "Momentum",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Immortal Vanguard with the spear and shield, normal enemy of Alfheim (packs of 2-3, mixed weapons), for a level 9-10 party of 4: HP 540, AC 17, size 2, speed 9, attack +10. Immortal Vanguard, Izat'al's boar cavalry: hollow-eyed riders on black war boars in steel masks and red barding. The riders never speak and don't remember yesterday's patrol; only the boars still squeal, the last living fear in the golden city. Their weapons came from Odi'ram's anvils. Roll a d6: 1 Boarback Thrust, 2 Couched Lance, 3 Tusk Gore, 4 Shield Ram, 5 Boar Charge, 6 Boarback Thrust. MOMENTUM: a war boar is only deadly at speed. If it moved 4 or more squares in a straight line this turn before attacking, the attack deals 1d10 more and the target is pushed 1 square. HEMMED IN: if it starts its turn with no straight 4-square lane open (heroes, walls, pillars, columns or difficult terrain block every lane), it can't use Boar Charge or its charge move (roll again on a 2 or 4; Tusk Gore instead), and attacks against it have advantage until its next turn. GRAB THE TUSKS: a hero next to the boar can seize its tusks (an action, STR check against 10 + its attack bonus): it can't move on its next turn. Hem them in, and they are just a rider on a pig. Comes back after an altar rest. GM applies it."
+    }
+  ],
+  "Alfheim: Immortal Vanguard (bow)": [
+    {
+      "name": "Galloping Shot",
+      "dice": "2d8",
+      "range": 12,
+      "target": "s",
+      "text": "Its light attack: the rider shoots from the saddle at one hero up to 12 squares away, before or after moving. Attack roll. Can be parried (a beaten parry knocks the arrow aside). On a miss: nothing."
+    },
+    {
+      "name": "Gilded Arrow",
+      "dice": "2d8",
+      "range": 12,
+      "target": "s",
+      "text": "Golden move. An arrow dipped in the Wave's gold, aimed at one hero up to 12 squares away. Attack roll. Can be parried (a parry still takes half, and gives no Fade). On a hit: damage and 1 Fade. The Hexblade takes the damage but never gains Fade. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    },
+    {
+      "name": "Tusk Gore",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "The boar jerks its tusks up into one adjacent hero. Attack roll. Can be parried. On a hit: damage, and with Momentum the hero is also knocked prone. On a miss: nothing."
+    },
+    {
+      "name": "Riding Volley",
+      "dice": "1d10",
+      "range": 12,
+      "target": "a",
+      "text": "It rides up to its speed and looses two arrows during the ride, at one or two heroes up to 12 squares away. Attack roll for each. Can be parried. On a hit: damage. It likes to end the ride 6+ squares away from every hero."
+    },
+    {
+      "name": "Boar Charge",
+      "dice": "2d10",
+      "range": 9,
+      "target": "a",
+      "text": "Its boar lowers its masked head and charges up to 9 squares in a straight line, through heroes. Every hero in the path makes a DEX save against 10 + its attack bonus. Fail: full damage and knocked prone. Success: half damage. Dodge only, can't be parried. It ends its move past the last hero. Counts as 4+ squares for Momentum. MOMENTUM: a war boar is only deadly at speed. If it moved 4 or more squares in a straight line this turn before attacking, the attack deals 1d10 more and the target is pushed 1 square. HEMMED IN: if it starts its turn with no straight 4-square lane open (heroes, walls, pillars, columns or difficult terrain block every lane), it can't use Boar Charge or its charge move (roll again on a 2 or 4; Tusk Gore instead), and attacks against it have advantage until its next turn. GRAB THE TUSKS: a hero next to the boar can seize its tusks (an action, STR check against 10 + its attack bonus): it can't move on its next turn. Hem them in, and they are just a rider on a pig."
+    },
+    {
+      "name": "Momentum",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Immortal Vanguard with the bow, normal enemy of Alfheim (packs of 2-3, mixed weapons), for a level 9-10 party of 4: HP 480, AC 15, size 2, speed 9, attack +10. Immortal Vanguard, Izat'al's boar cavalry: hollow-eyed riders on black war boars in steel masks and red barding. The riders never speak and don't remember yesterday's patrol; only the boars still squeal, the last living fear in the golden city. Their weapons came from Odi'ram's anvils. Roll a d6: 1 Galloping Shot, 2 Gilded Arrow, 3 Riding Volley, 4 Tusk Gore (Galloping Shot if no hero is adjacent), 5 Boar Charge, 6 Gilded Arrow. MOMENTUM: a war boar is only deadly at speed. If it moved 4 or more squares in a straight line this turn before attacking, the attack deals 1d10 more and the target is pushed 1 square. HEMMED IN: if it starts its turn with no straight 4-square lane open (heroes, walls, pillars, columns or difficult terrain block every lane), it can't use Boar Charge or its charge move (roll again on a 2 or 4; Tusk Gore instead), and attacks against it have advantage until its next turn. GRAB THE TUSKS: a hero next to the boar can seize its tusks (an action, STR check against 10 + its attack bonus): it can't move on its next turn. Hem them in, and they are just a rider on a pig. It keeps its distance: it never ends its turn next to a hero if it can help it. Comes back after an altar rest. GM applies it."
+    }
   ]
 }

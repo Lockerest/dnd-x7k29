@@ -1045,7 +1045,18 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "rope_lasso": "00a52181-c364-42d9-b7ba-b627fc6788b4",
   "haul": "4fd43c2c-c0a6-45f0-b393-f7027d0c74dd",
   "living_flail": "0f0b4b34-a517-461f-9cd2-e90a99b70095",
-  "tether": "bd280c33-d7b4-4a28-a1ff-d6e34fdee8e2"
+  "tether": "bd280c33-d7b4-4a28-a1ff-d6e34fdee8e2",
+  "boar_charge": "e0c9ae27-9571-46e5-bd48-0dd78e5378bc",
+  "tusk_gore": "8edb7bc2-695e-4346-a3a9-3af8c1250f52",
+  "momentum": "4740de3e-c9ac-41f9-81da-ce155838353c",
+  "riding_axe_chop": "d4082d87-627f-4920-8d0e-79aa091450a3",
+  "passing_cleave": "da141ce4-d0d0-4c59-b695-d47972961341",
+  "boarback_thrust": "bca6d8d3-4735-435e-a407-42644c614bcc",
+  "couched_lance": "6df981ee-297f-4a0d-ad73-ce33f3544b9c",
+  "shield_ram": "1cb39603-47f1-45a2-be7e-3ee0e8670ecb",
+  "galloping_shot": "8df26464-e3a8-4a05-8774-0b97c650c4dd",
+  "gilded_arrow": "1ebce0a0-a686-4251-a26a-0e658cd6b637",
+  "riding_volley": "ccbebb46-a15d-4a52-901b-dde4214a9b4a"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`

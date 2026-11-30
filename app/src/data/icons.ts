@@ -819,6 +819,17 @@ export const SKILL_ICONS: Record<string, string> = {
   smells_the_faded: 'e019afb3-96dc-4995-8472-830b2e28064d.jpg',
   iron_fist: '916f948a-246d-49c6-a710-3066486b0c44.jpg',
   tether: '66a6cd75-908a-4a50-bfff-26ffa29e39eb.jpg',
+  boar_charge: '98899810-81a6-478c-9cda-32a08ee66087.jpg',
+  tusk_gore: '15e90832-18c2-49a8-b8d7-4432c73ddbc1.jpg',
+  passing_cleave: '6f37e03b-1b5c-41eb-a2f1-0967d75d9920.jpg',
+  couched_lance: 'c70f0be5-8c47-4649-9ad3-860c8d4fc819.jpg',
+  gilded_arrow: 'bf10ddfa-6d4b-4490-a126-cd22babf4b16.jpg',
+  momentum: '98899810-81a6-478c-9cda-32a08ee66087.jpg',
+  riding_axe_chop: 'e033b723-0510-418c-94fe-81f7de05af5e.jpg',
+  boarback_thrust: '73a9f33b-10e3-4e89-afa5-a49ac44c44bb.jpg',
+  shield_ram: 'c95f1a56-204c-4667-a27f-bd88350b955a.jpg',
+  galloping_shot: '22abd709-c3dd-4fa1-b9d9-48ddac1fea67.jpg',
+  riding_volley: '22abd709-c3dd-4fa1-b9d9-48ddac1fea67.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
