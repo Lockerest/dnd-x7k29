@@ -6754,5 +6754,49 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Immortal War Drummer (the great drum on its frame), elite (one per army, behind the lines) of Alfheim, for a level 9-10 party of 4: HP 950, AC 15, size 2, speed 3, attack +10. Unchained Immortals, Izat'al's foot soldiers: horned steel helms, fur mantles, hollow eyes. They march her golden streets in perfect step, never speak and don't remember yesterday's battle, so every fight is their first. Their weapons came from Odi'ram's anvils. Roll a d6: 1 Battle Rhythm, 2 Golden Beat, 3 Mallet Blow, 4 Golden Beat, 5 Battle Rhythm, 6 Mallet Blow. WAR DRUM: the drum stands beside him on its frame (mark it: AC 13, 200 HP). While the drum stands and he drummed on his last turn (Battle Rhythm or Golden Beat), every Immortal soldier within 8 squares (Shieldbearers, Reavers, Archers, Vanguard and Oni Colossi; not the General) has +2 to hit and +2 squares of speed, and each Fade they give heals them 100 HP instead of 50. BREAK THE RHYTHM: a hit of 100+ damage on him stops the beat until his next turn. SMASH THE DRUM: at 0 HP the drum is broken for the fight: the beat is gone for good, and Battle Rhythm and Golden Beat become Mallet Blow. Kill the drum first. He doesn't leave the drum while it stands. Comes back after an altar rest. GM applies it."
     }
+  ],
+  "Alfheim: Immortal Captain (elite)": [
+    {
+      "name": "Captain's Cut",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: a heavy broadsword cut at one adjacent hero. Attack roll. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Shield Charge",
+      "dice": "2d8",
+      "range": 4,
+      "target": "s",
+      "text": "He charges up to 4 squares behind his shield into one hero. Attack roll. Can be parried (a beaten parry stops him in front of you). On a hit: damage, pushed 2 squares and a STR save against 10 + his attack bonus or knocked prone. On a miss: he stops next to them."
+    },
+    {
+      "name": "Withered Edge",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "Echo of Vanaheim. His blade was tempered in Kernunos's withered grove, the price of the deal Izat'al made. Attack roll vs one adjacent hero. Can be parried (a parry still takes half, and no rot). On a hit: damage and the hero is Rotting. Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away."
+    },
+    {
+      "name": "Command: Strike",
+      "dice": "0",
+      "range": 8,
+      "target": "a",
+      "text": "No damage. He points his sword: up to two Immortal soldiers within 8 squares of him make their light attack at once (Immortal Cut, Halberd Thrust or Immortal Shot), on any hero they can reach."
+    },
+    {
+      "name": "Golden Oath",
+      "dice": "2d8",
+      "range": 4,
+      "target": "a",
+      "text": "Golden move. He raises his sword in Izat'al's oath and the Golden Wave answers: every hero within 4 squares makes a WIS save against 10 + his attack bonus. Fail: full damage and 1 Fade. Success: half damage. Dodge only, can't be parried. The Hexblade takes the damage but never gains Fade. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    },
+    {
+      "name": "Ranks Unbroken",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Immortal Captain (sword and shield, the one on the rocky base), elite of Alfheim (one per army, in the front line), for a level 9-10 party of 4: HP 1,100, AC 18, size 1, speed 6, attack +10. The only Immortal still allowed a voice: he barks Izat'al's orders, and his men march to them. He doesn't remember yesterday's battle either; he only knows he has always won. Roll a d6: 1 Captain's Cut, 2 Shield Charge, 3 Withered Edge, 4 Command: Strike, 5 Golden Oath, 6 Captain's Cut. RANKS UNBROKEN: Immortals are not allowed to stay dead while their captain stands. At the start of each of his turns, every Immortal soldier (Shieldbearer, Reaver, Archer) that fell since his last turn within 8 squares of him stands back up on its square with 150 HP (each soldier only once per fight). A body with a hero standing on it or next to it at that moment stays down. When he dies, no one rises again. Kill the captain, or stand on the dead. Comes back after an altar rest. GM applies it."
+    }
   ]
 }

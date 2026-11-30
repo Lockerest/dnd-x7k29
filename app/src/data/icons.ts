@@ -848,6 +848,12 @@ export const SKILL_ICONS: Record<string, string> = {
   golden_beat: 'ad077de1-5f22-49be-a254-1b3f3c4eaf88.jpg',
   battle_rhythm: 'a85dcd6a-58fa-4e34-802d-2462a9139d53.jpg',
   mallet_blow: 'c7e9f931-3dc6-4f85-8760-16dcf668a416.jpg',
+  ranks_unbroken: 'b138bbfe-c416-4055-b022-85bb16c98154.jpg',
+  withered_edge: 'f23f3693-5d01-4307-9272-1dbca333b1b8.jpg',
+  golden_oath: '66a3febb-2bcd-4518-9a32-3472fc088c9c.jpg',
+  captain_s_cut: 'cdc6ad9b-a32c-4389-8d87-c7c4b64c3a4b.jpg',
+  shield_charge: '6c92345f-fcde-4447-b8a1-56eed9722994.jpg',
+  command_strike: 'a85dcd6a-58fa-4e34-802d-2462a9139d53.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

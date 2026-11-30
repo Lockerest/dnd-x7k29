@@ -173,6 +173,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Immortal Reaver': { name: 'Immortal Reaver', max: 520, ac: 15, sz: 1, ab: 10, spd: 6, rk: 'n' },
     'Immortal Archer': { name: 'Immortal Archer', max: 460, ac: 14, sz: 1, ab: 10, spd: 6, rk: 'n' },
     'Immortal War Drummer (elite)': { name: 'Immortal War Drummer', max: 950, ac: 15, sz: 2, ab: 10, spd: 3, rk: 'n' },
+    'Immortal Captain (elite)': { name: 'Immortal Captain', max: 1100, ac: 18, sz: 1, ab: 10, spd: 6, rk: 'n' },
   },
 }
 
