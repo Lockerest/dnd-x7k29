@@ -162,6 +162,9 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Lidless Cherub': { name: 'Lidless Cherub', max: 400, ac: 16, sz: 1, ab: 9, spd: 8, rk: 'n' },
     'The Arch Watcher (guardian)': { name: 'The Arch Watcher', max: 2400, ac: 17, sz: 2, ab: 9, spd: 6, rk: 'u' },
   },
+  "Alfheim (Izat'al, level 9-10)": {
+    'The Immortal General (guardian)': { name: 'The Immortal General', max: 2700, ac: 18, sz: 3, ab: 10, spd: 8, rk: 'u' },
+  },
 }
 
 /** The Stats menu: bosses first, then each region. Option values are "group|label". */

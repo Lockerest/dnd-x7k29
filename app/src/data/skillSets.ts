@@ -6349,5 +6349,56 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Guardian of Ginnungagap: the warden of Xibalba's gate, the last room before her, for a level 8-9 party of 4: HP 2,400, AC 17, size 2, speed 6, flies 6, attack +9, can't be knocked prone or restrained (only his own eye brings him down). The only angel Izat'al let keep his sight: he wears the faces of his blind brothers, the Faceless Watchers, as a crown of eyes, and nothing in his room can hide from him (Faceless and Seen don't apply to him). Roll a d6: 1 Crowned Mace, 2 Pommel Spike, 3 Cast the Eye (Call the Eye while the eye is out), 4 Tentacle Snare, 5 Gravemace Slam, 6 Crowned Mace. THE HELD EYE: he holds the first eye Izat'al ever grew, a seed of the void. Cast the Eye throws it onto a square and it becomes an Eye-Well (mark it): at the start of each round it pulls every hero within 4 squares 1 square toward it (2 squares once he is below 1,200 HP; a STR save against 10 + his attack bonus resists, anchored heroes aren't moved), and a hero who ends their turn next to it gains 1 Drag. SEIZE IT: a hero next to the Eye-Well can pick it up (an action, STR check against 10 + his attack bonus); while carried it doesn't pull, but the carrier gains 1 Drag at the start of each of their turns and can't anchor (they can drop it, no action: it becomes an Eye-Well where it falls). FEED HIM HIS EYE: a carrier next to him can ram it into his mouth (an action, attack roll against his AC). Hit: he swallows his own void: 300 damage (no roll) and he is Held Down until the end of his next turn (prone, speed 0, attacks against him have advantage); the eye is back in his hand after. Miss: it falls on his square and he picks it up. While the eye is in his hand, a 3 on his d6 is Cast the Eye; while it is out, it is Call the Eye. The last lesson before Xibalba: anchor, stay out of the well, and give him back what he holds. Stays dead. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
     }
+  ],
+  "Alfheim: The Immortal General (guardian)": [
+    {
+      "name": "Reaving Axe",
+      "dice": "2d12",
+      "range": 2,
+      "target": "s",
+      "text": "His heavy attack: the double-bladed great axe (one of Odi'ram's forced works) comes down on one hero up to 2 squares away. Attack roll. A parry still takes half. On a miss: nothing."
+    },
+    {
+      "name": "Warbeast Jaws",
+      "dice": "2d10",
+      "range": 1,
+      "target": "s",
+      "text": "The warbeast snaps at one adjacent hero in front of it. Attack roll. Can be parried. On a hit: damage and grabbed (restrained, STR check against 10 + his attack bonus as an action to break free, or an ally's hit of 100+ on the beast's head makes it let go). While a hero is grabbed, the beast's next Warbeast Jaws hits them automatically. On a miss: nothing."
+    },
+    {
+      "name": "Furnace Edge",
+      "dice": "3d8",
+      "range": 2,
+      "target": "a",
+      "text": "Echo of Muspelheim. The axe's twin edges still glow with Odi'ram's forge-heat: he sweeps it around him, every hero within 2 squares. No attack roll: DEX save against 10 + his attack bonus for half. Can be parried (a parry still takes half, and that half is fire). Each hero who takes damage gains 1 Ember. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Warbeast Trample",
+      "dice": "3d8",
+      "range": 8,
+      "target": "a",
+      "text": "Telegraphed: the beast lowers its horned head and paws the marble (announce it and the line). Next turn he charges up to 8 squares in a straight line (3 squares wide): every hero in the path makes a DEX save against 10 + his attack bonus; fail, full damage and knocked prone; success, half damage. Dodge only, can't be parried. If the line ends on a wall or a pillar, the beast crashes into it and is stunned until the end of its next turn (attacks against him have advantage). Lure him into the stone."
+    },
+    {
+      "name": "Golden Decree",
+      "dice": "2d10",
+      "range": 6,
+      "target": "a",
+      "text": "Golden move. He raises the axe and speaks Izat'al's decree; the Golden Wave answers. Every hero within 6 squares who can see him makes a WIS save against 10 + his attack bonus: fail, full damage and 1 Fade; success, half damage. Dodge only, can't be parried. The Hexblade takes the damage but never gains Fade. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    },
+    {
+      "name": "Great Tail Lash",
+      "dice": "2d10",
+      "range": 3,
+      "target": "a",
+      "text": "The beast swings its spiked tail around behind and beside it: every hero within 3 squares of its back half. STR save against 10 + his attack bonus: fail, full damage, pushed 2 squares and knocked prone; success, half damage. Can be parried (a parry still takes half and keeps you standing). Never stand behind the beast."
+    },
+    {
+      "name": "Deathless",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Guardian of Alfheim, the gate before Izat'al's throne, for a level 9-10 party of 4: HP 2,700, AC 18, size 3, speed 8, attack +10, can't be pushed, pulled or knocked prone (except by his own stun). The Immortal General, first of Izat'al's generals: he fell in the war against the old defiers and the Wave raised him; he has ridden the same warbeast for a thousand years and no longer remembers being a man. He may know the heroes from that war (GM's choice: he greets one by a name they don't recognise). His axe, like his army's weapons, was forced from Odi'ram's anvils. Roll a d6: 1 Reaving Axe, 2 Warbeast Jaws, 3 Furnace Edge, 4 Warbeast Trample, 5 Golden Decree, 6 Great Tail Lash (a 4 right after a 4 is Reaving Axe). DEATHLESS: the Wave will not let him die while it still has souls to give him. When he drops to 0 HP, if any hero has Fade, he doesn't fall: he drinks it. He stands again with 100 HP for each Fade the heroes have in total, and every hero's Fade drops to 0 (up to 3 times a fight). If no hero has Fade when he drops to 0, he falls for good. Wake before you kill him. Mark the beast's facing (Jaws in front, Tail behind). Stays dead. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    }
   ]
 }

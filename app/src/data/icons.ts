@@ -801,6 +801,13 @@ export const SKILL_ICONS: Record<string, string> = {
   crowned_mace: 'ca171435-d9da-4e54-9d57-4ab424f71f6a.jpg',
   pommel_spike: '29a637f5-691f-4a91-9537-283f02c24d31.jpg',
   tentacle_snare: '033705b6-3cdd-4beb-ba4d-759d2348306c.jpg',
+  warbeast_trample: '8aadd876-c643-49f0-a9bc-4519c4d1e9d5.jpg',
+  golden_decree: 'e019afb3-96dc-4995-8472-830b2e28064d.jpg',
+  furnace_edge: 'ed2c39d8-3e55-48b2-9c4e-2a880410f6fd.jpg',
+  deathless: '1db1ecb1-5f44-4566-ae72-55d18b3bb40b.jpg',
+  reaving_axe: '53533f2d-4e93-4616-9cb3-bf3b6f16fa50.jpg',
+  warbeast_jaws: 'b81f6967-ae3b-473d-b452-185842c7081f.jpg',
+  great_tail_lash: 'f695973a-1d4d-475f-85c7-0cfdc16b0275.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
