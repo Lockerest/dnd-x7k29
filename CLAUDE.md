@@ -98,6 +98,13 @@ the game's identity, art style and working habits the same from one chat to the 
   Xibalba; beaten, not necessarily killed) is when a weapon gets its name and a piece of the hero's lost
   past returns: they don't know why they were imprisoned (lives before capture wiped; they still remember
   everything since). Inspired by Phantom Blade Zero.
+- Story idea (Nov 29, for the story chat): the Golden heroes were once Aethelric's fellow defiers, his
+  allies and friends. They all died fighting Izat'al; only he, the strongest, survived and was condemned to serve.
+  That's why they remember nothing before their capture. In the opening cave, when Aethelric charges his golden wave
+  and they feel the power burning inside them, it's their own souls waking up, with him as the catalyst. Each weapon
+  reforge (Thubacane) brings back more, and the weapons' names are the heroes' true names. The Hexblade is the
+  exception: not one of the old allies, just someone who ended up with them (immune to the Wave). Open question for
+  the story: how the dead allies came back (bound to the Golden power? kept by Izat'al?).
 - World plan (Nov 29): only two real settlements, the village by the prison in Niflheim and Izat'al's golden city in
   Alfheim. NPCs: Fateweaver and Thubacane (Svartalfheim), Sorana the Eldritch giantess (Vanaheim), the Noctis
   sisters Seraphin and Veserin (Kutan Sculpts, winged horned giantesses) in Jotunheim, who reveal the Nameless
