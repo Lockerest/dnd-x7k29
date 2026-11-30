@@ -6930,5 +6930,49 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Draconian Spellblade, elite of Alfheim (Izat'al's draconic chosen, closest to her by blood; often with Immortal Archers or another Draconian), for a level 9-10 party of 4: HP 1,000, AC 16, size 2, speed 7, flies 8, attack +10. Her court sorcerer-knights, taught her own magic in the palace: they fight with one claw on the blade and one in the spell. They remember everything. Roll a d6: 1 Spellblade Cut, 2 Gilded Bolt, 3 Wing Shroud, 4 Wave Brand, 5 Gravity Hex, 6 Spellblade Cut. GOLDEN WARD: every time it casts a spell (Gilded Bolt, Wave Brand or Gravity Hex), a ward of gold light closes around it (mark it). While the ward is up, any spell aimed at it, or any area spell that includes it, is turned back on the caster: they take the spell's damage and effects instead (an area spell hits only the caster), and it takes nothing. The first weapon hit on it (melee or ranged) breaks the ward, and that hit deals full damage. Casters, wait; fighters, break the ward first. GOLDEN DEATH (every Draconian, Izat'al's chosen by blood): a drop of her blood runs in its veins. When it dies, its body bursts into molten gold: every hero within 1 square makes a DEX save against 10 + its attack bonus; fail, 2d6 and 1 Fade; success, nothing. Dodge only. The gold sets where it fell: that square is difficult terrain for the rest of the fight. Finish them from a step away. Comes back after an altar rest. GM applies it."
     }
+  ],
+  "Alfheim: Draconian Terror (mini-boss)": [
+    {
+      "name": "Rending Claws",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: both foreclaws rake one adjacent hero, two attack rolls with their own damage. Can be parried (a parry stops one claw; parry again for the other if you can). On a miss: nothing for that claw."
+    },
+    {
+      "name": "Rotting Maw",
+      "dice": "2d12",
+      "range": 1,
+      "target": "s",
+      "text": "Echo of Vanaheim. Its heavy attack: the tusked jaws bite one adjacent hero (a Frightened one first); its teeth were fed on Kernunos's rotten grove. Attack roll. A parry still takes half (and no rot). On a hit: damage and the hero is Rotting. On a miss: nothing. ROTTING (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away."
+    },
+    {
+      "name": "Terror Roar",
+      "dice": "2d8",
+      "range": 8,
+      "target": "a",
+      "text": "Golden move. It roars with the Wave in its throat: every hero within 8 squares makes a WIS save against 10 + its attack bonus. Fail: full damage, 1 Fade and Frightened until the end of their next turn. Success: half damage. Dodge only, can't be parried. The Hexblade takes the damage and can be Frightened, but never gains Fade. FEEDS ON FEAR: a Frightened hero can't move closer to it and has disadvantage on attacks against it. At the start of each of its turns it heals 50 HP for each Frightened hero within 8 squares, and its attacks always go for a Frightened hero first. Fear is forgetting: a hero who Wakes (half their movement, saying aloud one thing their hero remembers, as in Fading) also stops being Frightened and can't be Frightened again until their next turn; an ally can shake them out of it (an action). Remember who you are and it starves. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    },
+    {
+      "name": "Downdraft",
+      "dice": "2d8",
+      "range": 4,
+      "target": "a",
+      "text": "It beats its great wings down: a 4-square cone. No attack roll: STR save against 10 + its attack bonus. Fail: full damage, pushed 2 squares and knocked prone. Success: half damage. Dodge only, can't be parried."
+    },
+    {
+      "name": "Terror Pounce",
+      "dice": "2d10",
+      "range": 8,
+      "target": "s",
+      "text": "It leaps up to 8 squares onto one hero (a Frightened one first) and pins them. Attack roll. Dodge only. On a hit: damage, knocked prone and pinned under it (restrained) until it moves or a STR check against 10 + its attack bonus as an action frees them. On a miss: it lands next to them."
+    },
+    {
+      "name": "Feeds on Fear",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Mini-boss of Alfheim (the beast pits below the palace, where Izat'al punishes the ones who remember too much), for a level 9-10 party of 4: HP 2,000, AC 17, size 3, speed 8, flies 10, attack +10, can't be knocked prone. The Draconian Terror: a hatchling of her blood that never learned to speak, kept starving in the pits and let out on whoever she wants broken. It isn't a dragon, only what is left of one. Roll a d6: 1 Rending Claws, 2 Rotting Maw, 3 Terror Roar, 4 Downdraft, 5 Terror Pounce, 6 Rending Claws (a 3 right after a 3 is Rotting Maw). FEEDS ON FEAR: a Frightened hero can't move closer to it and has disadvantage on attacks against it. At the start of each of its turns it heals 50 HP for each Frightened hero within 8 squares, and its attacks always go for a Frightened hero first. Fear is forgetting: a hero who Wakes (half their movement, saying aloud one thing their hero remembers, as in Fading) also stops being Frightened and can't be Frightened again until their next turn; an ally can shake them out of it (an action). Remember who you are and it starves. GOLDEN DEATH (every Draconian, Izat'al's chosen by blood): a drop of her blood runs in its veins. When it dies, its body bursts into molten gold: every hero within 1 square makes a DEX save against 10 + its attack bonus; fail, 2d6 and 1 Fade; success, nothing. Dodge only. The gold sets where it fell: that square is difficult terrain for the rest of the fight. Finish them from a step away. Stays dead. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    }
   ]
 }

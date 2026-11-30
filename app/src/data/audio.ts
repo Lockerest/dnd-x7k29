@@ -1098,7 +1098,13 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "wave_brand": "9ad8a235-9f97-4b93-8115-a20d8c49d5f4",
   "wing_shroud": "e5286b84-471d-4838-a2dc-5b579b28a0da",
   "gravity_hex": "b4550d08-906f-4a9b-8712-a236902f356f",
-  "golden_ward": "2206412e-c06f-4e0c-af07-d2531ceb625d"
+  "golden_ward": "2206412e-c06f-4e0c-af07-d2531ceb625d",
+  "rending_claws": "62be2d1f-9a0d-4280-afb9-00bd55c0b55b",
+  "rotting_maw": "3b009039-8591-43c8-b941-9c92bb990f42",
+  "terror_roar": "05c507c7-9de2-44f4-81b4-b8dee6c85933",
+  "downdraft": "68b26b0c-bf41-4a89-9bab-677caaa7118e",
+  "terror_pounce": "428b44c9-3a3d-4de9-87c9-f3668ada93a2",
+  "feeds_on_fear": "d8929227-7139-4d18-9806-1a055ee77896"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`

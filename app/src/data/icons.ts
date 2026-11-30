@@ -872,6 +872,12 @@ export const SKILL_ICONS: Record<string, string> = {
   spellblade_cut: 'c14fa921-ac9e-406f-82bb-6640eae6056c.jpg',
   wave_brand: 'e019afb3-96dc-4995-8472-830b2e28064d.jpg',
   gravity_hex: '55bcaf3a-0a02-4427-8604-1c16cdcb5403.jpg',
+  terror_roar: '42788a4e-17e3-4be5-8c52-3b16ccf0d07e.jpg',
+  terror_pounce: 'b9d9a77b-651c-46d9-b10c-04254ce0dc8c.jpg',
+  rotting_maw: '80013b09-e56b-45a8-8b3c-5f3cf51910cc.jpg',
+  feeds_on_fear: '1350bdad-3e90-4401-b783-83b9ff4a3498.jpg',
+  rending_claws: '63fc4656-4509-44f9-be90-60453bfbdd04.jpg',
+  downdraft: '5d0cc3e0-5ec3-41e2-ad0e-93da0e01ca98.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
