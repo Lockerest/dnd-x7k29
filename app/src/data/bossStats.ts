@@ -175,6 +175,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Immortal War Drummer (elite)': { name: 'Immortal War Drummer', max: 950, ac: 15, sz: 2, ab: 10, spd: 3, rk: 'n' },
     'Immortal Captain (elite)': { name: 'Immortal Captain', max: 1100, ac: 18, sz: 1, ab: 10, spd: 6, rk: 'n' },
     'Draconian Slayer (elite)': { name: 'Draconian Slayer', max: 1150, ac: 17, sz: 2, ab: 10, spd: 7, rk: 'n' },
+    'Draconian General (mini-boss)': { name: 'Draconian General', max: 2100, ac: 18, sz: 2, ab: 10, spd: 7, rk: 'u' },
   },
 }
 

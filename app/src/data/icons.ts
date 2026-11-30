@@ -860,6 +860,12 @@ export const SKILL_ICONS: Record<string, string> = {
   slayer_s_axe: 'a18c7135-7546-4328-8fc9-175bea24eb60.jpg',
   haft_smash: 'ee3d1777-1990-4846-886d-73f8c09b8f69.jpg',
   barbed_tail_whip: '690bd333-82c9-41b1-a932-ed8bb97dc1cc.jpg',
+  heir_s_mace: '2e28c6ef-f169-4943-a148-c4dd493566ba.jpg',
+  diving_smash: 'db8bb994-d5ab-459c-85aa-995abc7d5d97.jpg',
+  the_heir_s_tell: '08bfcffe-762d-4b09-894a-69ece1888ee9.jpg',
+  wingbeat_gale: '500d4f5d-6836-4205-9edc-97ad1f71dac1.jpg',
+  dominion_roar: '00339e8e-6961-4bec-b5c6-ea1bef56e73e.jpg',
+  talon_rake: 'ae3ead4a-ddd2-45f5-b76c-a6bc274602a0.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
