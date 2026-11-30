@@ -183,7 +183,7 @@ npm run build
    Projector map buttons: mark a map as the World map or a Region map in the map tools (regions stay locked until the GM unlocks them); the projector gets World map, Region map and Full screen buttons (1.42.0).
    Boss sizes for the 50 mm minis: Arachne's spider form, Xibalba and the Nameless King on his dragon are 4x4; the Nameless King on foot is a 3x3 giant; Tenjin 3x3; Azael 2x2 (1.42.1).
    Odi'ram is 4x4 in all three phases, for the Loot Studios Lord of Rage mini (1.42.2).
-   The Corrupted Idol and Zarael are 2x2 (1.42.3).
+   The Corrupted Idol and Zarael stay 3x3 after all (her 75 mm base; the Idol's base is about 6 human bases wide) (1.42.4).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

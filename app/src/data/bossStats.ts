@@ -42,7 +42,7 @@ export const BOSS_STATS: Record<string, BossStats> = {
   'The Jailer (Calden, level 2)': { name: 'The Jailer', max: 1500, ac: 15, sz: 2, ab: 5, spd: 5, rk: 'u' },
   'Remade Triumvirate (Arachne, level 3-4)': { name: 'Remade Triumvirate', max: 1500, ac: 16, sz: 2, ab: 6, spd: 6, rk: 'u' },
   'Dark Elf High Priestess (Arachne, level 3-4)': { name: 'Dark Elf High Priestess', max: 500, ac: 13, sz: 1, ab: 6, spd: 6, rk: 'u' },
-  'The Corrupted Idol (Kernunos, level 5)': { name: 'The Corrupted Idol', max: 2200, ac: 16, sz: 2, ab: 7, spd: 5, rk: 'u' },
+  'The Corrupted Idol (Kernunos, level 5)': { name: 'The Corrupted Idol', max: 2200, ac: 16, sz: 3, ab: 7, spd: 5, rk: 'u' },
   'Awakened Blood (Idol at half HP)': { name: 'Awakened Blood', max: 300, ac: 14, sz: 1, ab: 7, spd: 6, rk: 'u' },
   'Alithrax (Sky, level 6-7)': { name: 'Alithrax', max: 2600, ac: 17, sz: 3, ab: 8, spd: 8, rk: 'u' },
   'Azael phase 1 (Odi’ram, level 8)': { name: 'Azael', max: 1600, ac: 18, sz: 2, ab: 9, spd: 8, rk: 'u' },
@@ -50,8 +50,8 @@ export const BOSS_STATS: Record<string, BossStats> = {
   'Yesod (void 1, level 9)': { name: 'Yesod, the Infinite Witness', max: 2400, ac: 16, sz: 3, ab: 10, spd: 0, rk: 'u' },
   'Tiferet, left half (void 2, level 9)': { name: 'Tiferet (Left)', max: 1600, ac: 17, sz: 3, ab: 10, spd: 0, rk: 'u' },
   'Tiferet, right half (void 2, level 9)': { name: 'Tiferet (Right)', max: 1600, ac: 17, sz: 3, ab: 10, spd: 0, rk: 'u' },
-  'Zarael phase 1 (void 3, level 9)': { name: 'Zarael, the Masked Queen', max: 2200, ac: 18, sz: 2, ab: 10, spd: 8, rk: 'u' },
-  'Zarael phase 2 (faceless)': { name: 'Zarael, the Faceless Queen', max: 1800, ac: 17, sz: 2, ab: 10, spd: 8, rk: 'u' },
+  'Zarael phase 1 (void 3, level 9)': { name: 'Zarael, the Masked Queen', max: 2200, ac: 18, sz: 3, ab: 10, spd: 8, rk: 'u' },
+  'Zarael phase 2 (faceless)': { name: 'Zarael, the Faceless Queen', max: 1800, ac: 17, sz: 3, ab: 10, spd: 8, rk: 'u' },
   'The Great Yokai (Izat’al, level 9-10)': { name: 'The Great Yokai', max: 3400, ac: 18, sz: 2, ab: 10, spd: 6, rk: 'u' },
 }
 
