@@ -42,7 +42,8 @@ the game's identity, art style and working habits the same from one chat to the 
 - Region music: `REGION_TRACKS` in `app/src/data/audio.ts` (same AUDIO_BASE/id format as boss themes); the GM picks
   one in the Dice card's "Region music" box. It streams and loops on the GM's screen only (`app/src/ui/sound/region.ts`),
   fades out and pauses while a boss theme plays, then fades back in. Tracks so far: Frozen North (snowy forest),
-  Calden's Keep (inside), Desidia's dream-wing, Caves of Ifstrid, and "Altar (rest)" (play it while the party rests at an altar). Add a region's track there when he sends one.
+  Calden's Keep (inside), Desidia's dream-wing, Caves of Ifstrid, Drow Queen's caves, Vanaheim, Cadmus's forgotten kingdom, Jotunheim, Aldrich's golden palace,
+  Muspelheim (Tenjin's area shares it), Ginnungagap, Alfheim, and "Altar (rest)" (play it while the party rests at an altar). Add a region's track there when he sends one.
 - If his upload fails, his PC is linked: read the file from his Downloads folder instead.
 
 ## Enemy design conventions
@@ -73,7 +74,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.39.0)
+## Status (late Nov 2026, version 1.39.1)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the

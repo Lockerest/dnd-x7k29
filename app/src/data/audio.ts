@@ -1128,6 +1128,14 @@ export const REGION_TRACKS: ThemeInfo[] = [
   { key: 'caldenskeep', name: "Calden's Keep (inside)", id: 'd8687c79-54d9-4ff2-a039-98351f4246fe' },
   { key: 'dreamwing', name: "Desidia's dream-wing", id: '76cd4df7-953d-4c3a-9b80-b65da49fa36d' },
   { key: 'ifstrid', name: 'Caves of Ifstrid', id: '04ac7b0a-2447-4dfb-a331-5e7a788b70ef' },
+  { key: 'drowqueen', name: "Drow Queen's caves", id: 'f04b4de5-ac81-46bc-b816-7dffc1e5c21f' },
+  { key: 'vanaheim', name: "Vanaheim (Kernunos's forest)", id: '50c1c979-e22d-4b65-8cdb-5ff09ad49b86' },
+  { key: 'gravebound', name: "Cadmus's forgotten kingdom", id: '8dcb97bd-566b-4490-b3a4-778353c893f6' },
+  { key: 'jotunheim', name: 'Jotunheim (sky city and mountains)', id: '645151f1-21d7-44fc-9a5f-9b561fb0cf8c' },
+  { key: 'aldrich', name: "Aldrich's golden palace", id: 'cbde393f-d1cb-439c-bbe8-46146e92bf81' },
+  { key: 'muspelheim', name: "Muspelheim (Odi'ram's kingdom)", id: 'daf82606-5d4f-4fa1-abd3-9f1af0755b4b' },
+  { key: 'ginnungagap', name: 'Ginnungagap (the Void)', id: '91741ec6-27d5-4771-9d32-8dce8fa96c57' },
+  { key: 'alfheim', name: "Alfheim (Izat'al's golden city)", id: 'c9baa56a-3896-466e-b5c4-9708a91ad29c' },
 ]
 
 /** The GM's base attack sounds on the audio host, by clip slot ("Import base attack sounds from web"). */
