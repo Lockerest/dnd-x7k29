@@ -8,7 +8,7 @@ import { createGameStore } from '../../state/store'
 import type { SoundEngine } from './engine'
 import { useEffectsPlayer, type EffectsOptions } from './useEffects'
 import { fakeEngine } from '../../testing/fakeEngine'
-import { themeUrl } from '../../data/audio'
+import { REGION_TRACKS, themeUrl } from '../../data/audio'
 
 afterEach(cleanup)
 beforeEach(() =>
@@ -435,6 +435,6 @@ describe('region music', () => {
     )
     setup()
     act(() => box.latest!.setRegion('dreamwing'))
-    expect(made).toEqual([themeUrl('76cd4df7-953d-4c3a-9b80-b65da49fa36d')])
+    expect(made).toEqual([themeUrl(REGION_TRACKS.find((t) => t.key === 'dreamwing')!.id)])
   })
 })

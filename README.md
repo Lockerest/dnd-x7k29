@@ -178,6 +178,7 @@ npm run build
    Alfheim (Izat'al's golden city, level 9-10) enemies, with the Golden Wave itself as the region rule (Fading: golden moves add Fade, -1 WIS saves each and heal the enemy 50; 3 = Hollowed, no reactions and one ability forgotten; say a memory aloud to wake). Unchained Dynasty army: the Immortal General (guardian, Deathless), Oni Colossi (kanabo, rope), Immortal Vanguard boar riders (axe, spear, bow; Momentum), Immortal Shieldbearer, Reaver, Archer, War Drummer and Captain. Draconians (Golden Death): Slayer, General (mini-boss, the Heir's Tell), Spellblade, Terror (mini-boss, Feeds on Fear), Stalker (hides among the citizens); and Oweyn, the Dread Mountain (arena mini-boss, Avalanche). Elites echo the earlier regions' rules. Key icons and a sound for every move (1.39.0).
    Region music for every area: the Drow Queen's caves, Vanaheim, Cadmus's forgotten kingdom, Jotunheim, Aldrich's golden palace, Muspelheim, Ginnungagap and Alfheim join the Region music box (1.39.1).
    Vanaheim's region track redone with Lyria (no more silent opening) (1.39.2).
+   Music for everything, all with Lyria: themes for the 9 halfway and 5 secret bosses (the void trio grows more menacing toward Xibalba), every region track remade, and new tracks for the Niflheim village and the NPCs (the Fateweaver, Thubacane, Sorana, Briszt, each Noctis sister and their duet) (1.40.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

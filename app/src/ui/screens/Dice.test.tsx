@@ -141,7 +141,7 @@ describe('region music on the Dice card', () => {
     render(<DicePanel {...props} dm />)
     const sel = screen.getByLabelText('Region music')
     expect(sel).toHaveValue('ifstrid')
-    expect(within(sel).getAllByRole('option').map((o) => o.textContent)).toEqual(['No region music', 'Altar (rest)', 'Frozen North (snowy forest)', "Calden's Keep (inside)", "Desidia's dream-wing", 'Caves of Ifstrid', "Drow Queen's caves", "Vanaheim (Kernunos's forest)", "Cadmus's forgotten kingdom", 'Jotunheim (sky city and mountains)', "Aldrich's golden palace", "Muspelheim (Odi'ram's kingdom)", 'Ginnungagap (the Void)', "Alfheim (Izat'al's golden city)"])
+    expect(within(sel).getAllByRole('option').map((o) => o.textContent)).toEqual(['No region music', 'Altar (rest)', 'Frozen North (snowy forest)', "Calden's Keep (inside)", "Desidia's dream-wing", 'Caves of Ifstrid', "Drow Queen's caves", "Vanaheim (Kernunos's forest)", "Cadmus's forgotten kingdom", 'Jotunheim (sky city and mountains)', "Aldrich's golden palace", "Muspelheim (Odi'ram's kingdom)", 'Ginnungagap (the Void)', "Alfheim (Izat'al's golden city)", 'Niflheim village', 'NPC: the Fateweaver', 'NPC: Thubacane', 'NPC: Sorana the Eldritch', 'NPC: Briszt, the Caravaneer', 'NPC: Seraphin Noctis', 'NPC: Veserin Noctis', 'NPC: the Noctis sisters (duet)'])
     fireEvent.change(sel, { target: { value: 'caldenskeep' } })
     fireEvent.change(sel, { target: { value: '' } })
     expect(pick.mock.calls).toEqual([['caldenskeep'], [null]])

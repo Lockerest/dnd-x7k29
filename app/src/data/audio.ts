@@ -81,6 +81,76 @@ export const THEMES: ThemeInfo[] = [
     "key": "rotarena",
     "name": "Kernunos, phase 3 (rotted arena)",
     "id": "a09d986c-7998-4274-a2f7-62da870f7f60"
+  },
+  {
+    "key": "jailer",
+    "name": "The Jailer",
+    "id": "61b2f78c-bf82-4e2b-ae0a-9ef19b095b35"
+  },
+  {
+    "key": "triumvirate",
+    "name": "Remade Triumvirate",
+    "id": "5511b6ff-253e-41a7-b053-48a63cb19e6c"
+  },
+  {
+    "key": "corruptedidol",
+    "name": "The Corrupted Idol",
+    "id": "a290aa69-f0c1-46b0-b74c-e87fefcfa55d"
+  },
+  {
+    "key": "alithrax",
+    "name": "Alithrax",
+    "id": "9e679a8d-aee1-49b5-82b2-51e43fd15165"
+  },
+  {
+    "key": "azael",
+    "name": "Azael",
+    "id": "4da9a5b7-384a-4a59-837d-6ae1cb0510ba"
+  },
+  {
+    "key": "yesod",
+    "name": "Yesod (void 1)",
+    "id": "9341c6c5-cc09-46bb-bb7a-8460144ba943"
+  },
+  {
+    "key": "tiferet",
+    "name": "Tiferet (void 2)",
+    "id": "bbe9ff48-5ed5-43b1-999b-852e44883057"
+  },
+  {
+    "key": "zarael",
+    "name": "Zarael (void 3)",
+    "id": "7e19c490-3421-427f-8673-71644a97460e"
+  },
+  {
+    "key": "greatyokai",
+    "name": "The Great Yokai",
+    "id": "9096603b-3249-4cce-91cc-8eb148620784"
+  },
+  {
+    "key": "desidia",
+    "name": "Desidia, Lady of Slumber",
+    "id": "a365b277-e5c8-4368-9181-ba33ee345c0a"
+  },
+  {
+    "key": "iniha",
+    "name": "Iniha Yunvra, the Drow Queen",
+    "id": "4592de25-7bda-46bd-a315-3903e47bf5e2"
+  },
+  {
+    "key": "cadmus",
+    "name": "Cadmus the Exhumed",
+    "id": "76852ab5-c3a7-41f2-8265-794a9f52184b"
+  },
+  {
+    "key": "aldrichboss",
+    "name": "Aldrich, Devourer of Gods",
+    "id": "c73aa1b2-3123-4a43-bb67-0d53e19f3675"
+  },
+  {
+    "key": "tenjin",
+    "name": "Tenjin",
+    "id": "349b3c3c-e3b5-4f6d-bee7-50195c592a7e"
   }
 ]
 
@@ -114,6 +184,34 @@ export const THEME_GROUPS: Record<string, string[]> = {
   "izatal": [
     "izatal",
     "dragonqueen"
+  ],
+  "desidia": [
+    "desidia",
+    "desidia"
+  ],
+  "iniha": [
+    "iniha",
+    "iniha"
+  ],
+  "cadmus": [
+    "cadmus",
+    "cadmus"
+  ],
+  "aldrich": [
+    "aldrichboss",
+    "aldrichboss"
+  ],
+  "tenjin": [
+    "tenjin",
+    "tenjin"
+  ],
+  "azael": [
+    "azael",
+    "azael"
+  ],
+  "zarael": [
+    "zarael",
+    "zarael"
   ]
 }
 
@@ -1123,19 +1221,27 @@ export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
 
 /** Region music: loops in the background on the GM's screen (picked on the Dice card) and steps aside for boss themes. */
 export const REGION_TRACKS: ThemeInfo[] = [
-  { key: 'altar', name: 'Altar (rest)', id: 'fbc596e6-abef-4233-92a1-49354891be3c' },
-  { key: 'frozennorth', name: 'Frozen North (snowy forest)', id: 'd0e7fd41-d0ee-42c7-a0eb-dde3460510e3' },
-  { key: 'caldenskeep', name: "Calden's Keep (inside)", id: 'd8687c79-54d9-4ff2-a039-98351f4246fe' },
-  { key: 'dreamwing', name: "Desidia's dream-wing", id: '76cd4df7-953d-4c3a-9b80-b65da49fa36d' },
-  { key: 'ifstrid', name: 'Caves of Ifstrid', id: '04ac7b0a-2447-4dfb-a331-5e7a788b70ef' },
-  { key: 'drowqueen', name: "Drow Queen's caves", id: 'f04b4de5-ac81-46bc-b816-7dffc1e5c21f' },
+  { key: 'altar', name: 'Altar (rest)', id: '6692a5fa-54e1-4c86-b645-60ffa1e7b8cd' },
+  { key: 'frozennorth', name: 'Frozen North (snowy forest)', id: '66e025a7-008a-4450-8db9-4b889cfd4e7b' },
+  { key: 'caldenskeep', name: "Calden's Keep (inside)", id: '69da1d12-620e-48ce-adc4-016248775c94' },
+  { key: 'dreamwing', name: "Desidia's dream-wing", id: '4eed71e6-0fc3-4d66-bdd4-2b8dd5c49eac' },
+  { key: 'ifstrid', name: 'Caves of Ifstrid', id: '77336046-13ac-4e7c-9844-cd981a3239cb' },
+  { key: 'drowqueen', name: "Drow Queen's caves", id: '2c9fe941-7383-4657-8474-a71468b69230' },
   { key: 'vanaheim', name: "Vanaheim (Kernunos's forest)", id: 'fc8fc9e8-0ca3-49d1-a5ec-4b2a5b644851' },
-  { key: 'gravebound', name: "Cadmus's forgotten kingdom", id: '8dcb97bd-566b-4490-b3a4-778353c893f6' },
-  { key: 'jotunheim', name: 'Jotunheim (sky city and mountains)', id: '645151f1-21d7-44fc-9a5f-9b561fb0cf8c' },
-  { key: 'aldrich', name: "Aldrich's golden palace", id: 'cbde393f-d1cb-439c-bbe8-46146e92bf81' },
-  { key: 'muspelheim', name: "Muspelheim (Odi'ram's kingdom)", id: 'daf82606-5d4f-4fa1-abd3-9f1af0755b4b' },
-  { key: 'ginnungagap', name: 'Ginnungagap (the Void)', id: '91741ec6-27d5-4771-9d32-8dce8fa96c57' },
-  { key: 'alfheim', name: "Alfheim (Izat'al's golden city)", id: 'c9baa56a-3896-466e-b5c4-9708a91ad29c' },
+  { key: 'gravebound', name: "Cadmus's forgotten kingdom", id: 'e642eb73-7d34-4fe7-bcc1-696b6d8c8fa4' },
+  { key: 'jotunheim', name: 'Jotunheim (sky city and mountains)', id: '38a07e48-df14-45cd-8f84-a50a6596e0f8' },
+  { key: 'aldrich', name: "Aldrich's golden palace", id: '547f2883-a5dc-4bbc-99a5-2078cdaf3a3c' },
+  { key: 'muspelheim', name: "Muspelheim (Odi'ram's kingdom)", id: '40611ff3-b9b9-4e7c-a537-07c1986365b6' },
+  { key: 'ginnungagap', name: 'Ginnungagap (the Void)', id: '4ad2ec8b-c3f3-4b1f-86a7-c7b668248f35' },
+  { key: 'alfheim', name: "Alfheim (Izat'al's golden city)", id: '914998b4-10bf-4d2c-889c-fe30637c3287' },
+  { key: 'village', name: 'Niflheim village', id: '4e83a6b4-9941-4c92-ac06-f582de2ff99e' },
+  { key: 'fateweaver', name: 'NPC: the Fateweaver', id: 'dc1aee68-08c8-440e-9aa0-28ad97540f81' },
+  { key: 'thubacane', name: 'NPC: Thubacane', id: '7c5e46c3-ccd6-47a9-aaa6-7f892d14c03f' },
+  { key: 'sorana', name: 'NPC: Sorana the Eldritch', id: '49fa2e68-08e0-482a-8172-ed095a08c9a9' },
+  { key: 'briszt', name: 'NPC: Briszt, the Caravaneer', id: '9a7f6e8f-c7bd-4105-9ae5-b8d123a3f667' },
+  { key: 'seraphin', name: 'NPC: Seraphin Noctis', id: '94f95d9e-ee1e-4106-819a-c64206805ac4' },
+  { key: 'veserin', name: 'NPC: Veserin Noctis', id: '56827ff9-6ce2-4d19-bbe6-80660fe96cbb' },
+  { key: 'noctisduet', name: 'NPC: the Noctis sisters (duet)', id: '85e96ecc-9f66-429f-bf3a-818a9c98b75a' },
 ]
 
 /** The GM's base attack sounds on the audio host, by clip slot ("Import base attack sounds from web"). */

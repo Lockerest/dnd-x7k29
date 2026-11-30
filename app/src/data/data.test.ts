@@ -76,7 +76,7 @@ describe('audio', () => {
     for (const t of THEMES) expect(t.id, t.key).toMatch(UUID)
   })
   it('four region tracks with their own keys and file ids', () => {
-    expect(REGION_TRACKS.map((t) => t.key)).toEqual(['altar', 'frozennorth', 'caldenskeep', 'dreamwing', 'ifstrid', 'drowqueen', 'vanaheim', 'gravebound', 'jotunheim', 'aldrich', 'muspelheim', 'ginnungagap', 'alfheim'])
+    expect(REGION_TRACKS.map((t) => t.key)).toEqual(['altar', 'frozennorth', 'caldenskeep', 'dreamwing', 'ifstrid', 'drowqueen', 'vanaheim', 'gravebound', 'jotunheim', 'aldrich', 'muspelheim', 'ginnungagap', 'alfheim', 'village', 'fateweaver', 'thubacane', 'sorana', 'briszt', 'seraphin', 'veserin', 'noctisduet'])
     for (const t of REGION_TRACKS) expect(t.id, t.key).toMatch(UUID)
     expect(new Set([...THEMES, ...REGION_TRACKS].map((t) => t.id)).size).toBe(THEMES.length + REGION_TRACKS.length)
   })
