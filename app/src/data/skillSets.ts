@@ -6974,5 +6974,49 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Mini-boss of Alfheim (the beast pits below the palace, where Izat'al punishes the ones who remember too much), for a level 9-10 party of 4: HP 2,000, AC 17, size 3, speed 8, flies 10, attack +10, can't be knocked prone. The Draconian Terror: a hatchling of her blood that never learned to speak, kept starving in the pits and let out on whoever she wants broken. It isn't a dragon, only what is left of one. Roll a d6: 1 Rending Claws, 2 Rotting Maw, 3 Terror Roar, 4 Downdraft, 5 Terror Pounce, 6 Rending Claws (a 3 right after a 3 is Rotting Maw). FEEDS ON FEAR: a Frightened hero can't move closer to it and has disadvantage on attacks against it. At the start of each of its turns it heals 50 HP for each Frightened hero within 8 squares, and its attacks always go for a Frightened hero first. Fear is forgetting: a hero who Wakes (half their movement, saying aloud one thing their hero remembers, as in Fading) also stops being Frightened and can't be Frightened again until their next turn; an ally can shake them out of it (an action). Remember who you are and it starves. GOLDEN DEATH (every Draconian, Izat'al's chosen by blood): a drop of her blood runs in its veins. When it dies, its body bursts into molten gold: every hero within 1 square makes a DEX save against 10 + its attack bonus; fail, 2d6 and 1 Fade; success, nothing. Dodge only. The gold sets where it fell: that square is difficult terrain for the rest of the fight. Finish them from a step away. Stays dead. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
     }
+  ],
+  "Alfheim: Draconian Stalker (elite)": [
+    {
+      "name": "Fang and Blade",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: the curved sword and the long dagger cut one adjacent hero, two attack rolls with their own damage. Can be parried (a parry stops one blade; parry again for the other if you can). On a miss: nothing for that blade."
+    },
+    {
+      "name": "Shadowstrike",
+      "dice": "4d8",
+      "range": 8,
+      "target": "s",
+      "text": "Only while hidden In the Shade (otherwise Fang and Blade). It bursts out of the shadow onto one hero within 8 squares and drives both blades in. Attack roll with advantage. Dodge only. On a hit: damage. On a miss: half damage anyway (it was too close). It is revealed either way. WEARING A FACE: before a fight it walks among Izat'al's peaceful citizens under a hooded robe, one face among many (put it on the map as one of the citizen tokens; only the GM knows which). THE TELL: the citizens don't remember yesterday; it does. A hero who asks a citizen about yesterday gets a blank smile from a real one, and an answer from the Stalker (it can't help itself: it is proud of remembering). Unmasked, it attacks. IN THE SHADE: Alfheim's only shadows lie under arches, columns, banners and awnings (mark them). Into the Shade hides it in one of them (the GM notes which). While hidden it can't be targeted; a hero who steps into that shadow, lights it (a torch or a light spell, an action), or catches it in an area attack finds it at once. Its next attack from the shade is Shadowstrike. Light the shadows and stay out of them."
+    },
+    {
+      "name": "Into the Shade",
+      "dice": "0",
+      "range": 6,
+      "target": "a",
+      "text": "No damage. It throws its cloak and is gone: it moves up to 6 squares (no opportunity attacks against it) into a shadow square and hides there (the GM notes which; take its token off the map). Only if a shadow square is within 6 squares and not lit; otherwise Fang and Blade. WEARING A FACE: before a fight it walks among Izat'al's peaceful citizens under a hooded robe, one face among many (put it on the map as one of the citizen tokens; only the GM knows which). THE TELL: the citizens don't remember yesterday; it does. A hero who asks a citizen about yesterday gets a blank smile from a real one, and an answer from the Stalker (it can't help itself: it is proud of remembering). Unmasked, it attacks. IN THE SHADE: Alfheim's only shadows lie under arches, columns, banners and awnings (mark them). Into the Shade hides it in one of them (the GM notes which). While hidden it can't be targeted; a hero who steps into that shadow, lights it (a torch or a light spell, an action), or catches it in an area attack finds it at once. Its next attack from the shade is Shadowstrike. Light the shadows and stay out of them."
+    },
+    {
+      "name": "Stormglass Dagger",
+      "dice": "2d8",
+      "range": 8,
+      "target": "s",
+      "text": "Echo of Jotunheim. It throws a dagger forged of storm-glass from the giants' mountains at one hero up to 8 squares away; golden lightning bursts from it on impact. Attack roll. Can be parried (a parry still takes half, and the parrying hero is Stormmarked). On a hit: damage and Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
+    },
+    {
+      "name": "Golden Whisper",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "Golden move. From behind, it whispers in one adjacent hero's ear the name they had before the capture, and the Wave pours in after it. WIS save against 10 + its attack bonus. Fail: full damage, 1 Fade and they can't take reactions until the end of their next turn. Success: half damage. Can't be parried or dodged. The Hexblade takes the damage but never gains Fade (and hears nothing it recognises). FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    },
+    {
+      "name": "Wearing a Face",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Draconian Stalker, elite of Alfheim (Izat'al's draconic chosen, closest to her by blood; alone among the citizens, or with Immortals), for a level 9-10 party of 4: HP 900, AC 17, size 1, speed 8, glides 6 (cloak-wings), attack +10. Her eyes in the golden city: it watches for anyone who remembers, and it remembers everything itself. Roll a d6: 1 Fang and Blade, 2 Shadowstrike (Into the Shade if not hidden), 3 Into the Shade, 4 Stormglass Dagger, 5 Golden Whisper, 6 Fang and Blade. WEARING A FACE: before a fight it walks among Izat'al's peaceful citizens under a hooded robe, one face among many (put it on the map as one of the citizen tokens; only the GM knows which). THE TELL: the citizens don't remember yesterday; it does. A hero who asks a citizen about yesterday gets a blank smile from a real one, and an answer from the Stalker (it can't help itself: it is proud of remembering). Unmasked, it attacks. IN THE SHADE: Alfheim's only shadows lie under arches, columns, banners and awnings (mark them). Into the Shade hides it in one of them (the GM notes which). While hidden it can't be targeted; a hero who steps into that shadow, lights it (a torch or a light spell, an action), or catches it in an area attack finds it at once. Its next attack from the shade is Shadowstrike. Light the shadows and stay out of them. GOLDEN DEATH (every Draconian, Izat'al's chosen by blood): a drop of her blood runs in its veins. When it dies, its body bursts into molten gold: every hero within 1 square makes a DEX save against 10 + its attack bonus; fail, 2d6 and 1 Fade; success, nothing. Dodge only. The gold sets where it fell: that square is difficult terrain for the rest of the fight. Finish them from a step away. Comes back after an altar rest. GM applies it."
+    }
   ]
 }
