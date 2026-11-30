@@ -866,6 +866,12 @@ export const SKILL_ICONS: Record<string, string> = {
   wingbeat_gale: '500d4f5d-6836-4205-9edc-97ad1f71dac1.jpg',
   dominion_roar: '00339e8e-6961-4bec-b5c6-ea1bef56e73e.jpg',
   talon_rake: 'ae3ead4a-ddd2-45f5-b76c-a6bc274602a0.jpg',
+  golden_ward: 'd76f1c71-5e7b-4a08-978a-1714d82a4b11.jpg',
+  gilded_bolt: '56ee49eb-1e47-49c6-bc1f-6ac8a8018fb2.jpg',
+  wing_shroud: 'c283fad6-99c8-4f1b-8765-f00bc14a2afa.jpg',
+  spellblade_cut: 'c14fa921-ac9e-406f-82bb-6640eae6056c.jpg',
+  wave_brand: 'e019afb3-96dc-4995-8472-830b2e28064d.jpg',
+  gravity_hex: '55bcaf3a-0a02-4427-8604-1c16cdcb5403.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
