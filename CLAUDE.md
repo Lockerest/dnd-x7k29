@@ -79,14 +79,21 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.42.4)
+## Status (late Nov 2026, version 1.43.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
   Gravid Moon; Desidia's nightmares (Lullaby Gent, Priest of Slumber, Flickering Knight, Horror Summoner,
   Shackled Horror, Sleeping Deceit, Timekeeper Hag), her horrors (Bogeyman, Dream Eater, Nightmare
   Aberration) and guardian (Insomnia Beast). The Jailer stays the halfway boss.
-- Open: the beast replacing the starved yeti in Calden's forest (he'll decide).
+- The Castellan twins (1.43.0, Calden's Keep "Castellan of the Shattered Gate" sculpt, 40 mm base -> 2x2, print 250%) replace the
+  starved yeti. Twins sworn to Calden's outer gate: when it shattered one ran, the other stayed. The Exiled Castellan roams the forest
+  (elite, 450 HP, AC 14, rank 'u', met around level 1; half a gate sigil on his body); the Castellan of the Shattered Gate holds the
+  Keep's broken gate (mini-boss, 900 HP, AC 16; Brother's Blood: hunts whoever killed his twin; Last Watch at 450 HP). Shared moves:
+  Rusted Cleave, Gatebreaker Charge, Iron Grasp (+ Shatter the Gate, Hold the Gate). He skipped the rest of the Revenant army.
+- Climbing/mounting (idea, Nov 30, not built): Dragon's Dogma-style climbing on 3x3/4x4 beasts only (bosses, Insomnia Beast,
+  Oakendryads, Caldera Horror, Bulette, Corrupted Idol, etc.; not humanoids or floating Seraphim). Open: how spikes work (hurt,
+  block until broken, or are the target) and whether one shared rule or a twist per creature.
 - Table decisions (Nov 28): the game is built for exactly 4 players (balance every encounter for a party
   of 4); minis and the projected grid are 50 mm per square (not 75 mm); hit dice are already in.
 - Done (1.32.0): the Thief is now the Assassin. Its class id stays "thief" in code and data (so saved
@@ -275,4 +282,4 @@ the game's identity, art style and working habits the same from one chat to the 
   a 75 mm base; the Idol's base is about 6 human bases wide); Jailer, Triumvirate, Great Yokai 2x2; High Priestess 1x1; Tenjin 3x3, Azael 2x2 (both already printed). Lore: Izat'al can take a humanoid form and change her size at will; she seduced
   Jotunheim's giant king, so her son the Nameless King is a giant, and Xibalba (her clone/daughter) is gargantuan.
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
-  want it), solo mode last. Open: the starved yeti's replacement in Calden's forest.
+  want it), solo mode last.

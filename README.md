@@ -184,6 +184,7 @@ npm run build
    Boss sizes for the 50 mm minis: Arachne's spider form, Xibalba and the Nameless King on his dragon are 4x4; the Nameless King on foot is a 3x3 giant; Tenjin 3x3; Azael 2x2 (1.42.1).
    Odi'ram is 4x4 in all three phases, for the Loot Studios Lord of Rage mini (1.42.2).
    The Corrupted Idol and Zarael stay 3x3 after all (her 75 mm base; the Idol's base is about 6 human bases wide) (1.42.4).
+   The Castellan twins replace the starved yeti: the Exiled Castellan roams Calden's forest (elite, 450 HP, stays dead) and his brother, the Castellan of the Shattered Gate, holds the Keep's broken gate (mini-boss, 900 HP); both 2x2, with icons and sounds (1.43.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

@@ -311,6 +311,14 @@ export const SKILL_ICONS: Record<string, string> = {
   savage_maul: '8059035b-df2a-4888-9414-e4dfbf815c8e.jpg',
   the_shadow_of_calden: '933f07cd-c6dd-44a7-839f-7d0ab2645074.jpg',
   under_the_gravid_moon: '1b58e9d6-45aa-4c68-9fef-eea1ea627e72.jpg',
+  // The Castellan twins (1.43.0).
+  rusted_cleave: '827a7f2a-1e6a-4912-8525-c9ff7645767a.jpg',
+  gatebreaker_charge: '137cf6a0-4414-41eb-ba8d-f62848f3338d.jpg',
+  iron_grasp: '0be57c6c-9466-491b-aca1-2c48e6e21ba7.jpg',
+  shatter_the_gate: '4acdda65-5e42-4597-a9e6-12c2d8b65351.jpg',
+  hold_the_gate: '1b2d0675-95a4-4557-b706-e4ba46ada991.jpg',
+  the_exiled_castellan: '3a3cf64d-6005-4773-ac9c-b77fd80b4914.jpg',
+  castellan_of_the_shattered_gate: '27573d54-df34-452d-b282-1e0d5ea28e12.jpg',
   // Desidia's nightmares (1.26.0).
   sandman_s_toss: 'd25e5c79-fc8d-451e-926c-a33f31dcacd6.jpg',
   gent_s_lullaby: 'b80bd546-c373-4231-9bf3-2483e830b66e.jpg',

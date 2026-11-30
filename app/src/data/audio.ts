@@ -675,6 +675,13 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "savage_maul": "6aa64a22-4a84-4b72-87f0-14a38c508ad4",
   "the_shadow_of_calden": "e01a4fb5-8430-4db1-b431-19f483732ac9",
   "under_the_gravid_moon": "c2d5b316-f857-4661-b100-2d1454116764",
+  "rusted_cleave": "96ee6cab-cc3d-40bf-89e5-25c616151cb7",
+  "gatebreaker_charge": "215a7bcd-c437-47e4-9bb2-c51ceea24b9e",
+  "iron_grasp": "020e66a2-03bb-4148-a1dd-500684e8a9c8",
+  "shatter_the_gate": "72dc9114-3974-498e-ac2c-a2965f0aa86f",
+  "hold_the_gate": "8cd249f5-b8b0-414b-92e6-4dd80dc25be8",
+  "the_exiled_castellan": "92d84150-2ec1-4b4d-a277-a4135a477d26",
+  "castellan_of_the_shattered_gate": "ee3fc2e6-61a4-4e54-8882-f388379302f4",
   // Desidia's nightmares (1.26.0).
   "sandman_s_toss": "b543ce45-aaac-49e1-bab1-e7989aa43b3b",
   "gent_s_lullaby": "474f37ef-7cd1-489f-8df2-70c1901ab36d",

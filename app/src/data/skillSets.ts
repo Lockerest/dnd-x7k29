@@ -3085,6 +3085,80 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Desidia's guardian, before her sealed door, for a level 3 party: HP 1,100, AC 14, size 3x3, speed 6 (can't be pushed, pulled or knocked prone). Roll a d6: 1 Serpent Blade, 2 Sleepless Fury, 3 Thrash, 4 Bloodshot Roar, 5 Tendril Beard, 6 Serpent Blade. It starts ASLEEP and doesn't act. It wakes when it takes damage, at a loud noise, or when a hero within 6 squares fails a stealth check (DEX, 13). On waking: an immediate free turn, then +2 to attack for 2 rounds. Sneaking past it all the way to Desidia's door is possible."
     }
   ],
+  "Frozen North: The Exiled Castellan (forest twin)": [
+    {
+      "name": "Rusted Cleave",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: attack roll vs one hero next to him, a heavy chop of the rusted sword. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Gatebreaker Charge",
+      "dice": "2d6",
+      "range": 4,
+      "target": "s",
+      "text": "He lowers his shoulder and charges up to 4 squares in a straight line (this movement never gives free attacks) into the first hero in his path: attack roll. On a hit: damage, and a STR save against 10 + his attack bonus or knocked prone. Dodge only (too heavy to parry). On a miss: he stops where the hero stood next to him, off balance: the next attack against him has advantage."
+    },
+    {
+      "name": "Iron Grasp",
+      "dice": "1d8",
+      "range": 1,
+      "target": "s",
+      "text": "Attack roll vs one hero next to him: a huge hand closes on them. On a hit: damage and the hero is grappled (to break free on their turn: an action and a STR or DEX check against 10 + his attack bonus). At the start of his next turn, if he still holds them, he slams them into the ground: 1d6 more and prone, then lets go. Can be parried (beaten parry: no damage, no grab). An ally who hits him while he holds someone makes him let go on a hit of 60 or more."
+    },
+    {
+      "name": "The Exiled Castellan",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Elite of Calden's forest, for a level 1-2 party: HP 450, AC 14, size 2x2, speed 7. Roll a d4: 1 Rusted Cleave, 2 Gatebreaker Charge, 3 Iron Grasp, 4 Rusted Cleave. TWINS: he and the Castellan of the Shattered Gate were sworn together to hold Calden's outer gate. When the gate shattered he ran; his brother stayed. Starved and half-mad, he roams the forest and hunts whatever comes out of the Keep. He fights to the death and stays dead (no return after an altar rest). On his body: the broken half of a gate sigil (the other half hangs on his brother's chest). Note who lands the killing blow: his brother will know."
+    }
+  ],
+  "Frozen North: Castellan of the Shattered Gate (mini-boss)": [
+    {
+      "name": "Rusted Cleave",
+      "dice": "1d12",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: attack roll vs one hero next to him, a heavy chop of the rusted sword. Can be parried. On a miss: nothing."
+    },
+    {
+      "name": "Shatter the Gate",
+      "dice": "2d8",
+      "range": 1,
+      "target": "a",
+      "text": "His heavy attack: a full sweep of the sword through every hero next to him, one attack roll per hero. A parry still takes half. On a miss: nothing, but he can't use Shatter the Gate again next turn (roll again)."
+    },
+    {
+      "name": "Gatebreaker Charge",
+      "dice": "2d8",
+      "range": 5,
+      "target": "s",
+      "text": "He lowers his shoulder and charges up to 5 squares in a straight line (this movement never gives free attacks) into the first hero in his path: attack roll. On a hit: damage, and a STR save against 10 + his attack bonus or knocked prone and pushed 1 square. Dodge only (too heavy to parry). On a miss: he stops where the hero stood next to him, off balance: the next attack against him has advantage."
+    },
+    {
+      "name": "Hold the Gate",
+      "dice": "0",
+      "range": 1,
+      "target": "a",
+      "text": "No damage. He plants his feet and raises the sword across the gap: until his next turn he has +2 AC, and any hero who moves into a square next to him, or moves away from one, takes a free Rusted Cleave (attack roll, can be parried). Never twice in a row: roll again."
+    },
+    {
+      "name": "Iron Grasp",
+      "dice": "1d10",
+      "range": 1,
+      "target": "s",
+      "text": "Attack roll vs one hero next to him: a huge hand closes on them. On a hit: damage and the hero is grappled (to break free on their turn: an action and a STR or DEX check against 10 + his attack bonus). At the start of his next turn, if he still holds them, he slams them into the gate stones: 2d6 more and prone, then lets go. Can be parried (beaten parry: no damage, no grab). An ally who hits him while he holds someone makes him let go on a hit of 80 or more."
+    },
+    {
+      "name": "Castellan of the Shattered Gate",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Mini-boss holding Calden's shattered outer gate, for a level 2-3 party: HP 900, AC 16, size 2x2, speed 6 (can't be pushed). Roll a d6: 1 Rusted Cleave, 2 Shatter the Gate, 3 Gatebreaker Charge, 4 Hold the Gate, 5 Iron Grasp, 6 Rusted Cleave. TWINS: he and the Exiled Castellan were sworn together to hold this gate. When it shattered his brother ran; he stayed, and still guards a gate that no longer exists. BROTHER'S BLOOD: if the party killed his twin in the forest, he smells his brother's blood on them: his single-target moves always go after the hero who landed the killing blow while that hero is within reach. LAST WATCH: at 450 HP he tears off his chainmail mantle: from then on speed 8 and +1d6 on every hit, but AC 14. On his chest: the other half of the gate sigil."
+    }
+  ],
   "Caves of Ifstrid: All-seeing Ooze (elite)": [
     {
       "name": "Lashing Tendril",
