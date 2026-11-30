@@ -586,7 +586,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Halfway boss of Kernunos's forest, for a level 5 party: HP 2,200, AC 16, size 3x3. Roll a d6 (1-6 in this order; a 6 right after a 6 is Bone Scythe). She is one creature: a headless beast with the idol statue grown where its head should be. Three faces: she can't be flanked or surprised, and Sneak Attack never gets its extra dice on her. At half HP, 2 Awakened Blood crawl out of her flesh (elites, HP 300 each). Her shrine is the first sign of the forest's rot."
+      "text": "GM rules. Halfway boss of Kernunos's forest, for a level 5 party: HP 2,200, AC 16, size 2x2. Roll a d6 (1-6 in this order; a 6 right after a 6 is Bone Scythe). She is one creature: a headless beast with the idol statue grown where its head should be. Three faces: she can't be flanked or surprised, and Sneak Attack never gets its extra dice on her. At half HP, 2 Awakened Blood crawl out of her flesh (elites, HP 300 each). Her shrine is the first sign of the forest's rot."
     }
   ],
   "Alithrax (halfway)": [
@@ -943,7 +943,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Last of the void's experiments, closest to Xibalba, for a level 9 party. Phase 1 (masked): HP 2,200, AC 18, size 3x3, flies. Izat'al's attempt at a queen to rule the void; she lost her face, and herself. One action per turn: roll a d6 (1-6 in this order). At 0 HP the mask breaks: phase 2 (The Faceless Queen)."
+      "text": "GM rules. Last of the void's experiments, closest to Xibalba, for a level 9 party. Phase 1 (masked): HP 2,200, AC 18, size 2x2, flies. Izat'al's attempt at a queen to rule the void; she lost her face, and herself. One action per turn: roll a d6 (1-6 in this order). At 0 HP the mask breaks: phase 2 (The Faceless Queen)."
     }
   ],
   "Zarael: phase 2 (faceless)": [

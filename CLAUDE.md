@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.42.2)
+## Status (late Nov 2026, version 1.42.3)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -270,7 +270,8 @@ the game's identity, art style and working habits the same from one chat to the 
   Boss sizes: Arachne's spider form 4x4 (Loot Studios 75 mm version), Xibalba 4x4 (already printed at about 1/8), the Nameless
   King 4x4 on his storm dragon and a 3x3 giant on foot (custom 1/7-1/8 print from TanukiFigures' 1/6), Izat'al's dragon 4x4,
   Odi'ram 4x4 in all phases (Loot Studios Lord of Rage; only flames/armour change), Kernunos stays 3x3 (his Nimrithal mini has a
-  100 mm base, printed at 150%: he's the wilds' protector, not a true god), Tenjin 3x3, Azael 2x2 (both already printed). Lore: Izat'al can take a humanoid form and change her size at will; she seduced
+  100 mm base, printed at 150%: he's the wilds' protector, not a true god). His rule of thumb: commons 1x1; elites, mini-bosses,
+  guardians and halfway bosses 2x2 or 3x3; main and secret bosses 3x3 or 4x4. Corrupted Idol and Zarael 2x2 (1.42.3); Tenjin 3x3, Azael 2x2 (both already printed). Lore: Izat'al can take a humanoid form and change her size at will; she seduced
   Jotunheim's giant king, so her son the Nameless King is a giant, and Xibalba (her clone/daughter) is gargantuan.
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last. Open: the starved yeti's replacement in Calden's forest.
