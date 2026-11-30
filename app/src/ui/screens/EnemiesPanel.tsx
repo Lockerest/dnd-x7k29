@@ -2,6 +2,7 @@
 // boss), HP buttons, and the editor for each enemy.
 import { useState } from 'react'
 import { AETHELRIC_75, AETHELRIC_SLAM_VIDEO } from '../../data/cinematics'
+import { PHASE_CLIPS } from '../../data/cutscenes'
 import { bossStatsPatch, STAT_GROUPS, statPreset } from '../../data/bossStats'
 import { SKILL_SETS } from '../../data/skillSets'
 import { enemyFieldChange, enemyPills, hpStep, NEW_SKILL, newEnemy, randomKey, rankOf, RANKS, skillFieldValue, type NewEnemyForm } from '../../logic/enemies'
@@ -13,6 +14,13 @@ import { Field, Meter } from '../parts'
 import { PictureButton } from '../PictureButton'
 import { bossArtImage, portraitImage, squareIcon, tokenIcon } from '../images'
 import { abilitySlug } from '../../logic/text'
+
+// Built once: the phase-change clip choices are the same for every sheet.
+const CLIP_OPTIONS = PHASE_CLIPS.map((c) => (
+  <option key={c.v} value={c.v}>
+    {c.n}
+  </option>
+))
 
 type Actions = Pick<
   GameState,
@@ -256,6 +264,10 @@ export function EnemiesPanel({
                   />
                   <div className="row mini">
                     <button onClick={() => void actions.updateEnemy(id, { gvu: AETHELRIC_SLAM_VIDEO })}>Use the Aethelric sword-slam clip</button>
+                    <select aria-label="Use a phase-change clip" value="" onChange={(x) => void actions.updateEnemy(id, { gvu: x.target.value })}>
+                      <option value="">Phase-change clip…</option>
+                      {CLIP_OPTIONS}
+                    </select>
                     {e.gvu && <button onClick={() => void actions.updateEnemy(id, { gvu: '' })}>No video</button>}
                   </div>
                   <p className="note">

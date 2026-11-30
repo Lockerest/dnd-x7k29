@@ -9,6 +9,8 @@ import { ABILITY_DAMAGE, ABILITY_HEAL, CLASS_STAT, SC, WEAPON_REACH } from './ru
 import { SKILL_ICONS } from './icons'
 import { SKILL_SETS } from './skillSets'
 import { CLASS_RULES } from './classRules'
+import { PHASE_CLIPS } from './cutscenes'
+import { videoUrl } from '../logic/cinematic'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
@@ -101,5 +103,17 @@ describe('effects', () => {
     expect(EFFECT_KEYWORDS).toHaveLength(6)
     for (const [re] of EFFECT_KEYWORDS) expect(re.flags).toContain('i')
     expect(Object.keys(EFFECT_EMOJI).sort()).toEqual(['bash', 'bolt', 'fire', 'ice', 'poison'])
+  })
+})
+
+describe('phase-change clips', () => {
+  it('has 19 distinct, playable video links with names', () => {
+    expect(PHASE_CLIPS).toHaveLength(19)
+    expect(new Set(PHASE_CLIPS.map((c) => c.v)).size).toBe(19)
+    for (const c of PHASE_CLIPS) {
+      expect(videoUrl(c.v)).toBe(c.v)
+      expect(c.v).toMatch(/\/[0-9a-f-]{36}\.mp4$/)
+      expect(c.n.length).toBeGreaterThan(3)
+    }
   })
 })

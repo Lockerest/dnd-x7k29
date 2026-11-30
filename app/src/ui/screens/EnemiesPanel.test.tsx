@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useStore } from 'zustand'
 import { AETHELRIC_75, AETHELRIC_SLAM_VIDEO } from '../../data/cinematics'
+import { PHASE_CLIPS } from '../../data/cutscenes'
 import { SKILL_SETS } from '../../data/skillSets'
 import type { Enemy } from '../../logic/types'
 import { createGameStore, emptyTables, type GameStore } from '../../state/store'
@@ -184,6 +185,8 @@ describe('<EnemiesPanel /> editor', () => {
     expect(onPlay).toHaveBeenCalledWith('a')
     fireEvent.click(within(c()).getByRole('button', { name: 'Use the Aethelric sword-slam clip' }))
     expect(f.writes.at(-1)).toEqual(['PATCH', 'enemies/a', { gvu: AETHELRIC_SLAM_VIDEO }])
+    fireEvent.change(within(c()).getByRole('combobox', { name: 'Use a phase-change clip' }), { target: { value: PHASE_CLIPS[0]!.v } })
+    expect(f.writes.at(-1)).toEqual(['PATCH', 'enemies/a', { gvu: PHASE_CLIPS[0]!.v }])
     fireEvent.click(within(c()).getByRole('button', { name: 'No video' }))
     expect(f.writes.at(-1)).toEqual(['PATCH', 'enemies/a', { gvu: '' }])
     expect(within(c()).queryByRole('button', { name: 'No video' })).toBeNull()

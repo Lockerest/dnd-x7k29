@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.40.0)
+## Status (late Nov 2026, version 1.41.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -257,5 +257,9 @@ the game's identity, art style and working habits the same from one chat to the 
   a mortal who knelt willingly; Avalanche: Landslide stacks +1d6/+1 AC, a beaten parry or 100+ hit clears them; Crushing Weight = Void echo).
   Two "Generals" exist (Immortal, Draconian); rename the Draconian one to Warlord if confusing. Builder scripts live outside the repo (rebuild with
   JSON parse of skillSets.ts after "export const SKILL_SETS ... =").
-- Next: all seven regions' enemies are done. Then story, encounters, balance, cutscenes (one per main-boss phase change), French (if his friends
+- Cutscenes DONE (1.41.0): 19 phase-change clips in `app/src/data/cutscenes.ts` (PHASE_CLIPS), FLUX 3 Max 5 s silent 3:4, first frame =
+  the outgoing phase portrait, last frame = the next one (~170 credits each; his before/after portraits come from Gemini). Every main boss
+  phase change (Kernunos, Nameless King, Odi'ram, Xibalba, Izat'al have 3 phases = 2 clips), the 5 secret bosses, Azael and Zarael (the only
+  halfway bosses with a phase 2). The GM picks one in a sheet's "Phase-change clip" list (sets gvu) and presses Play cinematic at the gate.
+- Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last. Open: the starved yeti's replacement in Calden's forest.
