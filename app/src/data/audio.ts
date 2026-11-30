@@ -1129,7 +1129,7 @@ export const REGION_TRACKS: ThemeInfo[] = [
   { key: 'dreamwing', name: "Desidia's dream-wing", id: '76cd4df7-953d-4c3a-9b80-b65da49fa36d' },
   { key: 'ifstrid', name: 'Caves of Ifstrid', id: '04ac7b0a-2447-4dfb-a331-5e7a788b70ef' },
   { key: 'drowqueen', name: "Drow Queen's caves", id: 'f04b4de5-ac81-46bc-b816-7dffc1e5c21f' },
-  { key: 'vanaheim', name: "Vanaheim (Kernunos's forest)", id: '50c1c979-e22d-4b65-8cdb-5ff09ad49b86' },
+  { key: 'vanaheim', name: "Vanaheim (Kernunos's forest)", id: 'fc8fc9e8-0ca3-49d1-a5ec-4b2a5b644851' },
   { key: 'gravebound', name: "Cadmus's forgotten kingdom", id: '8dcb97bd-566b-4490-b3a4-778353c893f6' },
   { key: 'jotunheim', name: 'Jotunheim (sky city and mountains)', id: '645151f1-21d7-44fc-9a5f-9b561fb0cf8c' },
   { key: 'aldrich', name: "Aldrich's golden palace", id: 'cbde393f-d1cb-439c-bbe8-46146e92bf81' },
