@@ -164,6 +164,8 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
   },
   "Alfheim (Izat'al, level 9-10)": {
     'The Immortal General (guardian)': { name: 'The Immortal General', max: 2700, ac: 18, sz: 3, ab: 10, spd: 8, rk: 'u' },
+    'Oni Colossus (kanabo, elite)': { name: 'Oni Colossus', max: 1150, ac: 17, sz: 2, ab: 10, spd: 6, rk: 'n' },
+    'Oni Colossus (rope, elite)': { name: 'Oni Colossus', max: 1050, ac: 16, sz: 2, ab: 10, spd: 6, rk: 'n' },
   },
 }
 

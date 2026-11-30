@@ -808,6 +808,17 @@ export const SKILL_ICONS: Record<string, string> = {
   reaving_axe: '53533f2d-4e93-4616-9cb3-bf3b6f16fa50.jpg',
   warbeast_jaws: 'b81f6967-ae3b-473d-b452-185842c7081f.jpg',
   great_tail_lash: 'f695973a-1d4d-475f-85c7-0cfdc16b0275.jpg',
+  thunder_studs: '921179cc-4fcc-429c-8d77-9ceae0dc54c7.jpg',
+  hollow_roar: '00339e8e-6961-4bec-b5c6-ea1bef56e73e.jpg',
+  rope_lasso: '66a6cd75-908a-4a50-bfff-26ffa29e39eb.jpg',
+  living_flail: '604a5854-7586-40fe-b8e6-d00231988f00.jpg',
+  haul: '6f85206a-fb54-4c78-a9d9-d157ceccdfd8.jpg',
+  kanabo_swing: 'fbb7928c-8be9-458f-b7c8-2118be29264d.jpg',
+  ground_pound: '612af673-9fd4-498b-873a-e50786f4467e.jpg',
+  colossus_rush: '15351af1-848d-485b-80da-39d666487e8d.jpg',
+  smells_the_faded: 'e019afb3-96dc-4995-8472-830b2e28064d.jpg',
+  iron_fist: '916f948a-246d-49c6-a710-3066486b0c44.jpg',
+  tether: '66a6cd75-908a-4a50-bfff-26ffa29e39eb.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the

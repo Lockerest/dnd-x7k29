@@ -1034,7 +1034,18 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "warbeast_trample": "12e8c963-7ee8-4cee-95c6-a6c74dc77144",
   "golden_decree": "11a8fed0-d567-4530-8730-5d62301112f8",
   "great_tail_lash": "de770e9e-709e-4292-a68b-9e564d665a5b",
-  "deathless": "9bc08b1b-dbc5-4867-9646-fe1b2c6f24c1"
+  "deathless": "9bc08b1b-dbc5-4867-9646-fe1b2c6f24c1",
+  "kanabo_swing": "0fe06505-5ee0-47f0-ae17-1e757202995a",
+  "ground_pound": "42756cbb-4b5c-4799-acca-6677708a8395",
+  "thunder_studs": "84219213-581c-40fd-96e0-bbeec994ec42",
+  "hollow_roar": "6e87c360-a188-489d-9a29-76a3cdae4a90",
+  "colossus_rush": "c9b775c1-8000-4588-bde7-8980f872cda1",
+  "smells_the_faded": "2bfd3a87-3692-49ab-8490-20b427fe9f3f",
+  "iron_fist": "e745d0eb-1872-4c3a-b9f0-2f3e82dc94bc",
+  "rope_lasso": "00a52181-c364-42d9-b7ba-b627fc6788b4",
+  "haul": "4fd43c2c-c0a6-45f0-b393-f7027d0c74dd",
+  "living_flail": "0f0b4b34-a517-461f-9cd2-e90a99b70095",
+  "tether": "bd280c33-d7b4-4a28-a1ff-d6e34fdee8e2"
 }
 
 export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`

@@ -6400,5 +6400,93 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Guardian of Alfheim, the gate before Izat'al's throne, for a level 9-10 party of 4: HP 2,700, AC 18, size 3, speed 8, attack +10, can't be pushed, pulled or knocked prone (except by his own stun). The Immortal General, first of Izat'al's generals: he fell in the war against the old defiers and the Wave raised him; he has ridden the same warbeast for a thousand years and no longer remembers being a man. He may know the heroes from that war (GM's choice: he greets one by a name they don't recognise). His axe, like his army's weapons, was forced from Odi'ram's anvils. Roll a d6: 1 Reaving Axe, 2 Warbeast Jaws, 3 Furnace Edge, 4 Warbeast Trample, 5 Golden Decree, 6 Great Tail Lash (a 4 right after a 4 is Reaving Axe). DEATHLESS: the Wave will not let him die while it still has souls to give him. When he drops to 0 HP, if any hero has Fade, he doesn't fall: he drinks it. He stands again with 100 HP for each Fade the heroes have in total, and every hero's Fade drops to 0 (up to 3 times a fight). If no hero has Fade when he drops to 0, he falls for good. Wake before you kill him. Mark the beast's facing (Jaws in front, Tail behind). Stays dead. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
     }
+  ],
+  "Alfheim: Oni Colossus (kanabo, elite)": [
+    {
+      "name": "Kanabo Swing",
+      "dice": "2d12",
+      "range": 2,
+      "target": "s",
+      "text": "Its heavy attack: the huge spiked kanabo comes off its shoulder onto one hero up to 2 squares away. Attack roll. A parry still takes half. On a miss: nothing."
+    },
+    {
+      "name": "Ground Pound",
+      "dice": "2d10",
+      "range": 2,
+      "target": "a",
+      "text": "It slams the kanabo into the marble. No attack roll: every hero within 2 squares makes a STR save against 10 + its attack bonus. Fail: full damage and knocked prone. Success: half damage. Dodge only, can't be parried."
+    },
+    {
+      "name": "Thunder Studs",
+      "dice": "2d10",
+      "range": 2,
+      "target": "s",
+      "text": "Echo of Jotunheim. The kanabo's iron studs were forged to drink the Nameless King's lightning: it strikes one hero up to 2 squares away and golden lightning bursts out of the studs. Attack roll. Can be parried (a parry still takes half, and the parrying hero is Stormmarked). On a hit: damage and Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
+    },
+    {
+      "name": "Hollow Roar",
+      "dice": "2d8",
+      "range": 4,
+      "target": "a",
+      "text": "Golden move. Its skull-mouth opens and the Golden Wave roars out of it: every hero within 4 squares makes a WIS save against 10 + its attack bonus. Fail: full damage and 1 Fade. Success: half damage. Dodge only, can't be parried. The Hexblade takes the damage but never gains Fade. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    },
+    {
+      "name": "Colossus Rush",
+      "dice": "2d10",
+      "range": 5,
+      "target": "a",
+      "text": "It drops its shoulder and charges up to 5 squares in a straight line (2 squares wide). Every hero in the path makes a DEX save against 10 + its attack bonus. Fail: full damage, pushed aside 1 square and knocked prone. Success: half damage. Dodge only, can't be parried."
+    },
+    {
+      "name": "Smells the Faded",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Oni Colossus with the kanabo, elite of Alfheim (alone, or with a pack of Immortals), for a level 9-10 party of 4: HP 1,150, AC 17, size 2, speed 6, attack +10, can't be knocked prone. One of Izat'al's oni colossi, the heaviest of her army: a giant bound to the Wave, its eyes hollow, its armour and weapon forged by Odi'ram under the whip. It doesn't remember yesterday, only orders. Roll a d6: 1 Kanabo Swing, 2 Ground Pound, 3 Thunder Studs, 4 Hollow Roar, 5 Colossus Rush, 6 Kanabo Swing. SMELLS THE FADED: the Wave that fills it can smell what it has already taken. Its attacks always go for the hero with the most Fade (ties: the nearest); with no Fade on anyone, the nearest hero. Against a Hollowed hero it has advantage, and a hit is a critical hit. Wake up and it loses your scent. Comes back after an altar rest. GM applies it. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    }
+  ],
+  "Alfheim: Oni Colossus (rope, elite)": [
+    {
+      "name": "Iron Fist",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: a huge armoured fist into one adjacent hero. Attack roll. Can be parried. On a hit: damage and pushed 1 square. On a miss: nothing."
+    },
+    {
+      "name": "Rope Lasso",
+      "dice": "1d10",
+      "range": 5,
+      "target": "s",
+      "text": "Void move. It throws its braided rope (spun from the sinews of Ginnungagap's failed creatures) at one hero within 5 squares. Attack roll. Dodge only. On a hit: damage, Tethered and 1 Drag. On a miss: nothing. TETHER: Rope Lasso ties one hero to it (only one at a time). A Tethered hero can't move more than 5 squares away from it, and its Haul and Living Flail only work on them. Free them: cut the rope (any hero next to the Tethered hero or the oni attacks it: AC 15, 80 HP, a cut rope is gone until it throws again), a STR check against 10 + its attack bonus as an action, or anchor (a hero anchored to a pillar, chain or anchor stone can't be hauled). When nobody is Tethered, a 3 on its d6 is Rope Lasso and a 4 is Iron Fist. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    },
+    {
+      "name": "Haul",
+      "dice": "2d8",
+      "range": 5,
+      "target": "s",
+      "text": "Void move. Only on a Tethered hero (otherwise Rope Lasso). It hauls the rope hand over hand: STR save against 10 + its attack bonus. Fail: damage, pulled 3 squares toward it (to a free square next to it at most) and 1 Drag. Success: half damage, not pulled. Dodge only, can't be parried. An anchored hero takes nothing and isn't pulled. TETHER: Rope Lasso ties one hero to it (only one at a time). A Tethered hero can't move more than 5 squares away from it, and its Haul and Living Flail only work on them. Free them: cut the rope (any hero next to the Tethered hero or the oni attacks it: AC 15, 80 HP, a cut rope is gone until it throws again), a STR check against 10 + its attack bonus as an action, or anchor (a hero anchored to a pillar, chain or anchor stone can't be hauled). When nobody is Tethered, a 3 on its d6 is Rope Lasso and a 4 is Iron Fist. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    },
+    {
+      "name": "Living Flail",
+      "dice": "2d10",
+      "range": 3,
+      "target": "a",
+      "text": "Only with a Tethered hero within 3 squares (otherwise Iron Fist). It whirls the Tethered hero on the rope into another hero within 3 squares of it. The Tethered hero takes the damage (no save, a STR save against 10 + its attack bonus for half if they are anchored). The other hero makes a DEX save against 10 + its attack bonus: fail, the same damage and knocked prone; success, nothing. Dodge only, can't be parried. Don't stand near your roped friend."
+    },
+    {
+      "name": "Hollow Roar",
+      "dice": "2d8",
+      "range": 4,
+      "target": "a",
+      "text": "Golden move. Its skull-mouth opens and the Golden Wave roars out of it: every hero within 4 squares makes a WIS save against 10 + its attack bonus. Fail: full damage and 1 Fade. Success: half damage. Dodge only, can't be parried. The Hexblade takes the damage but never gains Fade. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    },
+    {
+      "name": "Tether",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Oni Colossus with the rope, elite of Alfheim (often paired with the kanabo Colossus: one ropes, the other smashes), for a level 9-10 party of 4: HP 1,050, AC 16, size 2, speed 6, attack +10, can't be knocked prone. One of Izat'al's oni colossi, the heaviest of her army: a giant bound to the Wave, its eyes hollow, its armour and weapon forged by Odi'ram under the whip. It doesn't remember yesterday, only orders. Roll a d6: 1 Iron Fist, 2 Rope Lasso, 3 Haul, 4 Living Flail, 5 Hollow Roar, 6 Iron Fist. TETHER: Rope Lasso ties one hero to it (only one at a time). A Tethered hero can't move more than 5 squares away from it, and its Haul and Living Flail only work on them. Free them: cut the rope (any hero next to the Tethered hero or the oni attacks it: AC 15, 80 HP, a cut rope is gone until it throws again), a STR check against 10 + its attack bonus as an action, or anchor (a hero anchored to a pillar, chain or anchor stone can't be hauled). When nobody is Tethered, a 3 on its d6 is Rope Lasso and a 4 is Iron Fist. Comes back after an altar rest. GM applies it. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    }
   ]
 }
