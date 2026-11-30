@@ -111,6 +111,8 @@ the game's identity, art style and working habits the same from one chat to the 
   reforge (Thubacane) brings back more, and the weapons' names are the heroes' true names. The Hexblade is the
   exception: not one of the old allies, just someone who ended up with them (immune to the Wave). Open question for
   the story: how the dead allies came back (bound to the Golden power? kept by Izat'al?).
+  The first-death speech ("Rise, if you would, for that is our curse", after Dark Souls 3's Lothric brothers) is
+  spoken by Aethelric's own voice: his true soul reaches out to wake his old allies and guide them to the altar they lit.
 - World plan (Nov 29): only two real settlements, the village by the prison in Niflheim and Izat'al's golden city in
   Alfheim. NPCs: Fateweaver and Thubacane (Svartalfheim), Sorana the Eldritch giantess (Vanaheim), the Noctis
   sisters Seraphin and Veserin (Kutan Sculpts, winged horned giantesses) in Jotunheim, who reveal the Nameless
