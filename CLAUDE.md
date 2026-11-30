@@ -125,13 +125,19 @@ the game's identity, art style and working habits the same from one chat to the 
     werewolves...). Sorana the Eldritch appears 4 times, once per compass quarter (W, N, S, E), as if she knows where the
     party will be; she toys with them while giving information. At the end she says Izat'al has no allies, only pawns and
     tools, Kernunos is no different, and the more one uses the Golden power, the more it corrupts. (Who she is: open.)
-  - Final fight: heroes can't use Golden abilities against Izat'al, her own creation, unless they beat Xibalba, which grants
-    something that lets them turn the Golden power on its maker. He wants the void to be optional (never touching the shard
-    is possible, and sad). To settle: the earlier plan had Odi'ram's arena rift pull the party in, and weapon tier 4 comes
-    after Xibalba.
+  - The void stays mandatory: Odi'ram's arena rift pulls the party in (decided Nov 30).
+  - TRUE FORM (idea, Nov 30): beating Xibalba gives weapon tier 4, the weapon's true form. Golden abilities can't touch
+    Izat'al (her own power), so at tier 4 each Golden version becomes a True version: free of corruption, NO HP cost, keeps
+    the higher stamina cost, damage about one die less than Golden (still above the normal version). Usable against
+    Izat'al. The Hexblade's Crimson versions are her own and stay as they are. Build later: when a hero's weapon tier is 4,
+    the sheet shows True versions in place of Golden ones.
+  - Sorana the Eldritch once held the title "God of the Forest" and passed it to Kernunos, her best student; she is bitterly
+    disappointed that he made a deal with Izat'al. That's why she watches and warns the party.
   - The Nameless King is the bastard son of the Sky Kingdom's king. Izat'al, in human form, seduced the king to bear the
     child; she and Aldrich brought ruin to the Sky Kingdom; the Noctis sisters are the last Sky people. Theme: wherever
-    Izat'al goes, death and ruin follow. His true name: open.
+    Izat'al goes, death and ruin follow. He was a prince who became king by overthrowing (or killing) his father. The Noctis
+    sisters reveal that he is Izat'al's true son and tell the party his true name (name still open). If Kutan Sculpts releases
+    a third Noctis, the three sisters could be like the three Fates.
 - World plan (Nov 29): only two real settlements, the village by the prison in Niflheim and Izat'al's golden city in
   Alfheim. NPCs: Fateweaver and Thubacane (Svartalfheim), Sorana the Eldritch giantess (Vanaheim), the Noctis
   sisters Seraphin and Veserin (Kutan Sculpts, winged horned giantesses) in Jotunheim, who reveal the Nameless
