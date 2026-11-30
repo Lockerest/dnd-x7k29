@@ -39,6 +39,9 @@ the game's identity, art style and working habits the same from one chat to the 
   rusted iron. Drow: match the Drow Queen's portrait, natural skin tones (not purple); where a sculpt is
   bare-chested, add a chainmail top in a tone that blends with the skin (not extra armour).
 - Sounds: Creative Claw `generate_sound_effect` (ElevenLabs), 1.5–4 s, 1–2 credits; "No voice, no music".
+- Music: use Creative Claw `music/lyria-3.5` (about 16 credits for 3 minutes, max ~3 min) by default. ElevenLabs Music
+  costs about 120 credits for 4 minutes: use it only if he asks for a track longer than 3 minutes. Ask the music to start
+  right away (one ElevenLabs track had 78 s of silence at the start).
 - Region music: `REGION_TRACKS` in `app/src/data/audio.ts` (same AUDIO_BASE/id format as boss themes); the GM picks
   one in the Dice card's "Region music" box. It streams and loops on the GM's screen only (`app/src/ui/sound/region.ts`),
   fades out and pauses while a boss theme plays, then fades back in. Tracks so far: Frozen North (snowy forest),
