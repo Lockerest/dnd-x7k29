@@ -6798,5 +6798,49 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Immortal Captain (sword and shield, the one on the rocky base), elite of Alfheim (one per army, in the front line), for a level 9-10 party of 4: HP 1,100, AC 18, size 1, speed 6, attack +10. The only Immortal still allowed a voice: he barks Izat'al's orders, and his men march to them. He doesn't remember yesterday's battle either; he only knows he has always won. Roll a d6: 1 Captain's Cut, 2 Shield Charge, 3 Withered Edge, 4 Command: Strike, 5 Golden Oath, 6 Captain's Cut. RANKS UNBROKEN: Immortals are not allowed to stay dead while their captain stands. At the start of each of his turns, every Immortal soldier (Shieldbearer, Reaver, Archer) that fell since his last turn within 8 squares of him stands back up on its square with 150 HP (each soldier only once per fight). A body with a hero standing on it or next to it at that moment stays down. When he dies, no one rises again. Kill the captain, or stand on the dead. Comes back after an altar rest. GM applies it."
     }
+  ],
+  "Alfheim: Draconian Slayer (elite)": [
+    {
+      "name": "Slayer's Axe",
+      "dice": "2d12",
+      "range": 1,
+      "target": "s",
+      "text": "Its heavy attack: the double-bladed axe at one adjacent hero (its Prey first). Attack roll. A parry still takes half. On its Prey: 1d10 more. On a miss: nothing."
+    },
+    {
+      "name": "Haft Smash",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "Its light attack: it rams the axe's iron-shod haft into one adjacent hero. Attack roll. Can be parried. On a hit: damage and pushed 1 square. On a miss: nothing."
+    },
+    {
+      "name": "Wing Leap",
+      "dice": "2d10",
+      "range": 6,
+      "target": "s",
+      "text": "Its torn wings can't carry it into the sky any more, but one beat throws it 6 squares onto its Prey (or the nearest hero). Attack roll. Dodge only. On a hit: damage and a STR save against 10 + its attack bonus or knocked prone. On a miss: it lands next to them anyway."
+    },
+    {
+      "name": "Scorching Breath",
+      "dice": "3d8",
+      "range": 4,
+      "target": "a",
+      "text": "Echo of Muspelheim: one of her heads was fire, and its blood remembers. A 4-square cone of red fire. No attack roll: DEX save against 10 + its attack bonus for half. Dodge only, can't be parried. Each hero who takes damage gains 1 Ember. EMBERS (Odi'ram's fire, the rule of Muspelheim): every time a hero takes fire damage (a parry's chip damage included), they gain 1 Ember. At 4 Embers they burst: they take 10% of their max HP at once (no save) and drop to 0 Embers. At the end of each round, a hero who took no fire damage that round loses 1 Ember; ending the round on a safe spot (black obsidian or water) removes 1 more. Cool down before you burst."
+    },
+    {
+      "name": "Barbed Tail Whip",
+      "dice": "2d8",
+      "range": 2,
+      "target": "a",
+      "text": "Its barbed tail whips around it: every hero within 2 squares behind or beside it. STR save against 10 + its attack bonus: fail, full damage and knocked prone; success, half damage. Can be parried (a parry still takes half)."
+    },
+    {
+      "name": "Trophy Hunter",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "Passive, no action (never rolled). Draconian Slayer, elite of Alfheim (Izat'al's draconic chosen, closest to her by blood; often with Immortals), for a level 9-10 party of 4: HP 1,150, AC 17, size 2, speed 7, attack +10. Born from her blood in the palace hatcheries, it hunts those she names and wears their skulls; its wings were torn so it could never fly higher than its queen. It remembers every kill: the Wave never takes her chosen's memories. Roll a d6: 1 Slayer's Axe, 2 Haft Smash, 3 Wing Leap, 4 Scorching Breath, 5 Barbed Tail Whip, 6 Slayer's Axe. TROPHY HUNTER: at the start of the fight it names its Prey: the hero with the highest max HP. Every Slayer's Axe on its Prey deals 1d10 more, and it always moves toward its Prey. It accepts a challenge: a hero who lands a critical hit on it, or deals 150+ damage in one hit, becomes the Prey at once. If it drops its Prey to 0 HP it takes a trophy (a lock of hair, a buckle): it heals 200 HP and names a new Prey. Choose who it hunts: let your toughest hero take the challenge. GOLDEN DEATH (every Draconian, Izat'al's chosen by blood): a drop of her blood runs in its veins. When it dies, its body bursts into molten gold: every hero within 1 square makes a DEX save against 10 + its attack bonus; fail, 2d6 and 1 Fade; success, nothing. Dodge only. The gold sets where it fell: that square is difficult terrain for the rest of the fight. Finish them from a step away. Comes back after an altar rest. GM applies it. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    }
   ]
 }
