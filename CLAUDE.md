@@ -269,7 +269,8 @@ the game's identity, art style and working habits the same from one chat to the 
   scale % = target / current base). Wings and tails may overhang; attack ranges cover the reach. The app only has square sizes.
   Boss sizes: Arachne's spider form 4x4 (Loot Studios 75 mm version), Xibalba 4x4 (already printed at about 1/8), the Nameless
   King 4x4 on his storm dragon and a 3x3 giant on foot (custom 1/7-1/8 print from TanukiFigures' 1/6), Izat'al's dragon 4x4,
-  Odi'ram 4x4 in all phases (Loot Studios Lord of Rage; only flames/armour change), Tenjin 3x3, Azael 2x2 (both already printed). Lore: Izat'al can take a humanoid form and change her size at will; she seduced
+  Odi'ram 4x4 in all phases (Loot Studios Lord of Rage; only flames/armour change), Kernunos stays 3x3 (his Nimrithal mini has a
+  100 mm base, printed at 150%: he's the wilds' protector, not a true god), Tenjin 3x3, Azael 2x2 (both already printed). Lore: Izat'al can take a humanoid form and change her size at will; she seduced
   Jotunheim's giant king, so her son the Nameless King is a giant, and Xibalba (her clone/daughter) is gargantuan.
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last. Open: the starved yeti's replacement in Calden's forest.
