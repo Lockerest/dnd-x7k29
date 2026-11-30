@@ -180,6 +180,7 @@ npm run build
    Vanaheim's region track redone with Lyria (no more silent opening) (1.39.2).
    Music for everything, all with Lyria: themes for the 9 halfway and 5 secret bosses (the void trio grows more menacing toward Xibalba), every region track remade, and new tracks for the Niflheim village and the NPCs (the Fateweaver, Thubacane, Sorana, Briszt, each Noctis sister and their duet) (1.40.0).
    Phase-change cutscenes: 19 short clips (every main boss phase change, the 5 secret bosses, Azael and Zarael). Pick one in a boss sheet's "Phase-change clip" list, then press Play cinematic at the gate (1.41.0).
+   Projector map buttons: mark a map as the World map or a Region map in the map tools (regions stay locked until the GM unlocks them); the projector gets World map, Region map and Full screen buttons (1.42.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

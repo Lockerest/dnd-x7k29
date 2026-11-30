@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { emptyTables, type Tables } from '../../state/store'
 import { realSizeBox } from '../../logic/projector'
-import { TableDisplay } from './TableDisplay'
+import { TableDisplay, type FullScreen } from './TableDisplay'
 
 afterEach(cleanup)
 
@@ -108,5 +108,78 @@ describe('<TableDisplay />', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Table settings' }))
     fireEvent.click(screen.getByLabelText(/Fit the map/))
     expect(screen.getByRole('img', { name: 'Map: Crypt' }).style.width).toBe('100%')
+  })
+
+  it('map buttons: the world map, unlocked region maps (one opens straight away), back to the table', () => {
+    const maps = {
+      m: MAP,
+      w: { name: 'Solaris', w: 800, h: 600, ak: 'world' },
+      r1: { name: 'Niflheim', w: 800, h: 600, ak: 'region', ul: true },
+      r2: { w: 800, h: 600, ak: 'region', ul: true },
+      r4: { name: 'Svartalfheim', w: 800, h: 600, ak: 'region', ul: true },
+      r3: { name: 'Vanaheim', w: 800, h: 600, ak: 'region' },
+    }
+    const pics = { m: 'data:m', w: 'data:w', r1: 'data:r1', r2: 'data:r2' }
+    const { rerender } = render(<TableDisplay tables={tables({ maps })} mapImages={pics} icons={{}} markers={{}} now={() => 1} storage={memory()} onLeave={() => {}} size={() => ({ w: 1000, h: 800 })} />)
+    const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+    expect(screen.queryByRole('button', { name: 'Back to the table' })).toBeNull()
+    click('World map')
+    expect(screen.getByRole('img', { name: 'Map: Solaris' })).toHaveAttribute('src', 'data:w')
+    expect(screen.queryByRole('button', { name: 'World map' })).toBeNull()
+    click('Region map')
+    expect(screen.getByRole('button', { name: 'Region map' })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByLabelText('Region maps').textContent).toBe('Niflheimr2Svartalfheim')
+    click('r2')
+    expect(screen.getByRole('img', { name: 'Map:' })).toHaveAttribute('src', 'data:r2')
+    click('Region map')
+    click('Svartalfheim')
+    expect(screen.getByText('Loading the map…')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Region maps')).toBeNull()
+    click('Region map')
+    click('Region map') // closes the list again
+    expect(screen.queryByLabelText('Region maps')).toBeNull()
+    click('Back to the table')
+    expect(screen.getByRole('img', { name: 'Map: Crypt' })).toBeInTheDocument()
+    // One unlocked region opens straight away; locking it again goes back to the table.
+    const one = { m: MAP, r1: maps.r1 }
+    const view = (mp: Tables["maps"]) => rerender(<TableDisplay tables={tables({ maps: mp })} mapImages={pics} icons={{}} markers={{}} now={() => 1} storage={memory()} onLeave={() => {}} size={() => ({ w: 1000, h: 800 })} />)
+    view(one)
+    expect(screen.queryByRole('button', { name: 'World map' })).toBeNull()
+    click('Region map')
+    expect(screen.getByRole('img', { name: 'Map: Niflheim' })).toBeInTheDocument()
+    view({ m: MAP, r1: { ...maps.r1, ul: false } })
+    expect(screen.queryByRole('button', { name: 'Region map' })).toBeNull()
+    expect(screen.getByRole('img', { name: 'Map: Crypt' })).toBeInTheDocument()
+  })
+
+  it('full screen: on and off, following the browser; blocked or missing does nothing', async () => {
+    let el: Element | null = null
+    const fns: (() => void)[] = []
+    const doc: FullScreen = {
+      get fullscreenElement() {
+        return el
+      },
+      documentElement: { requestFullscreen: vi.fn(async () => {}) },
+      exitFullscreen: vi.fn(async () => {}),
+      addEventListener: (_t, f) => void fns.push(f),
+      removeEventListener: vi.fn(),
+    }
+    const { unmount } = render(<TableDisplay tables={tables()} mapImages={{ m: 'data:m' }} icons={{}} markers={{}} now={() => 1} storage={memory()} onLeave={() => {}} doc={doc} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Full screen' }))
+    expect(doc.documentElement.requestFullscreen).toHaveBeenCalled()
+    el = document.body
+    act(() => fns.forEach((f) => f()))
+    fireEvent.click(screen.getByRole('button', { name: 'Leave full screen' }))
+    expect(doc.exitFullscreen).toHaveBeenCalled()
+    unmount()
+    expect(doc.removeEventListener).toHaveBeenCalled()
+    const blocked: FullScreen = { ...doc, fullscreenElement: null, documentElement: { requestFullscreen: () => Promise.reject(new Error('no')) } }
+    render(<TableDisplay tables={tables()} mapImages={{ m: 'data:m' }} icons={{}} markers={{}} now={() => 1} storage={memory()} onLeave={() => {}} doc={blocked} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Full screen' }))
+    await Promise.resolve()
+    cleanup()
+    render(<TableDisplay tables={tables()} mapImages={{ m: 'data:m' }} icons={{}} markers={{}} now={() => 1} storage={memory()} onLeave={() => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Full screen' })) // jsdom has no full screen
+    expect(screen.getByRole('button', { name: 'Full screen' })).toBeInTheDocument()
   })
 })

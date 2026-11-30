@@ -636,6 +636,14 @@ describe('<Game /> coming back', () => {
     expect(await screen.findByText('Waiting for the GM to show a map…')).toBeInTheDocument()
   })
 
+  it('the table display downloads the world map for its World map button', async () => {
+    const storage = memory()
+    storage.setItem('st', JSON.stringify({ pin: 'dragon42', role: 'table', id: 't' }))
+    setup({ tables: { dragon42: { meta: { dm: 'h' }, maps: { w: { name: 'Solaris', w: 10, h: 10, ak: 'world' }, r: { name: 'Niflheim', w: 10, h: 10, ak: 'region' } }, mapimg: { w: { data: 'data:image/png;base64,V09STEQ=' } } } } }, { storage })
+    fireEvent.click(await screen.findByRole('button', { name: 'World map' }))
+    expect(await screen.findByRole('img', { name: 'Map: Solaris' })).toHaveAttribute('src', 'data:image/png;base64,V09STEQ=')
+  })
+
   it('shows problems that happen while playing', async () => {
     const { fb } = setup({ tables: { dragon42: { meta: { dm: 'h' } } } })
     type(/Table PIN/, 'dragon42')

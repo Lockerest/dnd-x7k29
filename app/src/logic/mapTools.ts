@@ -29,7 +29,17 @@ export type MapEntry = MapData & {
   iv?: number
   /** Danger zones the GM paints for telegraphed and lingering boss moves. */
   dz?: Record<string, DangerZone>
+  /** The world map or a region map (shown on the projector's map buttons); none = a battle map. */
+  ak?: 'world' | 'region' | null
+  /** A region map the players have unlocked. */
+  ul?: boolean
 }
+
+/** The world map (the first map marked as one). */
+export const worldMapId = (maps: Record<string, MapEntry>): string | null => Object.keys(maps).find((k) => maps[k]!.ak === 'world') ?? null
+
+/** The region maps the players have unlocked, in map order. */
+export const unlockedRegions = (maps: Record<string, MapEntry>): string[] => Object.keys(maps).filter((k) => maps[k]!.ak === 'region' && maps[k]!.ul)
 
 /** A square danger zone: its top-left square, size in squares and colour. */
 export type DangerZone = { x: number; y: number; s: number; c: string }

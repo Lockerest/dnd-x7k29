@@ -163,6 +163,15 @@ export function MapTools({ tables, id, tool, actions, images, ask, confirm }: Ma
           <button onClick={() => void actions.setMap({ fog: !m.fog })}>Fog: {m.fog ? 'on' : 'off'}</button>
           {FOG_TOOLS.map(toolBtn)}
           <button onClick={() => void actions.setMap({ ov: m.ov === false })}>Overview: {m.ov === false ? 'off' : 'on'}</button>
+          <label className="sub">
+            Projector{' '}
+            <select aria-label="Map kind" value={m.ak || ''} onChange={(e) => void actions.setMap({ ak: (e.target.value || null) as MapEntry['ak'] })} style={{ width: 'auto' }}>
+              <option value="">Battle map</option>
+              <option value="world">World map</option>
+              <option value="region">Region map</option>
+            </select>
+          </label>
+          {m.ak === 'region' && <button onClick={() => void actions.setMap({ ul: !m.ul })}>Region: {m.ul ? 'unlocked' : 'locked'}</button>}
           <button onClick={() => void actions.setMap(revealAll(m))}>Reveal all</button>
           <button onClick={() => void actions.setMap({ fog: true, fg: '' })}>Hide all</button>
           {(

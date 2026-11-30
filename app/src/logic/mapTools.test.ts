@@ -9,6 +9,8 @@ import {
   paintFog,
   paintWalls,
   parentOf,
+  unlockedRegions,
+  worldMapId,
   parseDungeondraft,
   pinNear,
   pinTargets,
@@ -241,5 +243,15 @@ describe('Dungeondraft exports', () => {
       4,
     )
     expect([...off].every((k) => !k.includes('-'))).toBe(true)
+  })
+})
+
+describe('world and region maps', () => {
+  it('finds the world map and the unlocked regions in map order', () => {
+    const M = { w: 10, h: 10 }
+    const maps: Record<string, MapEntry> = { a: M, r2: { ...M, ak: 'region', ul: true }, w: { ...M, ak: 'world' }, r1: { ...M, ak: 'region' }, r3: { ...M, ak: 'region', ul: true } }
+    expect(worldMapId(maps)).toBe('w')
+    expect(unlockedRegions(maps)).toEqual(['r2', 'r3'])
+    expect(worldMapId({ a: M })).toBeNull()
   })
 })

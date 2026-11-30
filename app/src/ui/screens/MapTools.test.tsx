@@ -178,6 +178,20 @@ describe('tools and switches', () => {
     }
   })
 
+  it('projector kind: battle, world or region map; regions lock and unlock', () => {
+    const { a } = show()
+    expect(screen.queryByRole('button', { name: /Region:/ })).toBeNull()
+    fireEvent.change(screen.getByLabelText('Map kind'), { target: { value: 'world' } })
+    fireEvent.change(screen.getByLabelText('Map kind'), { target: { value: '' } })
+    cleanup()
+    const r = show({ t: tables({ maps: { m: M({ ak: 'region' }) } }) })
+    click('Region: locked')
+    cleanup()
+    const u = show({ t: tables({ maps: { m: M({ ak: 'region', ul: true }) } }) })
+    click('Region: unlocked')
+    expect([...a.setMap.mock.calls, ...r.a.setMap.mock.calls, ...u.a.setMap.mock.calls].map((c) => c[0])).toEqual([{ ak: 'world' }, { ak: null }, { ul: true }, { ul: false }])
+  })
+
   it('grid, fog, overview, reveal and hide all, clear walls (asked first)', () => {
     const { a, confirm } = show({ t: tables({ maps: { m: M({ fog: true }) } }) })
     click('Grid: on')

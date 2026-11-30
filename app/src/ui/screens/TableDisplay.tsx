@@ -1,11 +1,22 @@
 // The projector view (#table): the live map filling the screen, either fitted or
-// at real size for miniatures, following the party. A small gear opens the settings.
+// at real size for miniatures, following the party. A small gear opens the settings;
+// the map buttons show the world map or an unlocked region map, and full screen.
 import { useEffect, useRef, useState } from 'react'
 import type { Sheet } from '../../logic/sheet'
 import { grid, liveMapId, onMap, type Maps } from '../../logic/table'
 import type { Tables } from '../../state/store'
 import { MapView } from '../map/MapView'
 import { realSizeBox, turnedDrag, turnedSize, type TvSettings } from '../../logic/projector'
+import { unlockedRegions, worldMapId, type MapEntry } from '../../logic/mapTools'
+
+/** The page's full screen switch (the browser's own, passed in for tests). */
+export type FullScreen = {
+  readonly fullscreenElement: Element | null
+  documentElement: { requestFullscreen?: () => Promise<void> }
+  exitFullscreen?: () => Promise<void>
+  addEventListener: (t: 'fullscreenchange', f: () => void) => void
+  removeEventListener: (t: 'fullscreenchange', f: () => void) => void
+}
 
 const read = (s: Pick<Storage, 'getItem'>): TvSettings => {
   try {
@@ -24,6 +35,7 @@ export function TableDisplay({
   storage,
   onLeave,
   size = () => ({ w: window.innerWidth, h: window.innerHeight }),
+  doc = document as unknown as FullScreen,
 }: {
   tables: Tables
   mapImages: Record<string, string>
@@ -33,9 +45,24 @@ export function TableDisplay({
   storage: Pick<Storage, 'getItem' | 'setItem'>
   onLeave: () => void
   size?: () => { w: number; h: number }
+  doc?: FullScreen
 }) {
   const [tv, setTv] = useState<TvSettings>(() => read(storage))
   const [panel, setPanel] = useState(false)
+  // The world or region map on screen instead of the table (null: the table), and the region list.
+  const [atlas, setAtlas] = useState<string | null>(null)
+  const [regions, setRegions] = useState(false)
+  const [full, setFull] = useState(() => !!doc.fullscreenElement)
+  useEffect(() => {
+    const f = () => setFull(!!doc.fullscreenElement)
+    doc.addEventListener('fullscreenchange', f)
+    return () => doc.removeEventListener('fullscreenchange', f)
+  }, [doc])
+  const toggleFull = () => {
+    // Blocked or unsupported (some phones): nothing happens.
+    const p = full ? doc.exitFullscreen?.() : doc.documentElement.requestFullscreen?.()
+    p?.catch(() => undefined)
+  }
   const [pan, setPan] = useState<[number, number]>([0, 0])
   const drag = useRef<[number, number] | null>(null)
   const save = (t: TvSettings) => {
@@ -55,6 +82,15 @@ export function TableDisplay({
   const g = grid(tables.maps as Maps, id)
   const image = id ? mapImages[id] : undefined
   const chars = tables.chars as Record<string, Sheet>
+  const all = tables.maps as Record<string, MapEntry>
+  const world = worldMapId(all)
+  const open = unlockedRegions(all)
+  // A map that was locked again or unmarked goes back to the table.
+  const atlasId = atlas && (atlas === world || open.includes(atlas)) ? atlas : null
+  const showAtlas = (k: string) => {
+    setAtlas(k)
+    setRegions(false)
+  }
   const rot = tv.rot || 0
   const screen = size()
   const area = turnedSize(rot, screen.w, screen.h)
@@ -88,7 +124,15 @@ export function TableDisplay({
           setPan(([a, b]) => [a + dx, b + dy])
         }}
       >
-        {g && image ? (
+        {atlasId ? (
+          <div style={turn}>
+            {mapImages[atlasId] ? (
+              <img id="tva" src={mapImages[atlasId]} alt={`Map: ${String(all[atlasId]!.name ?? '')}`} />
+            ) : (
+              <p style={{ color: '#bbb', padding: 24 }}>Loading the map…</p>
+            )}
+          </div>
+        ) : g && image ? (
           <div style={turn}>
             <MapView
               g={g}
@@ -107,6 +151,25 @@ export function TableDisplay({
           </div>
         ) : (
           <p style={{ color: '#bbb', padding: 24 }}>Waiting for the GM to show a map…</p>
+        )}
+      </div>
+      <div id="tvb">
+        {atlasId && <button onClick={() => setAtlas(null)}>Back to the table</button>}
+        {world && atlasId !== world && <button onClick={() => showAtlas(world)}>World map</button>}
+        {open.length > 0 && (
+          <button aria-expanded={regions} onClick={() => (open.length === 1 ? showAtlas(open[0]!) : setRegions(!regions))}>
+            Region map
+          </button>
+        )}
+        <button onClick={toggleFull}>{full ? 'Leave full screen' : 'Full screen'}</button>
+        {regions && (
+          <div id="tvr" aria-label="Region maps">
+            {open.map((k) => (
+              <button key={k} className={k === atlasId ? 'pri' : ''} onClick={() => showAtlas(k)}>
+                {String(all[k]!.name ?? k)}
+              </button>
+            ))}
+          </div>
         )}
       </div>
       <button id="tvg" title="Table settings" aria-label="Table settings" onClick={() => setPanel(!panel)}>

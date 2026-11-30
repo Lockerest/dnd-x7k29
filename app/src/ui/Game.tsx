@@ -33,7 +33,7 @@ import { DicePanel } from './screens/Dice'
 import { TestLab } from './screens/TestLab'
 import type { Sheet } from '../logic/sheet'
 import { Overview } from './screens/MapTools'
-import { parentOf, type MapEntry } from '../logic/mapTools'
+import { parentOf, unlockedRegions, worldMapId, type MapEntry } from '../logic/mapTools'
 import { boardOrDefault, upgradeBoard, upgradeEquip, type Board } from '../logic/board'
 import { useEffectsPlayer } from './sound/useEffects'
 import type { SoundEngine } from './sound/engine'
@@ -218,13 +218,15 @@ export function Game({
   // The map on screen, and the map its pin is on (for the "you are here" overview).
   const wantedMap = useMemo(() => {
     const o: Record<string, string> = {}
-    if (!onTable || !mapId) return o
     const maps = tables.maps as Record<string, MapEntry>
+    // The projector also keeps the world map and the unlocked region maps ready for its map buttons.
+    if (role === 'table') for (const k of [worldMapId(maps), ...unlockedRegions(maps)]) if (k) o[k] = String(maps[k]!.iv ?? '')
+    if (!onTable || !mapId) return o
     o[mapId] = String(maps[mapId]!.iv ?? '')
     const par = maps[mapId]!.ov !== false && parentOf(maps, mapId)
     if (par) o[par.map] = String(maps[par.map]!.iv ?? '')
     return o
-  }, [onTable, mapId, tables.maps])
+  }, [onTable, mapId, tables.maps, role])
   const mapImages = usePictures(db, wantedMap, mapImagePath, tables)
   const wantedIcons = useMemo(() => {
     const o: Record<string, unknown> = {}

@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.41.0)
+## Status (late Nov 2026, version 1.42.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -261,5 +261,9 @@ the game's identity, art style and working habits the same from one chat to the 
   the outgoing phase portrait, last frame = the next one (~170 credits each; his before/after portraits come from Gemini). Every main boss
   phase change (Kernunos, Nameless King, Odi'ram, Xibalba, Izat'al have 3 phases = 2 clips), the 5 secret bosses, Azael and Zarael (the only
   halfway bosses with a phase 2). The GM picks one in a sheet's "Phase-change clip" list (sets gvu) and presses Play cinematic at the gate.
+- Projector (1.42.0): he has a real projector on a boom stand over the table. In the GM's map tools a map can be marked
+  "World map" or "Region map" (`ak` on the map; regions have a locked/unlocked switch, `ul`). The projector view (#table) has
+  World map, Region map (only unlocked ones; a list when several) and Full screen buttons, faded in the top-left corner.
+  The maps themselves (Wonderdraft) are still to make; upload them as normal maps, then mark them.
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last. Open: the starved yeti's replacement in Calden's forest.
