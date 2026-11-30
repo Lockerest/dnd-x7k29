@@ -113,6 +113,25 @@ the game's identity, art style and working habits the same from one chat to the 
   the story: how the dead allies came back (bound to the Golden power? kept by Izat'al?).
   The first-death speech ("Rise, if you would, for that is our curse", after Dark Souls 3's Lothric brothers) is
   spoken by Aethelric's own voice: his true soul reaches out to wake his old allies and guide them to the altar they lit.
+- Story beats he wants fixed (Nov 30; build the story toward these):
+  - Aethelric's death: he only says "So you came back after all," then dies (a hint, not the reveal).
+  - Every weapon reforge unlocks a memory fragment. The first: the hero's name and a flashback of fighting beside Aethelric.
+  - Sparing Arachne: she bargains for her life with information, plus a boon she hid from Izat'al herself (Izat'al
+    doesn't know she has it); it unlocks the heroes' memories. (To settle: does killing her lock memories, or only cost extras?)
+  - The Hexblade is the only hero who remembers life before the cart. She was jailed because they thought she had the
+    blade but couldn't find it: it had fused into her body and hidden there, and it burst out of her when the cart was ambushed.
+  - Vanaheim hints: "not everything is what it seems". Izat'al gave Kernunos overwhelming power to protect the forest in
+    exchange for serving as her watchful guardian; he was once loved, then changed, and the forest mutated (jackalopes,
+    werewolves...). Sorana the Eldritch appears 4 times, once per compass quarter (W, N, S, E), as if she knows where the
+    party will be; she toys with them while giving information. At the end she says Izat'al has no allies, only pawns and
+    tools, Kernunos is no different, and the more one uses the Golden power, the more it corrupts. (Who she is: open.)
+  - Final fight: heroes can't use Golden abilities against Izat'al, her own creation, unless they beat Xibalba, which grants
+    something that lets them turn the Golden power on its maker. He wants the void to be optional (never touching the shard
+    is possible, and sad). To settle: the earlier plan had Odi'ram's arena rift pull the party in, and weapon tier 4 comes
+    after Xibalba.
+  - The Nameless King is the bastard son of the Sky Kingdom's king. Izat'al, in human form, seduced the king to bear the
+    child; she and Aldrich brought ruin to the Sky Kingdom; the Noctis sisters are the last Sky people. Theme: wherever
+    Izat'al goes, death and ruin follow. His true name: open.
 - World plan (Nov 29): only two real settlements, the village by the prison in Niflheim and Izat'al's golden city in
   Alfheim. NPCs: Fateweaver and Thubacane (Svartalfheim), Sorana the Eldritch giantess (Vanaheim), the Noctis
   sisters Seraphin and Veserin (Kutan Sculpts, winged horned giantesses) in Jotunheim, who reveal the Nameless
