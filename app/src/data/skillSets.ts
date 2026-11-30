@@ -739,7 +739,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Halfway boss of Odi'ram's lands, for a level 8 party: phase 1 HP 1,600, AC 18, size 1x1 (barely bigger than the heroes, but devastating). Two actions per turn like the players: roll a d6 twice (1-6 in this order; Harvest Cleave takes both). He never stays still: after every action he may move up to 3 squares. At 0 HP he tears off his chains: phase 2 (Unchained Azael)."
+      "text": "GM rules. Halfway boss of Odi'ram's lands, for a level 8 party: phase 1 HP 1,600, AC 18, size 2x2 (a tall knight, and devastating). Two actions per turn like the players: roll a d6 twice (1-6 in this order; Harvest Cleave takes both). He never stays still: after every action he may move up to 3 squares. At 0 HP he tears off his chains: phase 2 (Unchained Azael)."
     }
   ],
   "Azael: phase 2 (unchained)": [
@@ -1453,7 +1453,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Secret boss of Odi'ram's lands, guarding the red crystal, for a level 8 party: HP 2,600, AC 18, size 2x2, speed 6. Roll a d6: 1 Cleaver Cut, 2 Oni Cleave, 3 Iai Stance, 4 Thunderclap, 5 Shard Bolt, 6 Cleaver Cut. At 0 HP he crushes the shard in his hand and takes its power: phase 2."
+      "text": "GM rules. Secret boss of Odi'ram's lands, guarding the red crystal, for a level 8 party: HP 2,600, AC 18, size 3x3, speed 6. Roll a d6: 1 Cleaver Cut, 2 Oni Cleave, 3 Iai Stance, 4 Thunderclap, 5 Shard Bolt, 6 Cleaver Cut. At 0 HP he crushes the shard in his hand and takes its power: phase 2."
     }
   ],
   "Tenjin: phase 2 (red thunder)": [
@@ -1497,7 +1497,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Phase 2: HP 2,000, AC 17, size 2x2, speed 6. Red lightning crackles over him and the crystal's fragments orbit him. Roll a d6: 1 Thunder Cleaver, 2 Raijin Leap, 3 Crimson Chain, 4 Shard Storm, 5 Final Draw, 6 Thunder Cleaver. Crystal Oath ends (the crystal is broken). His lightning is red, not gold: it is not the Golden power."
+      "text": "GM rules. Phase 2: HP 2,000, AC 17, size 3x3, speed 6. Red lightning crackles over him and the crystal's fragments orbit him. Roll a d6: 1 Thunder Cleaver, 2 Raijin Leap, 3 Crimson Chain, 4 Shard Storm, 5 Final Draw, 6 Thunder Cleaver. Crystal Oath ends (the crystal is broken). His lightning is red, not gold: it is not the Golden power."
     }
   ],
   "Nameless King: phase 1 (storm rider)": [
