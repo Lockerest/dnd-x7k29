@@ -73,7 +73,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.38.0)
+## Status (late Nov 2026, version 1.39.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -200,5 +200,29 @@ the game's identity, art style and working habits the same from one chat to the 
   (guardian, last room before Xibalba, warden of her gate wearing his brothers' eyes as a crown; THE HELD EYE: Cast the Eye makes an Eye-Well
   that pulls 1 (2 below 1,200 HP); seize it, carry it (1 Drag a turn, can't anchor) and Feed Him His Eye = 300 + Held Down).
   Offered, not decided: the Lidless Cherub minis could double as Yesod's 6 floating eyes. Void echo lines (audio) come later.
-- Next: Alfheim (Izat'al's golden city). Then the other regions, story, encounters, balance, cutscenes (one per main-boss phase change), French
-  (if his friends want it), solo mode last.
+- Alfheim (Izat'al's golden city, level 9-10, keys "Alfheim: ...", Stats group "Alfheim (Izat'al, level 9-10)") DONE (1.39.0).
+  Scale: normal 460-650 HP, elite 880-1,200, mini-boss 1,950-2,200, guardian 2,600-2,800; +10 to hit; AC 14-19. One of the two real settlements.
+  Portraits: white marble and gleaming gold everywhere, warm golden light that feels too perfect, sickly gold glowing in the cracks; the soldiers'
+  darker steel, lacquer and fur stand out against it. Citizens look peaceful, hollow-eyed, and don't remember yesterday.
+  Region rule FADING = the Golden Wave draining souls, so the region teaches Izat'al's fight (WIS saves, lost reactions, Forgetting, Soul Tithe):
+  a golden move that hits (or a failed WIS save vs one) = 1 Fade (max 3) and the enemy heals 50; each Fade -1 WIS saves; 3 = Hollowed (no reactions,
+  forget one equipped ability until end of next turn, then 0). Wake: half movement + say aloud one memory since the capture (never the same twice a
+  fight) = lose all Fade and immune until next turn; an ally calling their name (action) = -1. The Hexblade never gains Fade. Every golden move repeats
+  the text in full. Elites/mini-bosses echo ONE earlier rule each (Rotting, Stormmarked, Embers, Void Drag), text in full.
+  The Great Yokai stays the halfway boss (her right hand); the Immortal General became the GUARDIAN before her throne (Deathless: at 0 HP he drinks
+  all heroes' Fade and stands with 100 HP per Fade, up to 3 times; wake before you kill him).
+  Unchained Dynasty (Rescale; weapons forged by Odi'ram): Oni Colossus kanabo (elite; Smells the Faded, Thunder Studs = Storm echo) and rope (elite;
+  Tether, Haul, Living Flail; Rope Lasso = Void echo), Immortal Vanguard boar riders (axe, spear and shield, bow; Momentum: 4+ straight squares =
+  +1d10 and push; Hemmed In; Grab the Tusks), Immortal Shieldbearer (Shield Front 18/14, Locked Shields), Reaver (Overcommit AC 11), Archer (Volley
+  Order: all shoot one marked hero; columns block), War Drummer (elite; War Drum buff, drum AC 13 200 HP), Captain (elite; Ranks Unbroken: fallen
+  soldiers rise once with 150 unless a hero stands on/next to the body; Withered Edge = Rot echo). He prints only 1-2 poses per Immortal role.
+  Draconians (Loot Studios Rise of the Draconians, her chosen by blood; they remember everything; GOLDEN DEATH: die = molten gold burst, DEX save or
+  2d6 + 1 Fade, square becomes difficult): Slayer (elite; Trophy Hunter, Scorching Breath = Embers echo), Draconian General (mini-boss; the Heir's
+  Tell: d4 in the open each turn = rot/storm/fire/void on his mace and gale), Spellblade (elite; Golden Ward reflects spells until a weapon hit;
+  Gravity Hex = Void echo), Terror (mini-boss, beast pits; Feeds on Fear, waking ends fear; "not a dragon"), Stalker (elite; Wearing a Face among
+  the citizens, tell = asks about yesterday; Into the Shade; Stormglass Dagger = Storm echo). Oweyn, the Dread Mountain (mini-boss, arena champion,
+  a mortal who knelt willingly; Avalanche: Landslide stacks +1d6/+1 AC, a beaten parry or 100+ hit clears them; Crushing Weight = Void echo).
+  Two "Generals" exist (Immortal, Draconian); rename the Draconian one to Warlord if confusing. Builder scripts live outside the repo (rebuild with
+  JSON parse of skillSets.ts after "export const SKILL_SETS ... =").
+- Next: all seven regions' enemies are done. Then story, encounters, balance, cutscenes (one per main-boss phase change), French (if his friends
+  want it), solo mode last. Open: Alfheim region music track; the starved yeti's replacement in Calden's forest.

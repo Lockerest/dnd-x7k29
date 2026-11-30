@@ -179,6 +179,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Draconian Spellblade (elite)': { name: 'Draconian Spellblade', max: 1000, ac: 16, sz: 2, ab: 10, spd: 7, rk: 'n' },
     'Draconian Terror (mini-boss)': { name: 'Draconian Terror', max: 2000, ac: 17, sz: 3, ab: 10, spd: 8, rk: 'u' },
     'Draconian Stalker (elite)': { name: 'Draconian Stalker', max: 900, ac: 17, sz: 1, ab: 10, spd: 8, rk: 'n' },
+    'Oweyn, the Dread Mountain (mini-boss)': { name: 'Oweyn, the Dread Mountain', max: 2150, ac: 17, sz: 1, ab: 10, spd: 7, rk: 'u' },
   },
 }
 

@@ -7018,5 +7018,49 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "Passive, no action (never rolled). Draconian Stalker, elite of Alfheim (Izat'al's draconic chosen, closest to her by blood; alone among the citizens, or with Immortals), for a level 9-10 party of 4: HP 900, AC 17, size 1, speed 8, glides 6 (cloak-wings), attack +10. Her eyes in the golden city: it watches for anyone who remembers, and it remembers everything itself. Roll a d6: 1 Fang and Blade, 2 Shadowstrike (Into the Shade if not hidden), 3 Into the Shade, 4 Stormglass Dagger, 5 Golden Whisper, 6 Fang and Blade. WEARING A FACE: before a fight it walks among Izat'al's peaceful citizens under a hooded robe, one face among many (put it on the map as one of the citizen tokens; only the GM knows which). THE TELL: the citizens don't remember yesterday; it does. A hero who asks a citizen about yesterday gets a blank smile from a real one, and an answer from the Stalker (it can't help itself: it is proud of remembering). Unmasked, it attacks. IN THE SHADE: Alfheim's only shadows lie under arches, columns, banners and awnings (mark them). Into the Shade hides it in one of them (the GM notes which). While hidden it can't be targeted; a hero who steps into that shadow, lights it (a torch or a light spell, an action), or catches it in an area attack finds it at once. Its next attack from the shade is Shadowstrike. Light the shadows and stay out of them. GOLDEN DEATH (every Draconian, Izat'al's chosen by blood): a drop of her blood runs in its veins. When it dies, its body bursts into molten gold: every hero within 1 square makes a DEX save against 10 + its attack bonus; fail, 2d6 and 1 Fade; success, nothing. Dodge only. The gold sets where it fell: that square is difficult terrain for the rest of the fight. Finish them from a step away. Comes back after an altar rest. GM applies it."
     }
+  ],
+  "Alfheim: Oweyn, the Dread Mountain (mini-boss)": [
+    {
+      "name": "Mountain Smash",
+      "dice": "2d12",
+      "range": 2,
+      "target": "s",
+      "text": "His heavy attack: the long-hafted spiked mace comes down on one hero up to 2 squares away. Attack roll. A parry still takes half (a beaten parry takes nothing and staggers him). +1d6 per Landslide. On a miss: nothing. AVALANCHE: the longer he isn't stopped, the harder he falls on you. Each time he hits a hero he gains 1 Landslide (max 3; mark it). Each Landslide gives +1d6 damage on all his attacks and +1 AC. At 3 Landslides he can't be frightened, restrained or slowed. STOP THE SLIDE: a beaten parry against him (any parry that takes no damage), or 100+ damage to him in one hit, staggers him: he loses all Landslides. At the end of a turn in which he hit no one, he loses 1. Parry him early and often, or he becomes the mountain."
+    },
+    {
+      "name": "Haft Jab",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "His light attack: he rams the mace's iron-banded haft into one adjacent hero. Attack roll. Can be parried. On a hit: damage (+1d6 per Landslide) and pushed 1 square. On a miss: nothing."
+    },
+    {
+      "name": "Avalanche Charge",
+      "dice": "3d8",
+      "range": 6,
+      "target": "a",
+      "text": "He charges up to 6 squares in a straight line, through heroes, like a landslide. Every hero in the path makes a DEX save against 10 + his attack bonus. Fail: full damage (+1d6 per Landslide) and knocked prone. Success: half damage. Can be parried by one hero standing in his path (a beaten parry stops the charge there and staggers him). Each hero hit counts for Avalanche. AVALANCHE: the longer he isn't stopped, the harder he falls on you. Each time he hits a hero he gains 1 Landslide (max 3; mark it). Each Landslide gives +1d6 damage on all his attacks and +1 AC. At 3 Landslides he can't be frightened, restrained or slowed. STOP THE SLIDE: a beaten parry against him (any parry that takes no damage), or 100+ damage to him in one hit, staggers him: he loses all Landslides. At the end of a turn in which he hit no one, he loses 1. Parry him early and often, or he becomes the mountain."
+    },
+    {
+      "name": "Crushing Weight",
+      "dice": "2d10",
+      "range": 2,
+      "target": "a",
+      "text": "Echo of Ginnungagap: Xibalba gave him a stone from her void, set in his mace's head. He slams the mace into the marble: every hero within 2 squares makes a STR save against 10 + his attack bonus. Fail: full damage (+1d6 per Landslide), knocked prone and 1 Drag. Success: half damage. Dodge only, can't be parried. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    },
+    {
+      "name": "Dread Bellow",
+      "dice": "2d8",
+      "range": 6,
+      "target": "a",
+      "text": "Golden move. He bellows his queen's name and the Golden Wave rolls out with it: every hero within 6 squares makes a WIS save against 10 + his attack bonus. Fail: full damage and 1 Fade. Success: half damage. Dodge only, can't be parried. Gives him no Landslide. The Hexblade takes the damage but never gains Fade. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember."
+    },
+    {
+      "name": "Avalanche",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Mini-boss of Alfheim, champion of the golden city's arena, for a level 9-10 party of 4: HP 2,150, AC 17 (+1 per Landslide), size 1 (a giant of a man, but a man), speed 7, attack +10, can't be pushed or pulled. Oweyn, the Dread Mountain: a mortal warlord from the northern mountains who knelt to Izat'al of his own will. She let him keep his memories as a reward, so he remembers every one of his victories, and he has never lost in her arena. Fighting him is the city's favourite show: the hollow citizens cheer without knowing why. Roll a d6: 1 Mountain Smash, 2 Haft Jab, 3 Avalanche Charge, 4 Crushing Weight, 5 Dread Bellow, 6 Mountain Smash. AVALANCHE: the longer he isn't stopped, the harder he falls on you. Each time he hits a hero he gains 1 Landslide (max 3; mark it). Each Landslide gives +1d6 damage on all his attacks and +1 AC. At 3 Landslides he can't be frightened, restrained or slowed. STOP THE SLIDE: a beaten parry against him (any parry that takes no damage), or 100+ damage to him in one hit, staggers him: he loses all Landslides. At the end of a turn in which he hit no one, he loses 1. Parry him early and often, or he becomes the mountain. Stays dead. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
+    }
   ]
 }

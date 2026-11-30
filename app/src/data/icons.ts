@@ -884,6 +884,12 @@ export const SKILL_ICONS: Record<string, string> = {
   fang_and_blade: '3d1b3075-dc24-4062-a477-23251c7e7c84.jpg',
   into_the_shade: '85bdf68d-10f6-4999-85ae-4fb2d3019235.jpg',
   stormglass_dagger: '6cc84a48-2545-47d1-9848-223b892b21e7.jpg',
+  avalanche: '04b8a92d-7343-4cdb-881d-6cb00b3feec6.jpg',
+  mountain_smash: 'd92deeab-bdb5-4d2c-9c18-e9c2acf660c5.jpg',
+  crushing_weight: '9d68f12a-8a6f-4a7d-94fb-51d48b0faec6.jpg',
+  dread_bellow: '7338626d-889b-405d-b738-68b24f8c29ff.jpg',
+  haft_jab: 'ee3d1777-1990-4846-886d-73f8c09b8f69.jpg',
+  avalanche_charge: '04b8a92d-7343-4cdb-881d-6cb00b3feec6.jpg',
 }
 
 // Class ability icons (all 169), by ability name slug: the same import saves them on the
