@@ -197,6 +197,9 @@ export function readied(t: Sheet, inf: Attack): 'dodge' | 'parry' | null {
 /** Defier's Rules: a hero's armour soaks (AC - 10) x 5 of every monster hit. */
 export const armourSoak = (ac?: number) => Math.max(0, ((ac ?? 12) - 10) * 5)
 
+/** Defier's Rules: bracing (taking a hit without dodging or parrying) soaks this much more. */
+export const BRACE_SOAK = 10
+
 export const canPrompt = (a: U, t: U, inf: Attack) => a.e && t.id !== 'gm' && (t.o.hp as number) > 0 && !t.o.exh && !t.o.stn && !t.o.chg && !inf.area
 
 /**

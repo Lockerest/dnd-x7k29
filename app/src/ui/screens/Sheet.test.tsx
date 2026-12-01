@@ -81,6 +81,7 @@ describe('<SheetScreen /> for a player', () => {
     const s = sheet('Lyra')
     expect(within(s).getByRole('heading', { name: 'Lyra' })).toBeInTheDocument()
     expect(s).toHaveTextContent('Archer · AC 14')
+    expect(s).not.toHaveTextContent('Armour')
     expect(s).toHaveTextContent('❤ 60/100')
     expect(s).toHaveTextContent('⚡ 50/120')
     expect(s.querySelector('.lvb')).toHaveTextContent('LV3')
@@ -238,6 +239,10 @@ describe('<SheetScreen /> for a player', () => {
     setup({ chars: { a: hero({ cls: 'nobody', level: undefined }) } }, { portraits: { a: 'data:x' } })
     expect(sheet('Lyra')).toHaveTextContent('Fighter · AC 14')
     expect(sheet('Lyra').querySelector('.lvb')).toHaveTextContent('LV1')
+    cleanup()
+    // Defier's Rules: the armour soak shows next to AC.
+    setup({ chars: { a: hero() }, mb: true })
+    expect(sheet('Lyra')).toHaveTextContent('AC 14 · Armour 20')
     expect(sheet('Lyra').querySelector('.ph')).toBeInTheDocument() // no pv: the picture is old
   })
 })

@@ -75,7 +75,7 @@ export function QtePrompt({ qte, me, tables, onAnswer }: { qte: Qte | null; me: 
       </div>
     )
   const { can, parry, disadvantage } = promptButtons(c, qte)
-  // Defier's Rules: one free dodge a round, then 20, 30, 40...
+  // Defier's Rules: dodges cost 5, then 15, 25, 35... until your next turn.
   const dodgeCost = abilityCost(c, qte.dr ? dodgeBase(Number(c.dgn) || 0) : 3)
   return (
     <div className="qte" role="alert">
@@ -83,7 +83,7 @@ export function QtePrompt({ qte, me, tables, onAnswer }: { qte: Qte | null; me: 
       <p className="note">Pick a reaction within 3 seconds, then roll your save</p>
       <div className="row" style={{ justifyContent: 'center' }}>
         <button className="pri" disabled={!can} onClick={() => onAnswer('dodge')}>
-          Dodge · {dodgeCost ? `${dodgeCost} St` : 'free'}
+          Dodge · {dodgeCost} St
         </button>
         {parry && (
           <button className="pri" disabled={!can} onClick={() => onAnswer('parry')}>
@@ -95,7 +95,7 @@ export function QtePrompt({ qte, me, tables, onAnswer }: { qte: Qte | null; me: 
             Parry and counter{disadvantage ? ' (disadvantage)' : ''} · {abilityCost(c, PARRY_COUNTER_BASE)} St
           </button>
         )}
-        <button onClick={() => onAnswer('none')}>Take it</button>
+        <button onClick={() => onAnswer('none')}>{qte.dr ? 'Brace · free' : 'Take it'}</button>
       </div>
       <div className="qbar" />
     </div>

@@ -220,10 +220,10 @@ export const PARRY_LABELS: Record<string, string> = { '': 'class default', n: 'n
 
 /** Everything on a sheet's ability list: Dodge Roll, Parry if allowed, then the equipped abilities. */
 /** Defier's Rules: one free Dodge each round, then 20, 30, 40... stamina (n = dodges since the hero's last turn). */
-export const dodgeBase = (n: number) => (n > 0 ? n + 1 : 0)
+export const dodgeBase = (n: number) => n + 0.5
 /** Defier's Rules parry prices (table units): a parry alone, or a parry with a counter-attack. */
-export const PARRY_BASE = 1.5
-export const PARRY_COUNTER_BASE = 2.5
+export const PARRY_BASE = 2
+export const PARRY_COUNTER_BASE = 3
 
 export function sheetAbilities(c: Character & { eq?: unknown; pw?: string; shield?: unknown }, board: Board, hideGolden: boolean, mb = false): SheetAbility[] {
   const hb = heroBoard(board, c)

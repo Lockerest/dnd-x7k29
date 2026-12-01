@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.48.0)
+## Status (Dec 2026, version 1.49.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -116,6 +116,12 @@ the game's identity, art style and working habits the same from one chat to the 
   d6, 1-3 ignores the taunt (mindless enemies never notice). The classic rules stay the default; he compares both at the
   playtest. If players love it, the full version would drop hero AC rolls and rewrite every enemy's "attack roll / on a miss"
   text (171 sets) for dodge/parry, and raise enemy HP ~1.5x if heroes always hit.
+  1.49.0 (his friend's ideas, Dec 1): dodge is never free: 5, then 15, 25, 35... until the hero's next turn (dodgeBase = n + 0.5);
+  parry flat 20, parry and counter 30 (PARRY_BASE 2, PARRY_COUNTER_BASE 3), so parry beats dodge from the 3rd reaction. BRACE (his
+  friend's "défense") replaces "Take it": free, armour soaks BRACE_SOAK 10 more, the move's pushes/knock-downs don't apply (GM applies);
+  any hit not dodged or parried is braced, exhausted heroes too (but the exhausted 3 light / 1 heavy knock-down still applies). The sheet
+  shows "Armour N" next to AC under Defier's Rules. Worst case to watch at the playtest: hordes focusing one hero (stamina death spiral);
+  fixes if needed: half regen after an ability turn, commons spread their attacks. Player rules handout (no spoilers) was given as rules.txt.
 - 1.48.0: every enemy has a Copy button (same moves, stats, icon/portrait/boss art; full HP, off the map, name numbered "Servant 2").
   Region keys are Norse now: "Niflheim: ...", "Svartalfheim: ...", "Vanaheim: ...", "Jotunheim: ..." (Muspelheim, Ginnungagap,
   Alfheim already were); Stats groups and encounter folders too (old encounter folders read as the new names). Older notes below

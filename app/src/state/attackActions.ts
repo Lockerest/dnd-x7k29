@@ -16,6 +16,7 @@ import {
   areaAttack,
   attackFor,
   armourSoak,
+  BRACE_SOAK,
   canPrompt,
   damageDice,
   damageTotal,
@@ -121,7 +122,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
     const par = parryable(inf)
     const scene = (o: string) => fx(fxEvent(a, t, inf, o, 0, false))
 
-    const deal = async (crit: boolean, fac: number) => {
+    const deal = async (crit: boolean, fac: number, brace = false) => {
       const list = damageDice(inf.dmg, crit, parseDice)
       let dmg: number
       if (pl) {
@@ -136,8 +137,10 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
           SC *
           fac
       // Defier's Rules: the hero's armour soaks part of every monster hit.
+      // Bracing (not dodging or parrying) soaks 10 more and stops the move's pushes and knock-downs.
       if (!pl && !t.e && get().tables.mb) {
-        dmg = Math.max(0, dmg - armourSoak(t.o.ac as number | undefined))
+        if (brace) await say(`${tn} braces${t.o.exh ? ' (exhausted: 3 light hits or 1 heavy hit still knock them down)' : ': pushes and knock-downs from this move don’t apply'}`)
+        dmg = Math.max(0, dmg - armourSoak(t.o.ac as number | undefined) - (brace ? BRACE_SOAK : 0))
         if (!dmg) return say(`${tn}'s armour takes the whole hit`)
       }
       await applyDamage(a, t, dmg, { ...inf, crit })
@@ -150,7 +153,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       const dr = !!get().tables.mb
       // A counter-attack after a clean parry: always in the classic rules; with Defier's Rules only when paid for.
       const counter = !useD && (!dr || kind === 'parryc')
-      if (!useD && !(parryMode(tt) && par)) return deal(crit, 1)
+      if (kind === 'none' || (!useD && !(parryMode(tt) && par))) return deal(crit, 1, true)
       if (!paid) {
         const dodges = Number(tt.dgn) || 0
         const base = useD ? (dr ? dodgeBase(dodges) : 3) : dr ? (kind === 'parryc' ? PARRY_COUNTER_BASE : PARRY_BASE) : 2
@@ -201,7 +204,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
           await save((d) => d.del('qte'))
           if (pre) return finishSave(pre, null, total, crit, true)
           if (mine && q!.res) return finishSave(q!.res, null, total, crit, false)
-          return deal(crit, 1)
+          return deal(crit, 1, true)
         }
       }
     }
@@ -219,7 +222,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
         }
         if (canQ) return waitSave(null, total, melee, crit)
       }
-      return deal(crit, 1)
+      return deal(crit, 1, true)
     }
 
     if (inf.auto) {

@@ -30,6 +30,7 @@ import {
   type Sheet,
 } from '../../logic/sheet'
 import { abilityCost, startTurn } from '../../logic/stamina'
+import { armourSoak } from '../../logic/attack'
 import { currentMap } from '../../state/sheetActions'
 import type { GameState, Tables } from '../../state/store'
 import { Field, Meter } from '../parts'
@@ -58,7 +59,7 @@ type CardProps = {
   onJump?: () => void
 }
 
-function Splash({ c, portrait }: { c: Sheet; portrait?: string }) {
+function Splash({ c, portrait, mb }: { c: Sheet; portrait?: string; mb?: boolean }) {
   const [col, em] = CLASS_FRAMES[c.cls as string] ?? CLASS_FRAMES.fighter!
   const k = CLASSES[c.cls as keyof typeof CLASSES] ?? CLASSES.fighter
   const img = c.pv && portrait
@@ -77,6 +78,7 @@ function Splash({ c, portrait }: { c: Sheet; portrait?: string }) {
         <h2>{c.name}</h2>
         <div className="sub2">
           {k.name} · AC {c.ac}
+          {mb ? ` · Armour ${armourSoak(c.ac as number | undefined)}` : ''}
         </div>
         <div className="vit">
           <span>
@@ -120,7 +122,7 @@ export function CharacterCard({ id, tables, dm, me, gmMap = null, actions, portr
 
   return (
     <div className="card" aria-label={`Sheet: ${c.name}`}>
-      <Splash c={c} portrait={portraits[id]} />
+      <Splash c={c} portrait={portraits[id]} mb={!!tables.mb} />
       {own && (
         <div className="row mini">
           <PictureButton process={portraitImage} onPicture={(d) => actions.setPortrait(id, d)} onError={actions.notice}>

@@ -115,14 +115,14 @@ describe('the 3-second prompt', () => {
     expect(screen.getByText('Take it')).toBeEnabled()
   })
 
-  it("Defier's Rules: a free first dodge (then 20), parry 15 and parry and counter 25", () => {
+  it("Defier's Rules: dodge 5 (then 15), parry 20, parry and counter 30, brace free", () => {
     const onAnswer = vi.fn()
     const { rerender } = render(<QtePrompt qte={q({ dr: true })} me="a" tables={tables()} onAnswer={onAnswer} />)
-    expect(labels()).toEqual(['Dodge · free', 'Parry · 15 St', 'Parry and counter · 25 St', 'Take it'])
-    fireEvent.click(screen.getByText('Parry and counter · 25 St'))
+    expect(labels()).toEqual(['Dodge · 5 St', 'Parry · 20 St', 'Parry and counter · 30 St', 'Brace · free'])
+    fireEvent.click(screen.getByText('Parry and counter · 30 St'))
     expect(onAnswer).toHaveBeenLastCalledWith('parryc')
     rerender(<QtePrompt qte={q({ dr: true })} me="a" tables={tables({ chars: { a: hero({ dgn: 1, pw: 'd' }) } })} onAnswer={onAnswer} />)
-    expect(labels()).toEqual(['Dodge · 20 St', 'Parry (disadvantage) · 15 St', 'Parry and counter (disadvantage) · 25 St', 'Take it'])
+    expect(labels()).toEqual(['Dodge · 15 St', 'Parry (disadvantage) · 20 St', 'Parry and counter (disadvantage) · 30 St', 'Brace · free'])
   })
 
   it('a readied reaction just says it goes off', () => {

@@ -282,7 +282,7 @@ describe('a monster attacks a hero', () => {
     expect(evs(mage.f).at(-1)).toBe('Wolf hits Lyra for 40')
   })
 
-  it("Defier's Rules: the monster never rolls; a free first dodge, then 20; parry 15 or 25 with a counter; armour soaks", async () => {
+  it("Defier's Rules: the monster never rolls; dodge 5, then 15; parry 20 or 30 with a counter; brace; armour soaks", async () => {
     const answer = (res: string, t: number) => (w: unknown[][]) => {
       const q = [...w].reverse().find((x) => x[0] === 'PUT' && x[1] === 'qte')
       return q ? { ...(q[2] as object), res, sv: { r: 10, t } } : null
@@ -297,20 +297,25 @@ describe('a monster attacks a hero', () => {
     expect(evs(dodge.f)[0]).toBe('Wolf attacks Lyra (Light attack): it lands unless dodged or parried (14)')
     expect(dodge.f.writes.find((w) => w[0] === 'PUT' && w[1] === 'qte')![2]).toMatchObject({ dr: true })
     expect(evs(dodge.f).at(-1)).toBe("Lyra dodges Wolf's attack (save 15 vs 14)")
-    expect(dodge.f.writes.find((w) => w[1] === 'chars/a')![2]).toMatchObject({ dgn: 1, log: ['Dodge'] })
+    expect(dodge.f.writes.find((w) => w[1] === 'chars/a')![2]).toMatchObject({ dgn: 1, log: ['Dodge (-5 St)'] })
     const second = await run('dodge', 15, { dgn: 1 })
-    expect(second.f.writes.find((w) => w[1] === 'chars/a')![2]).toMatchObject({ dgn: 2, log: ['Dodge (-20 St)'] })
+    expect(second.f.writes.find((w) => w[1] === 'chars/a')![2]).toMatchObject({ dgn: 2, log: ['Dodge (-15 St)'] })
     const parry = await run('parry', 18)
-    expect(parry.f.writes.filter((w) => w[1] === 'chars/a').map((w) => w[2])).toEqual([expect.objectContaining({ log: ['Parry (-15 St)'] })])
+    expect(parry.f.writes.filter((w) => w[1] === 'chars/a').map((w) => w[2])).toEqual([expect.objectContaining({ log: ['Parry (-20 St)'] })])
     expect(evs(parry.f).at(-1)).toBe("Lyra parries Wolf's attack (save 18 vs 14)")
     const counter = await run('parryc', 18)
-    expect(counter.f.writes.filter((w) => w[1] === 'chars/a').map((w) => w[2])).toEqual([expect.objectContaining({ log: ['Parry and counter (-25 St)'] }), expect.objectContaining({ ctr: true })])
+    expect(counter.f.writes.filter((w) => w[1] === 'chars/a').map((w) => w[2])).toEqual([expect.objectContaining({ log: ['Parry and counter (-30 St)'] }), expect.objectContaining({ ctr: true })])
     expect(evs(counter.f).at(-1)).toBe("Lyra parries Wolf's attack (save 18 vs 14) and can counter-attack")
     // A failed parry: the wolf's 40 minus the armour (AC 14 soaks 20) = 20; with AC 20 the armour takes it all.
     const fail = await run('parry', 1, { ac: 14 })
     expect(evs(fail.f).at(-1)).toBe('Wolf hits Lyra for 20')
+    // Brace (no answer): the armour soaks 10 more, 40 - 20 - 10 = 10; with AC 20 the armour takes it all.
+    const brace = await run('none', 0, { ac: 14 })
+    expect(evs(brace.f).slice(-2)).toEqual(['Lyra braces: pushes and knock-downs from this move don’t apply', 'Wolf hits Lyra for 10'])
     const plate = await run('none', 0, { ac: 20 })
     expect(evs(plate.f).at(-1)).toBe("Lyra's armour takes the whole hit")
+    const tired = await run('none', 0, { ac: 14, exh: true })
+    expect(evs(tired.f)).toContain('Lyra braces (exhausted: 3 light hits or 1 heavy hit still knock them down)')
   })
 
   it("Defier's Rules: a hero's near miss grazes (by 1-2 half damage, by 3-5 the stat bonus), a far miss or a 1 misses", async () => {
