@@ -1,5 +1,6 @@
 // Parity for the character sheet: the same sheet data and the same button presses
 // on the live page and in the new rules and store must save exactly the same data.
+import { noTrue } from './kept.ts'
 import { expect, test } from '../harness.ts'
 import { COMMON_ABILITIES, PARRY, CLASS_FRAMES, STAT_FIELDS } from '../../src/data/abilities.ts'
 import { attunedSet, boardIndex, defaultBoard, equippedIds, goldenHidden, parryMode, sheetAbilities, spoilerList, type Board } from '../../src/logic/board.ts'
@@ -25,7 +26,7 @@ test('sheet data matches the page', async ({ legacy }) => {
 test('board lookups (applyBoard) for the default and 9-class boards', async ({ legacy }) => {
   for (const which of ['defBoard', 'vocBoard']) {
     const page = await legacy.run<{ b: Board; AD: unknown; HEAL: unknown; CHK: unknown; HC: unknown }>(`(()=>{const b=${which}();applyBoard(b);return{b,AD,HEAL,CHK,HC}})()`)
-    expect(boardIndex(page.b)).toEqual({ attack: page.AD, heal: page.HEAL, check: page.CHK, hpCost: page.HC })
+    expect(noTrue(boardIndex(page.b))).toEqual({ attack: page.AD, heal: page.HEAL, check: page.CHK, hpCost: page.HC })
   }
 })
 

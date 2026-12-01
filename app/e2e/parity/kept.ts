@@ -37,3 +37,15 @@ export const oldClasses = <T extends { v?: unknown }>(b: Record<string, T>): Rec
  */
 export const noRestFlag = <T extends unknown[]>(writes: T[]): T[] =>
   writes.map((w) => w.map((x) => (x && typeof x === 'object' && !Array.isArray(x) && 'ua' in x ? Object.fromEntries(Object.entries(x).filter(([k]) => k !== 'ua')) : x)) as T)
+
+/** The app-only parts of a lookup: True forms (weapon tier 4, 1.44.0) are not on the backup page. */
+export const noTrue = <T extends Record<string, Record<string, unknown>>>(ix: T): T =>
+  Object.fromEntries(Object.entries(ix).map(([k, m]) => [k, Object.fromEntries(Object.entries(m).filter(([n]) => !n.endsWith(' (True)')))])) as T
+
+/** An action menu without climbing, the app's own since 1.44.0 (the backup page still has the old Mount). */
+export const noClimb = <M extends { buttons: { k: string }[]; notes: string[] } | null>(m: M): M =>
+  m && {
+    ...m,
+    buttons: m.buttons.filter((b) => b.k !== 'mount'),
+    notes: m.notes.filter((n) => !/^Climb:|^It can’t be climbed/.test(n)).map((n) => n.replace('Melee, mount,', 'Melee, climbing,')),
+  }

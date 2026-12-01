@@ -2,6 +2,7 @@
 // the defender's prompt timing out, readied reactions, damage, stagger, phase gates,
 // fatigue, knock-downs, push, mount, pick up, throw, monster skills and area attacks)
 // must save exactly what the live page saves, in the same order.
+import { noClimb } from './kept.ts'
 import { ATTACK_RULES } from '../../src/data/abilityTexts.ts'
 import { expect, test } from '../harness.ts'
 import { actionMenu, type U } from '../../src/logic/attack.ts'
@@ -145,7 +146,7 @@ test('the action menu (menuHtml)', async ({ legacy }) => {
     const m = actionMenu(A, T, { dm: c.dm, myTurn: isMyTurn(c.ini, c.a), board: def, hideGolden: goldenHidden(c.dm, null), enemies: c.enemies })
     return { ...m, buttons: m.buttons.map((b) => ({ k: b.k, ...(b.i != null ? { i: String(b.i) } : {}), label: b.label, disabled: b.disabled, warn: b.warn, primary: !!b.primary })) }
   })
-  expect(mine).toEqual(page)
+  expect(mine.map(noClimb)).toEqual((page as typeof mine).map(noClimb))
 })
 
 /** Presses one menu button on both sides and compares the saves. */
