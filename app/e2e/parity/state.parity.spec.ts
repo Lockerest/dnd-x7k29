@@ -63,7 +63,8 @@ for (const role of ['gm', 'player'] as const) {
     })
     await legacy.run(`pin="tbl";role="${role}";dm=${role === 'gm'};me="${role === 'gm' ? 'gm' : 'c1'}";load()`)
     await expect.poll(() => gets.length).toBeGreaterThanOrEqual(17)
-    const mine = refreshPaths(role === 'gm', role === 'gm' ? 'gm' : 'c1').map(
+    // meta/mbg (the Mörk Borg switch, 1.46.0) is the app's own: the backup page never reads it.
+    const mine = refreshPaths(role === 'gm', role === 'gm' ? 'gm' : 'c1').filter((p) => p.path !== 'meta/mbg').map(
       (p) => p.path + (p.query ? '?' + Object.entries(p.query).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&') : ''),
     )
     expect(gets.slice(0, 17)).toEqual(mine)
