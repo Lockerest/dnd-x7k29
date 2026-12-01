@@ -330,5 +330,16 @@ the game's identity, art style and working habits the same from one chat to the 
   a 75 mm base; the Idol's base is about 6 human bases wide); Jailer, Triumvirate, Great Yokai 2x2; High Priestess 1x1; Tenjin 3x3, Azael 2x2 (both already printed). Lore: Izat'al can take a humanoid form and change her size at will; she seduced
   Jotunheim's giant king, so her son the Nameless King is a giant, and Xibalba (her clone/daughter) is gargantuan.
 - Dec 1: he'll most likely play Defier's Rules; classic stays as the fallback.
+- NIFLHEIM STORY LOCKED (Dec 1): Claude Doc "Niflheim: Story" (claude.ai/artifact/UWX7w2GKE9z9KpV58usaJq) is the GM script,
+  read-aloud in quoted italics. Set CENTURIES after the betrayal (nobody knows how long; the Wave took the calendar). Six defiers:
+  Aethelric, the heroes' four ancestors, and the Knight of the Gravid Moon (jealous, knelt to Izat'al). Morwen = Calden's spymaster and
+  Izat'al's double agent (laid the trap; still "Aethelric's right hand" taxing the village). Calden traded his champions to keep his
+  throne; Izat'al sealed him inside the Jailer (he remembers, lives on blood, tortures his people). THE HEROES ARE DESCENDANTS: each
+  found an ancestor's weapon, the soul inside fought them for the body and wiped their memories; Golden abilities = the ancestor
+  briefly taking over (hence the HP cost); weapon names = ancestor names; at the end the souls rest. Guards Alfred (dies at the cart)
+  and Gilbert (killed in the cave, boulder if he died earlier; saveable on the second pass). Elfric is in the cart; his inn hearth is
+  altar 1. Ten beats, 3 altars (inn, inside the Shattered Gate, Aethelric's door), 2 bonfires (forest camp, Jailer's cells); level 2
+  after the gate, 3 after the Jailer (Golden abilities wake). Memory sources: remnants (read aloud), rime memories (Niflheim),
+  enemies on repeat; each later region keeps memory its own way (webs, tree rings/rot, storm, ash, void echoes, gold).
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last.
