@@ -283,6 +283,7 @@ describe('<EnemiesPanel /> editor', () => {
     render(<EnemiesPanel tables={store.getState().tables} actions={store.getState()} open={['a']} onToggle={() => {}} themes={[]} onPlayCinematic={() => {}} />)
     fireEvent.click(screen.getByRole('button', { name: 'Remove' }))
     expect(spy).toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Copy' }))
     fireEvent.click(screen.getByRole('button', { name: '+ Add skill' }))
     expect(f.writes[0]![1]).toMatch(/^enemies\/a\/sk\/s/)
     spy.mockRestore()

@@ -57,7 +57,7 @@ export const BOSS_STATS: Record<string, BossStats> = {
 
 /** Each region's enemies, grouped in the Stats menu under the bosses. Normal enemies come back after an altar rest; mini-bosses are Unique and stay dead. */
 export const REGION_STATS: Record<string, Record<string, BossStats>> = {
-  'Frozen North (Calden, level 1-3)': {
+  'Niflheim (Aethelric, level 1-3)': {
     'Revenant Phalanx': { name: 'Revenant Phalanx', max: 200, ac: 15, sz: 1, ab: 4, spd: 5, rk: 'n' },
     'Revenant Courtier': { name: 'Revenant Courtier', max: 140, ac: 13, sz: 1, ab: 4, spd: 7, rk: 'n' },
     'Accursed Servant': { name: 'Accursed Servant', max: 120, ac: 11, sz: 1, ab: 3, spd: 6, rk: 'n' },
@@ -79,7 +79,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'The Exiled Castellan (forest twin)': { name: 'The Exiled Castellan', max: 450, ac: 14, sz: 2, ab: 4, spd: 7, rk: 'u' },
     'Castellan of the Shattered Gate (mini-boss)': { name: 'Castellan of the Shattered Gate', max: 900, ac: 16, sz: 2, ab: 5, spd: 6, rk: 'u' },
   },
-  'Caves of Ifstrid (Arachne, level 3-4)': {
+  'Svartalfheim (Arachne, level 3-4)': {
     'All-seeing Ooze (elite)': { name: 'All-seeing Ooze', max: 450, ac: 13, sz: 1, ab: 5, spd: 4, rk: 'n' },
     'Mapinguari Demon': { name: 'Mapinguari Demon', max: 300, ac: 13, sz: 2, ab: 5, spd: 5, rk: 'n' },
     'Arachnid Priestess': { name: 'Arachnid Priestess', max: 200, ac: 13, sz: 1, ab: 5, spd: 6, rk: 'n' },
@@ -100,7 +100,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Drow Arachnomancer (mini-boss)': { name: 'Drow Arachnomancer', max: 850, ac: 15, sz: 1, ab: 5, spd: 7, rk: 'u' },
     'Bulette (mini-boss)': { name: 'Bulette', max: 1000, ac: 17, sz: 3, ab: 5, spd: 8, rk: 'u' },
   },
-  'The Wilds (Kernunos, level 4-6)': {
+  'Vanaheim (Kernunos, level 4-6)': {
     'Thornweave Dryad (claws)': { name: 'Thornweave Dryad', max: 280, ac: 15, sz: 1, ab: 6, spd: 7, rk: 'n' },
     'Thornweave Dryad (root orb)': { name: 'Thornweave Dryad', max: 240, ac: 14, sz: 1, ab: 6, spd: 6, rk: 'n' },
     'Thornweave Dryad (bow)': { name: 'Thornweave Dryad', max: 220, ac: 14, sz: 1, ab: 6, spd: 6, rk: 'n' },
@@ -130,7 +130,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Gravebound Reverend': { name: 'Gravebound Reverend', max: 230, ac: 13, sz: 1, ab: 6, spd: 5, rk: 'n' },
     'Gravebound Watchman': { name: 'Gravebound Watchman', max: 200, ac: 14, sz: 1, ab: 6, spd: 5, rk: 'n' },
   },
-  'The Sky (Nameless King, level 6-7)': {
+  'Jotunheim (Nameless King, level 6-7)': {
     'Harpy Margravine (mini-boss)': { name: 'Harpy Margravine', max: 1300, ac: 16, sz: 2, ab: 7, spd: 0, rk: 'u' },
     'Harpy Hatchling': { name: 'Harpy Hatchling', max: 90, ac: 12, sz: 1, ab: 7, spd: 5, rk: 'n' },
     'The Wailing Matron (Harpy Brood guardian)': { name: 'The Wailing Matron', max: 1800, ac: 17, sz: 3, ab: 7, spd: 0, rk: 'u' },

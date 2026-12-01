@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { byRegion, captureEncounter, deployAnchor, deployedIds, deploySheets, encounterSummary, formationSize, freshSheet, liveDeploys, type Encounter } from './encounters'
+import { byRegion, captureEncounter, copyName, copySheet, deployAnchor, deployedIds, deploySheets, encounterSummary, formationSize, freshSheet, liveDeploys, regionOf, type Encounter } from './encounters'
 import type { Enemy } from './types'
 
 const wolf = (o: Partial<Enemy> = {}): Enemy => ({ name: 'Wolf', hp: 3, max: 10, pm: 4, po: 1, mx: 5, my: 4, mp: 'm', stun: true, hx: 1, ...o })
@@ -89,16 +89,32 @@ describe('listing', () => {
     const e = (n: string, rg: string): Encounter => ({ n, rg, m: {} })
     const r = byRegion({ a: e('B', 'Sky City'), b: e('A', 'Sky City'), c: e('Z', 'Frozen North'), d: e('Q', 'Mine'), f: e('R', 'Aaa'), g: e('S', '') })
     expect(r.map(([rg, l]) => [rg, l.map(([id]) => id)])).toEqual([
-      ['Frozen North', ['c']],
-      ['Sky City', ['b', 'a']],
+      ['Niflheim', ['c']],
+      ['Jotunheim', ['b', 'a']],
       ['Other', ['g']],
       ['Aaa', ['f']],
       ['Mine', ['d']],
     ])
   })
 
+  it('old folder names read as the Norse ones', () => {
+    expect([regionOf({ rg: 'The Void' }), regionOf({ rg: 'Vanaheim' }), regionOf({ rg: 'Mine' }), regionOf({})]).toEqual(['Ginnungagap', 'Vanaheim', 'Mine', 'Other'])
+  })
+
   it('summary counts the same names, skips phase sheets', () => {
     expect(encounterSummary(ENC)).toBe('3 enemies: 2 Wolf, King')
     expect(encounterSummary({ n: 'x', rg: 'x', m: { a: { s: {}, dx: 0, dy: 0 } } })).toBe('1 enemy: ?')
+  })
+})
+
+describe('copying an enemy', () => {
+  it('numbers the copy with the next free number', () => {
+    expect(copyName('Lidless Cherub', ['Lidless Cherub'])).toBe('Lidless Cherub 2')
+    expect(copyName('Servant 2', ['Servant', 'Servant 2', 'Servant 3'])).toBe('Servant 4')
+    expect(copyName('X'.repeat(40), []).length).toBe(38)
+  })
+  it('a fresh sheet: full HP, off the map, no phase link, same moves', () => {
+    const e = { name: 'Eye', hp: 3, max: 400, mx: 1, my: 2, nx: 'p2', sk: { a: { n: 'Gaze' } } } as never
+    expect(copySheet(e, { a: e })).toEqual({ name: 'Eye 2', hp: 400, max: 400, sk: { a: { n: 'Gaze' } } })
   })
 })

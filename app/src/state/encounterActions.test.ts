@@ -105,4 +105,16 @@ describe('encounters', () => {
     await pl.s.getState().clearDeploy('t')
     expect(Object.keys(pl.s.getState().tables.enemies)).toEqual(['a'])
   })
+
+  it('copies an enemy with its pictures (GM only)', async () => {
+    const { s, f } = setup({ enemies: { a: wolf({ iv: 2, pv: 3, ba: 4 }), b: wolf({ name: '', iv: 1 }) } }, { icons: { a: { data: 'I' } }, portraits: { a: {} } })
+    const nid = await s.getState().copyEnemy('a')
+    expect(s.getState().tables.enemies[nid!]).toMatchObject({ name: 'Wolf 2', hp: 10 })
+    expect(paths(f, 'PUT')).toEqual([`enemies/${nid}`, `icons/${nid}`])
+    const bid = await s.getState().copyEnemy('b')
+    expect(s.getState().tables.enemies[bid!]).toMatchObject({ name: 'Enemy 2' })
+    expect(await s.getState().copyEnemy('zz')).toBeNull()
+    const pl = setup({ enemies: { a: wolf() } }, {}, 'player')
+    expect(await pl.s.getState().copyEnemy('a')).toBeNull()
+  })
 })

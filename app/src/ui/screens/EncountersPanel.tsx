@@ -1,7 +1,7 @@
 // The Game Master's Encounters: groups of enemies prepared ahead of time, kept out
 // of the game until deployed onto the map on screen in their saved formation.
 import { useEffect, useState } from 'react'
-import { byRegion, encounterSummary, liveDeploys, REGIONS } from '../../logic/encounters'
+import { byRegion, encounterSummary, liveDeploys, regionOf, REGIONS } from '../../logic/encounters'
 import { enemyListOrder } from '../../logic/phases'
 import { randomKey } from '../../logic/enemies'
 import type { GameState, Tables } from '../../state/store'
@@ -91,7 +91,7 @@ export function EncountersPanel({ tables, actions, confirm = (q) => window.confi
                       <button className="pri" onClick={() => void actions.deployEncounter(id)}>
                         Deploy
                       </button>
-                      <select aria-label={`Region of ${enc.n}`} value={enc.rg} onChange={(e) => void actions.editEncounter(id, { rg: e.target.value })}>
+                      <select aria-label={`Region of ${enc.n}`} value={regionOf(enc)} onChange={(e) => void actions.editEncounter(id, { rg: e.target.value })}>
                         {REGIONS.map((r) => (
                           <option key={r}>{r}</option>
                         ))}

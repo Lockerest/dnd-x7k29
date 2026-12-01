@@ -2,7 +2,7 @@
 // pictures at encpics/) and never read by the refresh, so they cost nothing until
 // the Encounters list is opened. Deploy copies one onto the map; Clear removes it.
 import type { Db } from '../db/client'
-import { captureEncounter, deployedIds, deploySheets, type Encounter } from '../logic/encounters'
+import { captureEncounter, copySheet, deployedIds, deploySheets, type Encounter } from '../logic/encounters'
 import { grid, type Maps } from '../logic/table'
 import { currentMapId } from './sheetActions'
 import type { GameState } from './store'
@@ -29,6 +29,8 @@ export type EncounterActions = {
   deployEncounter: (id: string) => Promise<string | null>
   /** GM: removes every enemy one deploy made. */
   clearDeploy: (tag: string) => Promise<void>
+  /** GM: adds a copy of an enemy (same moves, stats and pictures, full HP, off the map); returns its id. */
+  copyEnemy: (id: string) => Promise<string | null>
 }
 
 type Get = () => GameState
@@ -109,6 +111,24 @@ export function encounterActions(get: Get, set: Set, save: Save, rand: () => num
     clearDeploy: async (tag) => {
       if (!get().dm) return
       for (const i of deployedIds(get().tables.enemies, tag)) await get().removeEnemy(i)
+    },
+
+    copyEnemy: async (id) => {
+      const all = get().tables.enemies
+      const e = all[id]
+      if (!get().dm || !e) return null
+      const nid = key('e')
+      const sheet = copySheet(e, all)
+      await get().addEnemy(nid, sheet)
+      await save(async (d) => {
+        for (const [folder, stamp] of PICS) {
+          if (!sheet[stamp]) continue
+          const p = await d.get<{ data?: string }>(`${folder}/${id}`)
+          if (p?.data) await d.put(`${folder}/${nid}`, { data: p.data })
+        }
+      })
+      await get().log(`${sheet.name} joins (a copy of ${e.name}).`)
+      return nid
     },
   }
 }

@@ -41,6 +41,7 @@ type Actions = Pick<
   | 'autoTurn'
   | 'bossIntro'
   | 'setSpawn'
+  | 'copyEnemy'
 >
 
 export type EnemiesPanelProps = {
@@ -368,6 +369,7 @@ export function EnemiesPanel({
                     <PictureButton process={bossArtImage} onPicture={(d) => actions.setBossArt(id, d)} onError={actions.notice}>
                       Boss art
                     </PictureButton>
+                    <button onClick={() => void actions.copyEnemy(id)}>Copy</button>
                     <button onClick={() => confirm('Remove this enemy?') && void actions.removeEnemy(id)}>Remove</button>
                   </div>
                 </div>

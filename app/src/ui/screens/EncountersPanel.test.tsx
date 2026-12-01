@@ -71,7 +71,7 @@ describe('Encounters panel', () => {
     expect(box).toHaveTextContent('King (not on the map)')
     expect(within(box).getByText('Save encounter')).toBeDisabled()
     fireEvent.change(screen.getByLabelText('Encounter name'), { target: { value: 'Ambush' } })
-    fireEvent.change(screen.getByLabelText('Encounter region'), { target: { value: 'Sky City' } })
+    fireEvent.change(screen.getByLabelText('Encounter region'), { target: { value: 'Jotunheim' } })
     fireEvent.click(within(box).getByText('All'))
     fireEvent.click(within(box).getByText('None'))
     fireEvent.click(within(box).getAllByRole('checkbox')[0]!)
@@ -79,11 +79,11 @@ describe('Encounters panel', () => {
     fireEvent.click(within(box).getAllByRole('checkbox')[1]!)
     await act(async () => fireEvent.click(within(box).getByText('Save encounter')))
     const saved = Object.values(store.getState().encounters!)[0]!
-    expect(saved).toMatchObject({ n: 'Ambush', rg: 'Sky City' })
+    expect(saved).toMatchObject({ n: 'Ambush', rg: 'Jotunheim' })
     expect(Object.keys(saved.m)).toEqual(['a'])
     expect(f.writes.some((w) => w[1].startsWith('encounters/'))).toBe(true)
     expect(screen.queryByLabelText('New encounter')).not.toBeInTheDocument()
-    expect(screen.getByLabelText('Region Sky City')).toHaveTextContent('Ambush')
+    expect(screen.getByLabelText('Region Jotunheim')).toHaveTextContent('Ambush')
   })
 
   it('a failed save keeps the form; cancel closes it', async () => {
@@ -106,8 +106,8 @@ describe('Encounters panel', () => {
     expect(screen.getByLabelText('Deployed encounters')).toHaveTextContent('Pass (1/1 standing)')
     await act(async () => fireEvent.click(screen.getByText('Clear')))
     expect(screen.queryByLabelText('Deployed encounters')).not.toBeInTheDocument()
-    await act(async () => fireEvent.change(screen.getByLabelText('Region of Pass'), { target: { value: 'The Void' } }))
-    expect(store.getState().encounters!.n1!.rg).toBe('The Void')
+    await act(async () => fireEvent.change(screen.getByLabelText('Region of Pass'), { target: { value: 'Ginnungagap' } }))
+    expect(store.getState().encounters!.n1!.rg).toBe('Ginnungagap')
     await act(async () => fireEvent.click(screen.getByText('Delete')))
     expect(asked).toEqual(['Delete the encounter Pass? Enemies on the table stay.'])
     expect(store.getState().encounters).toEqual({})

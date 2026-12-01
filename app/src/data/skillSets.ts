@@ -841,7 +841,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. First of the void's three experiments, for a level 9 party: HP 2,400, AC 16, size 3x3, never moves. Izat'al's first attempt: a thing that sees and remembers everything. Nothing can hide from him (no stealth, invisibility or hiding in his room). 6 eyes float around the arena (AC 14, 120 HP each): while any eye lives, his body takes half damage. One action per turn: roll a d6 (1-6 in this order; a 6 right after a 6 is Witness Gaze)."
+      "text": "GM rules. First of the void's three experiments, for a level 9 party: HP 2,400, AC 16, size 3x3, never moves. Izat'al's first attempt: a thing that sees and remembers everything. Nothing can hide from him (no stealth, invisibility or hiding in his room). 6 eyes float around the arena (AC 14, 120 HP each): while any eye lives, his body takes half damage. The eyes can be Lidless Cherub minis (still AC 14, 120 HP). His drafts answer him: when the first eye breaks, and again when the third breaks, a Lidless Cherub (Ginnungagap set, its own sheet; use Copy for the second) floats in at the arena's edge; this costs him no action. One action per turn: roll a d6 (1-6 in this order; a 6 right after a 6 is Witness Gaze)."
     }
   ],
   "Tiferet, the Perfect Balance (void 2)": [
@@ -2517,7 +2517,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No attack roll: a wave of gold over the whole arena. Every hero makes a WIS save: fail = damage and loses their next reaction (no Dodge or Parry until it is spent) as a memory slips away; save = half damage, reaction kept. The Hexblade is immune (no damage, no save). Dodge only halves it."
     }
   ],
-  "Frozen North: Revenant Phalanx": [
+  "Niflheim: Revenant Phalanx": [
     {
       "name": "Phalanx Thrust",
       "dice": "1d10",
@@ -2540,7 +2540,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Attack roll vs one adjacent hero with the coffin shield. On a hit: damage, and the hero is pushed 1 square straight back (no save). If a wall or another creature blocks the push, they fall prone instead. Can be parried (beaten parry: no damage, no push)."
     }
   ],
-  "Frozen North: Revenant Courtier": [
+  "Niflheim: Revenant Courtier": [
     {
       "name": "Courtly Stab",
       "dice": "1d8",
@@ -2563,7 +2563,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No damage, no attack roll. Every hero within 3 squares makes a WIS save against 10 + her attack bonus, or is frightened of her until the end of their next turn (disadvantage on attacks against her, can't move closer to her). Can't be dodged or parried (it's sound). Never twice in a row: roll again."
     }
   ],
-  "Frozen North: Accursed Servant": [
+  "Niflheim: Accursed Servant": [
     {
       "name": "Frenzied Claws",
       "dice": "1d6",
@@ -2579,7 +2579,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No damage, no attack roll. Every hero within 2 squares makes a WIS save against 10 + its attack bonus, or is frightened of it until the end of their next turn. A hero who already saved against a Cursed Wail this fight has advantage. Can't be dodged or parried."
     }
   ],
-  "Frozen North: Necrolyte": [
+  "Niflheim: Necrolyte": [
     {
       "name": "Grave Bolt",
       "dice": "1d10",
@@ -2602,7 +2602,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No damage. One undead within 4 squares (or itself) gains 30 temporary HP, lost first. They don't stack: a second Rot Ward on the same target only tops it back up to 30."
     }
   ],
-  "Frozen North: Revenant Hound": [
+  "Niflheim: Revenant Hound": [
     {
       "name": "Rending Bite",
       "dice": "1d8",
@@ -2625,7 +2625,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "It leaps up to 4 squares (this movement never gives free attacks) and bites one hero it lands next to: attack roll, with advantage if another Revenant Hound is already next to that hero. Can be parried."
     }
   ],
-  "Frozen North: Morwen, the Shadow of Calden": [
+  "Niflheim: Morwen, the Shadow of Calden": [
     {
       "name": "Crescent Reap",
       "dice": "1d10",
@@ -2676,7 +2676,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Mini-boss of Calden's Keep, for a level 2-3 party: HP 900, AC 16, size 2x2, speed 7. Roll a d6 (1-6 in this order). She commands the Knights of the Gravid Moon and stalks the party. FIRST MEETING (an ambush anywhere in the Keep): when she drops to 450 HP she vanishes into the shadows and the fight ends; keep her sheet as it is. SECOND MEETING (the Inner Court, two Revenant Hounds at her side): she comes back with the HP she had left and fights to the end."
     }
   ],
-  "Frozen North: Knight of the Gravid Moon": [
+  "Niflheim: Knight of the Gravid Moon": [
     {
       "name": "Broken Oath",
       "dice": "1d12",
@@ -2720,7 +2720,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Mini-boss guarding the gate of Calden's Inner Court, for a level 2-3 party: HP 1,000, AC 17, size 3x3, speed 6 (can't be pushed, pulled or knocked prone). Roll a d6: 1 Broken Oath, 2 Moonlit Cleave, 3 Crescent Pounce, 4 Howl of the Gravid Moon, 5 Savage Maul, 6 Broken Oath. At 500 HP his armour cracks and he goes feral: from then on he rolls twice each turn, but his AC drops to 15."
     }
   ],
-  "Frozen North: Lullaby Gent (nightmare)": [
+  "Niflheim: Lullaby Gent (nightmare)": [
     {
       "name": "Sandman's Toss",
       "dice": "1d8",
@@ -2743,7 +2743,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No damage. He tips his cap and teleports to a free square up to 4 squares away (never gives free attacks). Use it when a hero gets next to him."
     }
   ],
-  "Frozen North: Priest of Slumber (nightmare)": [
+  "Niflheim: Priest of Slumber (nightmare)": [
     {
       "name": "Dream Lash",
       "dice": "1d8",
@@ -2766,7 +2766,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No damage. Every nightmare within 4 squares (herself included) gets +1 to attack until the start of her next turn. Never twice in a row: roll again."
     }
   ],
-  "Frozen North: Flickering Knight (nightmare)": [
+  "Niflheim: Flickering Knight (nightmare)": [
     {
       "name": "Candle Blade",
       "dice": "1d10",
@@ -2789,7 +2789,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive: when he dies, his candles flare. Every hero within 2 squares loses all Slumber, and any who were asleep wake up. Teaches the players that light beats sleep. If rolled, he uses Candle Blade instead."
     }
   ],
-  "Frozen North: Horror Summoner (nightmare)": [
+  "Niflheim: Horror Summoner (nightmare)": [
     {
       "name": "Horror's Claws",
       "dice": "1d10",
@@ -2812,7 +2812,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, once per round: the wraith takes half of one hit meant for the summoner (halve that damage). Area attacks ignore it. When the Summoner dies, its wraith breaks free: put a Shackled Horror at 150 HP (half) on its square. If rolled, it uses Horror's Claws instead."
     }
   ],
-  "Frozen North: Shackled Horror (nightmare)": [
+  "Niflheim: Shackled Horror (nightmare)": [
     {
       "name": "Chain Swing",
       "dice": "1d10",
@@ -2835,7 +2835,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No attack roll: robes, chains and ooze lash every hero next to it. DEX save against 10 + its attack bonus for half. Dodge only. A hero it is holding gets no save."
     }
   ],
-  "Frozen North: Sleeping Deceit (nightmare)": [
+  "Niflheim: Sleeping Deceit (nightmare)": [
     {
       "name": "The Rescue",
       "dice": "0",
@@ -2858,7 +2858,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No damage, no attack roll. Every hero within 3 squares makes a WIS save against 10 + her attack bonus or can't take reactions (Dodge Roll, Parry, free attacks) until the end of their next turn. Can't be dodged or parried."
     }
   ],
-  "Frozen North: Timekeeper Hag (nightmare elite)": [
+  "Niflheim: Timekeeper Hag (nightmare elite)": [
     {
       "name": "Ticking Tendrils",
       "dice": "1d10",
@@ -2888,7 +2888,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of the frozen forest, for a level 2-3 party: HP 450, AC 14, speed 5, floats. Roll a d4: 1-2 Ticking Tendrils, 3 Rewind, 4 Frozen Moment. Once per fight, when she would drop to 0 HP, every watch on her back turns backward and she is at 100 HP instead."
     }
   ],
-  "Frozen North: Bogeyman (horror)": [
+  "Niflheim: Bogeyman (horror)": [
     {
       "name": "Bogey Claws",
       "dice": "1d10",
@@ -2939,7 +2939,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. One of Desidia's three horrors (only in her phase 2), for a level 3 party: HP 650, AC 15, size 2x2, speed 7. Roll a d6 (1-6 in this order). He never stands in bright light: a hero who holds a lit torch next to him at the end of their turn forces him to use Into the Dark on his next turn instead of rolling."
     }
   ],
-  "Frozen North: Dream Eater (horror)": [
+  "Niflheim: Dream Eater (horror)": [
     {
       "name": "Dream Rake",
       "dice": "1d10",
@@ -2990,7 +2990,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. One of Desidia's three horrors (only in her phase 2), for a level 3 party: HP 700, AC 14, size 2x2, speed 6, flies. Roll a d6 (1-6 in this order). It always knows where every sleeping hero is and goes for the nearest one first. Keep your friends awake."
     }
   ],
-  "Frozen North: Nightmare Aberration (horror)": [
+  "Niflheim: Nightmare Aberration (horror)": [
     {
       "name": "Flailing Limbs",
       "dice": "1d8",
@@ -3041,7 +3041,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. The biggest of Desidia's three horrors (only in her phase 2), for a level 3 party: HP 850, AC 14, size 3x3, speed 6, climbs (can't be pushed, pulled or knocked prone). Roll a d6 (1-6 in this order). It has 3 red eye clusters that can be targeted (AC 13, 80 HP each, damage to them doesn't hurt it). While any remain it can't be surprised or flanked. Each cluster destroyed: -1 to its attacks. All three gone: it is blinded (disadvantage on attacks)."
     }
   ],
-  "Frozen North: Insomnia Beast (guardian)": [
+  "Niflheim: Insomnia Beast (guardian)": [
     {
       "name": "Serpent Blade",
       "dice": "1d12",
@@ -3085,7 +3085,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Desidia's guardian, before her sealed door, for a level 3 party: HP 1,100, AC 14, size 3x3, speed 6 (can't be pushed, pulled or knocked prone). Roll a d6: 1 Serpent Blade, 2 Sleepless Fury, 3 Thrash, 4 Bloodshot Roar, 5 Tendril Beard, 6 Serpent Blade. It starts ASLEEP and doesn't act. It wakes when it takes damage, at a loud noise, or when a hero within 6 squares fails a stealth check (DEX, 13). On waking: an immediate free turn, then +2 to attack for 2 rounds. Sneaking past it all the way to Desidia's door is possible."
     }
   ],
-  "Frozen North: The Exiled Castellan (forest twin)": [
+  "Niflheim: The Exiled Castellan (forest twin)": [
     {
       "name": "Rusted Cleave",
       "dice": "1d10",
@@ -3115,7 +3115,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Calden's forest, for a level 1-2 party: HP 450, AC 14, size 2x2, speed 7. Roll a d4: 1 Rusted Cleave, 2 Gatebreaker Charge, 3 Iron Grasp, 4 Rusted Cleave. TWINS: he and the Castellan of the Shattered Gate were sworn together to hold Calden's outer gate. When the gate shattered he ran; his brother stayed. Starved and half-mad, he roams the forest and hunts whatever comes out of the Keep. He fights to the death and stays dead (no return after an altar rest). On his body: the broken half of a gate sigil (the other half hangs on his brother's chest). Note who lands the killing blow: his brother will know."
     }
   ],
-  "Frozen North: Castellan of the Shattered Gate (mini-boss)": [
+  "Niflheim: Castellan of the Shattered Gate (mini-boss)": [
     {
       "name": "Rusted Cleave",
       "dice": "1d12",
@@ -3159,7 +3159,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Mini-boss holding Calden's shattered outer gate, for a level 2-3 party: HP 900, AC 16, size 2x2, speed 6 (can't be pushed). Roll a d6: 1 Rusted Cleave, 2 Shatter the Gate, 3 Gatebreaker Charge, 4 Hold the Gate, 5 Iron Grasp, 6 Rusted Cleave. TWINS: he and the Exiled Castellan were sworn together to hold this gate. When it shattered his brother ran; he stayed, and still guards a gate that no longer exists. BROTHER'S BLOOD: if the party killed his twin in the forest, he smells his brother's blood on them: his single-target moves always go after the hero who landed the killing blow while that hero is within reach. LAST WATCH: at 450 HP he tears off his chainmail mantle: from then on speed 8 and +1d6 on every hit, but AC 14. On his chest: the other half of the gate sigil."
     }
   ],
-  "Caves of Ifstrid: All-seeing Ooze (elite)": [
+  "Svartalfheim: All-seeing Ooze (elite)": [
     {
       "name": "Lashing Tendril",
       "dice": "1d8",
@@ -3196,7 +3196,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Arachne's caves, her living eye where her webs can't hear, for a level 3-4 party: HP 450, AC 13, size 1x1, speed 4 (squeezes through cracks one square wide). Roll a d4: 1-2 Lashing Tendril, 3 Gaze of Ifstrid, 4 Drowning Embrace. When it dies, heroes can hide again at once."
     }
   ],
-  "Caves of Ifstrid: Mapinguari Demon": [
+  "Svartalfheim: Mapinguari Demon": [
     {
       "name": "Stone Hammer",
       "dice": "1d10",
@@ -3219,7 +3219,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "The belly maw bites the hero it holds: attack roll with advantage. Can't be parried. If no hero is grappled, it uses Stone Hammer instead. Free your friend before its next turn."
     }
   ],
-  "Caves of Ifstrid: Arachnid Priestess": [
+  "Svartalfheim: Arachnid Priestess": [
     {
       "name": "Spider Glaive",
       "dice": "1d8",
@@ -3242,7 +3242,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "The little spiders at her feet pour into a 2x2 zone up to 5 squares away for 2 rounds (mark it as a Poison danger zone). A hero who starts their turn inside makes a DEX save against 10 + her attack bonus or takes the damage and is slowed until the end of their next turn. Dodge only. A torch or fire put into the zone (an action) burns them away. Only one tide at a time: a new one replaces the old."
     }
   ],
-  "Caves of Ifstrid: Arachne's Sentinel (elite)": [
+  "Svartalfheim: Arachne's Sentinel (elite)": [
     {
       "name": "Four-Claw Rake",
       "dice": "1d10",
@@ -3279,7 +3279,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite guarding Arachne's web paths, for a level 3-4 party: HP 450, AC 14, size 2x2, speed 7, climbs walls and ceilings at full speed. Roll a d4: 1 Four-Claw Rake, 2 Sentinel Fang, 3 Stalactite Pounce, 4 Four-Claw Rake. It waits on a ceiling or a rock spire above a web path; it starts the fight up high if the party didn't alert it."
     }
   ],
-  "Caves of Ifstrid: Spiderwere": [
+  "Svartalfheim: Spiderwere": [
     {
       "name": "Hooked Claws",
       "dice": "1d8",
@@ -3302,7 +3302,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Attack roll vs one adjacent hero, with advantage if they're restrained. Can be parried, unless the hero is restrained (beaten parry: no damage, no venom). On a hit: damage, and a CON save against 10 + its attack bonus or slowed (half movement) until the end of their next turn. If the hero was already slowed, a failed save paralyses them instead until the end of their next turn (no actions; attacks against them have advantage). On a miss: nothing."
     }
   ],
-  "Caves of Ifstrid: Cursed Drider (elite)": [
+  "Svartalfheim: Cursed Drider (elite)": [
     {
       "name": "Twin Axe Chop",
       "dice": "1d10",
@@ -3332,7 +3332,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Arachne's caves, a dwarf who broke a bargain with her and paid with his body, for a level 3-4 party: HP 480, AC 15, size 2x2, speed 7, climbs walls. Roll a d4: 1 Twin Axe Chop, 2 Whirling Axes, 3 Pinning Legs, 4 Twin Axe Chop with advantage against a pinned hero. No venom: steel and legs. When it dies, the dwarf comes back for a moment and whispers one secret he once sold Arachne (a lore drop of your choice)."
     }
   ],
-  "Caves of Ifstrid: Arachnophobic Horror (mini-boss)": [
+  "Svartalfheim: Arachnophobic Horror (mini-boss)": [
     {
       "name": "Scythe Leg",
       "dice": "1d10",
@@ -3376,7 +3376,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Mini-boss of Arachne's caves, for a level 3-4 party: HP 850, AC 15, size 2x2, speed 8, climbs walls and ceilings, can't be knocked prone. Roll a d6: 1 Scythe Leg, 2 Leg Storm, 3 Impale and Lift, 4 Skittering Dread, 5 Venom Barbs, 6 Scythe Leg. At 425 HP it sheds its broken legs: 2 Leg Swarms scuttle off on free squares next to it (each HP 60, AC 12, size 1x1, speed 6; light attack 1d6 vs an adjacent hero, attack roll, can be parried). They act right after it in initiative."
     }
   ],
-  "Caves of Ifstrid: Ghostweb Specter": [
+  "Svartalfheim: Ghostweb Specter": [
     {
       "name": "Grave Touch",
       "dice": "1d8",
@@ -3399,7 +3399,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No damage. A 2x2 zone of ghost silk up to 6 squares away for 2 rounds (mark it as a Void danger zone). A hero who starts their turn inside makes a DEX save against 10 + its attack bonus or is restrained until the end of that turn. Fire and torches pass through it without burning it: only an ability used on it (an action) clears it. Only one at a time: a new one replaces the old."
     }
   ],
-  "Caves of Ifstrid: Arthropod Myrmidon (elite)": [
+  "Svartalfheim: Arthropod Myrmidon (elite)": [
     {
       "name": "Twin-Blade Slash",
       "dice": "1d10",
@@ -3436,7 +3436,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Arachne's caves, a disciplined arthropod warrior, for a level 3-4 party: HP 450, AC 16, size 1x1, speed 7. Roll a d4: 1 Twin-Blade Slash, 2 Reaping Sweep, 3 Mandible Bite, 4 Leaping Strike. COUNTER-STANCE: once per round, when a hero's melee attack misses it, it answers at once with a free Twin-Blade Slash against that hero (normal attack roll, can be parried)."
     }
   ],
-  "Caves of Ifstrid: Dark Elf Arachneborn (elite)": [
+  "Svartalfheim: Dark Elf Arachneborn (elite)": [
     {
       "name": "Web Spear",
       "dice": "1d10",
@@ -3473,7 +3473,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite squad of Arachne's caves, drow who traded their eyes to her for the webs' hearing; always 2 or 3 together, for a level 3-4 party: HP 400 each, AC 16, size 2x2, speed 7, climb walls. Roll a d4 for each: 1 Web Spear, 2 Pincer Strike, 3 Scything Legs, 4 Herding Bash. BLIND: darkness, blinding and invisibility don't affect them (not even the Drow Queen's darkness). STILLNESS: they hear movement, not stillness: attacks against a hero who didn't move on their last turn have disadvantage."
     }
   ],
-  "Caves of Ifstrid: The Fleshsmith's Daughter (mini-boss)": [
+  "Svartalfheim: The Fleshsmith's Daughter (mini-boss)": [
     {
       "name": "Spear Lunge",
       "dice": "1d10",
@@ -3524,7 +3524,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Mini-boss guarding the Fleshsmith's workshop (before the Remade Triumvirate), for a level 3-4 party: HP 950, AC 16, size 3x3, speed 6, can't be knocked prone. His first work: sewn onto a spider's body to save her life, screaming ever since. Roll a d6: 1 Spear Lunge, 2 Many Arms, 3 Twin Shield Guard, 4 Flesh Mending, 5 Bile Burst, 6 Scream of the Remade. At 475 HP her seams burst: she drops both shields, her AC drops to 14 and she rolls twice each turn."
     }
   ],
-  "Caves of Ifstrid: Cloaker (elite)": [
+  "Svartalfheim: Cloaker (elite)": [
     {
       "name": "Tail Hook",
       "dice": "1d8",
@@ -3561,7 +3561,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite ambusher of the Drow Queen's caves, for a level 3-4 party: HP 400, AC 14, size 2x2, speed 8, flies. Roll a d4: 1 Tail Hook, 2 Living Shroud, 3 Unnerving Moan, 4 Shadow Copies. AMBUSH: it starts hidden on a wall or the ceiling, looking like a hanging cloak, and gets a free surprise round. HATES LIGHT: it has disadvantage on attacks while within 2 squares of a lit torch or fire."
     }
   ],
-  "Caves of Ifstrid: Basilisk (elite)": [
+  "Svartalfheim: Basilisk (elite)": [
     {
       "name": "Crushing Jaws",
       "dice": "1d10",
@@ -3612,7 +3612,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of the Drow Queen's caves, the drow's gate beast; its lair is full of stone statues of past intruders. For a level 3-4 party: HP 500, AC 15, size 2x2, speed 6, can't be pushed or knocked prone. Roll a d6: 1 Crushing Jaws, 2 Tongue Lash, 3 Petrifying Gaze, 4 Spine Volley, 5 Spiked Tail Sweep, 6 Stone Crunch."
     }
   ],
-  "Caves of Ifstrid: The Drider Exile (guardian)": [
+  "Svartalfheim: The Drider Exile (guardian)": [
     {
       "name": "Scimitar Cut",
       "dice": "1d10",
@@ -3663,7 +3663,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Guardian on the way to the Drow Queen: once her favourite, turned into a drider for failing her. For a level 3-4 party: HP 1,100, AC 16, size 3x3, speed 8, climbs walls, can't be knocked prone. Roll a d6: 1 Scimitar Cut, 2 Dual Blades, 3 Poisoned Edge, 4 Web Net, 5 Exile's Darkness, 6 Leg Barrage. At 550 HP she screams the Queen's name: from then on she rolls twice each turn. As she dies she curses the Queen (a lore drop of your choice)."
     }
   ],
-  "Caves of Ifstrid: Drow Warrior (female)": [
+  "Svartalfheim: Drow Warrior (female)": [
     {
       "name": "Twin Daggers",
       "dice": "1d8",
@@ -3686,7 +3686,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No damage. She steps into a shadow and comes out next to one hero within 6 squares who isn't in bright light (a lit torch or fire within 2 squares of them counts as bright light). This movement never gives free attacks. Her next attack has advantage. If every hero is in bright light, she uses Twin Daggers instead."
     }
   ],
-  "Caves of Ifstrid: Drow Warrior (male)": [
+  "Svartalfheim: Drow Warrior (male)": [
     {
       "name": "Curved Blade",
       "dice": "1d10",
@@ -3709,7 +3709,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "No damage. He guards one adjacent drow ally: attacks against that ally have disadvantage until the start of his next turn. If no drow ally is next to him, he uses Curved Blade instead."
     }
   ],
-  "Caves of Ifstrid: Drow Priestess (elite)": [
+  "Svartalfheim: Drow Priestess (elite)": [
     {
       "name": "Serpent Scourge",
       "dice": "1d8",
@@ -3746,7 +3746,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of the Drow Queen's caves, her voice among the warriors, for a level 3-4 party: HP 380, AC 14, size 1x1, speed 6, sees in the dark. Roll a d4: 1 Serpent Scourge, 2 Scourge Frenzy, 3 Dark Blessing, 4 Kneel. She stays behind the warriors. When she dies, every drow within 6 squares loses heart: disadvantage on its next attack."
     }
   ],
-  "Caves of Ifstrid: Drow Arachnomancer (mini-boss)": [
+  "Svartalfheim: Drow Arachnomancer (mini-boss)": [
     {
       "name": "Hooked Knife",
       "dice": "1d8",
@@ -3797,7 +3797,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Mini-boss of the Drow Queen's caves, a drow mage whose body is half spiders, for a level 3-4 party: HP 850, AC 15, size 1x1, speed 7. Roll a d6: 1 Hooked Knife, 2 Swarm Bolt, 3 Crawling Carpet, 4 Spiders Under the Skin, 5 Brood Swarm, 6 Scatter. At 425 HP his body comes apart: his AC drops to 13, but light and heavy attacks deal only half damage to him; fire and abilities deal full damage."
     }
   ],
-  "Caves of Ifstrid: Bulette (mini-boss)": [
+  "Svartalfheim: Bulette (mini-boss)": [
     {
       "name": "Shark Bite",
       "dice": "1d10",
@@ -3841,7 +3841,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Mini-boss tunnelling through the Drow Queen's caves, for a level 3-4 party: HP 1,000, AC 17, size 3x3, speed 8, burrow 6, can't be knocked prone. Roll a d6: 1 Shark Bite, 2 Claw Rake, 3 Deadly Leap, 4 Burrow (then Erupt next turn), 5 Shark Bite, 6 Claw Rake. TREMORSENSE: it senses anyone on the ground; heroes on rock ledges or climbing can't be targeted by Burrow. At 500 HP its armour cracks: AC drops to 15, but it Burrows every other turn (alternate a Burrow turn, an Erupt turn, then a rolled turn)."
     }
   ],
-  "The Wilds: Thornweave Dryad (claws)": [
+  "Vanaheim: Thornweave Dryad (claws)": [
     {
       "name": "Thorn Talons",
       "dice": "1d12",
@@ -3871,7 +3871,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). While she stands within 1 square of a living tree (or a sapling), she has +2 AC and heals 20 HP at the start of her turn. A tree that takes 50 fire damage withers and stops counting; a sapling dies to any fire. Pull her into the open or burn her tree. GM applies it."
     }
   ],
-  "The Wilds: Thornweave Dryad (root orb)": [
+  "Vanaheim: Thornweave Dryad (root orb)": [
     {
       "name": "Briar Orb",
       "dice": "1d12",
@@ -3908,7 +3908,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). While she stands within 1 square of a living tree (or a sapling), she has +2 AC and heals 20 HP at the start of her turn. A tree that takes 50 fire damage withers and stops counting; a sapling dies to any fire. Pull her into the open or burn her tree. GM applies it."
     }
   ],
-  "The Wilds: Thornweave Dryad (bow)": [
+  "Vanaheim: Thornweave Dryad (bow)": [
     {
       "name": "Thornshaft",
       "dice": "1d12",
@@ -3945,7 +3945,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). While she stands within 1 square of a living tree (or a sapling), she has +2 AC and heals 20 HP at the start of her turn. A tree that takes 50 fire damage withers and stops counting; a sapling dies to any fire. Pull her into the open or burn her tree. GM applies it."
     }
   ],
-  "The Wilds: Thornweave Dryad (blades)": [
+  "Vanaheim: Thornweave Dryad (blades)": [
     {
       "name": "Sickle Flurry",
       "dice": "1d8",
@@ -3975,7 +3975,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). While she stands within 1 square of a living tree (or a sapling), she has +2 AC and heals 20 HP at the start of her turn. A tree that takes 50 fire damage withers and stops counting; a sapling dies to any fire. Pull her into the open or burn her tree. GM applies it."
     }
   ],
-  "The Wilds: Naelithir Gladeguard, West knight (elite)": [
+  "Vanaheim: Naelithir Gladeguard, West knight (elite)": [
     {
       "name": "Thornspear Thrust",
       "dice": "1d12",
@@ -4019,7 +4019,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Wall, guarding the west gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Thornspear Thrust, 2 Impaling Lunge, 3 Gladeguard Rush, 4 Rootfast, 5 Thornspear Thrust, 6 Thornspear Thrust. BARK BULWARK is always on (see its row). HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
     }
   ],
-  "The Wilds: Naelithir Gladeguard, East knight (elite)": [
+  "Vanaheim: Naelithir Gladeguard, East knight (elite)": [
     {
       "name": "Glaive Thrust",
       "dice": "1d12",
@@ -4063,7 +4063,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Rootcaller, guarding the east gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Glaive Thrust, 2 Glaive Sweep, 3 Rootcall, 4 Thicket Wall, 5 Rotvine Lash, 6 Glaive Thrust.  HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
     }
   ],
-  "The Wilds: Naelithir Gladeguard, South knight (elite)": [
+  "Vanaheim: Naelithir Gladeguard, South knight (elite)": [
     {
       "name": "Gladeblade Cut",
       "dice": "1d12",
@@ -4107,7 +4107,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Duelist, guarding the south gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Gladeblade Cut, 2 Answering Blade, 3 Knotwood Slam, 4 Thrice-Cut, 5 Rotting Edge, 6 Gladeblade Cut.  HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
     }
   ],
-  "The Wilds: Naelithir Gladeguard, North knight (elite)": [
+  "Vanaheim: Naelithir Gladeguard, North knight (elite)": [
     {
       "name": "Staff Strike",
       "dice": "1d12",
@@ -4151,7 +4151,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Eldest, guarding the north gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Staff Strike, 2 Grove's Call, 3 Thornburst, 4 Plant the Staff, 5 Withering Crown, 6 Staff Strike. He is the oldest of the four; his dryads fight to the last while he lives. HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
     }
   ],
-  "The Wilds: Oakendryad, West Warden (guardian)": [
+  "Vanaheim: Oakendryad, West Warden (guardian)": [
     {
       "name": "Oaken Stomp",
       "dice": "1d12",
@@ -4188,7 +4188,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Guardian: the West Warden of Kernunos (the Reaper), an Oakendryad guarding the west gate of his forest, for a level 5 party: HP 1500, AC 16, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Scythe Arm, 3 Thornvine Lash, 4 Rot Pollen, 5 Scythe Arm, 6 Oaken Stomp. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 750 HP the husk cracks and the petals can't close fully: from then on its AC is 14. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
     }
   ],
-  "The Wilds: Oakendryad, East Warden (guardian)": [
+  "Vanaheim: Oakendryad, East Warden (guardian)": [
     {
       "name": "Oaken Stomp",
       "dice": "1d12",
@@ -4225,7 +4225,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Guardian: the East Warden of Kernunos (the Crusher), an Oakendryad guarding the east gate of his forest, for a level 5 party: HP 1550, AC 16, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Hammerfist, 3 Crushing Grip, 4 Nectar Lure, 5 Hammerfist, 6 Oaken Stomp. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 775 HP the husk cracks and the petals can't close fully: from then on its AC is 14. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
     }
   ],
-  "The Wilds: Oakendryad, South Warden (guardian)": [
+  "Vanaheim: Oakendryad, South Warden (guardian)": [
     {
       "name": "Oaken Stomp",
       "dice": "1d12",
@@ -4262,7 +4262,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Guardian: the South Warden of Kernunos (the Hurler), an Oakendryad guarding the south gate of his forest, for a level 5 party: HP 1400, AC 15, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Raking Claws, 3 Boulder Hurl, 4 Seed Volley, 5 Boulder Hurl, 6 Raking Claws. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 700 HP the husk cracks and the petals can't close fully: from then on its AC is 13. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
     }
   ],
-  "The Wilds: Oakendryad, North Warden (guardian)": [
+  "Vanaheim: Oakendryad, North Warden (guardian)": [
     {
       "name": "Oaken Stomp",
       "dice": "1d12",
@@ -4299,7 +4299,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Guardian: the North Warden of Kernunos (the Juggernaut), an Oakendryad guarding the north gate of his forest, for a level 5 party: HP 1600, AC 17, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Scythe Arm, 3 Stoneclub Quake, 4 Blight Blossom, 5 Scythe Arm, 6 Oaken Stomp. The strongest of the four. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 800 HP the husk cracks and the petals can't close fully: from then on its AC is 15. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
     }
   ],
-  "The Wilds: Miranil Gladehunter (hornblower, elite)": [
+  "Vanaheim: Miranil Gladehunter (hornblower, elite)": [
     {
       "name": "Axe Chop",
       "dice": "1d12",
@@ -4336,7 +4336,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite: a Miranil Gladehunter of Kernunos's Wild Hunt (the Hornblower), a centaur with a small rider on his back, for a level 4-5 party. One 2x2 token, two HP pools. CENTAUR: HP 450, AC 15, speed 10. RIDER: HP 120, AC 15, rides on the token (heroes choose which one they attack). Each turn the centaur rolls a d4: 1 Axe Chop, 2 Felling Blow, 3 Trampling Charge, 4 Axe Chop; the rider also uses Horn of the Hunt every turn, no roll. RIDER AND MOUNT: kill the rider first and the centaur goes mad with grief (advantage on his attacks, but AC 13, and he always goes after her killer). Kill the centaur first and she falls prone and fights on foot (speed 5, still uses Horn of the Hunt). Both come back after an altar rest."
     }
   ],
-  "The Wilds: Miranil Gladehunter (lancer, elite)": [
+  "Vanaheim: Miranil Gladehunter (lancer, elite)": [
     {
       "name": "Centaur Blade",
       "dice": "1d12",
@@ -4373,7 +4373,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite: a Miranil Gladehunter of Kernunos's Wild Hunt (the Lancer), a centaur with a small rider on his back, for a level 4-5 party. One 2x2 token, two HP pools. CENTAUR: HP 450, AC 15, speed 10. RIDER: HP 120, AC 15, rides on the token (heroes choose which one they attack). Each turn the centaur rolls a d4: 1 Centaur Blade, 2 Antler Butt, 3 Trampling Charge, 4 Centaur Blade; the rider also uses Lance Thrust every turn, no roll. RIDER AND MOUNT: kill the rider first and the centaur goes mad with grief (advantage on his attacks, but AC 13, and he always goes after her killer). Kill the centaur first and she falls prone and fights on foot (speed 5, still uses Lance Thrust). Both come back after an altar rest."
     }
   ],
-  "The Wilds: Miranil Gladehunter (skirmisher, elite)": [
+  "Vanaheim: Miranil Gladehunter (skirmisher, elite)": [
     {
       "name": "Javelin Throw",
       "dice": "1d12",
@@ -4410,7 +4410,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite: a Miranil Gladehunter of Kernunos's Wild Hunt (the Skirmisher), a centaur with a small rider on his back, for a level 4-5 party. One 2x2 token, two HP pools. CENTAUR: HP 450, AC 15, speed 10. RIDER: HP 120, AC 15, rides on the token (heroes choose which one they attack). Each turn the centaur rolls a d4: 1 Javelin Throw, 2 Rearing Hooves, 3 Trampling Charge, 4 Javelin Throw; the rider also uses Saddle Cut every turn, no roll. RIDER AND MOUNT: kill the rider first and the centaur goes mad with grief (advantage on his attacks, but AC 13, and he always goes after her killer). Kill the centaur first and she falls prone and fights on foot (speed 5, still uses Saddle Cut). Both come back after an altar rest."
     }
   ],
-  "The Wilds: Miranil Gladehunter (archer, elite)": [
+  "Vanaheim: Miranil Gladehunter (archer, elite)": [
     {
       "name": "Axe Haft",
       "dice": "1d12",
@@ -4447,7 +4447,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite: a Miranil Gladehunter of Kernunos's Wild Hunt (the Archer), a centaur with a small rider on his back, for a level 4-5 party. One 2x2 token, two HP pools. CENTAUR: HP 450, AC 15, speed 10. RIDER: HP 120, AC 15, rides on the token (heroes choose which one they attack). Each turn the centaur rolls a d4: 1 Axe Haft, 2 Great Axe Cleave, 3 Trampling Charge, 4 Axe Haft; the rider also uses Saddle Shot every turn, no roll. RIDER AND MOUNT: kill the rider first and the centaur goes mad with grief (advantage on his attacks, but AC 13, and he always goes after her killer). Kill the centaur first and she falls prone and fights on foot (speed 5, still uses Saddle Shot). Both come back after an altar rest."
     }
   ],
-  "The Wilds: Wildpact Wyrdstrider (dancer)": [
+  "Vanaheim: Wildpact Wyrdstrider (dancer)": [
     {
       "name": "Wyrd Blade",
       "dice": "1d12",
@@ -4477,7 +4477,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Wildpact Wyrdstrider (the dancer, ram helm, sword and buckler): mortals who swore themselves to Kernunos and wear the skulls of his beasts. HP 260, AC 15, speed 7, size 1, normal enemy. Roll a d4: 1 Wyrd Blade, 2 Leaping Cut, 3 Wild Dance, 4 Wyrd Blade. WYRD PASSING: when a Wyrdstrider dies, its pact flows to the others: every other Wyrdstrider within 6 squares heals 40 HP and has advantage on its next attack. Kill them together (area damage) or far apart. GM applies it."
     }
   ],
-  "The Wilds: Wildpact Wyrdstrider (reaver)": [
+  "Vanaheim: Wildpact Wyrdstrider (reaver)": [
     {
       "name": "Poleaxe Hook",
       "dice": "1d12",
@@ -4507,7 +4507,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Wildpact Wyrdstrider (the reaver, goat skull, poleaxe): mortals who swore themselves to Kernunos and wear the skulls of his beasts. HP 300, AC 14, speed 6, size 1, normal enemy. Roll a d4: 1 Poleaxe Hook, 2 Overhead Hew, 3 Skull Butt, 4 Poleaxe Hook. WYRD PASSING: when a Wyrdstrider dies, its pact flows to the others: every other Wyrdstrider within 6 squares heals 40 HP and has advantage on its next attack. Kill them together (area damage) or far apart. GM applies it."
     }
   ],
-  "The Wilds: Wildpact Wyrdstrider (stag shield)": [
+  "Vanaheim: Wildpact Wyrdstrider (stag shield)": [
     {
       "name": "Spear Jab",
       "dice": "1d10",
@@ -4537,7 +4537,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Wildpact Wyrdstrider (the stag shield, antlered skull, spear and tower shield): mortals who swore themselves to Kernunos and wear the skulls of his beasts. HP 340, AC 17, speed 5, size 1, normal enemy. Roll a d4: 1 Spear Jab, 2 Antler Rush, 3 Sun-Eye Flare, 4 Spear Jab. WYRD PASSING: when a Wyrdstrider dies, its pact flows to the others: every other Wyrdstrider within 6 squares heals 40 HP and has advantage on its next attack. Kill them together (area damage) or far apart. GM applies it."
     }
   ],
-  "The Wilds: Wildpact Wyrdstrider (shieldwarden)": [
+  "Vanaheim: Wildpact Wyrdstrider (shieldwarden)": [
     {
       "name": "Wyrd Blade",
       "dice": "1d12",
@@ -4567,7 +4567,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Wildpact Wyrdstrider (the shieldwarden, ram helm, kite shield and sword): mortals who swore themselves to Kernunos and wear the skulls of his beasts. HP 320, AC 16, speed 6, size 1, normal enemy. Roll a d4: 1 Wyrd Blade, 2 Ram Charge, 3 Pact Guard, 4 Wyrd Blade. WYRD PASSING: when a Wyrdstrider dies, its pact flows to the others: every other Wyrdstrider within 6 squares heals 40 HP and has advantage on its next attack. Kill them together (area damage) or far apart. GM applies it."
     }
   ],
-  "The Wilds: Baby Cockatrice": [
+  "Vanaheim: Baby Cockatrice": [
     {
       "name": "Toothed Peck",
       "dice": "1d10",
@@ -4604,7 +4604,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Baby Cockatrice, normal enemy (usually two at a time, often near a nest of eggs), for a level 4-5 party: HP 210, AC 13, speed 6, size 1. Roll a d4: 1 Toothed Peck, 2 Hatchling Lunge, 3 Grit Spit, 4 Brood Screech. CALCIFY (the cockatrice's touch, a stone curse, not Kernunos's rot): each Calcify on a hero gives -2 speed. At 3 Calcify the hero turns to stone until the end of their next turn (can't act or move; damage on them is halved), then all their Calcify clears. An adjacent ally can chip the crust off (an action: remove 1 Calcify). Stone can't rot: a Rotting hero who turns to stone stops taking rot damage while stone."
     }
   ],
-  "The Wilds: Cockatrice (mini-boss)": [
+  "Vanaheim: Cockatrice (mini-boss)": [
     {
       "name": "Beak Crush",
       "dice": "1d12",
@@ -4648,7 +4648,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Mini-boss of Kernunos's forest: the adult Cockatrice, for a level 5 party: HP 1,100, AC 15, size 3x3, speed 7, can't be knocked prone. Roll a d6: 1 Beak Crush, 2 Wing Rake, 3 Stone Shriek, 4 Calcifying Breath, 5 Statue Smash, 6 Beak Crush. Its lair is a garden of statues: as the forest rots, it turns its prey to stone so they won't rot, and hoards them. It comes when a Baby Cockatrice screeches (2 rounds later). PARENT'S FURY: if any of its chicks died in this fight, it arrives enraged: advantage on its first attack each turn. Kill the chicks quietly, or leave them be. At 550 HP it moults in a burst of grey feathers: AC drops to 13 but its speed becomes 9. CALCIFY (as the chicks): each Calcify on a hero gives -2 speed; at 3 Calcify the hero turns to stone until the end of their next turn (can't act or move; damage on them is halved), then all their Calcify clears. An adjacent ally can chip the crust off (an action: remove 1 Calcify). Stone can't rot: a Rotting hero who turns to stone stops taking rot damage while stone."
     }
   ],
-  "The Wilds: Dire Jackalope (mini-boss)": [
+  "Vanaheim: Dire Jackalope (mini-boss)": [
     {
       "name": "Gnashing Bite",
       "dice": "1d12",
@@ -4692,7 +4692,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Mini-boss of Kernunos's forest: the Dire Jackalope, bloated mother of a warren gorged on the forest's rotting dead, for a level 5 party: HP 1,000, AC 14, size 3x3, speed 8. Roll a d6: 1 Gnashing Bite, 2 Clutching Tongue, 3 Warren Thump, 4 Spill the Warren, 5 Bounding Leap, 6 Gnashing Bite. THE WARREN: mark 2 burrow holes on the map (the sleeping kit-pile mini works as a hole marker: her young, still too small to fight). A hole is sealed by collapsing it (STR check DC 15 as an action, or 50 damage to the hole) or by 30+ fire into it. Seal the holes and the kits stop coming. BURSTING BLISTERS: the first time it drops to 500 HP, its swollen blisters burst: every hero within 2 squares makes a CON save against 10 + its attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away."
     }
   ],
-  "The Wilds: Jackalope": [
+  "Vanaheim: Jackalope": [
     {
       "name": "Sabre Bite",
       "dice": "1d12",
@@ -4722,7 +4722,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Jackalope, normal enemy (often in packs of 3, near the Dire Jackalope's warren), for a level 4-5 party: HP 250, AC 14, size 1, speed 8. Roll a d4: 1 Sabre Bite, 2 Antler Pounce, 3 Spine Flick, 4 Sabre Bite. HIT AND HOP: after each of its attacks it hops 2 squares away (never gives free attacks). Corner it against a wall or a tree, or ready an attack for when it lands, and it can't hop. GM applies it."
     }
   ],
-  "The Wilds: Werewolf Kin Alpha (mini-boss)": [
+  "Vanaheim: Werewolf Kin Alpha (mini-boss)": [
     {
       "name": "Raking Talons",
       "dice": "1d12",
@@ -4766,7 +4766,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Mini-boss of Kernunos's forest: the Werewolf Kin Alpha, leader of the pack, a man the forest's rot is forcing into a beast, for a level 5 party: HP 1,000, AC 15, size 2x2, speed 9. Roll a d6: 1 Raking Talons, 2 Gutting Swipe, 3 Bone-Crack Howl, 4 Throat Lunge, 5 Hunt the Weak, 6 Raking Talons. Werewolf Kin run with it. THE UNFINISHED CHANGE: when it first drops to 500 HP it convulses instead of acting (announce it: bones cracking, fur bursting through). If the party deals 100+ damage to it before its next turn, they break the change: it stays half-made, staggered (no reaction, attacks against it have advantage) until the end of its next turn, and the change never comes back. If not, it finishes changing: AC 17, size 3x3, and it rolls twice every turn for the rest of the fight. Burst it down when it convulses."
     }
   ],
-  "The Wilds: Werewolf Kin": [
+  "Vanaheim: Werewolf Kin": [
     {
       "name": "Snapping Bite",
       "dice": "1d12",
@@ -4796,7 +4796,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Werewolf Kin, normal enemy (packs of 3, often with the Werewolf Kin Alpha), for a level 4-5 party: HP 260, AC 14, size 1, speed 9. Roll a d4: 1 Snapping Bite, 2 Crippling Bite, 3 Flank Rake, 4 Snapping Bite. RUN WITH THE PACK: while another Kin or the Alpha is within 3 squares of it, it has +2 to its attack rolls. When the Alpha dies, every Kin loses this and flees on its next turn (it runs away at full speed and leaves the fight). Fight back to back, split the pack, and kill the Alpha to break them. GM applies it."
     }
   ],
-  "The Wilds: Fleshgrafted Bailiff (cleaver, elite)": [
+  "Vanaheim: Fleshgrafted Bailiff (cleaver, elite)": [
     {
       "name": "Falchion Chop",
       "dice": "1d12",
@@ -4826,7 +4826,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound, the secret area in Kernunos's forest): a Fleshgrafted Bailiff (the cleaver, the executioner), a dead jailer still enforcing a king nobody remembers, its body patched with stolen flesh. For a level 5 party: HP 550, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d4: 1 Falchion Chop, 2 Shoulder Barge, 3 Bailiff's Sentence, 4 Falchion Chop. GRAFTED FLESH: at the start of each of its turns it heals 30 HP as the stitches pull its wounds shut, unless it took fire damage since its last turn (fire sears the grafts). Bring fire, or out-damage it. Comes back after an altar rest."
     }
   ],
-  "The Wilds: Fleshgrafted Bailiff (poleaxe, elite)": [
+  "Vanaheim: Fleshgrafted Bailiff (poleaxe, elite)": [
     {
       "name": "Halberd Chop",
       "dice": "1d12",
@@ -4856,7 +4856,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound, the secret area in Kernunos's forest): a Fleshgrafted Bailiff (the poleaxe, the warden of the doors), a dead jailer still enforcing a king nobody remembers, its body patched with stolen flesh. For a level 5 party: HP 550, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d4: 1 Halberd Chop, 2 Bailiff's Hook, 3 Poleaxe Sweep, 4 Halberd Chop. GRAFTED FLESH: at the start of each of its turns it heals 30 HP as the stitches pull its wounds shut, unless it took fire damage since its last turn (fire sears the grafts). Bring fire, or out-damage it. Comes back after an altar rest."
     }
   ],
-  "The Wilds: Fleshgrafted Bailiff (flail, elite)": [
+  "Vanaheim: Fleshgrafted Bailiff (flail, elite)": [
     {
       "name": "Flail Lash",
       "dice": "1d12",
@@ -4886,7 +4886,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound, the secret area in Kernunos's forest): a Fleshgrafted Bailiff (the flail, the sack-hooded gaoler), a dead jailer still enforcing a king nobody remembers, its body patched with stolen flesh. For a level 5 party: HP 550, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d4: 1 Flail Lash, 2 Chain Coil, 3 Whirling Flail, 4 Flail Lash. GRAFTED FLESH: at the start of each of its turns it heals 30 HP as the stitches pull its wounds shut, unless it took fire damage since its last turn (fire sears the grafts). Bring fire, or out-damage it. Comes back after an altar rest."
     }
   ],
-  "The Wilds: Fleshgrafted Bailiff (mace, elite)": [
+  "Vanaheim: Fleshgrafted Bailiff (mace, elite)": [
     {
       "name": "Mace Blow",
       "dice": "1d12",
@@ -4923,7 +4923,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound, the secret area in Kernunos's forest): a Fleshgrafted Bailiff (the mace, the one with the screaming face), a dead jailer still enforcing a king nobody remembers, its body patched with stolen flesh. For a level 5 party: HP 550, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d4: 1 Mace Blow, 2 Grafted Grasp, 3 Beat into Submission, 4 Wailing Helm. GRAFTED FLESH: at the start of each of its turns it heals 30 HP as the stitches pull its wounds shut, unless it took fire damage since its last turn (fire sears the grafts). Bring fire, or out-damage it. Comes back after an altar rest."
     }
   ],
-  "The Wilds: Fleshgrafted Warden (sickle, elite)": [
+  "Vanaheim: Fleshgrafted Warden (sickle, elite)": [
     {
       "name": "Sickle Hand",
       "dice": "1d10",
@@ -4953,7 +4953,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound): a Fleshgrafted Warden (the sickle), dead courtiers sewn into one robed body, still guarding the king's halls. For a level 5 party: HP 650, AC 15, size 2x2, speed 4, can't be knocked prone. MANY HANDS: it rolls the d4 TWICE each turn and does both (one after the other): 1 Sickle Hand, 2 Harvest of Limbs, 3 Clutching Arms, 4 Sickle Hand. The first time it takes 150+ damage from a single hit, or any fire damage, a cluster of its arms tears off or burns away: from then on it rolls only once per turn. Hit it hard or burn it early. Comes back after an altar rest."
     }
   ],
-  "The Wilds: Fleshgrafted Warden (great claws, elite)": [
+  "Vanaheim: Fleshgrafted Warden (great claws, elite)": [
     {
       "name": "Great Claw",
       "dice": "1d10",
@@ -4983,7 +4983,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound): a Fleshgrafted Warden (the crowned one with the great claws), dead courtiers sewn into one robed body, still guarding the king's halls. For a level 5 party: HP 650, AC 15, size 2x2, speed 4, can't be knocked prone. MANY HANDS: it rolls the d4 TWICE each turn and does both (one after the other): 1 Great Claw, 2 Closing Hands, 3 Sweep of Claws, 4 Great Claw. The first time it takes 150+ damage from a single hit, or any fire damage, a cluster of its arms tears off or burns away: from then on it rolls only once per turn. Hit it hard or burn it early. Comes back after an altar rest."
     }
   ],
-  "The Wilds: Fleshgrafted Warden (sceptre, elite)": [
+  "Vanaheim: Fleshgrafted Warden (sceptre, elite)": [
     {
       "name": "Sceptre Strike",
       "dice": "1d10",
@@ -5013,7 +5013,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound): a Fleshgrafted Warden (the herald with the sceptre), dead courtiers sewn into one robed body, still guarding the king's halls. For a level 5 party: HP 650, AC 15, size 2x2, speed 4, can't be knocked prone. MANY HANDS: it rolls the d4 TWICE each turn and does both (one after the other): 1 Sceptre Strike, 2 Fist of Many, 3 Royal Decree, 4 Sceptre Strike. The first time it takes 150+ damage from a single hit, or any fire damage, a cluster of its arms tears off or burns away: from then on it rolls only once per turn. Hit it hard or burn it early. Comes back after an altar rest."
     }
   ],
-  "The Wilds: Fleshgrafted Warden (banner, elite)": [
+  "Vanaheim: Fleshgrafted Warden (banner, elite)": [
     {
       "name": "Banner Spike",
       "dice": "1d10",
@@ -5043,7 +5043,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Elite of Cadmus's forgotten kingdom (Gravebound): a Fleshgrafted Warden (the standard-bearer with the banner), dead courtiers sewn into one robed body, still guarding the king's halls. For a level 5 party: HP 650, AC 15, size 2x2, speed 4, can't be knocked prone. MANY HANDS: it rolls the d4 TWICE each turn and does both (one after the other): 1 Banner Spike, 2 Rally the Court, 3 Reaching Mass, 4 Banner Spike. The first time it takes 150+ damage from a single hit, or any fire damage, a cluster of its arms tears off or burns away: from then on it rolls only once per turn. Hit it hard or burn it early. Comes back after an altar rest."
     }
   ],
-  "The Wilds: Gravebound Reverend (mitre)": [
+  "Vanaheim: Gravebound Reverend (mitre)": [
     {
       "name": "Staff Smite",
       "dice": "1d10",
@@ -5073,7 +5073,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Gravebound Reverend (the mitre and eye staff), a skeletal priest of Cadmus's forgotten court, normal enemy for a level 5 party: HP 240, AC 13, speed 5, size 1. Roll a d4: 1 Staff Smite, 2 Eye of the Throne, 3 Deathly Glare, 4 Staff Smite. LAST RITES: once per fight, at the start of its turn, if a Gravebound creature (Bailiff, Warden or another Reverend) died within 6 squares of it since its last turn, it kneels and raises it with half its HP instead of rolling. Kill the priests first, or burn the bodies (30+ fire on a corpse stops it rising). Comes back after an altar rest. GM applies it."
     }
   ],
-  "The Wilds: Gravebound Reverend (censer)": [
+  "Vanaheim: Gravebound Reverend (censer)": [
     {
       "name": "Ritual Dagger",
       "dice": "1d10",
@@ -5103,7 +5103,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Gravebound Reverend (the censer and dagger), a skeletal priest of Cadmus's forgotten court, normal enemy for a level 5 party: HP 220, AC 13, speed 6, size 1. Roll a d4: 1 Ritual Dagger, 2 Censer Smoke, 3 Thurible Swing, 4 Ritual Dagger. LAST RITES: once per fight, at the start of its turn, if a Gravebound creature (Bailiff, Warden or another Reverend) died within 6 squares of it since its last turn, it kneels and raises it with half its HP instead of rolling. Kill the priests first, or burn the bodies (30+ fire on a corpse stops it rising). Comes back after an altar rest. GM applies it."
     }
   ],
-  "The Wilds: Gravebound Reverend (chalice)": [
+  "Vanaheim: Gravebound Reverend (chalice)": [
     {
       "name": "Grave Claws",
       "dice": "1d10",
@@ -5133,7 +5133,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Gravebound Reverend (the book and chalice), a skeletal priest of Cadmus's forgotten court, normal enemy for a level 5 party: HP 220, AC 13, speed 5, size 1. Roll a d4: 1 Grave Claws, 2 Black Litany, 3 Communion of Flesh, 4 Grave Claws. LAST RITES: once per fight, at the start of its turn, if a Gravebound creature (Bailiff, Warden or another Reverend) died within 6 squares of it since its last turn, it kneels and raises it with half its HP instead of rolling. Kill the priests first, or burn the bodies (30+ fire on a corpse stops it rising). Comes back after an altar rest. GM applies it."
     }
   ],
-  "The Wilds: Gravebound Reverend (iron mask)": [
+  "Vanaheim: Gravebound Reverend (iron mask)": [
     {
       "name": "Skull Mace",
       "dice": "1d10",
@@ -5163,7 +5163,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Gravebound Reverend (the iron mask and skull mace), a skeletal priest of Cadmus's forgotten court, normal enemy for a level 5 party: HP 250, AC 14, speed 5, size 1. Roll a d4: 1 Skull Mace, 2 Grave Command, 3 Bone Lock, 4 Skull Mace. LAST RITES: once per fight, at the start of its turn, if a Gravebound creature (Bailiff, Warden or another Reverend) died within 6 squares of it since its last turn, it kneels and raises it with half its HP instead of rolling. Kill the priests first, or burn the bodies (30+ fire on a corpse stops it rising). Comes back after an altar rest. GM applies it."
     }
   ],
-  "The Wilds: Gravebound Watchman (notched sword)": [
+  "Vanaheim: Gravebound Watchman (notched sword)": [
     {
       "name": "Notched Sword",
       "dice": "1d10",
@@ -5186,7 +5186,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Gravebound Watchman (the notched sword), a dead soldier of Cadmus's forgotten kingdom (Cadmus's Call the Guard raises these), normal enemy for a level 5 party: HP 200, AC 14, size 1, speed 5. Roll a d4: 1 Notched Sword, 2 Dead Man's Grip, 3 Notched Sword, 4 Notched Sword. STILL ON WATCH: the first time it drops to 0 HP, roll a d6: on 4-6 it drags itself back up at the start of its next turn with 50 HP. It stays down for good if the killing blow was fire or a critical hit. Comes back after an altar rest. GM applies it."
     }
   ],
-  "The Wilds: Gravebound Watchman (pike)": [
+  "Vanaheim: Gravebound Watchman (pike)": [
     {
       "name": "Serrated Pike",
       "dice": "1d10",
@@ -5209,7 +5209,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Gravebound Watchman (the pike), a dead soldier of Cadmus's forgotten kingdom (Cadmus's Call the Guard raises these), normal enemy for a level 5 party: HP 200, AC 14, size 1, speed 5. Roll a d4: 1 Serrated Pike, 2 Pike Wall, 3 Serrated Pike, 4 Serrated Pike. STILL ON WATCH: the first time it drops to 0 HP, roll a d6: on 4-6 it drags itself back up at the start of its next turn with 50 HP. It stays down for good if the killing blow was fire or a critical hit. Comes back after an altar rest. GM applies it."
     }
   ],
-  "The Wilds: Gravebound Watchman (sword and buckler)": [
+  "Vanaheim: Gravebound Watchman (sword and buckler)": [
     {
       "name": "Rusted Blade",
       "dice": "1d10",
@@ -5232,7 +5232,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Gravebound Watchman (the sword and buckler), a dead soldier of Cadmus's forgotten kingdom (Cadmus's Call the Guard raises these), normal enemy for a level 5 party: HP 200, AC 14, size 1, speed 5. Roll a d4: 1 Rusted Blade, 2 Buckler Shove, 3 Rusted Blade, 4 Rusted Blade. STILL ON WATCH: the first time it drops to 0 HP, roll a d6: on 4-6 it drags itself back up at the start of its next turn with 50 HP. It stays down for good if the killing blow was fire or a critical hit. Comes back after an altar rest. GM applies it."
     }
   ],
-  "The Wilds: Gravebound Watchman (sword and axe)": [
+  "Vanaheim: Gravebound Watchman (sword and axe)": [
     {
       "name": "Hack and Slash",
       "dice": "1d8",
@@ -5255,7 +5255,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Gravebound Watchman (the sword and axe), a dead soldier of Cadmus's forgotten kingdom (Cadmus's Call the Guard raises these), normal enemy for a level 5 party: HP 200, AC 14, size 1, speed 5. Roll a d4: 1 Hack and Slash, 2 Overhand Cleave, 3 Hack and Slash, 4 Hack and Slash. STILL ON WATCH: the first time it drops to 0 HP, roll a d6: on 4-6 it drags itself back up at the start of its next turn with 50 HP. It stays down for good if the killing blow was fire or a critical hit. Comes back after an altar rest. GM applies it."
     }
   ],
-  "The Sky: Harpy Margravine (mini-boss)": [
+  "Jotunheim: Harpy Margravine (mini-boss)": [
     {
       "name": "Taloned Caress",
       "dice": "1d12",
@@ -5313,7 +5313,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Mini-boss of the Harpy Brood in the giants' mountains of the Sky, for a level 6 party of 4: HP 1,300, AC 16, size 2x2, attack +7. When the gods left their city in the sky, the harpies stripped the empty temples; the Margravine pulled a god's halo from a fallen statue and rules the mountain border as if she were divine. The halo draws the Nameless King's golden lightning, and she has learned to aim it. ON THE NEST (start of the fight): she lies on her nest of dead roots, speed 0, can't be pushed, pulled or knocked prone. 4 eggs lie around her (mark them; AC 10, 60 HP each; any hero can attack one). Roll a d6: 1 Taloned Caress, 2 Halo Bolt, 3 Wingstorm, 4 Hatching Cry, 5 Siren of the Peaks, 6 Crown of the Storm. HATCH OR SMASH: each egg the heroes break makes her scream: her next attack has advantage. When the last egg is gone (broken or hatched) she rises off the nest: she flies, speed 8, and 4 becomes Mother's Plunge. Smash the eggs and face her in the air sooner, or leave them and fight the brood. HATCHLINGS: use the Harpy Hatchling set (HP 90, AC 12, size 1, walks 5; Feed Me calls her down on whoever ignores them). Hatchlings come back after an altar rest; she stays dead."
     }
   ],
-  "The Sky: The Wailing Matron (guardian)": [
+  "Jotunheim: The Wailing Matron (guardian)": [
     {
       "name": "Nest Talons",
       "dice": "1d12",
@@ -5364,7 +5364,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Guardian of the Harpy Brood's rookery on the summit of a giant's mountain in the Sky, for a level 6-7 party of 4: HP 1,800, AC 17, size 3x3, attack +7, speed 0 (she clings to her nest; can't be pushed, pulled or knocked prone). She is the Wailing Matron, the oldest harpy and the Margravine's mother: she watched the gods leave, and her neck grew long from centuries of straining toward their empty city in the clouds. She wears a priestess's crown from its temple and screams names nobody remembers. Roll a d6: 1 Nest Talons, 2 Serpent Lunge, 3 Wailing Head, 4 Bell Crown, 5 The Brood Takes Wing, 6 Rookery Gale. THE STRETCHED NECK: her neck now lies stretched in a straight line from her to the head until the start of her next turn (mark it). Any hero next to that line can attack the neck (her AC): each hit on it deals +2d6. If the heroes deal 200 or more to the neck in one round, she is staggered: on her next turn she only pulls her head back (no roll). Bait the head, then cut the neck. At 900 HP she tears free of the nest and takes wing: speed 6 (flies), and Serpent Lunge reaches 6 squares. HATCHLINGS: use the Harpy Hatchling set (HP 90, AC 12, size 1, walks 5; Feed Me calls her down on whoever ignores them). Hatchlings come back after an altar rest; she stays dead."
     }
   ],
-  "The Sky: Brood Harpy": [
+  "Jotunheim: Brood Harpy": [
     {
       "name": "Hooked Talons",
       "dice": "1d10",
@@ -5415,7 +5415,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive, no action (never rolled). Brood Harpy, normal enemy of the Sky (the Margravine's brood, starved scavengers of the gods' empty city in the sky; groups of 2-4), for a level 6 party of 4: HP 280, AC 15, speed 10, size 1, flies. Roll a d6: 1 Hooked Talons, 2 Stoop, 3 Snatch and Drop, 4 Carrion Beak, 5 Bone Toss, 6 Storm Bell. ALOFT: at the start of each of its turns it takes off; while aloft only ranged attacks, spells and reach weapons can hit it. It lands next to its target to attack and stays landed (normal target) until its next turn. PIN THE WING: a hero next to a landed harpy can grab a wing (an action, STR check against 10 + its attack bonus): it can't take off on its next turn. Ground them, then kill them. Its three sculpted poses are the same enemy; each one carries a long bone and a stolen temple bell. Comes back after an altar rest. GM applies it."
     }
   ],
-  "The Sky: Harpy Hatchling": [
+  "Jotunheim: Harpy Hatchling": [
     {
       "name": "Peck",
       "dice": "1d8",
@@ -5438,7 +5438,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "Passive. Harpy Hatchling, an add of the Sky (it hatches from the Margravine's eggs and takes off from the Wailing Matron's nest; its tall pose is the same chick), for a level 6 party of 4: HP 90, AC 12, size 1, speed 5 (it can't fly yet: its wings are still wrapped), attack +7. Roll a d4: 1 Peck, 2 Peck, 3 Gullet Bite, 4 Peck. FEED ME: if it starts its turn with no hero next to it, it shrieks instead of rolling: the nearest adult (a Brood Harpy, the Margravine or the Matron) at once makes a free Stoop or Hooked Talons (Taloned Caress for the Margravine, Serpent Lunge for the Matron) at the hero closest to the chick, no movement needed. Stay on them or kill them fast; leaving them alone calls the adults down. Comes back after an altar rest. GM applies it."
     }
   ],
-  "The Sky: Vilefang Basilisk (guardian)": [
+  "Jotunheim: Vilefang Basilisk (guardian)": [
     {
       "name": "Vilefang Bite",
       "dice": "2d10",
@@ -5489,7 +5489,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Guardian of the Giants' Stair, the last climb to the gods' empty city in the Sky, for a level 6-7 party of 4: HP 1,900, AC 17, size 3x3, speed 6 (climbs walls and cliffs), attack +7, can't be knocked prone. An ancient serpent that crawled up the mountain to feed on the Nameless King's golden lightning: the gold in its venom is the storm it has eaten. Roll a d6: 1 Vilefang Bite, 2 Tail Lash, 3 Hood Flare, 4 Crushing Coil, 5 Gilded Spit, 6 Stormfang Breath. CHARGE (track it, 0-3): Hood Flare gives it 1 Charge per Stormmarked hero it drinks from; at 950 HP or less it also gains 1 Charge at the end of every round. At 3 Charges, its next turn is always Stormfang Breath (no roll). The whole fight is about the Stormmarked: ground yourselves before it flares, and dodge out of the line when its hood blazes. Stays dead."
     }
   ],
-  "The Sky: Azerian Bishop (monstrance, elite)": [
+  "Jotunheim: Azerian Bishop (monstrance, elite)": [
     {
       "name": "Monstrance Strike",
       "dice": "1d12",
@@ -5533,7 +5533,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Azerian Bishop (monstrance), elite of the Congregation, Aldrich's cult in the golden palace above the rotting roots (his secret area in the Sky), for a level 7 party of 4: HP 600, AC 15, size 1, speed 5, attack +7. Roll a d4: 1 Monstrance Strike, 2 False Dawn, 3 Gild the Faithful, 4 Anoint the Choir. BEFORE THE REVEAL they are friendly hosts: they greet the party as pilgrims and offer the Blessing of Gold (never attack). THE REVEAL: the whole Congregation turns hostile when the party enters the choir hall, refuses a blessing, or scrapes the gold off one of the servants; from then on roll the d4. Its job is to keep the cult standing and gild the heroes: kill it first when Aldrich isn't in the fight. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts. Comes back after an altar rest."
     }
   ],
-  "The Sky: Azerian Bishop (tome, elite)": [
+  "Jotunheim: Azerian Bishop (tome, elite)": [
     {
       "name": "Tome Bash",
       "dice": "1d12",
@@ -5577,7 +5577,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Azerian Bishop (tome), elite of the Congregation, Aldrich's cult in the golden palace above the rotting roots (his secret area in the Sky), for a level 7 party of 4: HP 650, AC 15, size 1, speed 5, attack +7. Roll a d4: 1 Tome Bash, 2 Litany of Names, 3 Silencing Verse, 4 Lead the Hymn. BEFORE THE REVEAL they are friendly hosts: they greet the party as pilgrims and offer the Blessing of Gold (never attack). THE REVEAL: the whole Congregation turns hostile when the party enters the choir hall, refuses a blessing, or scrapes the gold off one of the servants; from then on roll the d4. Its job is to lead the hymn and make the gold crack sooner: kill it first when Aldrich is in the fight. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts. Comes back after an altar rest."
     }
   ],
-  "The Sky: Choirmaster (conductor, mini-boss pair)": [
+  "Jotunheim: Choirmaster (conductor, mini-boss pair)": [
     {
       "name": "Crescendo",
       "dice": "2d8",
@@ -5614,7 +5614,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Choirmaster (conductor), one of the mini-boss pair of the Congregation's choir hall (Aldrich's golden palace, his secret area in the Sky), for a level 7 party of 4: HP 700, AC 14, size 2x2 (its candle altar), speed 0 (it never leaves its altar; can't be pushed, pulled or knocked prone), attack +7. Roll a d4: 1 Crescendo, 2 Gilded Chorus, 3 Conduct the Faithful, 4 Molten Wax. They once sang to the gods of the sky city; now they sing to Aldrich's roots, and their hymn is what keeps the gold over the rot. Friendly hosts until the Congregation's reveal (see the Azerian Bishop), then they fight alongside the Bishops. SNUFF THE CANDLES: when one Choirmaster dies, the other sings it back at the end of its own next turn, with 350 HP, from the candles on the fallen one's altar. A hero next to that altar can snuff the candles (an action): then it stays dead. Kill both in the same round, or snuff the candles. When both are dead, the gilding peels off the whole hall and the black roots show. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts. Stays dead once both fall."
     }
   ],
-  "The Sky: Choirmaster (hymnal, mini-boss pair)": [
+  "Jotunheim: Choirmaster (hymnal, mini-boss pair)": [
     {
       "name": "Hymnal Slam",
       "dice": "1d10",
@@ -5651,7 +5651,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Choirmaster (hymnal), one of the mini-boss pair of the Congregation's choir hall (Aldrich's golden palace, his secret area in the Sky), for a level 7 party of 4: HP 700, AC 14, size 2x2 (its candle altar), speed 0 (it never leaves its altar; can't be pushed, pulled or knocked prone), attack +7. Roll a d4: 1 Hymnal Slam, 2 Requiem Verse, 3 Swell the Gold, 4 Molten Wax. They once sang to the gods of the sky city; now they sing to Aldrich's roots, and their hymn is what keeps the gold over the rot. Friendly hosts until the Congregation's reveal (see the Azerian Bishop), then they fight alongside the Bishops. SNUFF THE CANDLES: when one Choirmaster dies, the other sings it back at the end of its own next turn, with 350 HP, from the candles on the fallen one's altar. A hero next to that altar can snuff the candles (an action): then it stays dead. Kill both in the same round, or snuff the candles. When both are dead, the gilding peels off the whole hall and the black roots show. GILDED (Aldrich's gold that hides rot): the hero is coated in gold leaf. While Gilded they take only half of each hit; the GM secretly keeps the other half as hidden damage. At the end of their second turn after it was applied, the gold cracks: they take all the hidden damage at once, doubled, and Gilded ends. An ally can scrape the gold off (an action): the hidden damage is erased and Gilded ends. Fire does nothing to it. Gilded again while Gilded: the hidden damage keeps adding up and the timer restarts. Stays dead once both fall."
     }
   ],
-  "The Sky: Church Elder (staff and censer)": [
+  "Jotunheim: Church Elder (staff and censer)": [
     {
       "name": "Sunstaff Strike",
       "dice": "1d10",
@@ -5681,7 +5681,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Church Elder (staff and censer), normal enemy of the Congregation, Aldrich's cult in the golden palace (his secret area in the Sky; groups of 2-3, often with a Bishop), for a level 7 party of 4: HP 320, AC 13, size 1, speed 4, attack +7. Roll a d4: 1 Sunstaff Strike, 2 Censer Chain, 3 Incense of Gold, 4 Sunstaff Strike. Friendly, frail old hosts until the Congregation's reveal (see the Azerian Bishop). Its gimmick is the gold incense cloud: stay out of it, or kill the Elder to clear it. Comes back after an altar rest."
     }
   ],
-  "The Sky: Church Elder (candle and bowl)": [
+  "Jotunheim: Church Elder (candle and bowl)": [
     {
       "name": "Candle Brand",
       "dice": "1d10",
@@ -5718,7 +5718,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Church Elder (candle and bowl), normal enemy of the Congregation, Aldrich's cult in the golden palace (his secret area in the Sky; groups of 2-3, often with a Bishop), for a level 7 party of 4: HP 300, AC 13, size 1, speed 4, attack +7. Roll a d4: 1 Candle Brand, 2 Votive Flame, 3 Pass the Bowl, 4 Candle Brand. Friendly, frail old hosts until the Congregation's reveal (see the Azerian Bishop). Its gimmick is Catch the Gold: scraping near it feeds its healing bowl. Comes back after an altar rest."
     }
   ],
-  "The Sky: Church Chorister (singer, Aldrich's choir)": [
+  "Jotunheim: Church Chorister (singer, Aldrich's choir)": [
     {
       "name": "Hold the Note",
       "dice": "0",
@@ -5727,7 +5727,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "text": "GM rules. Church Chorister (singer): the four hooded choir members of Aldrich's fight (and the choir stalls of the Congregation's choir hall), for a level 7 party of 4: HP 150, AC 12, size 1, speed 0 (they kneel in their stalls), they never attack or roll. HOLD THE NOTE: while a singer lives it counts for Aldrich's Hymn of the Choir (he heals the dice x10 for each one counted). A singer that is silenced, grappled or knocked prone has its prayer broken: it doesn't count until the end of its next turn. Kill them, or just break the hymn. Outside Aldrich's fight they are the friendly choir before the Congregation's reveal, then scenery (they keep singing and never fight). Stay dead once killed."
     }
   ],
-  "The Sky: Church Chorister (sword)": [
+  "Jotunheim: Church Chorister (sword)": [
     {
       "name": "Choir Blade",
       "dice": "1d12",

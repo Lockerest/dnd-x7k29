@@ -283,7 +283,7 @@ export const SKILL_ICONS: Record<string, string> = {
   echo_abyssal_maw: 'e8b77d81-8da9-4e78-9a0b-7012dea62c32.jpg',
   storm_singularity: 'ddeb89eb-0478-4c28-a2ba-d166d4010200.jpg',
   the_last_breath: '49a9d26b-d410-4a0a-b023-537feb565456.jpg',
-  // Frozen North enemies (1.25.0).
+  // Niflheim enemies (1.25.0).
   phalanx_thrust: 'c3a40299-d525-49c3-8aee-71ae74d7eef8.jpg',
   shield_lock: 'c95f1a56-204c-4667-a27f-bd88350b955a.jpg',
   phalanx_push: 'd6840782-5162-458d-836d-c26aee394b67.jpg',
@@ -369,59 +369,59 @@ export const SKILL_ICONS: Record<string, string> = {
   chain_swing: 'a89d36cc-c812-449b-8a88-a223594a1a34.jpg',
   shackle_grab: 'efd2a9c2-4bd5-4c69-b2d0-2ccac63a2c78.jpg',
   rampage: '2e32bcda-5565-457e-b7da-352f98c262ce.jpg',
-  // Caves of Ifstrid: All-seeing Ooze.
+  // Svartalfheim: All-seeing Ooze.
   lashing_tendril: '65b843b9-2bb3-4e36-b68d-84318f632153.jpg',
   gaze_of_ifstrid: 'f0aa8d7b-8c72-4bfb-b5df-214a64ac2439.jpg',
   drowning_embrace: 'e0fbc20a-c289-4d42-b882-93ceac2021aa.jpg',
   nothing_hides: '79749ebf-e675-41d3-a9e6-8aa9a456ad34.jpg',
   eye_of_ifstrid: '2124ac8f-bc56-4858-af55-25cbf11b3c70.jpg',
-  // Caves of Ifstrid: Mapinguari Demon.
+  // Svartalfheim: Mapinguari Demon.
   stone_hammer: 'c0308ef7-f472-4762-b856-8fa9c142f606.jpg',
   gut_tendrils: '2858c699-f18d-47cb-9398-38ea50a1244b.jpg',
   gut_maw: '2b50fd83-4362-49a3-b539-30df55df8855.jpg',
-  // Caves of Ifstrid: Arachnid Priestess.
+  // Svartalfheim: Arachnid Priestess.
   spider_glaive: 'e406c09a-e0ce-43d6-898d-dbd5589b5a2e.jpg',
   pale_venom: '55219f15-da89-404d-95db-7da09ef93121.jpg',
   spiderling_tide: 'e2ee5345-2e10-42ad-8c1a-b647e1a96bcc.jpg',
-  // Caves of Ifstrid: Arachne's Sentinel (elite).
+  // Svartalfheim: Arachne's Sentinel (elite).
   four_claw_rake: '63fc4656-4509-44f9-be90-60453bfbdd04.jpg',
   sentinel_fang: '077e49fe-c621-463a-b845-40af5376c918.jpg',
   stalactite_pounce: 'dc40a94b-80fd-4ba5-894b-7ae0012b03be.jpg',
   the_webs_listen: '98261f84-e3e6-478a-a9c5-b2caf9a60f8f.jpg',
   arachne_s_sentinel: '4062b6d1-8457-463f-aaa2-4128bf148780.jpg',
-  // Caves of Ifstrid: Spiderwere.
+  // Svartalfheim: Spiderwere.
   hooked_claws: 'd65cbd1f-99c9-45a7-98c8-924c35c65520.jpg',
   silk_lasso: 'b06e26c2-e8e3-4343-93d9-e1b4595f7445.jpg',
   turning_bite: '839ee737-95c3-4ab2-a543-f6ce4177e75a.jpg',
-  // Caves of Ifstrid: Cursed Drider (elite).
+  // Svartalfheim: Cursed Drider (elite).
   twin_axe_chop: 'b87367a3-2b03-430d-8c93-4ac38a14da2f.jpg',
   whirling_axes: '5083cdf1-b902-4729-9dd7-9aff1d16d76c.jpg',
   pinning_legs: '65f8f39c-f3d6-4831-ab7b-e214b5ff19f0.jpg',
   debt_of_silk: '0136b802-bb3b-43c2-8f2b-19d7b18fb84f.jpg',
-  // Caves of Ifstrid: Arachnophobic Horror (mini-boss).
+  // Svartalfheim: Arachnophobic Horror (mini-boss).
   scythe_leg: '05cae0e3-bd17-4562-8b1e-b17e740946c7.jpg',
   leg_storm: 'a0fdc8fd-b5b6-4e38-a4d7-e6b2ac22cb1a.jpg',
   impale_and_lift: 'dec1a9e2-a31a-4853-afc4-2e764c4547fd.jpg',
   skittering_dread: '8fb5f577-36a2-49ad-9d8d-963956d9d36b.jpg',
   venom_barbs: '989a2812-faaa-47ed-88d0-84efdb9945d6.jpg',
   too_many_legs: 'b23e4d54-9be1-4071-a2a3-3c2eb1bfb8eb.jpg',
-  // Caves of Ifstrid: Ghostweb Specter.
+  // Svartalfheim: Ghostweb Specter.
   grave_touch: '932e6f4d-ccc9-45ae-b437-700c4f347a0f.jpg',
   wail_of_the_webbed: 'e60b2266-6c64-4829-a488-51bd2d01e197.jpg',
   phantom_web: '8cf50bed-c9df-4776-9128-8b2b3633ddda.jpg',
-  // Caves of Ifstrid: Arthropod Myrmidon (elite).
+  // Svartalfheim: Arthropod Myrmidon (elite).
   twin_blade_slash: 'c3470553-5dfb-45d5-bf28-370fd2b0aa3c.jpg',
   reaping_sweep: '89e5abfa-d914-43c5-8888-201b927a0916.jpg',
   mandible_bite: 'e8e0b369-e426-4fca-b61e-ebacbc6ff0d2.jpg',
   leaping_strike: '0e404e8a-c104-44c0-b5fb-aa793c9b4cf8.jpg',
   myrmidon_s_discipline: '6bf02ae1-32ac-4a5b-9d58-ac4b60c3c1cd.jpg',
-  // Caves of Ifstrid: Dark Elf Arachneborn (elite).
+  // Svartalfheim: Dark Elf Arachneborn (elite).
   web_spear: '03edcd04-1f40-43b4-ac27-72cf658529f7.jpg',
   pincer_strike: 'c9e22569-2e1e-4d2a-b24d-312f11343e1b.jpg',
   scything_legs: '2070d01b-4a46-49b8-8df8-69d605672a25.jpg',
   herding_bash: '43b3ab9c-a66d-445b-91a4-d81710a737d0.jpg',
   sightless_sisters: 'ae1d768c-17b4-4b43-96dd-b36b4aa7c88e.jpg',
-  // Caves of Ifstrid: The Fleshsmith's Daughter (mini-boss).
+  // Svartalfheim: The Fleshsmith's Daughter (mini-boss).
   spear_lunge: '73a9f33b-10e3-4e89-afa5-a49ac44c44bb.jpg',
   many_arms: 'ba834d14-f5fe-4726-a23e-389c51a45f9a.jpg',
   twin_shield_guard: 'b3d4ca7d-8e23-41c2-854b-9b9f546ff715.jpg',
@@ -429,13 +429,13 @@ export const SKILL_ICONS: Record<string, string> = {
   bile_burst: 'd747d2a2-9443-46c9-9afb-b4238206806a.jpg',
   scream_of_the_remade: '2da7a9f8-62e1-4db9-ae95-421c9878ee70.jpg',
   her_father_s_masterpiece: '11fe067c-1a5c-4000-a29b-c61e8f1a970a.jpg',
-  // Caves of Ifstrid: Cloaker (elite).
+  // Svartalfheim: Cloaker (elite).
   tail_hook: 'dfbb1c45-d635-49f3-8bf8-b4ba1542035d.jpg',
   living_shroud: '5a999de0-a9ff-4c53-af2f-9e52f6146fa7.jpg',
   unnerving_moan: '674b3c69-49bb-4a59-b979-8485f5643d2d.jpg',
   shadow_copies: '74e77b8f-9e33-4899-9248-087bfc577732.jpg',
   cloak_in_the_dark: 'dbb9dd35-744c-48b3-ac7d-3a451f1ff541.jpg',
-  // Caves of Ifstrid: Basilisk (elite).
+  // Svartalfheim: Basilisk (elite).
   crushing_jaws: '56d25252-94e6-4df0-bc18-662525f26c65.jpg',
   tongue_lash: '3d2d4bdc-853a-4910-a3de-9541659a83f1.jpg',
   petrifying_gaze: 'cb3ae833-da23-4f87-bd9e-fbb2191b7434.jpg',
@@ -443,7 +443,7 @@ export const SKILL_ICONS: Record<string, string> = {
   spiked_tail_sweep: '690bd333-82c9-41b1-a932-ed8bb97dc1cc.jpg',
   stone_crunch: 'b5aee3a1-5d2e-4f68-b2b4-1333fa2f903c.jpg',
   warden_of_stone: '2751b7c4-928e-44d0-abf6-55178923ab3b.jpg',
-  // Caves of Ifstrid: The Drider Exile (guardian).
+  // Svartalfheim: The Drider Exile (guardian).
   scimitar_cut: 'c14fa921-ac9e-406f-82bb-6640eae6056c.jpg',
   dual_blades: '025155d4-f55f-453d-a1c2-710995cf130a.jpg',
   poisoned_edge: '9e22054a-0543-4b1d-9ae5-dbeaa5d4bc62.jpg',
@@ -451,21 +451,21 @@ export const SKILL_ICONS: Record<string, string> = {
   exile_s_darkness: '0871c0d8-e3d3-4c64-b8cf-2a3170010851.jpg',
   leg_barrage: '3011a0f4-5106-4bc3-a5e9-7f2794a68a54.jpg',
   the_fallen_favourite: '43532d27-aced-4296-858f-9173835930c8.jpg',
-  // Caves of Ifstrid: Drow Warrior (female).
+  // Svartalfheim: Drow Warrior (female).
   twin_daggers: '3d1b3075-dc24-4062-a477-23251c7e7c84.jpg',
   venom_kiss: 'c9e07bb9-b1f4-4021-91d5-e95ad892bf60.jpg',
   dark_step: 'cd773cb1-501b-4ff2-bcf1-7a7d22965b9e.jpg',
-  // Caves of Ifstrid: Drow Warrior (male).
+  // Svartalfheim: Drow Warrior (male).
   curved_blade: 'af54c5a0-c61e-4f42-9160-e5e308b3f314.jpg',
   hamstring_cut: 'e7b5d5e0-197d-424c-87c0-a37290b65a13.jpg',
   blade_ward: 'bf5a6da0-42d8-4f80-9b92-468e51aba60e.jpg',
-  // Caves of Ifstrid: Drow Priestess (elite).
+  // Svartalfheim: Drow Priestess (elite).
   serpent_scourge: 'e9a1c152-9b3c-4c7c-8177-5180c3aae664.jpg',
   scourge_frenzy: '15ae7ed2-d598-49d5-a7a3-be07d375894f.jpg',
   dark_blessing: '000a3548-abf9-4c13-add7-cda1f201996a.jpg',
   kneel: 'cd68d715-111a-4726-b477-b809709e32ff.jpg',
   voice_of_the_queen: '3245b796-15e0-46b4-ae3d-aa1732d592ab.jpg',
-  // Caves of Ifstrid: Drow Arachnomancer (mini-boss).
+  // Svartalfheim: Drow Arachnomancer (mini-boss).
   hooked_knife: '6cc84a48-2545-47d1-9848-223b892b21e7.jpg',
   swarm_bolt: '15ee96fd-30d5-45f4-8c12-9e74bb19daf8.jpg',
   crawling_carpet: '720927da-68b3-46e1-8384-aa06b212659b.jpg',
@@ -473,14 +473,14 @@ export const SKILL_ICONS: Record<string, string> = {
   brood_swarm: '853cebd5-7f99-42cb-a26a-6e275d037d6e.jpg',
   scatter: '88548d8a-4db0-4b87-aaea-5d1e833e0c95.jpg',
   master_of_the_swarm: 'ac45d0a3-a41b-4f27-b22a-402a2a30ac4c.jpg',
-  // Caves of Ifstrid: Bulette (mini-boss).
+  // Svartalfheim: Bulette (mini-boss).
   shark_bite: '6d5ea989-2bad-46be-80b8-795c825929bb.jpg',
   claw_rake: 'ae3ead4a-ddd2-45f5-b76c-a6bc274602a0.jpg',
   deadly_leap: 'd3ed69b1-213a-46c0-aa59-b1685fc733a2.jpg',
   burrow: '1b09f760-5db5-463f-af09-78de66761787.jpg',
   erupt: 'ffc6546e-e1a3-433a-9e56-45edc0372cbf.jpg',
   the_land_shark: 'cae4a527-59f2-4c98-97e9-2e3b22ea569e.jpg',
-  // The Wilds: Thornweave Dryads (claws, root orb, bow, blades; Heartwood Bond shared).
+  // Vanaheim: Thornweave Dryads (claws, root orb, bow, blades; Heartwood Bond shared).
   thorn_talons: '96715674-4cb3-406e-8929-afca40117555.jpg',
   briar_rake: 'ad00732c-323b-4978-8a99-8dc3c6723b9a.jpg',
   treestride: 'c9075820-1bca-4d79-87f2-107e461a488e.jpg',
@@ -496,7 +496,7 @@ export const SKILL_ICONS: Record<string, string> = {
   sickle_flurry: 'd08d5303-05c5-41cc-bd65-3167cbd36db4.jpg',
   leaping_reap: '174bdc62-6436-4ffc-9ab1-d53212f30e0d.jpg',
   mantis_guard: '0a9b9355-7d52-4a09-be82-0e5fa46c2bd2.jpg',
-  // The Wilds: Naelithir Gladeguard knights (elites).
+  // Vanaheim: Naelithir Gladeguard knights (elites).
   thornspear_thrust: '94af4c5c-b0d1-4f01-af63-5ef5091946d6.jpg',
   impaling_lunge: '2c72bd80-02a5-4165-8a81-ae27bdcb875c.jpg',
   gladeguard_rush: 'b87ecac2-53d2-4164-af34-0195225ba715.jpg',
@@ -521,7 +521,7 @@ export const SKILL_ICONS: Record<string, string> = {
   plant_the_staff: '3ce79915-642f-494d-8317-0185f12a933c.jpg',
   withering_crown: '74d98926-7c8e-4c9c-933a-64e63886d673.jpg',
   heartseed_of_the_north: '667ff80a-bd2f-4751-835e-2a13c0c05dd0.jpg',
-  // The Wilds: the Four Wardens (Oakendryad guardians).
+  // Vanaheim: the Four Wardens (Oakendryad guardians).
   oaken_stomp: '342fe79d-4fc0-4a7b-b98b-a77375e3df99.jpg',
   scythe_arm: 'a7bdc7d3-07bb-4cab-b347-4996bfc2c7c0.jpg',
   thornvine_lash: '647690ae-b15a-49af-9ba6-aa6a2257f93c.jpg',
@@ -535,7 +535,7 @@ export const SKILL_ICONS: Record<string, string> = {
   stoneclub_quake: '612af673-9fd4-498b-873a-e50786f4467e.jpg',
   blight_blossom: '42117591-5936-4fb8-b0cb-f7441bdc7d3f.jpg',
   heart_in_the_bloom: '595c68c6-a56b-41ae-9e41-baf00b539769.jpg',
-  // The Wilds: Miranil Gladehunters (centaur + rider elites).
+  // Vanaheim: Miranil Gladehunters (centaur + rider elites).
   trampling_charge: '55b3b3ad-60bf-4d0a-b916-96818ec164ca.jpg',
   rider_and_mount: '7f7d55c2-542f-4762-b9f0-83666a8ed82a.jpg',
   axe_chop: 'fcd2cbea-524f-4289-a82f-a1815b29bc67.jpg',
@@ -550,7 +550,7 @@ export const SKILL_ICONS: Record<string, string> = {
   axe_haft: 'ee3d1777-1990-4846-886d-73f8c09b8f69.jpg',
   great_axe_cleave: '65135122-0c0f-41c3-b415-fb63b5ed6414.jpg',
   saddle_shot: '22abd709-c3dd-4fa1-b9d9-48ddac1fea67.jpg',
-  // The Wilds: Wildpact Wyrdstriders.
+  // Vanaheim: Wildpact Wyrdstriders.
   wyrd_blade: 'd8493515-bcee-4a4b-bfcb-fe513047445a.jpg',
   leaping_cut: '3f9fa023-e6e6-4683-87fe-62e54fdc6010.jpg',
   wild_dance: 'e4de1a43-14e0-460f-80d3-d851416ba98d.jpg',
@@ -563,44 +563,44 @@ export const SKILL_ICONS: Record<string, string> = {
   ram_charge: '18cfef12-0bad-46b5-9c20-97d2f65bf27f.jpg',
   pact_guard: '6af2a889-7bae-41aa-8701-6662b38fe740.jpg',
   wyrd_passing: 'c93c3f9a-86b3-4598-a187-7e0839150fda.jpg',
-  // The Wilds: Baby Cockatrices (Calcify shared with the adult).
+  // Vanaheim: Baby Cockatrices (Calcify shared with the adult).
   toothed_peck: '851ca2b1-4927-4573-8a96-08088ddaec9e.jpg',
   brood_screech: 'd54e6b72-c1d9-4d91-9d88-c04b9f988982.jpg',
   hatchling_lunge: '9f469bfd-f6d6-4e74-8838-8ac734a7faef.jpg',
   grit_spit: '28a213c4-d82b-4ede-a081-cf360e1cb4bd.jpg',
   calcify: '622ce593-7c9c-4d18-a100-f92612df0684.jpg',
-  // The Wilds: Cockatrice (mini-boss).
+  // Vanaheim: Cockatrice (mini-boss).
   beak_crush: '8be9021d-973f-4b31-b09f-a255ec6176d6.jpg',
   wing_rake: 'cfece9a7-345d-490c-92be-9b24e77dab4d.jpg',
   stone_shriek: 'e0b54c6d-8390-4de9-922d-74bebb3d6857.jpg',
   calcifying_breath: '08b1d64f-6735-4c1d-989c-fc41c7eedaa1.jpg',
   statue_smash: '8f479279-b7dc-4ac8-ba2f-4b238a47c59d.jpg',
   the_statue_garden: '745892e8-af5f-48bf-a1ea-2b6158acca1b.jpg',
-  // The Wilds: Dire Jackalope (mini-boss).
+  // Vanaheim: Dire Jackalope (mini-boss).
   gnashing_bite: '3564a776-1685-4607-a18c-62de49339790.jpg',
   clutching_tongue: 'c2bd00c6-f853-4d9a-ade3-36b3cba9b851.jpg',
   warren_thump: 'f0faf72c-de0e-4f8c-a902-bbd95741b172.jpg',
   spill_the_warren: 'd83ac208-d3de-486d-b789-16e1058978a0.jpg',
   bounding_leap: '894ce905-59ba-488c-ae81-a00d9617791d.jpg',
   mother_of_the_warren: 'f64d72ee-70c9-4183-a046-d2db05ed6811.jpg',
-  // The Wilds: Jackalope.
+  // Vanaheim: Jackalope.
   sabre_bite: 'dc88b2a6-88f1-4803-9c36-f2b422761504.jpg',
   antler_pounce: '7190a441-d1c2-40c1-a780-4c3207fc5c6e.jpg',
   spine_flick: 'f622bdb2-08fe-4262-9cfb-61805b468dfb.jpg',
   hit_and_hop: '998cf042-e8ac-4f63-b991-5ea948865741.jpg',
-  // The Wilds: Werewolf Kin Alpha (mini-boss).
+  // Vanaheim: Werewolf Kin Alpha (mini-boss).
   raking_talons: '304bc3a9-aa0d-4d78-b345-2c2b958ce291.jpg',
   gutting_swipe: '8dd2dd36-fe9c-44ee-be35-ea68a9746b32.jpg',
   bone_crack_howl: '4dca1941-2d11-4db7-a209-3333d22b2fc8.jpg',
   throat_lunge: '08f919f6-a3f0-4bdf-926d-002a504a39d7.jpg',
   hunt_the_weak: 'd3626018-1585-41f3-945d-d6c61149580e.jpg',
   the_unfinished_change: '5974213a-7a30-41cd-b64e-1290f3f5efa8.jpg',
-  // The Wilds: Werewolf Kin.
+  // Vanaheim: Werewolf Kin.
   snapping_bite: 'e52d00e9-0627-4edf-9400-5cfb72b25ac2.jpg',
   crippling_bite: '8e95dbb0-12a3-4809-8e58-575065f8515d.jpg',
   flank_rake: 'c385e30f-fef1-4bde-96e4-432a331e277d.jpg',
   run_with_the_pack: 'c22a6e7d-5a75-487a-81cb-0422c98f757e.jpg',
-  // The Wilds, Gravebound (Cadmus's forgotten kingdom): Fleshgrafted Bailiffs.
+  // Vanaheim, Gravebound (Cadmus's forgotten kingdom): Fleshgrafted Bailiffs.
   falchion_chop: 'bd2fbc73-5189-486b-99d5-9cb65624d92f.jpg',
   shoulder_barge: '15351af1-848d-485b-80da-39d666487e8d.jpg',
   bailiff_s_sentence: '5d0368bb-1821-4c43-85d7-a88716a79740.jpg',
@@ -615,7 +615,7 @@ export const SKILL_ICONS: Record<string, string> = {
   beat_into_submission: '799a0874-e855-4a01-846e-18c867138255.jpg',
   wailing_helm: '1db0c73b-1ec1-4845-b858-06e53797fbcb.jpg',
   grafted_flesh: '7900e2ef-93a8-40f0-95bd-7b99adfcb929.jpg',
-  // The Wilds, Gravebound: Fleshgrafted Wardens.
+  // Vanaheim, Gravebound: Fleshgrafted Wardens.
   sickle_hand: '35a53250-894e-4cc2-b322-0c07deb70956.jpg',
   harvest_of_limbs: 'e7cce83c-b985-4b9c-a770-9649ad73be62.jpg',
   clutching_arms: '24166bb9-b25e-4781-af00-a85f62c0b865.jpg',
@@ -629,7 +629,7 @@ export const SKILL_ICONS: Record<string, string> = {
   rally_the_court: '38f7d10e-860e-4321-b5f1-14289eceebef.jpg',
   reaching_mass: '6872402c-2ce0-40b7-a871-cd3e5c447ddb.jpg',
   many_hands: '4c13bd82-2b2c-402e-9905-8052a2d07ca9.jpg',
-  // The Wilds, Gravebound: Gravebound Reverends.
+  // Vanaheim, Gravebound: Gravebound Reverends.
   staff_smite: 'bb91b5fb-3769-4240-bfab-17a0b9bf428a.jpg',
   eye_of_the_throne: '20b27a1a-4a54-4953-939d-263be504c602.jpg',
   deathly_glare: '8f617319-350f-4b41-a9a5-1802b098fad2.jpg',
@@ -643,7 +643,7 @@ export const SKILL_ICONS: Record<string, string> = {
   skull_mace: 'ca171435-d9da-4e54-9d57-4ab424f71f6a.jpg',
   grave_command: 'bfcc3282-ffec-4731-9932-b8cb1cab7a7a.jpg',
   bone_lock: 'cc5973ee-e440-4ea4-aa29-3e40e40ae093.jpg',
-  // The Wilds, Gravebound: Gravebound Watchmen.
+  // Vanaheim, Gravebound: Gravebound Watchmen.
   notched_sword: 'cdb60bba-18e9-4e51-a2e9-dc4513a1f61f.jpg',
   dead_man_s_grip: 'bd9f3eee-1bfe-488b-a957-2d12ff961189.jpg',
   serrated_pike: '1a9781b3-1d7f-4d20-a3ac-da2ba89e1599.jpg',

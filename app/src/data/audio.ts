@@ -647,7 +647,7 @@ export const ABILITY_SOUNDS: Record<string, string> = {
   "the_last_breath": "77f5a561-2544-491e-b1af-2c42073bf6e6",
   "the_contract": "1b1f4dcd-1fd7-4ce2-8301-5c8b2320b0b6",
   "cinder_web": "1a33fd8d-547e-4d91-8dac-eb58777a4100",
-  // Frozen North enemies (1.25.0).
+  // Niflheim enemies (1.25.0).
   "phalanx_thrust": "edaefa89-fd59-48d7-bea6-12ed392d1877",
   "shield_lock": "781113ac-0ef7-4e97-acb0-200ee2803ace",
   "phalanx_push": "2b96f25c-9ce9-4020-972d-d5dfab49def2",
@@ -1229,10 +1229,10 @@ export const themeUrl = (id: string) => `${AUDIO_BASE}${id}.mp3`
 /** Region music: loops in the background on the GM's screen (picked on the Dice card) and steps aside for boss themes. */
 export const REGION_TRACKS: ThemeInfo[] = [
   { key: 'altar', name: 'Altar (rest)', id: '6692a5fa-54e1-4c86-b645-60ffa1e7b8cd' },
-  { key: 'frozennorth', name: 'Frozen North (snowy forest)', id: '66e025a7-008a-4450-8db9-4b889cfd4e7b' },
+  { key: 'frozennorth', name: 'Niflheim (snowy forest)', id: '66e025a7-008a-4450-8db9-4b889cfd4e7b' },
   { key: 'caldenskeep', name: "Calden's Keep (inside)", id: '69da1d12-620e-48ce-adc4-016248775c94' },
   { key: 'dreamwing', name: "Desidia's dream-wing", id: '4eed71e6-0fc3-4d66-bdd4-2b8dd5c49eac' },
-  { key: 'ifstrid', name: 'Caves of Ifstrid', id: '77336046-13ac-4e7c-9844-cd981a3239cb' },
+  { key: 'ifstrid', name: 'Svartalfheim (Caves of Ifstrid)', id: '77336046-13ac-4e7c-9844-cd981a3239cb' },
   { key: 'drowqueen', name: "Drow Queen's caves", id: '2c9fe941-7383-4657-8474-a71468b69230' },
   { key: 'vanaheim', name: "Vanaheim (Kernunos's forest)", id: 'fc8fc9e8-0ca3-49d1-a5ec-4b2a5b644851' },
   { key: 'gravebound', name: "Cadmus's forgotten kingdom", id: 'e642eb73-7d34-4fe7-bcc1-696b6d8c8fa4' },

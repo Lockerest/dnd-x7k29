@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.47.0)
+## Status (late Nov 2026, version 1.48.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -116,6 +116,12 @@ the game's identity, art style and working habits the same from one chat to the 
   d6, 1-3 ignores the taunt (mindless enemies never notice). The classic rules stay the default; he compares both at the
   playtest. If players love it, the full version would drop hero AC rolls and rewrite every enemy's "attack roll / on a miss"
   text (171 sets) for dodge/parry, and raise enemy HP ~1.5x if heroes always hit.
+- 1.48.0: every enemy has a Copy button (same moves, stats, icon/portrait/boss art; full HP, off the map, name numbered "Servant 2").
+  Region keys are Norse now: "Niflheim: ...", "Svartalfheim: ...", "Vanaheim: ...", "Jotunheim: ..." (Muspelheim, Ginnungagap,
+  Alfheim already were); Stats groups and encounter folders too (old encounter folders read as the new names). Older notes below
+  still say Frozen North / Caves of Ifstrid / The Wilds / The Sky: same regions. Yesod: the Lidless Cherub minis can be his 6 eyes,
+  and he calls a Lidless Cherub when his 1st and 3rd eye break (no new move or icon, his call).
+  Niflheim commons: he's printing them (5 plates); portraits/icons for physical minis wait until he builds encounters.
 - Tactics (1.46.0, `app/src/data/tactics.ts`): one line per skill set (every set must have one; data.test checks), in the
   spirit of Keith Ammann (his friend recommended "How to Defend Your Lair" and "Making Enemies"; he won't read them): who it
   targets, terrain and allies, when it flees, surrenders or fights to the end. Shown under each phase in Boss abilities.

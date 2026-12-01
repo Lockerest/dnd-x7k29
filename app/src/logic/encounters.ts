@@ -5,7 +5,20 @@
 import type { Enemy } from './types'
 
 /** Folders in the Encounters list, in story order. */
-export const REGIONS = ['Frozen North', "Arachne's Mountains", "Kernunos's Forest", 'Sky City', "Odi'ram's Lands", 'The Void', "Izat'al's Kingdom", 'Other'] as const
+export const REGIONS = ['Niflheim', 'Svartalfheim', 'Vanaheim', 'Jotunheim', 'Muspelheim', 'Ginnungagap', 'Alfheim', 'Other'] as const
+
+/** Folder names before 1.48.0, read as their Norse names. */
+const OLD_REGIONS: Record<string, string> = {
+  'Frozen North': 'Niflheim',
+  "Arachne's Mountains": 'Svartalfheim',
+  "Kernunos's Forest": 'Vanaheim',
+  'Sky City': 'Jotunheim',
+  "Odi'ram's Lands": 'Muspelheim',
+  'The Void': 'Ginnungagap',
+  "Izat'al's Kingdom": 'Alfheim',
+}
+/** An encounter's folder, old names read as the new ones. */
+export const regionOf = (e: { rg?: string }) => OLD_REGIONS[e.rg || ''] ?? (e.rg || 'Other')
 
 /** One enemy in an encounter: its fresh sheet and where it stands from the formation's top-left (null: off the map, like a waiting phase sheet). */
 export type EncounterMember = { s: Enemy; dx: number | null; dy: number | null }
@@ -22,6 +35,23 @@ export function freshSheet(e: Enemy): Enemy {
   for (const f of RUNTIME) delete s[f]
   s.hp = s.max ?? s.hp
   if (s.pm != null) s.po = s.pm
+  return s
+}
+
+/** "Lidless Cherub" -> "Lidless Cherub 2" (or the next number no other enemy uses). */
+export function copyName(name: string, taken: string[]): string {
+  const base = name.replace(/\s+\d+$/, '').slice(0, 36)
+  const used = new Set(taken)
+  let n = 2
+  while (used.has(`${base} ${n}`)) n++
+  return `${base} ${n}`
+}
+
+/** The "Copy" button: a fresh copy of a sheet (full HP, off the map, no phase link) under the next free number. */
+export function copySheet(e: Enemy, all: Record<string, Enemy>): Enemy {
+  const s = freshSheet(e)
+  delete s.nx
+  s.name = copyName(e.name || 'Enemy', Object.values(all).map((x) => String(x.name)))
   return s
 }
 
@@ -127,7 +157,7 @@ export function byRegion(all: Record<string, Encounter>): [string, [string, Enco
     return i < 0 ? REGIONS.length : i
   }
   for (const [id, e] of Object.entries(all)) {
-    const r = e.rg || 'Other'
+    const r = regionOf(e)
     if (!groups.has(r)) groups.set(r, [])
     groups.get(r)!.push([id, e])
   }

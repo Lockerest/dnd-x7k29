@@ -13,7 +13,7 @@ describe('boss stat presets', () => {
   })
   it('bosses come first, then the regions; a menu value finds its preset', () => {
     expect(STAT_GROUPS[0]!.items).toBe(BOSS_STATS)
-    expect(statPreset('Frozen North (Calden, level 1-3)|Necrolyte')).toMatchObject({ name: 'Necrolyte', rk: 'n' })
+    expect(statPreset('Niflheim (Aethelric, level 1-3)|Necrolyte')).toMatchObject({ name: 'Necrolyte', rk: 'n' })
     expect(statPreset('Bosses|The Jailer (Calden, level 2)')).toMatchObject({ name: 'The Jailer' })
     expect(statPreset('Nowhere|Necrolyte')).toBeUndefined()
   })
