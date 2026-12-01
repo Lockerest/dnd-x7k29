@@ -59,7 +59,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
     },
     {
       "name": "Frostbite Cleave",
-      "dice": "4d10",
+      "dice": "3d8",
       "range": 2,
       "target": "a",
       "text": "No attack roll: a full circle hitting every hero within 2 squares of him. DEX save for half. Frost: dodge only, can’t be parried. Allies of his are not hit."
@@ -89,7 +89,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
     },
     {
       "name": "Shattering Wave",
-      "dice": "5d8",
+      "dice": "4d6",
       "range": 4,
       "target": "a",
       "text": "No attack roll: a ring of golden ice hits every hero within 4 squares. DEX save for half. Dodge only. Heroes behind an ice pillar (full cover) are spared."
@@ -300,7 +300,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
     },
     {
       "name": "Bursting Pods",
-      "dice": "5d8",
+      "dice": "4d8",
       "range": 4,
       "target": "a",
       "text": "No attack roll: pods burst one after another within 4 squares of him. CON save for half. Dodge only. Allies of his are spared."
@@ -321,7 +321,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
     },
     {
       "name": "Vomit of Decay",
-      "dice": "6d6",
+      "dice": "5d6",
       "range": 3,
       "target": "a",
       "text": "No attack roll: a 3-square cone of rotten sludge. CON save for half; fail also means no healing (flasks and abilities) until the end of their next turn. Dodge only."
@@ -365,7 +365,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
     },
     {
       "name": "Bursting Pods",
-      "dice": "5d8",
+      "dice": "4d8",
       "range": 4,
       "target": "a",
       "text": "No attack roll: pods burst one after another within 4 squares of him. CON save for half. Dodge only. Allies of his are spared."
@@ -386,7 +386,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
     },
     {
       "name": "Vomit of Decay",
-      "dice": "6d6",
+      "dice": "5d6",
       "range": 3,
       "target": "a",
       "text": "No attack roll: a 3-square cone of rotten sludge. CON save for half; fail also means no healing (flasks and abilities) until the end of their next turn. Dodge only."
@@ -2140,7 +2140,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 25 to 23. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
+      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 21 to 19. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
     },
     {
       "name": "Gilded Talon",
@@ -2205,7 +2205,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 25 to 23. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
+      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 21 to 19. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
     },
     {
       "name": "Crowned Fang",
@@ -2256,7 +2256,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 25 to 23. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
+      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 21 to 19. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
     },
     {
       "name": "Crowned Fang",
@@ -2321,7 +2321,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 25 to 23. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
+      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 21 to 19. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
     },
     {
       "name": "Crowned Fang",
@@ -2379,7 +2379,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 25 to 23. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
+      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 21 to 19. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
     },
     {
       "name": "Crowned Fang",
@@ -2458,7 +2458,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 25 to 23. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
+      "text": "GM rules. Each region crystal the party destroyed weakens her for the whole fight. Fire: no regeneration (otherwise 30 HP at the start of each of her turns). Blue: AC 21 to 19. Green: loses limited magic immunity (otherwise spells of 6th level or lower can’t target her). Dark grey: loses immunity to poisoned and stunned. White: legendary resistances 5 to 2. Black (Xibalba’s): legendary actions 5 to 3."
     },
     {
       "name": "Echo: Cloud Dragon's Judgement",

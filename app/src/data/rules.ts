@@ -81,11 +81,11 @@ export const ABILITY_DAMAGE: Record<string, { range: number; dice: string; autoH
   },
   "Firebolt": {
     "range": 8,
-    "dice": "2d10"
+    "dice": "2d8"
   },
   "Ember Burst": {
     "range": 6,
-    "dice": "6d6",
+    "dice": "4d6",
     "autoHit": true
   },
   "Backstab": {

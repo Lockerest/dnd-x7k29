@@ -25,8 +25,8 @@ export const BOSS_STATS: Record<string, BossStats> = {
   'Xibalba: phase 1 (rift, level 9)': { name: 'Xibalba', max: 3000, ac: 18, sz: 4, ab: 11, spd: 8, rk: 'u' },
   'Xibalba: phase 2 (brood)': { name: 'Xibalba', max: 2600, ac: 18, sz: 4, ab: 11, spd: 10, rk: 'u' },
   'Xibalba: phase 3 (singularity)': { name: 'Xibalba, the Singularity', max: 2000, ac: 19, sz: 4, ab: 12, spd: 5, rk: 'u' },
-  "Izat'al: phase 1 (sorceress, level 10)": { name: "Izat'al", max: 2800, ac: 25, sz: 1, ab: 12, spd: 6, rk: 'u' },
-  "Izat'al: phase 2 (dragon, phase 3 continues it)": { name: "Izat'al, the Golden Wave", max: 4000, ac: 25, sz: 4, ab: 12, spd: 8, rk: 'u' },
+  "Izat'al: phase 1 (sorceress, level 10)": { name: "Izat'al", max: 2800, ac: 21, sz: 1, ab: 12, spd: 6, rk: 'u' },
+  "Izat'al: phase 2 (dragon, phase 3 continues it)": { name: "Izat'al, the Golden Wave", max: 4000, ac: 21, sz: 4, ab: 12, spd: 8, rk: 'u' },
   // Secret bosses.
   'Desidia: phase 1 (secret, level 3)': { name: 'Desidia, Lady of Slumber', max: 1800, ac: 15, sz: 3, ab: 6, spd: 0, rk: 'u' },
   'Desidia: phase 2 (nightmare)': { name: 'Desidia, the Nightmare', max: 1200, ac: 16, sz: 2, ab: 6, spd: 6, rk: 'u' },

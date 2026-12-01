@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.44.0)
+## Status (late Nov 2026, version 1.45.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -113,9 +113,18 @@ the game's identity, art style and working habits the same from one chat to the 
   the end of its turns, max 3 rounds; size 3+ can't be garroted; dodge only). Old boards/heroes with
   `thief_pilfer` are read as `thief_garrote` (`RENAMED_KEYS` in `logic/board.ts`), and the GM's screen saves
   the fix (`upgradeSaved`). Use RENAMED_KEYS for any future ability rename.
-- Final balance pass (after all classes and minions are done, before the story): review every
-  ability for a party of 4. Known worry: the Assassin's (class id thief) level 1 burst (Backstab 3d6 + its bonus
-  2d6 + the sneak passive 2d6 = 7d6 at level 1) is too high.
+- Balance pass DONE (1.45.0, party of 4). Model (scratchpad scripts): hero HP vs average enemy move per region, and hero
+  damage vs enemy HP. Findings and changes: heroes dropped in ~2 hits by anything, so every class's base HP is x1.5
+  (fighter 210, warrior 225, archer 165, mage 135, assassin 150, sorcerer 135, spearhand 180, magick archer 150, trickster 150,
+  hexblade 180, duelist 165; growth stays +10% base/level). Now normals need 3-4.7 hits, elites ~3, mini-bosses/guardians 2.1-3.6.
+  Assassin: Backstab no longer adds its own +2d6, Sneak Attack is +1d6 (+2d6 at 5, +3d6 at 9): level 1 burst 7d6 -> 4d6. Mage
+  Firebolt 2d8 (was 2d10), Ember Burst 4d6 in a 3-square radius (was 6d6, 4). Cost -1: Piercing Shot (1), Tempest Lances (3),
+  Guard Break (2). No surprise one-shots: Aethelric Frostbite Cleave 3d8, Shattering Wave 4d6; Kernunos Bursting Pods 4d8,
+  Vomit of Decay 5d6 (only untelegraphed moves were above 75% of a hero's HP). Izat'al AC 21 (19 with the blue crystal; it was
+  the 5e Tiamat block's 25/23). Saved boards with the old numbers update themselves (REBALANCED in logic/board.ts); existing
+  heroes keep their old HP until the GM raises it. The backup page (classic/index.html) got the same class numbers; changed skill
+  sets are listed in e2e/parity/kept.ts CHANGED. Still 5e leftovers on Izat'al's crystal row ("spells of 6th level or lower",
+  legendary resistances/actions): ask him how they map to this game.
 - Story idea (Nov 28): Thubacane, the enslaved master smith (Bestiarum Dark Denizens diorama, same pack as
   the Fateweaver), is an NPC held by Arachne. He studies the heroes' weapons, works on them in secret and
   says the truth will come "when the time is right". Each weapon tier (after Arachne, the Nameless King,

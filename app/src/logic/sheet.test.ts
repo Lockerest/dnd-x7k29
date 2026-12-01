@@ -31,6 +31,19 @@ import {
 } from './sheet'
 
 describe('ability board', () => {
+  it('saved boards with the old balance numbers take the 1.45.0 ones; numbers the GM changed stay', () => {
+    const d = defaultBoard()
+    const old: Board = {
+      mage_firebolt: { ...d.mage_firebolt!, d: '2d10', t: '2d10 fire, ranged' },
+      archer_piercing_shot: { ...d.archer_piercing_shot!, c: 2 },
+      warrior_guard_break: { n: 'Guard Break', c: 5 },
+    }
+    const b = upgradeBoard(old)
+    expect(b.mage_firebolt).toEqual(d.mage_firebolt)
+    expect(b.archer_piercing_shot!.c).toBe(1)
+    expect(b.warrior_guard_break).toBe(old.warrior_guard_break)
+    expect(upgradeBoard(b)).toBe(b)
+  })
   it('boards and heroes saved with Pilfer read it as Garrote (Thief became Assassin)', () => {
     const old: Board = { thief_backstab: defaultBoard().thief_backstab!, thief_pilfer: { n: 'Pilfer', v: 'thief', l: 1 } }
     const b = boardOrDefault(old)

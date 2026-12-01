@@ -196,7 +196,7 @@ const COM=[["Dodge Roll",3,"Reaction: when an attack would hit you, roll a DEX s
 const PARRY=["Parry",2,"Reaction (needs a shield or melee weapon): when a weapon, claw, tail or projectile attack would hit you (not a spell effect, flame, frost or beam), roll a STR save (d20 + STR) against its roll. Beat it: no damage, and you may counter-attack once. Miss by 1-2: half damage. Miss by more: full damage. Costs stamina either way. Doesn't use an action.","r"];
 const CS={fighter:"str",archer:"dex",mage:"int",thief:"dex",warrior:"str",sorcerer:"int",spearhand:"str",magickarcher:"dex",trickster:"dex"},WR={fighter:1,archer:8,mage:6,thief:1,warrior:1,sorcerer:6,spearhand:2,magickarcher:8,trickster:1};
 const HEAL0={"Second Wind":{d:"1d10",b:c=>c.level||1},"Mending Light":{d:"2d8",b:c=>mod(c.int)}};
-const AD0={"Power Strike":{r:1,d:"2d8"},"Multi-Slash":{r:1,d:"2d6"},"Shield Bash":{r:1,d:"1d4",t:1},"Piercing Shot":{r:8,d:"2d6"},"Triple Volley":{r:6,d:"3d4"},"Pinning Shot":{r:6,d:"1d6",t:1},"Firebolt":{r:8,d:"2d10"},"Ember Burst":{r:6,d:"6d6",t:1},"Backstab":{r:1,d:"3d6"},"Cutting Flurry":{r:1,d:"2d6"}};
+const AD0={"Power Strike":{r:1,d:"2d8"},"Multi-Slash":{r:1,d:"2d6"},"Shield Bash":{r:1,d:"1d4",t:1},"Piercing Shot":{r:8,d:"2d6"},"Triple Volley":{r:6,d:"3d4"},"Pinning Shot":{r:6,d:"1d6",t:1},"Firebolt":{r:8,d:"2d8"},"Ember Burst":{r:6,d:"4d6",t:1},"Backstab":{r:1,d:"3d6"},"Cutting Flurry":{r:1,d:"2d6"}};
 const AD={},HEAL={},CHK={},HC={},ABN={},CH={};
 const SKINS=[
 ["classic","Ivory","#e9e2d0","white","plastic"],["black","Obsidian","#1b1b22","black","plastic"],
@@ -210,15 +210,15 @@ const SKINS=[
 ["force","Force","#a64ac9","force","glass"],["psychic","Psychic","#d94ab0","psychic","glass"],["necrotic","Necrotic","#3a3a3a","necrotic","glass"],["radiant","Radiant","#f9b333","radiant","glass"],
 ["starynight","Starry Night","#2b3a8a","starynight","glass"],["glitterparty","Glitter","#d96ad9","glitterparty","glass"],["dragons","Dragons","#a02020","dragons","glass"],["rainbow","Rainbow","linear-gradient(90deg,#e33,#fb3,#3c5,#38f,#a4f)","rainbow","glass"]];
 const C={
-fighter:{n:"Fighter",d:"Tough, 20 stamina back per turn",hp:140,st:100,rg:20,ab:[["Power Strike",2,"+1d8 damage on a hit"],["Multi-Slash",3,"One extra attack this turn"],["Shield Bash",2,"STR save or target is knocked prone"],["Second Wind",3,"Heal 1d10 + level"]]},
-archer:{n:"Archer",d:"Ranged, steady stamina",hp:110,st:100,rg:20,ab:[["Piercing Shot",2,"+1d6, ignores half cover"],["Triple Volley",3,"Three arrows, each at -2 to hit"],["Pinning Shot",2,"DEX save or speed 0 until your next turn"],["Hunter's Eye",1,"Mark a weak point: next hit crits on 19-20"]]},
-mage:{n:"Mage",d:"Big pool, slow regen",hp:90,st:140,rg:10,ab:[["Firebolt",1,"2d10 fire, ranged"],["Ember Burst",4,"20 ft radius, 6d6 fire, DEX half"],["Arcane Ward",3,"Absorb 50 + 10 per level damage"],["Mending Light",3,"Heal 2d8 + INT, once per turn"]]},
-thief:{n:"Assassin",d:"Silent, strikes from behind",hp:100,st:100,rg:20,ab:[["Backstab",2,"+2d6 with advantage or ally adjacent"],["Cutting Flurry",2,"Two quick light-weapon attacks"],["Smoke Bomb",3,"5 ft cloud, heavily obscured, free Disengage"],["Garrote",2,"Wire grab from behind: restrained, silenced, bleeds each turn"]]},
-warrior:{n:"Warrior",d:"Heavy weapons, hits hard",hp:150,st:100,rg:20,ab:[["Heavy Swing",2,"A big two-handed swing"],["Guard Break",3,"Smash through a shield"],["Brace",1,"Plant your feet: harder to stagger"]]},
-sorcerer:{n:"Sorcerer",d:"Elemental caster, wide area",hp:90,st:140,rg:10,ab:[["Elemental Bolt",1,"A bolt of fire, ice or lightning"],["Burning Ground",3,"Scorch an area"],["Frost Veil",3,"Resist cold and fire for the fight"]]},
-spearhand:{n:"Mystic Spearhand",d:"Spear and magick, pulls enemies in",hp:120,st:110,rg:20,ab:[["Spear Thrust",1,"A reaching thrust"],["Sweeping Lance",2,"A wide spear sweep"],["Pull Stance",2,"Ready to pull an enemy in"]]},
-magickarcher:{n:"Magick Archer",d:"Enchanted arrows and sigils",hp:100,st:120,rg:15,ab:[["Enchanted Arrow",1,"An arrow charged with magick"],["Sigil Shot",2,"An arrow that leaves a sigil"],["Healing Sigil",3,"Heal 2d6 + INT"]]},
-trickster:{n:"Trickster",d:"Illusions and decoys",hp:100,st:110,rg:20,ab:[["Quick Jab",1,"A fast jab"],["Mirror Step",2,"Step aside and leave an image"],["Distract",1,"Dex check to pull attention"]]}};
+fighter:{n:"Fighter",d:"Tough, 20 stamina back per turn",hp:210,st:100,rg:20,ab:[["Power Strike",2,"+1d8 damage on a hit"],["Multi-Slash",3,"One extra attack this turn"],["Shield Bash",2,"STR save or target is knocked prone"],["Second Wind",3,"Heal 1d10 + level"]]},
+archer:{n:"Archer",d:"Ranged, steady stamina",hp:165,st:100,rg:20,ab:[["Piercing Shot",1,"+1d6, ignores half cover"],["Triple Volley",3,"Three arrows, each at -2 to hit"],["Pinning Shot",2,"DEX save or speed 0 until your next turn"],["Hunter's Eye",1,"Mark a weak point: next hit crits on 19-20"]]},
+mage:{n:"Mage",d:"Big pool, slow regen",hp:135,st:140,rg:10,ab:[["Firebolt",1,"2d8 fire, ranged"],["Ember Burst",4,"15 ft radius, 4d6 fire, DEX half"],["Arcane Ward",3,"Absorb 50 + 10 per level damage"],["Mending Light",3,"Heal 2d8 + INT, once per turn"]]},
+thief:{n:"Assassin",d:"Silent, strikes from behind",hp:150,st:100,rg:20,ab:[["Backstab",2,"3d6; Sneak Attack adds its dice with advantage or an ally adjacent"],["Cutting Flurry",2,"Two quick light-weapon attacks"],["Smoke Bomb",3,"5 ft cloud, heavily obscured, free Disengage"],["Garrote",2,"Wire grab from behind: restrained, silenced, bleeds each turn"]]},
+warrior:{n:"Warrior",d:"Heavy weapons, hits hard",hp:225,st:100,rg:20,ab:[["Heavy Swing",2,"A big two-handed swing"],["Guard Break",3,"Smash through a shield"],["Brace",1,"Plant your feet: harder to stagger"]]},
+sorcerer:{n:"Sorcerer",d:"Elemental caster, wide area",hp:135,st:140,rg:10,ab:[["Elemental Bolt",1,"A bolt of fire, ice or lightning"],["Burning Ground",3,"Scorch an area"],["Frost Veil",3,"Resist cold and fire for the fight"]]},
+spearhand:{n:"Mystic Spearhand",d:"Spear and magick, pulls enemies in",hp:180,st:110,rg:20,ab:[["Spear Thrust",1,"A reaching thrust"],["Sweeping Lance",2,"A wide spear sweep"],["Pull Stance",2,"Ready to pull an enemy in"]]},
+magickarcher:{n:"Magick Archer",d:"Enchanted arrows and sigils",hp:150,st:120,rg:15,ab:[["Enchanted Arrow",1,"An arrow charged with magick"],["Sigil Shot",2,"An arrow that leaves a sigil"],["Healing Sigil",3,"Heal 2d6 + INT"]]},
+trickster:{n:"Trickster",d:"Illusions and decoys",hp:150,st:110,rg:20,ab:[["Quick Jab",1,"A fast jab"],["Mirror Step",2,"Step aside and leave an image"],["Distract",1,"Dex check to pull attention"]]}};
 const NUM=[["level","Level"],["atn","Attunements"],["ac","AC"],["maxHp","Max HP"],["maxSt","Max stamina"],["rg","Regen/turn"],["spd","Speed (sq)"],["maxFl","Flasks max"],["souls","Souls"],["str","STR"],["dex","DEX"],["con","CON"],["int","INT"],["wis","WIS"],["cha","CHA"]];
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function parryMode(c){if(!c||c.pw==="x")return"";if(c.shield)return"n";if(c.pw==="d")return"d";if(c.pw==="n")return"n";return["fighter","warrior","spearhand","thief","trickster"].includes(c.cls)?"n":""}
@@ -564,7 +564,7 @@ const VROWS=[
 ["thief","Ghost Step",9,2,"util","",0,0,"","Reaction, no action needed. After being hit, vanish and reappear up to 15 ft away. Once per round.","👻"],
 ["thief","Heartseeker",10,5,"atk","8d6",1,0,"","Auto-crit from behind or with an ally adjacent.","💀","10d6",20],
 ["warrior","Heavy Swing",1,2,"atk","2d6",1,0,"","A big two-handed swing.","🔨"],
-["warrior","Guard Break",1,3,"atk","1d10",1,0,"","Smash through a shield.","🪓"],
+["warrior","Guard Break",1,2,"atk","1d10",1,0,"","Smash through a shield.","🪓"],
 ["warrior","Brace",1,1,"util","",0,0,"","Plant your feet: harder to stagger.","🧱"],
 ["warrior","Skullsplitter",3,4,"atk","3d12",1,0,"","One crushing blow with extra stagger.","🔨","4d12",10],
 ["warrior","Ground Slam",5,3,"atk","3d8",1,0,"","10 ft radius. STR save or prone.","🌋"],
@@ -575,7 +575,7 @@ const VROWS=[
 ["sorcerer","Elemental Bolt",1,1,"atk","2d8",6,0,"","A bolt of fire, ice or lightning.","🔥"],
 ["sorcerer","Burning Ground",1,3,"atk","3d6",6,1,"","Scorch an area, no attack roll.","🌋"],
 ["sorcerer","Frost Veil",1,3,"util","",0,0,"","Resist cold and fire for the fight.","🧊"],
-["sorcerer","Tempest Lances",3,4,"atk","3d8",8,0,"","Three lances. Choose fire, ice or lightning for each one: any mix is allowed.","🌩️","4d10",10],
+["sorcerer","Tempest Lances",3,3,"atk","3d8",8,0,"","Three lances. Choose fire, ice or lightning for each one: any mix is allowed.","🌩️","4d10",10],
 ["sorcerer","Elemental Ward",5,3,"util","",0,0,"","You and an ally resist one chosen element.","🔰"],
 ["sorcerer","Elemental Surge",6,4,"atk","5d8",8,0,"","A surge of a chosen element.","🌪️","7d8",15],
 ["sorcerer","Chain Lightning",7,4,"atk","4d8",8,0,"","Jumps to up to 4 enemies. DEX save for half.","⚡"],

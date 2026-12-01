@@ -41,7 +41,7 @@ describe('characters', () => {
     expect(pendingIds(chars)).toEqual(['b', 'c'])
   })
   it('a new character uses the class table', () => {
-    expect(newCharacter('archer', '  Lyra ', 'p1')).toMatchObject({ name: 'Lyra', cls: 'archer', hp: 110, maxHp: 110, st: 100, maxSt: 100, rg: 20, ap: false, x10: true, log: ['Joined the party'] })
+    expect(newCharacter('archer', '  Lyra ', 'p1')).toMatchObject({ name: 'Lyra', cls: 'archer', hp: 165, maxHp: 165, st: 100, maxSt: 100, rg: 20, ap: false, x10: true, log: ['Joined the party'] })
     expect(newCharacter('mage', '', 'gm')).toMatchObject({ name: 'Nameless', ap: true, st: 140 })
   })
   it('takeover requests', () => {

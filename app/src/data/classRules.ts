@@ -33,7 +33,7 @@ export const CLASS_RULES: Record<ClassId, ClassRule[]> = {
     { name: 'Affinity', text: 'You resist the last element you cast until your next turn.' },
   ],
   thief: [
-    { name: 'Sneak Attack', text: 'Once per turn, +2d6 damage against an enemy that is unaware, distracted or flanked by an ally (+3d6 at level 5, +4d6 at level 9).' },
+    { name: 'Sneak Attack', text: 'Once per turn, +1d6 damage against an enemy that is unaware, distracted or flanked by an ally (+2d6 at level 5, +3d6 at level 9).' },
     { name: 'Slippery', text: 'Moving away from enemies never gives them a free attack.' },
   ],
   trickster: [

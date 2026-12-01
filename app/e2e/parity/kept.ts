@@ -16,8 +16,13 @@ export const keptList = <T>(mine: T[], theirs: unknown[], key: (x: T) => unknown
  * Entries the GM chose to change since the cutover (they no longer match the backup):
  * - chain_pull: a new Chain Pull sound (a heavy throw, then a strong pull).
  * - Kernunos: phase 3 (rooted): also has all his phase 2 moves after the rooted ones.
+ * - 1.45.0 balance pass (no surprise one-shots): Aethelric's Frostbite Cleave 3d8 and Shattering Wave 4d6,
+ *   Kernunos's Bursting Pods 4d8 and Vomit of Decay 5d6. (The classes' numbers were changed on the backup page too.)
  */
-export const CHANGED = { abilitySounds: ['chain_pull'], skillSets: ['Kernunos: phase 3 (rooted)'] }
+export const CHANGED = {
+  abilitySounds: ['chain_pull'],
+  skillSets: ['Kernunos: phase 3 (rooted)', 'Aethelric: phase 1 (all)', 'Aethelric: phase 2 (golden)', 'Kernunos: phase 2 (all)'],
+}
 
 /** `theirs` without the given keys. */
 export const without = <T>(theirs: Record<string, T>, keys: string[]): Record<string, T> => Object.fromEntries(Object.entries(theirs).filter(([k]) => !keys.includes(k)))

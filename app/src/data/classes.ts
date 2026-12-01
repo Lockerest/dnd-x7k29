@@ -13,7 +13,7 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
   "fighter": {
     "name": "Fighter",
     "description": "Tough, 20 stamina back per turn",
-    "hp": 140,
+    "hp": 210,
     "stamina": 100,
     "regen": 20,
     "abilities": [
@@ -42,13 +42,13 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
   "archer": {
     "name": "Archer",
     "description": "Ranged, steady stamina",
-    "hp": 110,
+    "hp": 165,
     "stamina": 100,
     "regen": 20,
     "abilities": [
       {
         "name": "Piercing Shot",
-        "cost": 2,
+        "cost": 1,
         "text": "+1d6, ignores half cover"
       },
       {
@@ -71,19 +71,19 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
   "mage": {
     "name": "Mage",
     "description": "Big pool, slow regen",
-    "hp": 90,
+    "hp": 135,
     "stamina": 140,
     "regen": 10,
     "abilities": [
       {
         "name": "Firebolt",
         "cost": 1,
-        "text": "2d10 fire, ranged"
+        "text": "2d8 fire, ranged"
       },
       {
         "name": "Ember Burst",
         "cost": 4,
-        "text": "20 ft radius, 6d6 fire, DEX half"
+        "text": "15 ft radius, 4d6 fire, DEX half"
       },
       {
         "name": "Arcane Ward",
@@ -100,14 +100,14 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
   "thief": {
     "name": "Assassin",
     "description": "Silent, strikes from behind",
-    "hp": 100,
+    "hp": 150,
     "stamina": 100,
     "regen": 20,
     "abilities": [
       {
         "name": "Backstab",
         "cost": 2,
-        "text": "+2d6 with advantage or ally adjacent"
+        "text": "3d6; Sneak Attack adds its dice with advantage or an ally adjacent"
       },
       {
         "name": "Cutting Flurry",
@@ -129,7 +129,7 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
   "warrior": {
     "name": "Warrior",
     "description": "Heavy weapons, hits hard",
-    "hp": 150,
+    "hp": 225,
     "stamina": 100,
     "regen": 20,
     "abilities": [
@@ -153,7 +153,7 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
   "sorcerer": {
     "name": "Sorcerer",
     "description": "Elemental caster, wide area",
-    "hp": 90,
+    "hp": 135,
     "stamina": 140,
     "regen": 10,
     "abilities": [
@@ -177,7 +177,7 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
   "spearhand": {
     "name": "Mystic Spearhand",
     "description": "Spear and magick, pulls enemies in",
-    "hp": 120,
+    "hp": 180,
     "stamina": 110,
     "regen": 20,
     "abilities": [
@@ -201,7 +201,7 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
   "magickarcher": {
     "name": "Magick Archer",
     "description": "Enchanted arrows and sigils",
-    "hp": 100,
+    "hp": 150,
     "stamina": 120,
     "regen": 15,
     "abilities": [
@@ -225,7 +225,7 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
   "trickster": {
     "name": "Trickster",
     "description": "Illusions and decoys",
-    "hp": 100,
+    "hp": 150,
     "stamina": 110,
     "regen": 20,
     "abilities": [
@@ -249,7 +249,7 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
   "hexblade": {
     "name": "Hexblade",
     "description": "A living bone blade that feeds on blood",
-    "hp": 120,
+    "hp": 180,
     "stamina": 100,
     "regen": 20,
     "abilities": [
@@ -273,7 +273,7 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
   "duelist": {
     "name": "Duelist",
     "description": "Parries and counters, punished for mistakes",
-    "hp": 110,
+    "hp": 165,
     "stamina": 110,
     "regen": 20,
     "abilities": [

@@ -57,9 +57,26 @@ export function defaultBoard(): Board {
  */
 export const RENAMED_KEYS: Record<string, string> = { thief_pilfer: 'thief_garrote' }
 
-/** A saved board with renamed abilities swapped for their new default entries, in the same place. */
+/**
+ * Board entries the 1.45.0 balance pass changed: [old values, new values]. A saved entry that still
+ * holds the old values takes the new ones; one the GM changed by hand is left alone.
+ */
+export const REBALANCED: Record<string, [from: Partial<BoardEntry>, to: Partial<BoardEntry>]> = {
+  archer_piercing_shot: [{ c: 2 }, { c: 1 }],
+  mage_firebolt: [{ d: '2d10' }, { d: '2d8', t: '2d8 fire, ranged' }],
+  mage_ember_burst: [{ d: '6d6' }, { d: '4d6', t: '15 ft radius, 4d6 fire, DEX half' }],
+  thief_backstab: [{ t: '+2d6 with advantage or ally adjacent' }, { t: '3d6; Sneak Attack adds its dice with advantage or an ally adjacent' }],
+  warrior_guard_break: [{ c: 3 }, { c: 2 }],
+  sorcerer_tempest_lances: [{ c: 4 }, { c: 3 }],
+}
+
+const stale = (e: BoardEntry | undefined, from: Partial<BoardEntry>) => !!e && Object.entries(from).every(([k, v]) => String(e[k]) === String(v))
+
+/** A saved board with renamed abilities swapped for their new default entries (in the same place) and old balance numbers updated. */
 export function upgradeBoard(b: Board): Board {
-  if (!Object.keys(RENAMED_KEYS).some((k) => b[k])) return b
+  const renamed = Object.keys(RENAMED_KEYS).some((k) => b[k])
+  const rebalanced = Object.entries(REBALANCED).filter(([k, [from]]) => stale(b[k], from))
+  if (!renamed && !rebalanced.length) return b
   const fresh = defaultBoard()
   const out: Board = {}
   for (const [k, e] of Object.entries(b)) {
@@ -67,6 +84,7 @@ export function upgradeBoard(b: Board): Board {
     if (!nk) out[k] = e
     else if (!b[nk]) out[nk] = fresh[nk]!
   }
+  for (const [k, [, to]] of rebalanced) out[k] = { ...out[k]!, ...to }
   return out
 }
 

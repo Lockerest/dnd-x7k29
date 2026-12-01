@@ -100,9 +100,9 @@ export const ABILITY_TEXTS: Record<string, string> = {
   'Storm of Barbs': 'No attack roll, range 10 squares: barbed arrows cover a 4x4-square area. Every enemy in it takes 5d8 + DEX, DEX save for half. Allies in the area are not hit.',
 
   // ---- Mage (INT) ----
-  Firebolt: 'Attack, range 8 squares: a bolt of fire, 2d10 + INT on a hit. Fire can’t be parried, only dodged.',
+  Firebolt: 'Attack, range 8 squares: a bolt of fire, 2d8 + INT on a hit. Fire can’t be parried, only dodged.',
   'Ember Burst':
-    'No attack roll, range 6 squares: an explosion with a 4-square radius around a point you choose. Everyone in it (allies too, unless your Spell Shaping leaves them out) takes 6d6 + INT fire, DEX save for half.',
+    'No attack roll, range 6 squares: an explosion with a 3-square radius around a point you choose. Everyone in it (allies too, unless your Spell Shaping leaves them out) takes 4d6 + INT fire, DEX save for half.',
   'Arcane Ward':
     'A shield of force on yourself that absorbs the next 50 + 10 per level damage. It lasts until it has absorbed that much or the fight ends. Casting it again replaces the old ward, it doesn’t add up.',
   'Mending Light': 'Heal one ally within 6 squares (or yourself) 2d8 + INT. Once per turn, even if you have actions left. Can’t revive someone at 0 HP.',
@@ -132,7 +132,7 @@ export const ABILITY_TEXTS: Record<string, string> = {
 
   // ---- Assassin (DEX; class id "thief" so saved heroes keep working) ----
   Backstab:
-    'Attack, adjacent: 3d6 + DEX on a hit. If you have advantage on the attack or an ally is next to the target, it deals +2d6 more. This bonus is separate from Sneak Attack, and both can apply.',
+    'Attack, adjacent: 3d6 + DEX on a hit. With advantage on the attack or an ally next to the target, your Sneak Attack dice add to it (once per turn, as always).',
   'Cutting Flurry':
     'Two quick light-weapon strikes at one adjacent enemy, each rolled to hit separately; each hit deals 1d6 + DEX. Each can be dodged or parried on its own; the second stops if the target dies.',
   'Smoke Bomb':
