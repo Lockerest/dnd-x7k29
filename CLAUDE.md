@@ -341,5 +341,13 @@ the game's identity, art style and working habits the same from one chat to the 
   altar 1. Ten beats, 3 altars (inn, inside the Shattered Gate, Aethelric's door), 2 bonfires (forest camp, Jailer's cells); level 2
   after the gate, 3 after the Jailer (Golden abilities wake). Memory sources: remnants (read aloud), rime memories (Niflheim),
   enemies on repeat; each later region keeps memory its own way (webs, tree rings/rot, storm, ash, void echoes, gold).
+- SVARTALFHEIM STORY DRAFTED (Dec 1): Claude Doc "Svartalfheim: Story" (claude.ai/artifact/VNG9ZAomc9dZXV246AQFzM), 13 beats, 3 altars,
+  3 bonfires, level 3 -> 4 after the pit. Memory = whisper-webs; table rule: the webs listen (anything said within 2 squares of a white web,
+  Arachne hears; fire clears it). Fateweaver reads two threads per hero (Hexblade = a cut). Fleshsmith = grieving mother keeping her
+  daughter's soul in stitched bodies with Arachne's soul-silk (mirror of the heroes); Triumvirate is her masterwork. Thubacane chained
+  by a silk cord until Arachne is spared or dies. Drow Queen secret area reveals Arachne's secret: a silver spool of the four defiers' last
+  words (the boon). Spared: spool + info (Kernunos's deal, crystals) + she gives her own grey crystal. Killed: spool lost. First reforge
+  (tier 2): ancestor name + flashback beside young Aethelric; with the spool, the ancestor's last words too. Ends with Sorana glimpsed.
+  Hexblade revives at the altar like the others (blade-warm, +1 Hunger), decided Dec 1.
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last.
