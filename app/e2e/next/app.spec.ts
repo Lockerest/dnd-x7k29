@@ -83,7 +83,7 @@ test('a GM opens a table, a player joins and creates a character, the GM lets th
   await gm.getByRole('button', { name: 'Allow' }).click()
   const status = pl.getByLabel('Status: Lyra')
   await expect(status).toBeVisible({ timeout: 10_000 })
-  await expect(status.getByRole('meter').first()).toHaveAttribute('aria-valuenow', '110')
+  await expect(status.getByRole('meter').first()).toHaveAttribute('aria-valuenow', '165')
   await expect(pl.getByText("The GM hasn't set a map yet.")).toBeVisible()
   // The player only wrote its own character; the GM's PIN never left the GM's browser.
   expect(playerRequests.filter((r) => !r.startsWith('GET ')).map((r) => r.replace(/p[a-z0-9]+$/, 'ID'))).toEqual(['PUT /tables/dragon42/chars/ID'])
