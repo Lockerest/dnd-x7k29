@@ -102,8 +102,8 @@ the game's identity, art style and working habits the same from one chat to the 
   Rending Combo, Tempest Lances, Sigil Volley and Twin Fang have written-out True texts. heroBoard(board, hero) applies it;
   boardIndex and keyByName know both names. Crimson (Hexblade) never changes.
 - Decided Nov 30: killing Arachne only costs the extra memory details (the boon), never the memories themselves. Izat'al already has
-  four phase-2 sheets (both spared, Arachne fell, Odi'ram fell, both fell). Izat'al's death clip (a hand of no particular class
-  stabbing her chest with the Hexblade's blade) only if credits allow (~170; he had ~138 and doesn't want to top up).
+  four phase-2 sheets (both spared, Arachne fell, Odi'ram fell, both fell). Izat'al's death clip: SCRAPPED (not enough
+  credits, he won't buy more).
   Encounter counts and enemy numbers wait until the story is written. The projector square size stays 25 mm by default (he sets 50).
 - Table decisions (Nov 28): the game is built for exactly 4 players (balance every encounter for a party
   of 4); minis and the projected grid are 50 mm per square (not 75 mm); hit dice are already in.
@@ -123,8 +123,9 @@ the game's identity, art style and working habits the same from one chat to the 
   Vomit of Decay 5d6 (only untelegraphed moves were above 75% of a hero's HP). Izat'al AC 21 (19 with the blue crystal; it was
   the 5e Tiamat block's 25/23). Saved boards with the old numbers update themselves (REBALANCED in logic/board.ts); existing
   heroes keep their old HP until the GM raises it. The backup page (classic/index.html) got the same class numbers; changed skill
-  sets are listed in e2e/parity/kept.ts CHANGED. Still 5e leftovers on Izat'al's crystal row ("spells of 6th level or lower",
-  legendary resistances/actions): ask him how they map to this game.
+  sets are listed in e2e/parity/kept.ts CHANGED. Izat'al's green crystal: magic immunity kept, reworded (no single-target
+  spell ability until it's destroyed; he says it's mostly redundant since players should break the crystals). His old alpha
+  heroes get deleted and remade, so no HP upgrade for saved heroes is needed.
 - Story idea (Nov 28): Thubacane, the enslaved master smith (Bestiarum Dark Denizens diorama, same pack as
   the Fateweaver), is an NPC held by Arachne. He studies the heroes' weapons, works on them in secret and
   says the truth will come "when the time is right". Each weapon tier (after Arachne, the Nameless King,
