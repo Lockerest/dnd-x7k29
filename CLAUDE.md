@@ -17,8 +17,8 @@ the game's identity, art style and working habits the same from one chat to the 
 ## Tone and story identity (keep it)
 - Dark, cruel, Souls-like: Izat'al's Golden Wave wipes memories and drains souls; bosses are tragic
   or monstrous, never cartoonish. Revival curse and altars are secret from the players.
-- Regions in order: Frozen North (Calden's Keep, Aethelric) → Caves of Ifstrid (Arachne) → the Wilds
-  (Kernunos) → Sky (Nameless King) → Odi'ram's kingdom → the Void (Xibalba) → Izat'al's kingdom.
+- Regions in order: Niflheim (Calden's Keep, Aethelric) → Svartalfheim (Arachne) → Vanaheim (Kernunos)
+  → Jotunheim (Nameless King) → Muspelheim (Odi'ram) → Ginnungagap (Xibalba) → Alfheim (Izat'al).
 - The region guide (Claude Doc "Solaris: Region Guide & Soundtrack Briefs") holds each region's mood.
 
 ## Art style (icons and portraits)
@@ -287,7 +287,7 @@ the game's identity, art style and working habits the same from one chat to the 
   one hero Seen = Heard by every Watcher; 100+ hit, crit or 200 HP = Split Open into the maw mini, AC 14, d4 maw moves), the Arch Watcher
   (guardian, last room before Xibalba, warden of her gate wearing his brothers' eyes as a crown; THE HELD EYE: Cast the Eye makes an Eye-Well
   that pulls 1 (2 below 1,200 HP); seize it, carry it (1 Drag a turn, can't anchor) and Feed Him His Eye = 300 + Held Down).
-  Offered, not decided: the Lidless Cherub minis could double as Yesod's 6 floating eyes. Void echo lines (audio) come later.
+  Decided (1.48.0): the Lidless Cherub minis double as Yesod's 6 floating eyes, and he calls Cherubs. Void echo lines (audio) come later.
 - Alfheim (Izat'al's golden city, level 9-10, keys "Alfheim: ...", Stats group "Alfheim (Izat'al, level 9-10)") DONE (1.39.0).
   Scale: normal 460-650 HP, elite 880-1,200, mini-boss 1,950-2,200, guardian 2,600-2,800; +10 to hit; AC 14-19. One of the two real settlements.
   Portraits: white marble and gleaming gold everywhere, warm golden light that feels too perfect, sickly gold glowing in the cracks; the soldiers'
@@ -329,5 +329,6 @@ the game's identity, art style and working habits the same from one chat to the 
   guardians and halfway bosses 2x2 or 3x3; main and secret bosses 3x3 or 4x4. Corrupted Idol and Zarael stay 3x3 (Zarael's mini has
   a 75 mm base; the Idol's base is about 6 human bases wide); Jailer, Triumvirate, Great Yokai 2x2; High Priestess 1x1; Tenjin 3x3, Azael 2x2 (both already printed). Lore: Izat'al can take a humanoid form and change her size at will; she seduced
   Jotunheim's giant king, so her son the Nameless King is a giant, and Xibalba (her clone/daughter) is gargantuan.
+- Dec 1: he'll most likely play Defier's Rules; classic stays as the fallback.
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last.
