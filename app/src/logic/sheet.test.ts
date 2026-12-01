@@ -147,6 +147,8 @@ describe('ability board', () => {
 
   it('the sheet lists Dodge Roll, Parry when allowed, then equipped abilities', () => {
     expect(sheetAbilities({ cls: 'mage' }, board, false)).toEqual([...COMMON_ABILITIES, ['Any 1', 1, '', ''], ['Mage 1', 0, '', '']])
+    // Mörk Borg switch: Dodge Roll and Parry cost half.
+    expect(sheetAbilities({ cls: 'fighter', level: 1 }, board, false, true).slice(0, 2).map((x) => [x[0], x[1]])).toEqual([['Dodge Roll', 1.5], ['Parry', 1]])
     expect(sheetAbilities({ cls: 'fighter', level: 2 }, board, false)).toEqual([
       ...COMMON_ABILITIES,
       PARRY,

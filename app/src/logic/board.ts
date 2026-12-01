@@ -219,11 +219,15 @@ export const PARRY_SETTINGS = ['', 'n', 'd', 'x'] as const
 export const PARRY_LABELS: Record<string, string> = { '': 'class default', n: 'normal', d: 'disadvantage', x: 'never' }
 
 /** Everything on a sheet's ability list: Dodge Roll, Parry if allowed, then the equipped abilities. */
-export function sheetAbilities(c: Character & { eq?: unknown; pw?: string; shield?: unknown }, board: Board, hideGolden: boolean): SheetAbility[] {
+/** Dodge Roll and Parry cost half under the Mörk Borg switch (enemies always hit, so heroes defend more often). */
+export const reactionBase = (base: number, mb: boolean) => (mb ? base / 2 : base)
+
+export function sheetAbilities(c: Character & { eq?: unknown; pw?: string; shield?: unknown }, board: Board, hideGolden: boolean, mb = false): SheetAbility[] {
   const hb = heroBoard(board, c)
   const eq = equippedIds(c, board, hideGolden).map((k): SheetAbility => {
     const e = hb[k]!
     return [e.n, Number(e.c) || 0, e.t || '', '']
   })
-  return [...COMMON_ABILITIES, ...(parryMode(c) ? [PARRY] : []), ...eq]
+  const half = (x: SheetAbility): SheetAbility => (mb ? [x[0], reactionBase(x[1], true), x[2], x[3]] : x)
+  return [...COMMON_ABILITIES.map(half), ...(parryMode(c) ? [half(PARRY)] : []), ...eq]
 }

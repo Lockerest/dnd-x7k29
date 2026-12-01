@@ -37,6 +37,8 @@ export type Tables = {
   sp: string | null
   /** meta/abv = 1: players see every ability, locked ones too. */
   showAll: boolean
+  /** Mörk Borg rule (GM switch): enemies never roll to hit; their attacks land unless dodged or parried, and those cost half. */
+  mb?: boolean
   /** meta/aic = 0 turns the drawn ability icons off (emoji instead). */
   drawnIcons: boolean
 }

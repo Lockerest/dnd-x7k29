@@ -210,7 +210,7 @@ export function CharacterCard({ id, tables, dm, me, gmMap = null, actions, portr
         </>
       )}
       <h3>Abilities (basic attacks are free)</h3>
-      {sheetAbilities(c, board, goldenHidden(dm, tables.sp)).map(([name, cost, text0, r], i) => {
+      {sheetAbilities(c, board, goldenHidden(dm, tables.sp), !!tables.mb).map(([name, cost, text0, r], i) => {
         const text = abilityText(name, text0)
         const reaction = r === 'r'
         const st = abilityCost(c, cost)

@@ -8,7 +8,7 @@ import { InitiativePanel } from './Initiative'
 
 afterEach(cleanup)
 
-const actions = () => ({ startInitiative: vi.fn(), rollInitiative: vi.fn(), rollMonsters: vi.fn(), beginCombat: vi.fn(), passTurn: vi.fn(), endCombat: vi.fn(), autoTurn: vi.fn() })
+const actions = () => ({ startInitiative: vi.fn(), rollInitiative: vi.fn(), rollMonsters: vi.fn(), beginCombat: vi.fn(), passTurn: vi.fn(), endCombat: vi.fn(), autoTurn: vi.fn(), setBoardSetting: vi.fn() })
 const base = (o: Partial<Tables>): Tables => ({
   ...emptyTables(),
   maps: { m: { w: 500, h: 400, cols: 10, fog: 1 } },
@@ -30,6 +30,14 @@ describe('<InitiativePanel />', () => {
     const a = show(base({}), true)
     fireEvent.click(screen.getByRole('button', { name: 'Start initiative' }))
     expect(a.startInitiative).toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Enemy attacks: roll to hit' }))
+    expect(a.setBoardSetting).toHaveBeenCalledWith('mb', true)
+    expect(screen.queryByText(/Mörk Borg rule/)).toBeNull()
+    cleanup()
+    const b = show(base({ mb: true }), true)
+    fireEvent.click(screen.getByRole('button', { name: 'Enemy attacks: always hit (Mörk Borg)' }))
+    expect(b.setBoardSetting).toHaveBeenCalledWith('mb', false)
+    expect(screen.getByText(/Mörk Borg rule: enemies don't roll/)).toBeInTheDocument()
     cleanup()
     const { container } = render(<InitiativePanel tables={base({})} dm={false} me="a" gmMap={null} actions={actions()} />)
     expect(container).toBeEmptyDOMElement()

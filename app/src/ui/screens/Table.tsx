@@ -30,6 +30,7 @@ import { pinPrompts, toolNote } from './mapPrompts'
 
 export type TableActions = Pick<
   GameState,
+  | 'setBoardSetting'
   | 'updateCharacter'
   | 'updateEnemy'
   | 'log'

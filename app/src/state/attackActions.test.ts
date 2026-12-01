@@ -282,6 +282,26 @@ describe('a monster attacks a hero', () => {
     expect(evs(mage.f).at(-1)).toBe('Wolf hits Lyra for 40')
   })
 
+  it('the Mörk Borg switch: the monster never rolls (10 + its bonus), and Dodge or Parry cost half', async () => {
+    const answer = (res: string, t: number) => (w: unknown[][]) => {
+      const q = [...w].reverse().find((x) => x[0] === 'PUT' && x[1] === 'qte')
+      return q ? { ...(q[2] as object), res, sv: { r: 10, t } } : null
+    }
+    const run = async (res: string, t: number) => {
+      const x = setup({ chars: { a: hero() }, enemies: { w: wolf({ hp: 300 }) }, mb: true }, { rand: 0.6, qte: answer(res, t) })
+      x.s.getState().openMenu('e:w', 'c:a')
+      await x.s.getState().act('l')
+      return x
+    }
+    const dodge = await run('dodge', 15)
+    expect(evs(dodge.f)[0]).toBe('Wolf attacks Lyra (Light attack): it lands unless dodged or parried (14)')
+    expect(evs(dodge.f).at(-1)).toBe("Lyra dodges Wolf's attack (save 15 vs 14)")
+    expect(dodge.f.writes.find((w) => w[1] === 'chars/a')![2]).toMatchObject({ log: ['Dodge (-15 St)'] })
+    const parry = await run('parry', 1)
+    expect(parry.f.writes.find((w) => w[1] === 'chars/a')![2]).toMatchObject({ log: ['Parry (-10 St)'] })
+    expect(evs(parry.f)).toContain('Lyra fails to parry (save 1 vs 14): full damage')
+  })
+
   it('a choice without a save roll: waits up to 18 s, then rolls the save itself', async () => {
     const chose = (w: unknown[][]) => {
       const q = [...w].reverse().find((x) => x[0] === 'PUT' && x[1] === 'qte')

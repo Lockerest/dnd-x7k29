@@ -3,6 +3,7 @@
 // phase swaps), and the defender answering the prompt. The rules are in
 // logic/attack.ts; this is the live page's doAct, resolveAttack, applyDmg,
 // poiseHit and its prompt handlers, in the same order.
+import { reactionBase } from '../logic/board'
 import { fatigueFromDamage } from '../logic/health'
 import { climbBonus, climbHurt, climbInfo } from '../logic/climb'
 import { heroBoard } from '../logic/trueForm'
@@ -141,7 +142,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       const useD = kind === 'dodge'
       if (!useD && !(parryMode(tt) && par)) return deal(crit, 1)
       if (!paid) {
-        const [pp, mm] = spend(tt as Sheet & { st: number }, useD ? 3 : 2, useD ? 'Dodge' : 'Parry')
+        const [pp, mm] = spend(tt as Sheet & { st: number }, reactionBase(useD ? 3 : 2, !!get().tables.mb), useD ? 'Dodge' : 'Parry')
         await get().updateCharacter(t.id, pp, mm)
       }
       let sv = sv0
@@ -229,6 +230,11 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       }
       const [r] = await get().roll([20], inf.tb)
       return fin(r!, inf.tb)
+    }
+    // Mörk Borg switch: the monster doesn't roll. Its attack lands at 10 + its bonus unless dodged or parried.
+    if (get().tables.mb) {
+      await say(`${an} attacks ${tn} (${inf.label}): it lands unless dodged or parried (${10 + inf.tb})`)
+      return onHit(10, 10 + inf.tb)
     }
     let n = d20()
     const chars = get().tables.chars as Record<string, Sheet>

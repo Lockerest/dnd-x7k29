@@ -10,7 +10,7 @@ export type InitiativeProps = {
   dm: boolean
   me: string
   gmMap: string | null
-  actions: Pick<GameState, 'startInitiative' | 'rollInitiative' | 'rollMonsters' | 'beginCombat' | 'passTurn' | 'endCombat' | 'autoTurn'>
+  actions: Pick<GameState, 'startInitiative' | 'rollInitiative' | 'rollMonsters' | 'beginCombat' | 'passTurn' | 'endCombat' | 'autoTurn' | 'setBoardSetting'>
 }
 
 const approved = (c: { ap?: unknown }) => c.ap !== false && c.ap !== 'no'
@@ -39,8 +39,10 @@ export function InitiativePanel({ tables, dm, me, gmMap, actions }: InitiativePr
           <button className="pri" onClick={() => void actions.startInitiative()}>
             Start initiative
           </button>
+          <button onClick={() => void actions.setBoardSetting('mb', !tables.mb)}>Enemy attacks: {tables.mb ? 'always hit (Mörk Borg)' : 'roll to hit'}</button>
         </div>
         <p className="note">Everyone rolls initiative first. Combat starts once all have rolled.</p>
+        {tables.mb && <p className="note">Mörk Borg rule: enemies don't roll. Their attacks land unless the hero dodges or parries against 10 + their attack bonus, and Dodge and Parry cost half.</p>}
       </div>
     )
   }
