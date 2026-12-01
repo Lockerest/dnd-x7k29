@@ -228,6 +228,18 @@ describe('using abilities', () => {
     expect(f.writes[1]![2]).toMatchObject({ st: 20, hp: 50, used: 2 })
   })
 
+  it("a readied Dodge Roll counts toward the Defier's Rules dodge ladder (only with that switch on)", async () => {
+    const dr = setup({ chars: { a: hero({ dgn: 1 }) }, board, mb: true }, { role: 'player', me: 'a' })
+    await dr.s.getState().castAbility('a', 'Dodge Roll', 2, true)
+    expect(dr.f.writes[0]![2]).toMatchObject({ ddg: true, dgn: 2, log: ['Used Dodge Roll (-20 St)'] })
+    const first = setup({ chars: { a: hero() }, board, mb: true }, { role: 'player', me: 'a' })
+    await first.s.getState().castAbility('a', 'Dodge Roll', 0, true)
+    expect(first.f.writes[0]![2]).toMatchObject({ ddg: true, dgn: 1 })
+    const classic = setup({ chars: { a: hero() }, board }, { role: 'player', me: 'a' })
+    await classic.s.getState().castAbility('a', 'Dodge Roll', 3, true)
+    expect(classic.f.writes[0]![2]).not.toHaveProperty('dgn')
+  })
+
   it('a player in combat can only act on their turn', async () => {
     const { s, f } = setup({ chars: { a: hero() }, board, ini: { ph: 'go', t: 0, l: [{ k: 'e:w' }] } }, { role: 'player', me: 'a' })
     await s.getState().castAbility('a', 'Smoke', 2, false)

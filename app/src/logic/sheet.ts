@@ -166,7 +166,7 @@ export function payForAbility(c: Sheet, name: string, baseCost: number, reaction
   if (!reaction) p.used = (c.used || 0) + 1
   // A real ability on your turn stops the next turn's stamina regen (Dodge and Parry don't).
   if (!reaction && k > 0 && name !== 'Dodge Roll' && name !== 'Parry') p.ua = true
-  if (name === 'Dodge Roll') Object.assign(p, { ddg: true, dgn: (Number(c.dgn) || 0) + 1 })
+  if (name === 'Dodge Roll') p.ddg = true
   if (name === 'Parry') p.pry = true
   return [p, msg]
 }

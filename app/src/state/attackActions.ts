@@ -155,7 +155,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
         const dodges = Number(tt.dgn) || 0
         const base = useD ? (dr ? dodgeBase(dodges) : 3) : dr ? (kind === 'parryc' ? PARRY_COUNTER_BASE : PARRY_BASE) : 2
         const [pp, mm] = spend(tt as Sheet & { st: number }, base, useD ? 'Dodge' : kind === 'parryc' ? 'Parry and counter' : 'Parry')
-        await get().updateCharacter(t.id, useD ? { ...pp, dgn: dodges + 1 } : pp, mm)
+        await get().updateCharacter(t.id, useD && dr ? { ...pp, dgn: dodges + 1 } : pp, mm)
       }
       let sv = sv0
       if (sv == null) {

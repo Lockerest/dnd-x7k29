@@ -142,6 +142,8 @@ export function sheetActions(get: Get, set: Set_, save: Save, now: () => number,
       if (!c || abilityLocked(c, reaction, dm, isMyTurn(tables.ini, `c:${id}`))) return
       const ix = boardIndex(boardOrDefault(tables.board as Board | null))
       const [p, msg] = payForAbility(c, name, cost, reaction, ix.hpCost[name])
+      // Defier's Rules: count the dodge (the first of a round is free, then 20, 30...).
+      if (tables.mb && name === 'Dodge Roll') p.dgn = (Number(c.dgn) || 0) + 1
       await get().updateCharacter(id, p, msg)
       const heal = ix.heal[name]
       const check = ix.check[name]
