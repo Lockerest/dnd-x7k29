@@ -1,6 +1,7 @@
 // The play table: side panel (the GM's controls and everyone's status, or the
 // player's own status, quick actions and abilities), the map, and the enemies.
 // Same layout and buttons as the live page's table view.
+import { heroBoard } from '../../logic/trueForm'
 import { useState } from 'react'
 import { CLASSES } from '../../data/classes'
 import { boardIndex, boardOrDefault, DEFAULT_SPOILERS, equippedIds, goldenHidden, sheetAbilities, spoilerList, type Board } from '../../logic/board'
@@ -367,7 +368,7 @@ function QuickActions({ id, tables, dm, actions, abilityImages }: TableProps & {
 /** The player's equipped abilities with their numbers. */
 function AbilitySummary({ id, tables, dm, abilityImages }: TableProps & { id: string }) {
   const c = tables.chars[id] as Sheet
-  const board = boardOrDefault(tables.board as Board | null)
+  const board = heroBoard(boardOrDefault(tables.board as Board | null), c)
   const list = equippedIds(c, board, goldenHidden(dm, tables.sp)).map((k) => board[k]!)
   if (!list.length) return null
   return (

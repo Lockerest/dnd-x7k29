@@ -1,5 +1,6 @@
 // Character sheets: the player's own sheet, or every approved sheet for the GM.
 // Same sections, buttons and rules as the live page's sheet view.
+import { heroBoard } from '../../logic/trueForm'
 import { CLASS_FRAMES, STAT_FIELDS } from '../../data/abilities'
 import { CLASSES } from '../../data/classes'
 import { boardIndex, boardOrDefault, goldenHidden, PARRY_LABELS, sheetAbilities, type Board } from '../../logic/board'
@@ -94,7 +95,7 @@ function Splash({ c, portrait }: { c: Sheet; portrait?: string }) {
 export function CharacterCard({ id, tables, dm, me, gmMap = null, actions, portraits, confirm, onJump }: CardProps) {
   const c = tables.chars[id] as Sheet
   const own = dm || id === me
-  const board = boardOrDefault(tables.board as Board | null)
+  const board = heroBoard(boardOrDefault(tables.board as Board | null), c)
   const ix = boardIndex(board)
   const m = currentMap(tables, { dm, gmMap })
   const altars = altarsOf(m)

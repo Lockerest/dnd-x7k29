@@ -5,6 +5,7 @@ import { CLASS_COLORS, GLYPH_RULES } from '../data/abilityIcons'
 import { CHARGED, CRIMSON, VOCATION_ROWS } from '../data/vocationBoard'
 import { attunedSet, defaultBoard, equippedIds, slotsOf, type Board, type BoardEntry } from './board'
 import { slug } from './text'
+import { isGolden } from './trueForm'
 import type { Character } from './types'
 
 /** The class board: the old classes' level 1 abilities, then levels 1 to 10 with Golden (or Crimson) versions. */
@@ -48,6 +49,8 @@ export function missingAbilities(board: Board): Board | null {
 export function keyByName(board: Board): Record<string, string> {
   const o: Record<string, string> = {}
   for (const [k, e] of Object.entries(board)) if (e && e.n) o[e.n] = k
+  // True names (weapon tier 4) point at their Golden entry, so they keep its picture.
+  for (const [k, e] of Object.entries(board)) if (isGolden(e)) o[e.n.replace(/ \(Golden\)$/, ' (True)')] ??= k
   return o
 }
 

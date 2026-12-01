@@ -16,6 +16,16 @@ const show = (c: Sheet, dm: boolean, own = dm) => {
 }
 
 describe('Weapon & accessories', () => {
+  it('at tier 4 the weapon card says Golden abilities are True now (not for the Hexblade)', () => {
+    show(hero({ wt: 4 }), false)
+    expect(screen.getByText(/True form: your Golden abilities are True now/)).toBeInTheDocument()
+    cleanup()
+    show(hero({ wt: 4, cls: 'hexblade' }), false)
+    expect(screen.queryByText(/True form/)).toBeNull()
+    cleanup()
+    show(hero({ wt: 3 }), false)
+    expect(screen.queryByText(/True form/)).toBeNull()
+  })
   it('the GM sets the tier and gives and takes accessories', () => {
     const { upd, patch } = show(hero({ ao: 'ring_parry' }), true)
     expect(screen.getByText(/Light attack 1d6 \+ DEX \(free\) · Heavy attack 1d10 \+ DEX/)).toBeInTheDocument()

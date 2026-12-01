@@ -1,6 +1,7 @@
 // The sheet's Weapon & accessories section: the hero's one signature weapon (a name
 // the GM gives as a reward at its first reforge, a tier the GM raises after the big falls) and the rings and
 // amulets the GM gives out, any two of them worn.
+import { TRUE_TIER } from '../../logic/trueForm'
 import { ACCESSORIES, idList, WEAPON_TIERS, weaponTier } from '../../data/gear'
 import { CLASS_STAT } from '../../data/rules'
 import { giveChange, takeChange, wearChange } from '../../logic/gear'
@@ -53,6 +54,9 @@ export function Gear({ c, dm, own, upd, patch }: GearProps) {
       <p className="note">
         Light attack {w.light} + {stat} (free) · Heavy attack {w.heavy} + {stat} (10 St). Abilities keep their own dice: the weapon is already counted in them.
       </p>
+      {w.t >= TRUE_TIER && c.cls !== 'hexblade' && (
+        <p className="note">True form: your Golden abilities are True now. No HP cost, one die less, and they can harm Izat’al herself.</p>
+      )}
       {(['a1', 'a2'] as const).map((slot, i) => {
         const on = c[slot] as string | undefined
         return (

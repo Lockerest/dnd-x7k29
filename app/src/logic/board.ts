@@ -1,5 +1,6 @@
 // The ability board (what each class can equip) and what a sheet's abilities are,
 // as the live page works them out: defBoard, applyBoard, eqIds, ABS, parryMode.
+import { heroBoard, isGolden, trueForm } from './trueForm'
 import { COMMON_ABILITIES, DEFAULT_BOARD_EXTRAS, PARRY, type SheetAbility } from '../data/abilities'
 import { CLASSES, NEW_CLASSES } from '../data/classes'
 import { ABILITY_DAMAGE, ABILITY_HEAL } from '../data/rules'
@@ -90,10 +91,13 @@ export function boardIndex(board: Board): BoardIndex {
   const ix: BoardIndex = { attack: {}, heal: {}, check: {}, hpCost: {} }
   for (const e of Object.values(board)) {
     if (!e || !e.n) continue
-    if (Number(e.hc) > 0) ix.hpCost[e.n] = Number(e.hc)
-    if (e.k === 'atk') ix.attack[e.n] = { r: Number(e.r) || 1, d: e.d || '1d6', t: e.a ? 1 : 0 }
-    else if (e.k === 'heal') ix.heal[e.n] = { d: e.d || '1d6', b: e.b || '' }
-    else if (e.k === 'check') ix.check[e.n] = { b: e.b || 'dex' }
+    // A Golden ability is also looked up by its True name (heroes whose weapon is at tier 4).
+    for (const x of isGolden(e) ? [e, trueForm(e, board[e.gb!])] : [e]) {
+      if (Number(x.hc) > 0) ix.hpCost[x.n] = Number(x.hc)
+      if (x.k === 'atk') ix.attack[x.n] = { r: Number(x.r) || 1, d: x.d || '1d6', t: x.a ? 1 : 0 }
+      else if (x.k === 'heal') ix.heal[x.n] = { d: x.d || '1d6', b: x.b || '' }
+      else if (x.k === 'check') ix.check[x.n] = { b: x.b || 'dex' }
+    }
   }
   return ix
 }
@@ -198,8 +202,9 @@ export const PARRY_LABELS: Record<string, string> = { '': 'class default', n: 'n
 
 /** Everything on a sheet's ability list: Dodge Roll, Parry if allowed, then the equipped abilities. */
 export function sheetAbilities(c: Character & { eq?: unknown; pw?: string; shield?: unknown }, board: Board, hideGolden: boolean): SheetAbility[] {
+  const hb = heroBoard(board, c)
   const eq = equippedIds(c, board, hideGolden).map((k): SheetAbility => {
-    const e = board[k]!
+    const e = hb[k]!
     return [e.n, Number(e.c) || 0, e.t || '', '']
   })
   return [...COMMON_ABILITIES, ...(parryMode(c) ? [PARRY] : []), ...eq]

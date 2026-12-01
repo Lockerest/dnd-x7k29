@@ -1,5 +1,6 @@
 // The ability board (the GM's editor, or a player equipping abilities) and the
 // reference table. Same layout and rules as the live page.
+import { heroBoard } from '../../logic/trueForm'
 import { Fragment, useState, type ReactNode } from 'react'
 import { BONUSES, GLYPHS, KINDS, VOCATIONS } from '../../data/abilityIcons'
 import { CLASS_RULES } from '../../data/classRules'
@@ -251,7 +252,8 @@ function Editor({ tables, actions, images, confirm, rand = Math.random }: BoardS
 function Equip({ tables, dm, me, actions, images }: BoardScreenProps) {
   const c = tables.chars[me] as Sheet | undefined
   if (!c) return null
-  const board = boardOrDefault(tables.board as Board | null)
+  // At weapon tier 4 the hero's Golden abilities show their True form.
+  const board = heroBoard(boardOrDefault(tables.board as Board | null), c)
   const hide = goldenHidden(dm, tables.sp)
   const here = atRestSpot(tables, c)
   const eq = new Set(equippedIds(c, board, hide))

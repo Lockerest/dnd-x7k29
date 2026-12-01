@@ -3,6 +3,7 @@
 // phase swaps), and the defender answering the prompt. The rules are in
 // logic/attack.ts; this is the live page's doAct, resolveAttack, applyDmg,
 // poiseHit and its prompt handlers, in the same order.
+import { heroBoard } from '../logic/trueForm'
 import { ATTACK_RULES } from '../data/abilityTexts'
 import { gearBonus } from '../data/gear'
 import { SC } from '../data/rules'
@@ -264,7 +265,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
         if (r.patch) await get().updateCharacter(A.id, r.patch, r.msg)
         return r.status
       }
-      const b = board()
+      const b = heroBoard(board(), A.o)
       const ix = boardIndex(b)
       const charged = new Set(
         Object.values(b)
