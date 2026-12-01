@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.43.0)
+## Status (late Nov 2026, version 1.44.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -91,9 +91,20 @@ the game's identity, art style and working habits the same from one chat to the 
   (elite, 450 HP, AC 14, rank 'u', met around level 1; half a gate sigil on his body); the Castellan of the Shattered Gate holds the
   Keep's broken gate (mini-boss, 900 HP, AC 16; Brother's Blood: hunts whoever killed his twin; Last Watch at 450 HP). Shared moves:
   Rusted Cleave, Gatebreaker Charge, Iron Grasp (+ Shatter the Gate, Hold the Gate). He skipped the rest of the Revenant army.
-- Climbing/mounting (idea, Nov 30, not built): Dragon's Dogma-style climbing on 3x3/4x4 beasts only (bosses, Insomnia Beast,
-  Oakendryads, Caldera Horror, Bulette, Corrupted Idol, etc.; not humanoids or floating Seraphim). Open: how spikes work (hurt,
-  block until broken, or are the target) and whether one shared rule or a twist per creature.
+- Climbing (1.44.0, `logic/climb.ts`): the old Mount button is now Climb, only on 3x3+ creatures. One roll: d20 + STR or DEX +
+  proficiency vs 10 + its attack bonus. Success = on, no damage; a miss still gets on but takes 1d6 per 5 points missed (max 3d6;
+  his rule for spikes, Nov 30). Holding on 40 St/round (existing), it attacks at disadvantage and can only hit riders with area
+  attacks; heroes on top attack it with advantage. CLIMB_SPOTS names each creature's spot (or null = can't be climbed: Desidia,
+  Aldrich, Tenjin, Knight of the Gravid Moon, Yesod, Tiferet, Zarael, Cadmus phase 1; the Nameless King only at 4x4 on Shōryū).
+  Odi'ram: 1 Ember + 1d6 fire at the start of each turn on him (his call: he isn't meant to be climbed; GM applies it by hand).
+- True Form (1.44.0, `logic/trueForm.ts`): at weapon tier 4 the hero's Golden abilities show as "(True)": no HP cost, same stamina,
+  one die less (smallest die dropped; if that would fall to the normal damage, the die shrinks a size instead), "can harm Izat'al".
+  Rending Combo, Tempest Lances, Sigil Volley and Twin Fang have written-out True texts. heroBoard(board, hero) applies it;
+  boardIndex and keyByName know both names. Crimson (Hexblade) never changes.
+- Decided Nov 30: killing Arachne only costs the extra memory details (the boon), never the memories themselves. Izat'al already has
+  four phase-2 sheets (both spared, Arachne fell, Odi'ram fell, both fell). Izat'al's death clip (a hand of no particular class
+  stabbing her chest with the Hexblade's blade) only if credits allow (~170; he had ~138 and doesn't want to top up).
+  Encounter counts and enemy numbers wait until the story is written. The projector square size stays 25 mm by default (he sets 50).
 - Table decisions (Nov 28): the game is built for exactly 4 players (balance every encounter for a party
   of 4); minis and the projected grid are 50 mm per square (not 75 mm); hit dice are already in.
 - Done (1.32.0): the Thief is now the Assassin. Its class id stays "thief" in code and data (so saved

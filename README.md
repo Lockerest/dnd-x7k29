@@ -185,6 +185,7 @@ npm run build
    Odi'ram is 4x4 in all three phases, for the Loot Studios Lord of Rage mini (1.42.2).
    The Corrupted Idol and Zarael stay 3x3 after all (her 75 mm base; the Idol's base is about 6 human bases wide) (1.42.4).
    The Castellan twins replace the starved yeti: the Exiled Castellan roams Calden's forest (elite, 450 HP, stays dead) and his brother, the Castellan of the Shattered Gate, holds the Keep's broken gate (mini-boss, 900 HP); both 2x2, with icons and sounds (1.43.0).
+   True Form: at weapon tier 4 a hero's Golden abilities become True (no HP cost, same stamina, one die less, can harm Izat'al; Crimson stays). Climbing: the Mount button is now Climb, only on 3x3+ creatures that can be climbed; one roll (d20 + STR or DEX + proficiency vs 10 + its attack bonus), a miss still gets on but hurts 1d6 per 5 missed (max 3d6); advantage on attacks from on top; each big creature shows its climb spot (Odi'ram: 1 Ember + 1d6 fire a turn) (1.44.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity
