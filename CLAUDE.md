@@ -350,8 +350,8 @@ the game's identity, art style and working habits the same from one chat to the 
   (tier 2): ancestor name + flashback beside young Aethelric; with the spool, the ancestor's last words too. Ends with Sorana glimpsed.
   Hexblade revives at the altar like the others (blade-warm, +1 Hunger), decided Dec 1.
 - HERO NAMES (Dec 1; hero / ancestor = weapon name, revealed at the first reforge): Fighter Torvald or Valeria / Ulfgar or Astrid;
-  Warrior Darian / Maelor; Archer Hadrian / Theron; Magick Archer Freya / Brynhild; Mage Corvus / Oswin; Sorcerer Sigrid / Rowena;
-  Assassin Varek / Kaelen; Trickster Maelor / Soren; Mystic Spearhand Seraphina / Elowen; Duelist Lyra / Mirelle; Hexblade Morgana
-  (no ancestor). Open: "Maelor" is used twice (Warrior ancestor and Trickster hero); Varek is male but the Assassin portrait is female.
+  Warrior Darian / Roderick; Archer Hadrian / Theron; Magick Archer Freya / Brynhild; Mage Corvus / Oswin; Sorcerer Sigrid / Rowena;
+  Assassin Aurelia / Nyxia; Trickster Maelor / Soren; Mystic Spearhand Seraphina / Elowen; Duelist Lyra / Mirelle; Hexblade Morgana
+  (no ancestor).
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last.
