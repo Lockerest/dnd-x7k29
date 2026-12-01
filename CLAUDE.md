@@ -364,6 +364,10 @@ the game's identity, art style and working habits the same from one chat to the 
   Seraphim = failed heirs; 5 echo placements, lines his; tier 4 at Xibalba's death; third memory: the four's death, Aethelric "Come back
   for me", Thubacane forged the weapons and bound the souls). Alfheim claude.ai/artifact/4stz3as5PRYuh9BF6qR3yv (gilded murals; clear
   echoes at the bell tower; Izat'al calls the ancestors by name; the blade drinks her; epilogue: memories return, ancestors say goodbye).
-  Open: NK's true name, Odi'ram's secret weapon, the killing blow if no player is a Hexblade, the echo lines.
+  Settled Dec 1: NK's true name is TARANIS. The Knight of the Gravid Moon is SIR BRAMWELL (crossed out on the Niflheim roster). Odi'ram's
+  gift = the truth that only the blade can kill her; with no Hexblade player he gives the blade itself (kept in his forge; found there if
+  he's killed), and whoever carries it isn't fed on (the ancestor's soul holds its hunger down). Void echoes drafted in the Ginnungagap doc
+  (Yesod and Tiferet thrown away, Calden's betrayal, Bramwell's jealousy, Zarael, the ancestors' last words, Xibalba made and abandoned);
+  audio still to make once he approves the lines.
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last.
