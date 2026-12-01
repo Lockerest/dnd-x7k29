@@ -353,5 +353,17 @@ the game's identity, art style and working habits the same from one chat to the 
   Warrior Darian / Roderick; Archer Hadrian / Theron; Magick Archer Freya / Brynhild; Mage Corvus / Oswin; Sorcerer Sigrid / Rowena;
   Assassin Aurelia / Nyxia; Trickster Maelor / Soren; Mystic Spearhand Seraphina / Elowen; Duelist Lyra / Mirelle; Hexblade Morgana
   (no ancestor).
+- ALL REGION STORIES DRAFTED (Dec 1; same format as Niflheim, read-aloud in quoted italics; he reviews later):
+  Vanaheim claude.ai/artifact/GjuNCxKE2PthSnFmUGK59Y (tree rings; four gates rot their quarters; Sorana W/N/S/E, last warning at East;
+  Corrupted Idol = the last priestess; Cadmus's kingdom swallowed the night of the deal; Kernunos learns the betrayal in phase 2).
+  Jotunheim claude.ai/artifact/BPwPPsVk3Zoud2yNyXYXad (storm-glass; Noctis sisters = the old king's daughters, NK's half-sisters:
+  Seraphin, Veserin, both; NK's true name = blank, his to choose; speaking it costs him an action once a fight; city falls when he dies,
+  the sisters carry the heroes down to Muspelheim). Muspelheim claude.ai/artifact/FYZ7dYx9twRR54wWbwny4W (ash-shapes; second reforge
+  tier 3 at the start = descendant reveal; Azael = Izat'al's overseer; Odi'ram hid the blade in a sleeping bloodline; Tenjin's red shard
+  = same sky-stuff as the blade; Odi'ram's gift blank; rift). Ginnungagap claude.ai/artifact/39t8a1CR8yfVg962SS9MsZ (level 9 on landing;
+  Seraphim = failed heirs; 5 echo placements, lines his; tier 4 at Xibalba's death; third memory: the four's death, Aethelric "Come back
+  for me", Thubacane forged the weapons and bound the souls). Alfheim claude.ai/artifact/4stz3as5PRYuh9BF6qR3yv (gilded murals; clear
+  echoes at the bell tower; Izat'al calls the ancestors by name; the blade drinks her; epilogue: memories return, ancestors say goodbye).
+  Open: NK's true name, Odi'ram's secret weapon, the killing blow if no player is a Hexblade, the echo lines.
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last.
