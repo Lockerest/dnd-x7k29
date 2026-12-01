@@ -337,7 +337,7 @@ the game's identity, art style and working habits the same from one chat to the 
   throne; Izat'al sealed him inside the Jailer (he remembers, lives on blood, tortures his people). THE HEROES ARE DESCENDANTS: each
   found an ancestor's weapon, the soul inside fought them for the body and wiped their memories; Golden abilities = the ancestor
   briefly taking over (hence the HP cost); weapon names = ancestor names; at the end the souls rest. Guards Alfred (dies at the cart)
-  and Gilbert (killed in the cave, boulder if he died earlier; saveable on the second pass). Elfric is in the cart; his inn hearth is
+  and Gilbert (killed in the cave, boulder if he died earlier). RULE: the Wave never undoes what a guardian's golden power destroyed (Gilbert stays dead, the cave stays collapsed); the heroes are the only exception. Elfric is in the cart; his inn hearth is
   altar 1. Ten beats, 3 altars (inn, inside the Shattered Gate, Aethelric's door), 2 bonfires (forest camp, Jailer's cells); level 2
   after the gate, 3 after the Jailer (Golden abilities wake). Memory sources: remnants (read aloud), rime memories (Niflheim),
   enemies on repeat; each later region keeps memory its own way (webs, tree rings/rot, storm, ash, void echoes, gold).
