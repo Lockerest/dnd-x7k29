@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.46.0)
+## Status (late Nov 2026, version 1.47.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -105,10 +105,17 @@ the game's identity, art style and working habits the same from one chat to the 
   four phase-2 sheets (both spared, Arachne fell, Odi'ram fell, both fell). Izat'al's death clip: SCRAPPED (not enough
   credits, he won't buy more).
   Encounter counts and enemy numbers wait until the story is written. The projector square size stays 25 mm by default (he sets 50).
-- Mörk Borg switch (1.46.0, his friend's suggestion; tables.mb, meta/mbg; GM button on the Initiative card before combat):
-  enemies never roll to hit; their attacks land at 10 + their bonus unless the hero dodges or parries (AC is ignored for
-  enemy attacks), and Dodge Roll and Parry cost half (reactionBase in logic/board.ts). He tests it at the playtest; the
-  normal rules stay the default.
+- DEFIER'S RULES (1.47.0; replaced the 1.46.0 Mörk Borg switch; still stored as tables.mb / meta/mbg; GM button "Combat rules:
+  classic / Defier's Rules" on the Initiative card). His design (Nov 30, Expedition 33 / Souls feel: consistent, every reaction
+  a choice): monsters never roll; the GM describes the move ("servant 1 lifts its hand to swat you"; telegraphs show areas) and
+  each hero dodges, parries or takes it against 10 + its attack bonus. Dodge: one free a round, then 20, 30, 40... (dodgeBase,
+  counter dgn resets each turn); it can still fail (half on a near miss). Parry (melee or shield only, as before): 15 alone, 25
+  with a counter light attack (PARRY_BASE, PARRY_COUNTER_BASE; prompt button "Parry and counter"). Armour: hero AC soaks
+  (AC - 10) x 5 of every monster hit (armourSoak). Heroes still roll to hit enemy AC; a near miss grazes: by 1-2 half damage,
+  by 3-5 the stat bonus x10, 6+ or a natural 1 misses. Exhausted heroes draw enemies: a taunted enemy with one in reach rolls a
+  d6, 1-3 ignores the taunt (mindless enemies never notice). The classic rules stay the default; he compares both at the
+  playtest. If players love it, the full version would drop hero AC rolls and rewrite every enemy's "attack roll / on a miss"
+  text (171 sets) for dodge/parry, and raise enemy HP ~1.5x if heroes always hit.
 - Tactics (1.46.0, `app/src/data/tactics.ts`): one line per skill set (every set must have one; data.test checks), in the
   spirit of Keith Ammann (his friend recommended "How to Defend Your Lair" and "Making Enemies"; he won't read them): who it
   targets, terrain and allies, when it flees, surrenders or fights to the end. Shown under each phase in Boss abilities.

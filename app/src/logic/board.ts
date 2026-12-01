@@ -219,8 +219,11 @@ export const PARRY_SETTINGS = ['', 'n', 'd', 'x'] as const
 export const PARRY_LABELS: Record<string, string> = { '': 'class default', n: 'normal', d: 'disadvantage', x: 'never' }
 
 /** Everything on a sheet's ability list: Dodge Roll, Parry if allowed, then the equipped abilities. */
-/** Dodge Roll and Parry cost half under the Mörk Borg switch (enemies always hit, so heroes defend more often). */
-export const reactionBase = (base: number, mb: boolean) => (mb ? base / 2 : base)
+/** Defier's Rules: one free Dodge each round, then 20, 30, 40... stamina (n = dodges since the hero's last turn). */
+export const dodgeBase = (n: number) => (n > 0 ? n + 1 : 0)
+/** Defier's Rules parry prices (table units): a parry alone, or a parry with a counter-attack. */
+export const PARRY_BASE = 1.5
+export const PARRY_COUNTER_BASE = 2.5
 
 export function sheetAbilities(c: Character & { eq?: unknown; pw?: string; shield?: unknown }, board: Board, hideGolden: boolean, mb = false): SheetAbility[] {
   const hb = heroBoard(board, c)
@@ -228,6 +231,8 @@ export function sheetAbilities(c: Character & { eq?: unknown; pw?: string; shiel
     const e = hb[k]!
     return [e.n, Number(e.c) || 0, e.t || '', '']
   })
-  const half = (x: SheetAbility): SheetAbility => (mb ? [x[0], reactionBase(x[1], true), x[2], x[3]] : x)
-  return [...COMMON_ABILITIES.map(half), ...(parryMode(c) ? [half(PARRY)] : []), ...eq]
+  // Defier's Rules prices: the next Dodge (free once a round, then climbing) and a parry alone.
+  const priced = (x: SheetAbility, cost: number): SheetAbility => (mb ? [x[0], cost, x[2], x[3]] : x)
+  const dodges = Number((c as { dgn?: unknown }).dgn) || 0
+  return [...COMMON_ABILITIES.map((x) => priced(x, dodgeBase(dodges))), ...(parryMode(c) ? [priced(PARRY, PARRY_BASE)] : []), ...eq]
 }

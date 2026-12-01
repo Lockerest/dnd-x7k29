@@ -115,6 +115,16 @@ describe('the 3-second prompt', () => {
     expect(screen.getByText('Take it')).toBeEnabled()
   })
 
+  it("Defier's Rules: a free first dodge (then 20), parry 15 and parry and counter 25", () => {
+    const onAnswer = vi.fn()
+    const { rerender } = render(<QtePrompt qte={q({ dr: true })} me="a" tables={tables()} onAnswer={onAnswer} />)
+    expect(labels()).toEqual(['Dodge · free', 'Parry · 15 St', 'Parry and counter · 25 St', 'Take it'])
+    fireEvent.click(screen.getByText('Parry and counter · 25 St'))
+    expect(onAnswer).toHaveBeenLastCalledWith('parryc')
+    rerender(<QtePrompt qte={q({ dr: true })} me="a" tables={tables({ chars: { a: hero({ dgn: 1, pw: 'd' }) } })} onAnswer={onAnswer} />)
+    expect(labels()).toEqual(['Dodge · 20 St', 'Parry (disadvantage) · 15 St', 'Parry and counter (disadvantage) · 25 St', 'Take it'])
+  })
+
   it('a readied reaction just says it goes off', () => {
     render(<QtePrompt qte={q({ pre: 'parry' })} me="a" tables={tables()} onAnswer={vi.fn()} />)
     expect(screen.getByRole('alert')).toHaveTextContent('⚠ Wolf attacks!Your readied parry goes off. Rolling your save...')

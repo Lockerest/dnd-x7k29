@@ -39,10 +39,15 @@ export function InitiativePanel({ tables, dm, me, gmMap, actions }: InitiativePr
           <button className="pri" onClick={() => void actions.startInitiative()}>
             Start initiative
           </button>
-          <button onClick={() => void actions.setBoardSetting('mb', !tables.mb)}>Enemy attacks: {tables.mb ? 'always hit (Mörk Borg)' : 'roll to hit'}</button>
+          <button onClick={() => void actions.setBoardSetting('mb', !tables.mb)}>Combat rules: {tables.mb ? "Defier's Rules" : 'classic'}</button>
         </div>
         <p className="note">Everyone rolls initiative first. Combat starts once all have rolled.</p>
-        {tables.mb && <p className="note">Mörk Borg rule: enemies don't roll. Their attacks land unless the hero dodges or parries against 10 + their attack bonus, and Dodge and Parry cost half.</p>}
+        {tables.mb && (
+          <p className="note">
+            Defier's Rules: enemies don't roll; you describe the move and each hero dodges, parries or takes it (against 10 + its attack bonus). One free dodge a round, then 20, 30, 40... stamina. Parry 15, or 25 with a
+            counter-attack. Armour soaks (AC - 10) x 5 of every hit. A hero's near miss grazes: miss by 1-2 = half damage, by 3-5 = the stat bonus.
+          </p>
+        )}
       </div>
     )
   }

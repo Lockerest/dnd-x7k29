@@ -194,6 +194,9 @@ export function readied(t: Sheet, inf: Attack): 'dodge' | 'parry' | null {
 }
 
 /** Whether the target's player gets the 3-second prompt: monster attacks, on a hero able to react. */
+/** Defier's Rules: a hero's armour soaks (AC - 10) x 5 of every monster hit. */
+export const armourSoak = (ac?: number) => Math.max(0, ((ac ?? 12) - 10) * 5)
+
 export const canPrompt = (a: U, t: U, inf: Attack) => a.e && t.id !== 'gm' && (t.o.hp as number) > 0 && !t.o.exh && !t.o.stn && !t.o.chg && !inf.area
 
 /**

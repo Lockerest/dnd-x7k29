@@ -15,7 +15,7 @@ export const abilityCost = (c: { dth?: number }, base: number) => (base ? Math.c
  * and drinking all count as catching your breath.
  * Returns the sheet changes and the log message.
  */
-export function startTurn(c: Character & { st: number; rg: number; maxSt: number }): [Patch, string] {
+export function startTurn(c: Character & { st: number; rg: number; maxSt: number; dgn?: number }): [Patch, string] {
   const p: Patch = {
     used: 0,
     mvd: 0,
@@ -27,6 +27,7 @@ export function startTurn(c: Character & { st: number; rg: number; maxSt: number
     pry: false,
     ctr: false,
     ...(c.ua ? { ua: false } : {}),
+    ...(c.dgn ? { dgn: 0 } : {}),
     ...((c.stn || c.exh) && c.chg ? { chg: null } : {}),
   }
   const drain = c.mt === 'climb' ? 4 * SC : 0

@@ -1,6 +1,7 @@
 // Combat pieces on the table: the action menu under the map, the defender's
 // 3-second dodge/parry prompt, and the "Roll for initiative!" call to players.
 // Same wording and buttons as the live page.
+import { dodgeBase, PARRY_BASE, PARRY_COUNTER_BASE } from '../../logic/board'
 import { actionMenu, type U } from '../../logic/attack'
 import { boardOrDefault, goldenHidden, type Board } from '../../logic/board'
 import { unitOf, type Initiative } from '../../logic/initiative'
@@ -63,7 +64,7 @@ export function ActionMenu({ tables, dm, menu, actions, ask = (q) => window.prom
 }
 
 /** The defender's prompt: pick a reaction within 3 seconds, then the save is rolled. */
-export function QtePrompt({ qte, me, tables, onAnswer }: { qte: Qte | null; me: string; tables: Tables; onAnswer: (k: 'dodge' | 'parry' | 'none') => void }) {
+export function QtePrompt({ qte, me, tables, onAnswer }: { qte: Qte | null; me: string; tables: Tables; onAnswer: (k: 'dodge' | 'parry' | 'parryc' | 'none') => void }) {
   const c = tables.chars[me] as Sheet | undefined
   if (!qte || !c) return null
   if (qte.pre)
@@ -74,17 +75,24 @@ export function QtePrompt({ qte, me, tables, onAnswer }: { qte: Qte | null; me: 
       </div>
     )
   const { can, parry, disadvantage } = promptButtons(c, qte)
+  // Defier's Rules: one free dodge a round, then 20, 30, 40...
+  const dodgeCost = abilityCost(c, qte.dr ? dodgeBase(Number(c.dgn) || 0) : 3)
   return (
     <div className="qte" role="alert">
       <h2>⚠ {qte.from} is attacking you!</h2>
       <p className="note">Pick a reaction within 3 seconds, then roll your save</p>
       <div className="row" style={{ justifyContent: 'center' }}>
         <button className="pri" disabled={!can} onClick={() => onAnswer('dodge')}>
-          Dodge · {abilityCost(c, 3)} St
+          Dodge · {dodgeCost ? `${dodgeCost} St` : 'free'}
         </button>
         {parry && (
           <button className="pri" disabled={!can} onClick={() => onAnswer('parry')}>
-            Parry{disadvantage ? ' (disadvantage)' : ''} · {abilityCost(c, 2)} St
+            Parry{disadvantage ? ' (disadvantage)' : ''} · {abilityCost(c, qte.dr ? PARRY_BASE : 2)} St
+          </button>
+        )}
+        {parry && qte.dr && (
+          <button className="pri" disabled={!can} onClick={() => onAnswer('parryc')}>
+            Parry and counter{disadvantage ? ' (disadvantage)' : ''} · {abilityCost(c, PARRY_COUNTER_BASE)} St
           </button>
         )}
         <button onClick={() => onAnswer('none')}>Take it</button>

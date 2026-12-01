@@ -148,7 +148,9 @@ describe('ability board', () => {
   it('the sheet lists Dodge Roll, Parry when allowed, then equipped abilities', () => {
     expect(sheetAbilities({ cls: 'mage' }, board, false)).toEqual([...COMMON_ABILITIES, ['Any 1', 1, '', ''], ['Mage 1', 0, '', '']])
     // Mörk Borg switch: Dodge Roll and Parry cost half.
-    expect(sheetAbilities({ cls: 'fighter', level: 1 }, board, false, true).slice(0, 2).map((x) => [x[0], x[1]])).toEqual([['Dodge Roll', 1.5], ['Parry', 1]])
+    // Defier's Rules: the first dodge of a round is free, then 20, 30...; a parry alone is 15.
+    expect(sheetAbilities({ cls: 'fighter', level: 1 }, board, false, true).slice(0, 2).map((x) => [x[0], x[1]])).toEqual([['Dodge Roll', 0], ['Parry', 1.5]])
+    expect(sheetAbilities({ cls: 'fighter', level: 1, dgn: 2 } as never, board, false, true)[0]![1]).toBe(3)
     expect(sheetAbilities({ cls: 'fighter', level: 2 }, board, false)).toEqual([
       ...COMMON_ABILITIES,
       PARRY,
@@ -350,7 +352,7 @@ describe('sheet buttons', () => {
   it('using an ability pays stamina, counts the action and raises Dodge or Parry', () => {
     expect(payForAbility(hero(), 'Smoke', 2, false, undefined)).toEqual([{ st: 30, used: 1, ua: true }, 'Used Smoke (-20 St)'])
     expect(payForAbility(hero({ used: 1, dth: 1 }), 'Smoke', 2, false, undefined, 'Wolf')).toEqual([{ st: 27, used: 2, ua: true }, 'Used Smoke (-23 St) on Wolf'])
-    expect(payForAbility(hero(), 'Dodge Roll', 3, true, undefined)).toEqual([{ st: 20, ddg: true }, 'Used Dodge Roll (-30 St)'])
+    expect(payForAbility(hero(), 'Dodge Roll', 3, true, undefined)).toEqual([{ st: 20, ddg: true, dgn: 1 }, 'Used Dodge Roll (-30 St)'])
     expect(payForAbility(hero(), 'Parry', 2, true, undefined)).toEqual([{ st: 30, pry: true }, 'Used Parry (-20 St)'])
     expect(payForAbility(hero({ st: 5 }), 'Smoke', 2, false, undefined)).toEqual([{ st: 0, exh: true, mt: '', mon: null, used: 1, ua: true }, 'Used Smoke (-20 St) - out of stamina: EXHAUSTED'])
     expect(payForAbility(hero(), 'Big (Golden)', 1, false, 10)[0]).toEqual({ st: 40, hp: 50, fa: 10, ft: 1, bmh: 100, maxHp: 99, used: 1, ua: true })

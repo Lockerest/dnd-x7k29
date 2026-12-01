@@ -3,7 +3,7 @@
 // phase swaps), and the defender answering the prompt. The rules are in
 // logic/attack.ts; this is the live page's doAct, resolveAttack, applyDmg,
 // poiseHit and its prompt handlers, in the same order.
-import { reactionBase } from '../logic/board'
+import { dodgeBase, PARRY_BASE, PARRY_COUNTER_BASE } from '../logic/board'
 import { fatigueFromDamage } from '../logic/health'
 import { climbBonus, climbHurt, climbInfo } from '../logic/climb'
 import { heroBoard } from '../logic/trueForm'
@@ -15,6 +15,7 @@ import {
   abilityExtra,
   areaAttack,
   attackFor,
+  armourSoak,
   canPrompt,
   damageDice,
   damageTotal,
@@ -46,7 +47,8 @@ import type { Timers } from './sheetActions'
 import type { GameState } from './store'
 
 /** The prompt shown to a defender: who attacks, the total to beat, and whether Parry works. */
-export type Qte = { id: number; tid: string; total: number; melee: boolean; par: boolean; from: string; pre?: 'dodge' | 'parry'; res?: string; sv?: { r: number; t: number } }
+/** The defender's prompt. dr: Defier's Rules prices (free first dodge, parry with or without a counter). */
+export type Qte = { id: number; tid: string; total: number; melee: boolean; par: boolean; from: string; pre?: 'dodge' | 'parry'; res?: string; sv?: { r: number; t: number }; dr?: boolean }
 
 export type AttackActions = {
   /** The open action menu: attacker and target keys. */
@@ -60,7 +62,7 @@ export type AttackActions = {
   /** Checks for a prompt aimed at this player's hero (a readied reaction answers by itself). */
   checkQte: () => Promise<void>
   /** The defender's choice: dodge, parry or none (take it). */
-  answerQte: (kind: 'dodge' | 'parry' | 'none') => Promise<void>
+  answerQte: (kind: 'dodge' | 'parry' | 'parryc' | 'none') => Promise<void>
 }
 
 type Get = () => GameState
@@ -133,6 +135,11 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
           ) *
           SC *
           fac
+      // Defier's Rules: the hero's armour soaks part of every monster hit.
+      if (!pl && !t.e && get().tables.mb) {
+        dmg = Math.max(0, dmg - armourSoak(t.o.ac as number | undefined))
+        if (!dmg) return say(`${tn}'s armour takes the whole hit`)
+      }
       await applyDamage(a, t, dmg, { ...inf, crit })
     }
 
@@ -140,10 +147,15 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       // The target as it was when the attack began, like the page.
       const tt = t.o
       const useD = kind === 'dodge'
+      const dr = !!get().tables.mb
+      // A counter-attack after a clean parry: always in the classic rules; with Defier's Rules only when paid for.
+      const counter = !useD && (!dr || kind === 'parryc')
       if (!useD && !(parryMode(tt) && par)) return deal(crit, 1)
       if (!paid) {
-        const [pp, mm] = spend(tt as Sheet & { st: number }, reactionBase(useD ? 3 : 2, !!get().tables.mb), useD ? 'Dodge' : 'Parry')
-        await get().updateCharacter(t.id, pp, mm)
+        const dodges = Number(tt.dgn) || 0
+        const base = useD ? (dr ? dodgeBase(dodges) : 3) : dr ? (kind === 'parryc' ? PARRY_COUNTER_BASE : PARRY_BASE) : 2
+        const [pp, mm] = spend(tt as Sheet & { st: number }, base, useD ? 'Dodge' : kind === 'parryc' ? 'Parry and counter' : 'Parry')
+        await get().updateCharacter(t.id, useD ? { ...pp, dgn: dodges + 1 } : pp, mm)
       }
       let sv = sv0
       if (sv == null) {
@@ -154,8 +166,8 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       const res = saveResult(sv, total)
       if (res === 'full') {
         await scene(useD ? 'dodge' : 'parry')
-        if (!useD) await get().updateCharacter(t.id, { ctr: true })
-        return say(`${tn}${useD ? ' dodges ' : ' parries '}${an}'s attack (save ${sv} vs ${total})${useD ? '' : ' and can counter-attack'}`)
+        if (counter) await get().updateCharacter(t.id, { ctr: true })
+        return say(`${tn}${useD ? ' dodges ' : ' parries '}${an}'s attack (save ${sv} vs ${total})${counter ? ' and can counter-attack' : ''}`)
       }
       if (res === 'half') {
         await say(`${tn}${useD ? ' only half dodges' : ' only half parries'} (save ${sv} vs ${total}): half damage`)
@@ -168,7 +180,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
     /** The defender's prompt: waits for their choice and save roll (3.5 s, or 18 s once they chose). */
     const waitSave = async (pre: 'dodge' | 'parry' | null, total: number, melee: boolean, crit: boolean) => {
       const qid = now()
-      await save((d) => d.put('qte', { id: qid, tid: t.id, total, melee, par, from: an, ...(pre ? { pre } : {}) }))
+      await save((d) => d.put('qte', { id: qid, tid: t.id, total, melee, par, from: an, ...(pre ? { pre } : {}), ...(get().tables.mb ? { dr: true } : {}) }))
       await say(`${an} attacks ${tn}! ${pre ? `${tn} uses a readied ${pre}.` : `${tn} has 3 seconds to react.`}`)
       const t0 = now()
       for (;;) {
@@ -217,8 +229,11 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
     const fin = async (nat: number, m: number) => {
       const total = nat + m
       const hit = nat === 20 || (nat !== 1 && total >= ac)
-      if (pl) await say(`${an} rolls ${nat} ${m >= 0 ? `+${m}` : m} = ${total} vs AC ${ac} (${inf.label} on ${tn}): ${nat === 20 ? 'CRITICAL HIT' : hit ? 'HIT' : 'MISS'}`)
+      // Defier's Rules: a hero's near miss grazes (miss by 1-2: half damage; by 3-5: the stat bonus only).
+      const graze = pl && !hit && nat !== 1 && !!get().tables.mb && ac - total <= 5
+      if (pl) await say(`${an} rolls ${nat} ${m >= 0 ? `+${m}` : m} = ${total} vs AC ${ac} (${inf.label} on ${tn}): ${nat === 20 ? 'CRITICAL HIT' : hit ? 'HIT' : graze ? 'GRAZE' : 'MISS'}`)
       else if (!hit) await say(`${an} misses ${tn} (${inf.label})`)
+      if (graze) return ac - total <= 2 ? deal(false, 0.5) : applyDamage(a, t, Math.max(1, inf.db) * SC, inf)
       return hit ? onHit(nat, total) : scene('miss')
     }
     if (pl) {
@@ -231,7 +246,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       const [r] = await get().roll([20], inf.tb)
       return fin(r!, inf.tb)
     }
-    // Mörk Borg switch: the monster doesn't roll. Its attack lands at 10 + its bonus unless dodged or parried.
+    // Defier's Rules: the monster doesn't roll. Its attack lands at 10 + its bonus unless dodged or parried.
     if (get().tables.mb) {
       await say(`${an} attacks ${tn} (${inf.label}): it lands unless dodged or parried (${10 + inf.tb})`)
       return onHit(10, 10 + inf.tb)
@@ -249,7 +264,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
   const doSave = async (kind: string) => {
     const c = get().tables.chars[get().session?.me ?? '']
     if (!c) return
-    const dis = kind === 'parry' && parryMode(c) === 'd'
+    const dis = (kind === 'parry' || kind === 'parryc') && parryMode(c) === 'd'
     const res = await get().roll(dis ? [20, 20] : [20], saveBonus(c, kind))
     const r = dis ? Math.min(res[0]!, res[1]!) : res[0]!
     await save((d) => d.put('qte/sv', { r, t: r + saveBonus(c, kind) }))

@@ -282,24 +282,55 @@ describe('a monster attacks a hero', () => {
     expect(evs(mage.f).at(-1)).toBe('Wolf hits Lyra for 40')
   })
 
-  it('the Mörk Borg switch: the monster never rolls (10 + its bonus), and Dodge or Parry cost half', async () => {
+  it("Defier's Rules: the monster never rolls; a free first dodge, then 20; parry 15 or 25 with a counter; armour soaks", async () => {
     const answer = (res: string, t: number) => (w: unknown[][]) => {
       const q = [...w].reverse().find((x) => x[0] === 'PUT' && x[1] === 'qte')
       return q ? { ...(q[2] as object), res, sv: { r: 10, t } } : null
     }
-    const run = async (res: string, t: number) => {
-      const x = setup({ chars: { a: hero() }, enemies: { w: wolf({ hp: 300 }) }, mb: true }, { rand: 0.6, qte: answer(res, t) })
+    const run = async (res: string, t: number, o: Partial<Sheet> = {}) => {
+      const x = setup({ chars: { a: hero(o) }, enemies: { w: wolf({ hp: 300 }) }, mb: true }, { rand: 0.6, qte: answer(res, t) })
       x.s.getState().openMenu('e:w', 'c:a')
       await x.s.getState().act('l')
       return x
     }
     const dodge = await run('dodge', 15)
     expect(evs(dodge.f)[0]).toBe('Wolf attacks Lyra (Light attack): it lands unless dodged or parried (14)')
+    expect(dodge.f.writes.find((w) => w[0] === 'PUT' && w[1] === 'qte')![2]).toMatchObject({ dr: true })
     expect(evs(dodge.f).at(-1)).toBe("Lyra dodges Wolf's attack (save 15 vs 14)")
-    expect(dodge.f.writes.find((w) => w[1] === 'chars/a')![2]).toMatchObject({ log: ['Dodge (-15 St)'] })
-    const parry = await run('parry', 1)
-    expect(parry.f.writes.find((w) => w[1] === 'chars/a')![2]).toMatchObject({ log: ['Parry (-10 St)'] })
-    expect(evs(parry.f)).toContain('Lyra fails to parry (save 1 vs 14): full damage')
+    expect(dodge.f.writes.find((w) => w[1] === 'chars/a')![2]).toMatchObject({ dgn: 1, log: ['Dodge'] })
+    const second = await run('dodge', 15, { dgn: 1 })
+    expect(second.f.writes.find((w) => w[1] === 'chars/a')![2]).toMatchObject({ dgn: 2, log: ['Dodge (-20 St)'] })
+    const parry = await run('parry', 18)
+    expect(parry.f.writes.filter((w) => w[1] === 'chars/a').map((w) => w[2])).toEqual([expect.objectContaining({ log: ['Parry (-15 St)'] })])
+    expect(evs(parry.f).at(-1)).toBe("Lyra parries Wolf's attack (save 18 vs 14)")
+    const counter = await run('parryc', 18)
+    expect(counter.f.writes.filter((w) => w[1] === 'chars/a').map((w) => w[2])).toEqual([expect.objectContaining({ log: ['Parry and counter (-25 St)'] }), expect.objectContaining({ ctr: true })])
+    expect(evs(counter.f).at(-1)).toBe("Lyra parries Wolf's attack (save 18 vs 14) and can counter-attack")
+    // A failed parry: the wolf's 40 minus the armour (AC 14 soaks 20) = 20; with AC 20 the armour takes it all.
+    const fail = await run('parry', 1, { ac: 14 })
+    expect(evs(fail.f).at(-1)).toBe('Wolf hits Lyra for 20')
+    const plate = await run('none', 0, { ac: 20 })
+    expect(evs(plate.f).at(-1)).toBe("Lyra's armour takes the whole hit")
+  })
+
+  it("Defier's Rules: a hero's near miss grazes (by 1-2 half damage, by 3-5 the stat bonus), a far miss or a 1 misses", async () => {
+    // Lyra: +4 to hit (STR +2, proficiency +2), light attack 1d6 + 2.
+    const swing = async (rand: number, ac: number) => {
+      const x = setup({ chars: { a: hero() }, enemies: { w: wolf({ hp: 300, ac }) }, mb: true }, { rand })
+      x.s.getState().openMenu('c:a', 'e:w')
+      await x.s.getState().act('l')
+      return x
+    }
+    const half = await swing(0.4, 16) // d20 9 + 4 = 13 vs 16: miss by 3 -> stat bonus
+    expect(evs(half.f)).toContain('Lyra rolls 9 +4 = 13 vs AC 16 (Light attack on Wolf): GRAZE')
+    expect(half.s.getState().tables.enemies.w!.hp).toBe(280)
+    const close = await swing(0.4, 14) // 13 vs 14: miss by 1 -> half damage
+    expect(close.s.getState().tables.enemies.w!.hp).toBeLessThan(300)
+    expect(close.s.getState().tables.enemies.w!.hp).toBeGreaterThan(260)
+    const far = await swing(0.4, 19) // 13 vs 19: miss by 6
+    expect(far.s.getState().tables.enemies.w!.hp).toBe(300)
+    const one = await swing(0, 5) // a natural 1 always misses
+    expect(one.s.getState().tables.enemies.w!.hp).toBe(300)
   })
 
   it('a choice without a save roll: waits up to 18 s, then rolls the save itself', async () => {

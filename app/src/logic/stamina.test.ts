@@ -16,6 +16,7 @@ describe('startTurn', () => {
     expect(msg).toBe('New round (no stamina back: used an ability last turn)')
   })
   it('never goes past max', () => expect(startTurn({ ...base, st: 90 })[0].st).toBe(100))
+  it("Defier's Rules: the dodge count starts over each turn", () => expect(startTurn({ ...base, dgn: 3 })[0].dgn).toBe(0))
   it('climbing drains 40', () => {
     const [p, msg] = startTurn({ ...base, mt: 'climb' })
     expect(p.st).toBe(10)

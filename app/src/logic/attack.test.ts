@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseDice } from './text'
 import {
+  armourSoak,
   abilityExtra,
   actionMenu,
   areaAttack,
@@ -242,5 +243,11 @@ describe('monster skills', () => {
     expect(harmlessSkill({ n: 'x', r: 1, t: 's' } as never)).toBe(false)
     expect(areaAttack({ dm: '1d6' })).toMatchObject({ dmg: '1d6+1d6', area: true, auto: true, rng: 99 })
     expect(areaAttack({}).dmg).toBe('1d8+1d8')
+  })
+})
+
+describe("Defier's Rules armour", () => {
+  it('soaks (AC - 10) x 5, never below 0; AC 12 when unknown', () => {
+    expect([armourSoak(14), armourSoak(8), armourSoak()]).toEqual([20, 0, 10])
   })
 })
