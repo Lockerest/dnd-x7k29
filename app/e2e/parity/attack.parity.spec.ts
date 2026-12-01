@@ -208,17 +208,17 @@ test('heroes attacking monsters: dice, hits and misses, criticals, poise and sta
   expect(n).toBeGreaterThan(12)
 })
 
-test('push, mount, pick up and throw', async ({ legacy, page }) => {
+// Climbing (the old Mount) is the app's own since 1.44.0 (3x3+, a climb roll), so it is tested in the unit tests, not against the old page.
+test('push, pick up and throw', async ({ legacy, page }) => {
   const r = rng(104)
   let n = 0
   for (let k = 0; k < 80; k++) {
     const t = table(r)
     t.chars.a = { ...t.chars.a!, hp: 40, exh: undefined, stn: undefined, used: r.pick([0, 0, 1]) }
-    const kk = r.pick(['push', 'push', 'mount', 'pick', 'throw'])
+    const kk = r.pick(['push', 'push', 'pick', 'throw'])
     const walls = r.maybe(['0,0', '9,7', `${(t.enemies.w!.mx as number) + 1},${t.enemies.w!.my}`], 0.4)
     const tg = kk === 'push' ? r.pick(['e:w', 'c:b']) : 'e:w'
     if (kk === 'pick') t.enemies.w = { ...t.enemies.w!, stun: true, sz: r.pick([undefined, 1]) }
-    if (kk === 'mount') t.enemies.w = { ...t.enemies.w!, sz: 2 }
     if (kk === 'push' && r.next() < 0.6) t.enemies.w = { ...t.enemies.w!, sz: r.pick([undefined, 1]), mx: (t.chars.a.mx as number) + 1, my: t.chars.a.my }
     const dm = r.next() < 0.3
     const c: Case = { dm, me: dm ? 'gm' : 'a', ...t, a: r.next() < 0.2 && kk === 'push' ? 'e:w' : 'c:a', t: tg, walls }

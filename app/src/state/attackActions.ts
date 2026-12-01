@@ -3,6 +3,8 @@
 // phase swaps), and the defender answering the prompt. The rules are in
 // logic/attack.ts; this is the live page's doAct, resolveAttack, applyDmg,
 // poiseHit and its prompt handlers, in the same order.
+import { fatigueFromDamage } from '../logic/health'
+import { climbBonus, climbHurt, climbInfo } from '../logic/climb'
 import { heroBoard } from '../logic/trueForm'
 import { ATTACK_RULES } from '../data/abilityTexts'
 import { gearBonus } from '../data/gear'
@@ -219,6 +221,12 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       return hit ? onHit(nat, total) : scene('miss')
     }
     if (pl) {
+      // From on top of a climbed creature, attacks against it have advantage.
+      if (a.o.mt === 'climb' && a.o.mon === t.id) {
+        const rs = await get().roll([20, 20], inf.tb)
+        await say(`${an} strikes from on top of ${tn}: advantage`)
+        return fin(Math.max(rs[0]!, rs[1]!), inf.tb)
+      }
       const [r] = await get().roll([20], inf.tb)
       return fin(r!, inf.tb)
     }
@@ -350,8 +358,21 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
         // The name comes with the button (the page asks for it in a box).
         const nm = String(i ?? '').trim()
         if (nm) await say(`${an} uses ${nm.slice(0, 40)} on ${tn}`)
-      } else if (k === 'mount' && near && T.e && tz >= 2 && !A.e && !c.mt) {
-        if ((await act(2, `Mounted ${tn}`, { mt: 'climb', mon: T.id, mx: T.o.mx, my: T.o.my })) === 1) await say(`${an} climbs onto ${tn} (Athletics check)`)
+      } else if (k === 'mount' && near && T.e && !A.e && !c.mt && climbInfo(T.o).ok) {
+        if ((await act(2, `Climbed ${tn}`, { mt: 'climb', mon: T.id, mx: T.o.mx, my: T.o.my })) === 1) {
+          const { dc } = climbInfo(T.o)
+          const bb = climbBonus(c)
+          const [r] = await get().roll([20], bb)
+          const dice = climbHurt(r! + bb, dc)
+          if (!dice) await say(`${an} climbs onto ${tn} (${r! + bb} vs ${dc}): a clean climb`)
+          else {
+            const dmg = (await get().roll(Array<number>(dice).fill(6), 0)).reduce((x, y) => x + y, 0) * SC
+            const cc = get().tables.chars[A.id] as Sheet
+            const hp = Math.max(0, (cc.hp as number) - dmg)
+            await get().updateCharacter(A.id, { hp, ...fatigueFromDamage(cc, dmg, hp), ...(hp ? {} : { mt: '', mon: null }) }, `Hurt climbing ${tn}: -${dmg} HP`)
+            await say(`${an} gets onto ${tn} but misses the climb (${r! + bb} vs ${dc}) and takes ${dmg} damage${hp ? '' : ', and falls'}`)
+          }
+        }
       } else if (k === 'push' && near && tz === 1) {
         if ((await act(1, `Pushed ${tn}`)) === 1) {
           const t = get().tables

@@ -2,6 +2,7 @@
 // saves (dodge or parry), damage with phase gates, fatigue and knock-downs, pushing,
 // throwing and monster skills. Same rules as the live page's menuHtml, doAct,
 // atkInfo, resolveAttack and applyDmg.
+import { CLIMB_SIZE, climbInfo, climbNote } from './climb'
 import { WEAPON_REACH } from '../data/rules'
 import { boardIndex, parryMode, sheetAbilities, type Board } from './board'
 import { adjacent, attackInfo, effectKind, gap, isHeavy } from './combat'
@@ -71,7 +72,8 @@ export function actionMenu(a: U, t: U, ctx: MenuContext): Menu {
       if (boardIndex(ctx.board).attack[x[0]]) bt('ab', i, attackFor(a, 'ab', i, ctx.board, ctx.hideGolden)!)
     })
   if (!a.e && c.ctr) buttons.push({ k: 'ctr', label: 'Counter attack (free)', disabled: !(d <= (WEAPON_REACH[c.cls as keyof typeof WEAPON_REACH] || 1)), warn: false, primary: true })
-  if (!a.e && t.e && tz >= 2) buttons.push({ k: 'mount', label: `Mount (${abilityCost(c, 2)} St)`, disabled: !(near && can && !c.mt), warn: false })
+  const climb = !a.e && t.e && tz >= CLIMB_SIZE ? climbInfo(t.o) : null
+  if (climb) buttons.push({ k: 'mount', label: `Climb (${abilityCost(c, 2)} St)`, disabled: !(climb.ok && near && can && !c.mt), warn: false })
   if (tz === 1) {
     buttons.push({ k: 'push', label: `Push (${abilityCost(c, 1)} St)`, disabled: !(near && can), warn: false })
     if (!a.e && t.e && t.o.stun) buttons.push({ k: 'pick', label: `Pick up (${abilityCost(c, 2)} St)`, disabled: !(near && can), warn: false })
@@ -89,7 +91,8 @@ export function actionMenu(a: U, t: U, ctx: MenuContext): Menu {
   const notes: string[] = []
   if (rider) notes.push('This target is riding it: it can only hit them with an area attack.')
   if (!mine) notes.push('It is not your turn: you can only use reactions (Dodge, Parry) or a counter-attack.')
-  if (!near) notes.push('Melee, mount, push and pick up need you next to the target. Ranged attacks show their range.')
+  if (!near) notes.push('Melee, climbing, push and pick up need you next to the target. Ranged attacks show their range.')
+  if (climb) notes.push(climb.ok ? climbNote(climb) : 'It can’t be climbed: it stands upright or never holds still.')
   return { title: `${c.name} → ${t.o.name}`, buttons, notes }
 }
 

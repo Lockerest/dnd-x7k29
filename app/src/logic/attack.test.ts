@@ -73,7 +73,7 @@ describe('the action menu', () => {
   })
 
   it('counter, mount, pick up and throw; out of reach and out of turn notes', () => {
-    const big = monster({ sz: 2, mx: 6, my: 2 })
+    const big = monster({ sz: 3, mx: 6, my: 2 })
     const m = actionMenu(hero({ ctr: true, cls: 'archer' }), big, ctx({ myTurn: false, enemies: { c: { name: 'Imp', hd: 'c:a' }, w: big.o } }))
     expect(m.buttons.map((b) => [b.k, b.disabled, !!b.primary])).toEqual([
       ['l', true, false],
@@ -87,15 +87,21 @@ describe('the action menu', () => {
     expect(m.buttons.find((b) => b.k === 'throw')!.label).toBe('Throw Imp · 20 St')
     expect(m.notes).toEqual([
       'It is not your turn: you can only use reactions (Dodge, Parry) or a counter-attack.',
-      'Melee, mount, push and pick up need you next to the target. Ranged attacks show their range.',
+      'Melee, climbing, push and pick up need you next to the target. Ranged attacks show their range.',
+      'Climb: d20 + STR or DEX + proficiency vs 14. Miss it and you still get on, but take 1d6 per 5 points missed (up to 3d6). Holding on costs 40 St a round; on top you attack it with advantage and it can only reach you with area attacks.',
     ])
+    expect(m.buttons.find((b) => b.k === 'mount')!.label).toBe('Climb (20 St)')
     const stunned = actionMenu(hero(), monster({ stun: true }), ctx({ dm: true, myTurn: false }))
     expect(stunned.buttons.find((b) => b.k === 'pick')).toMatchObject({ disabled: false, label: 'Pick up (20 St)' })
     const holding = actionMenu(hero(), monster(), ctx({ enemies: { w: { name: 'Wolf', hd: 'c:a' } } }))
     expect(holding.buttons.some((b) => b.k === 'throw')).toBe(false) // you cannot throw the one you aim at
     expect(actionMenu(hero({ ctr: true, cls: 'nobody', mx: 0 }), monster(), ctx()).buttons.find((b) => b.k === 'ctr')!.disabled).toBe(true)
-    // Mounting needs you next to it, able to act and not already riding; throwing needs the target within 5.
-    const near = monster({ sz: 2 })
+    // Climbing needs a 3x3+ creature that can be climbed, you next to it, able to act and not already on one; throwing needs the target within 5.
+    expect(actionMenu(hero(), monster({ sz: 2 }), ctx()).buttons.some((b) => b.k === 'mount')).toBe(false)
+    const upright = actionMenu(hero(), monster({ sz: 3, name: 'Aldrich, Devourer of Gods' }), ctx())
+    expect(upright.buttons.find((b) => b.k === 'mount')!.disabled).toBe(true)
+    expect(upright.notes).toContain('It can’t be climbed: it stands upright or never holds still.')
+    const near = monster({ sz: 3 })
     expect(actionMenu(hero(), near, ctx()).buttons.find((b) => b.k === 'mount')!.disabled).toBe(false)
     expect(actionMenu(hero({ exh: true }), near, ctx()).buttons.find((b) => b.k === 'mount')!.disabled).toBe(true)
     expect(actionMenu(hero({ mt: 'climb' }), near, ctx()).buttons.find((b) => b.k === 'mount')!.disabled).toBe(true)
