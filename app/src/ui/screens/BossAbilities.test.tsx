@@ -29,6 +29,7 @@ describe("the GM's Boss abilities list", () => {
   it('each boss by phase: icon, sound, damage, reach, what it does, and a note', () => {
     const p = show({ icons: { warden_s_cut: 'data:mine' }, notes: { rime_guard: 'Blocks once.' } })
     const list = screen.getByLabelText('Boss abilities')
+    expect(screen.getAllByText(/^He isn't trying to kill them, he's testing them/).length).toBe(1)
     expect(within(list).getByRole('heading', { name: 'first encounter (3)' })).toBeInTheDocument()
     const cut = within(list).getAllByLabelText("Boss ability Warden's Cut")[0]!
     expect(cut.querySelector('img')).toHaveAttribute('src', 'data:mine') // the table's own icon first

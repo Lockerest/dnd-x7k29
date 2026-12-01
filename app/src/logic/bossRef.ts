@@ -3,7 +3,7 @@ import type { SkillRow } from '../data/skillSets'
 import { isUtilitySkill } from './skills'
 import { abilitySlug } from './text'
 
-export type BossPhase = { label: string; rows: (SkillRow & { slug: string; damage: string; reach: string })[] }
+export type BossPhase = { key: string; label: string; rows: (SkillRow & { slug: string; damage: string; reach: string })[] }
 export type BossEntry = { boss: string; phases: BossPhase[] }
 
 /** "Aethelric: phase 2 (golden)" → boss "Aethelric", phase "phase 2 (golden)". */
@@ -16,6 +16,7 @@ export function bossSections(sets: Record<string, SkillRow[]>): BossEntry[] {
     let e = out.find((x) => x.boss === boss)
     if (!e) out.push((e = { boss, phases: [] }))
     e.phases.push({
+      key,
       label,
       rows: rows.map((r) => ({
         ...r,

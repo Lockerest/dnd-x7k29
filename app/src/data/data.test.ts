@@ -1,4 +1,5 @@
 // Sanity checks on the game data, so a typo in a table fails the build.
+import { TACTICS } from './tactics'
 import { describe, expect, it } from 'vitest'
 import { isUtilitySkill } from '../logic/skills'
 import { abilitySlug, parseDice } from '../logic/text'
@@ -46,6 +47,9 @@ describe('classes and rules', () => {
 describe('skill sets', () => {
   it('63 sets of valid skills with unique names', () => {
     expect(Object.keys(SKILL_SETS)).toHaveLength(171)
+    // Every move set has a Tactics line, and every Tactics line belongs to a set.
+    expect(Object.keys(TACTICS).sort()).toEqual(Object.keys(SKILL_SETS).sort())
+    for (const t of Object.values(TACTICS)) expect(t.length).toBeGreaterThan(30)
     for (const [set, rows] of Object.entries(SKILL_SETS)) {
       expect(new Set(rows.map((r) => r.name)).size, set).toBe(rows.length)
       for (const r of rows) {

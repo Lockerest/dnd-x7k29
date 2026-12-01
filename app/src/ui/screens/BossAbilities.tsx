@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { BOSS_GLOSSARY } from '../../data/abilityTexts'
 import { ICON_BASE, SKILL_ICONS } from '../../data/icons'
 import { SKILL_SETS } from '../../data/skillSets'
+import { TACTICS } from '../../data/tactics'
 import { bossSections } from '../../logic/bossRef'
 import { Zoom } from '../Zoom'
 
@@ -53,6 +54,9 @@ export function BossAbilities({ open, onOpen, icons = {}, notes, onNote, onPlay 
           {b.phases.map((ph) => (
             <div key={ph.label}>
               <h3>{ph.label}</h3>
+              <p className="note">
+                <b>Tactics:</b> {TACTICS[ph.key]}
+              </p>
               <table className="boss">
                 <thead>
                   <tr>

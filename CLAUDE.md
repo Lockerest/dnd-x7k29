@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (late Nov 2026, version 1.45.0)
+## Status (late Nov 2026, version 1.46.0)
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
   Revenant Hound; mini-bosses Morwen, the Shadow of Calden (stalker, two meetings) and the Knight of the
@@ -105,6 +105,14 @@ the game's identity, art style and working habits the same from one chat to the 
   four phase-2 sheets (both spared, Arachne fell, Odi'ram fell, both fell). Izat'al's death clip: SCRAPPED (not enough
   credits, he won't buy more).
   Encounter counts and enemy numbers wait until the story is written. The projector square size stays 25 mm by default (he sets 50).
+- Mörk Borg switch (1.46.0, his friend's suggestion; tables.mb, meta/mbg; GM button on the Initiative card before combat):
+  enemies never roll to hit; their attacks land at 10 + their bonus unless the hero dodges or parries (AC is ignored for
+  enemy attacks), and Dodge Roll and Parry cost half (reactionBase in logic/board.ts). He tests it at the playtest; the
+  normal rules stay the default.
+- Tactics (1.46.0, `app/src/data/tactics.ts`): one line per skill set (every set must have one; data.test checks), in the
+  spirit of Keith Ammann (his friend recommended "How to Defend Your Lair" and "Making Enemies"; he won't read them): who it
+  targets, terrain and allies, when it flees, surrenders or fights to the end. Shown under each phase in Boss abilities.
+  Add a line for every new enemy.
 - Table decisions (Nov 28): the game is built for exactly 4 players (balance every encounter for a party
   of 4); minis and the projected grid are 50 mm per square (not 75 mm); hit dice are already in.
 - Done (1.32.0): the Thief is now the Assassin. Its class id stays "thief" in code and data (so saved
