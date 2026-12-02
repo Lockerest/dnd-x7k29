@@ -9,9 +9,9 @@ export type BossStats = { name: string; max: number; ac: number; sz: number; ab:
 /** Main, secret and halfway bosses for the enemy sheet's Stats menu. Every boss is Unique: it stays dead after an altar rest. */
 export const BOSS_STATS: Record<string, BossStats> = {
   // Main bosses, in story order. A phase that continues the previous sheet (Kernunos's rooted phase 3, Izat'al's enraged phase 3) has no preset.
-  'Aethelric: first encounter (cave, level 1)': { name: 'Aethelric', max: 1200, ac: 15, sz: 2, ab: 5, spd: 6, rk: 'u' },
-  'Aethelric: phase 1 (Calden, level 3)': { name: 'Aethelric', max: 2000, ac: 16, sz: 2, ab: 6, spd: 6, rk: 'u' },
-  'Aethelric: phase 2 (golden)': { name: 'Aethelric, the First Defier', max: 1800, ac: 17, sz: 2, ab: 7, spd: 6, rk: 'u' },
+  'Aethelric: first encounter (cave, level 1)': { name: 'Aethelric', max: 1200, ac: 15, sz: 3, ab: 5, spd: 6, rk: 'u' },
+  'Aethelric: phase 1 (Calden, level 3)': { name: 'Aethelric', max: 2000, ac: 16, sz: 3, ab: 6, spd: 6, rk: 'u' },
+  'Aethelric: phase 2 (golden)': { name: 'Aethelric, the First Defier', max: 1800, ac: 17, sz: 3, ab: 7, spd: 6, rk: 'u' },
   'Arachne: phase 1 (human, level 4)': { name: 'Arachne', max: 1800, ac: 16, sz: 1, ab: 7, spd: 6, rk: 'u' },
   'Arachne: phase 2 (spider)': { name: 'Arachne, the Spider', max: 2400, ac: 15, sz: 4, ab: 7, spd: 8, rk: 'u' },
   'Kernunos: phase 1 (level 6)': { name: 'Kernunos', max: 2600, ac: 16, sz: 3, ab: 8, spd: 8, rk: 'u' },
@@ -63,7 +63,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Accursed Servant': { name: 'Accursed Servant', max: 120, ac: 11, sz: 1, ab: 3, spd: 6, rk: 'n' },
     Necrolyte: { name: 'Necrolyte', max: 150, ac: 12, sz: 1, ab: 4, spd: 6, rk: 'n' },
     'Revenant Hound': { name: 'Revenant Hound', max: 160, ac: 13, sz: 1, ab: 4, spd: 8, rk: 'n' },
-    'Morwen, the Shadow of Calden (mini-boss)': { name: 'Morwen, the Shadow of Calden', max: 900, ac: 16, sz: 2, ab: 5, spd: 7, rk: 'u' },
+    'Morwen, the Shadow of Calden (mini-boss)': { name: 'Morwen, the Shadow of Calden', max: 900, ac: 16, sz: 1, ab: 5, spd: 7, rk: 'u' },
     'Knight of the Gravid Moon (mini-boss)': { name: 'Knight of the Gravid Moon', max: 1000, ac: 17, sz: 3, ab: 5, spd: 6, rk: 'u' },
     'Lullaby Gent (nightmare)': { name: 'Lullaby Gent', max: 180, ac: 13, sz: 1, ab: 4, spd: 6, rk: 'n' },
     'Priest of Slumber (nightmare)': { name: 'Priest of Slumber', max: 180, ac: 13, sz: 1, ab: 4, spd: 5, rk: 'n' },

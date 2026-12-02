@@ -191,6 +191,7 @@ npm run build
    Defier's Rules replace the Mörk Borg switch (GM, Initiative card: "Combat rules"): monsters never roll, heroes dodge (one free a round, then 20, 30, 40... stamina), parry (15, or 25 with a counter-attack) or take it; armour soaks (AC - 10) x 5 of every hit; a hero's near miss grazes (by 1-2 half damage, by 3-5 the stat bonus). The GM glossary has the exhausted-hero rule for taunts (1.47.0).
    A Copy button on every enemy (same moves, stats and pictures, full HP, numbered name); regions use their Norse names (Niflheim, Svartalfheim, Vanaheim, Jotunheim) in the Boss abilities tabs, Stats menu, region music and encounter folders; Yesod calls Lidless Cherubs (1.48.0).
    Defier's Rules tuned (his friend's ideas): dodges cost 5, then 15, 25, 35... (never free); parry 20, parry and counter 30 (flat); Brace replaces "Take it" (free: armour soaks 10 more, the move's pushes and knock-downs don't apply; exhausted heroes brace automatically); the sheet shows Armour next to AC (1.49.0).
+   Mini sizes from the story: Aethelric 3x3 in all three fights, Morwen 1x1 (1.49.1).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity
