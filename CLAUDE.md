@@ -376,5 +376,16 @@ the game's identity, art style and working habits the same from one chat to the 
   he's killed), and whoever carries it isn't fed on (the ancestor's soul holds its hunger down). Void echoes drafted in the Ginnungagap doc
   (Yesod and Tiferet thrown away, Calden's betrayal, Bramwell's jealousy, Zarael, the ancestors' last words, Xibalba made and abandoned);
   audio still to make once he approves the lines.
+- STORY ADDITIONS (Dec 5; written into the region docs): BAHAMUT (Loot Studios, "father of dragons") stays OUT of this campaign: sequel final
+  boss, Izat'al was his daughter sent to conquer this world. BRISZT THE CARAVANEER (he is the caravan; face one end, legs the other; digs his own
+  tunnels, can't fit through doors; senses magic): Arachne's hauler, met at Thubacane's forge (Svartalfheim beat 6), works for the heroes once
+  Arachne is spared/dead. Deal: heroes take a trophy from each boss/guardian; he tunnels up at the NEXT bonfire, takes it, points to one ring or
+  amulet; keep it = he says nothing. Says he does it because bosses block his tunnels; fears Izat'al (goes quiet, legs twitch); trophies' purpose
+  open. Never gives memories ("ask the Lady"). Absent in Jotunheim (waits at the stair) and Ginnungagap; back in Muspelheim (smith's quarters) and
+  Alfheim (empty smithy). HALCYON GROVE = Vanaheim hub village (3rd settlement): Ba Sing Se + Strahd, must praise the Lord of the Wood, dissenters
+  "sent hunting" become the Werewolf Kin; some old Cadmus castle servants; altar 1 is its shrine; 4 locked doors: elder opens West, West knight
+  carries North key, North -> South, South -> East; return after each quarter (village worse each time); Sorana: path in, then end of N, S, E.
+  ODI'RAM'S LAST CHILD = the chained smith in the forge-roads (Archvillain blacksmith mini), hid his fire; reunites with his father if spared.
+  WREN (Alfheim beat 2): from the blade's bloodline, the Wave half-works on her, everyone thinks she's mad; guides the heroes; epilogue: sane.
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last.
