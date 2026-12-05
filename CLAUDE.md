@@ -387,5 +387,11 @@ the game's identity, art style and working habits the same from one chat to the 
   carries North key, North -> South, South -> East; return after each quarter (village worse each time); Sorana: path in, then end of N, S, E.
   ODI'RAM'S LAST CHILD = the chained smith in the forge-roads (Archvillain blacksmith mini), hid his fire; reunites with his father if spared.
   WREN (Alfheim beat 2): from the blade's bloodline, the Wave half-works on her, everyone thinks she's mad; guides the heroes; epilogue: sane.
+- WAVE RULE (Dec 5): the Wave keeps only what is Izat'al's. Only the six guardians (crystal-leavers, under her contract) make kills that stay
+  dead; the heroes' gold is their ancestors' borrowed souls, so their kills rewind; secret bosses never signed, so theirs rewind too. In-game
+  answer (Thubacane or Sorana): "The Wave keeps what belongs to her. Your gold doesn't." Written into the Niflheim doc's true past.
+  Echo lines (Dec 5): he records them himself (whispered, one file per line); Claude adds reverb, reverses, pitch-shifts the women up and makes
+  gibberish decoys from his own takes; a void version and a clear bell-tower version per echo. Echo 3's ancestors line became Morwen's
+  "They ride at dawn, Your Radiance..." (last words stay on the spool). Confirmed players: Duelist and Trickster; two still undecided.
 - Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
   want it), solo mode last.
