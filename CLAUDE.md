@@ -380,7 +380,7 @@ the game's identity, art style and working habits the same from one chat to the 
   boss, Izat'al was his daughter sent to conquer this world. BRISZT THE CARAVANEER (he is the caravan; face one end, legs the other; digs his own
   tunnels, can't fit through doors; senses magic): Arachne's hauler, met at Thubacane's forge (Svartalfheim beat 6), works for the heroes once
   Arachne is spared/dead. Deal: heroes take a trophy from each boss/guardian; he tunnels up at the NEXT bonfire, takes it, points to one ring or
-  amulet; keep it = he says nothing. Says he does it because bosses block his tunnels; fears Izat'al (goes quiet, legs twitch); trophies' purpose
+  amulet; keep it = he says nothing. Says he does it because bosses block his tunnels; fears Izat'al (goes quiet, legs twitch); trophies' payoff (Dec 5): he bursts into Izat'al's throne room at the dragon's half HP, throws the trophies at her and mocks her = phase 3 trigger; her first phase-3 attack targets him, a hero who stands in front saves him, else he dies ("Worth it."). Purpose was
   open. Never gives memories ("ask the Lady"). Absent in Jotunheim (waits at the stair) and Ginnungagap; back in Muspelheim (smith's quarters) and
   Alfheim (empty smithy). HALCYON GROVE = Vanaheim hub village (3rd settlement): Ba Sing Se + Strahd, must praise the Lord of the Wood, dissenters
   "sent hunting" become the Werewolf Kin; some old Cadmus castle servants; altar 1 is its shrine; 4 locked doors: elder opens West, West knight
