@@ -192,6 +192,7 @@ npm run build
    A Copy button on every enemy (same moves, stats and pictures, full HP, numbered name); regions use their Norse names (Niflheim, Svartalfheim, Vanaheim, Jotunheim) in the Boss abilities tabs, Stats menu, region music and encounter folders; Yesod calls Lidless Cherubs (1.48.0).
    Defier's Rules tuned (his friend's ideas): dodges cost 5, then 15, 25, 35... (never free); parry 20, parry and counter 30 (flat); Brace replaces "Take it" (free: armour soaks 10 more, the move's pushes and knock-downs don't apply; exhausted heroes brace automatically); the sheet shows Armour next to AC (1.49.0).
    Mini sizes from the story: Aethelric 3x3 in all three fights, Morwen 1x1 (1.49.1).
+   Import pictures (GM, Enemies panel): pick many portraits at once; each file is matched by name to the enemies and heroes on the table (or a hero's class) and saved as their portrait and token icon; a last word "portrait", "icon"/"token" or "art" sets only that (1.50.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

@@ -12,6 +12,7 @@ import type { Enemy } from '../../logic/types'
 import type { GameState, Tables } from '../../state/store'
 import { Field, Meter } from '../parts'
 import { PictureButton } from '../PictureButton'
+import { PictureImport } from '../PictureImport'
 import { bossArtImage, portraitImage, squareIcon, tokenIcon } from '../images'
 import { abilitySlug } from '../../logic/text'
 
@@ -378,6 +379,7 @@ export function EnemiesPanel({
           </div>
         )
       })}
+      <PictureImport enemies={enemies} chars={chars} setIcon={actions.setIcon} setPortrait={actions.setPortrait} setBossArt={actions.setBossArt} />
       <h3>Add enemy</h3>
       <div className="addform">
         <input aria-label="Name" maxLength={30} placeholder="Name" value={form.name} onChange={set('name')} />

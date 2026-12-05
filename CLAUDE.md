@@ -79,7 +79,13 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.49.1)
+## Status (Dec 2026, version 1.50.0)
+- 1.50.0 (scheduled Saturday build, Dec 5): "Import pictures" in the GM's Enemies panel (`logic/pictureImport.ts`, `ui/PictureImport.tsx`).
+  Many files at once, matched by file name to every enemy and hero on the table: full name beats name-without-copy-number beats the
+  part before the comma ("Morwen.png" fits "Morwen, the Shadow of Calden" and copies); heroes match their own name, then their class
+  ("Assassin.png"). No suffix = portrait + token icon (centre square); "... portrait", "... icon"/"... token", "... art" = only that.
+  Only sheets on the table get pictures (saved encounters keep their own; deploy after importing, or import again). The Dec 1 design talk
+  was lost to the chat summary, so this design was reconstructed; adjust if he remembers it differently.
 - 1.49.1: Aethelric 3x3 (all fights), Morwen 1x1; the Knight of the Gravid Moon stays 3x3. Full size list = "Mini Sizes.txt" (made from bossStats).
 - All bosses done: 7 main, 9 halfway, 5 secret (Desidia, Iniha Yunvra, Cadmus, Aldrich, Tenjin).
 - Frozen North enemies done: Revenant Phalanx, Revenant Courtier, Accursed Servant, Necrolyte,
