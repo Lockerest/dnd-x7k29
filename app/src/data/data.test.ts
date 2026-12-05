@@ -82,8 +82,10 @@ describe('audio', () => {
     for (const t of THEMES) expect(t.id, t.key).toMatch(UUID)
   })
   it('four region tracks with their own keys and file ids', () => {
-    expect(REGION_TRACKS.map((t) => t.key)).toEqual(['altar', 'frozennorth', 'caldenskeep', 'dreamwing', 'ifstrid', 'drowqueen', 'vanaheim', 'gravebound', 'jotunheim', 'aldrich', 'muspelheim', 'ginnungagap', 'alfheim', 'village', 'fateweaver', 'thubacane', 'sorana', 'briszt', 'seraphin', 'veserin', 'noctisduet'])
-    for (const t of REGION_TRACKS) expect(t.id, t.key).toMatch(UUID)
+    expect(REGION_TRACKS.map((t) => t.key)).toEqual(['altar', 'frozennorth', 'caldenskeep', 'dreamwing', 'ifstrid', 'drowqueen', 'vanaheim', 'gravebound', 'jotunheim', 'aldrich', 'muspelheim', 'ginnungagap', 'alfheim', 'village', 'fateweaver', 'thubacane', 'sorana', 'briszt', 'seraphin', 'veserin', 'noctisduet', 'echo1void', 'echo2void', 'echo3void', 'echo4void', 'echo5void', 'echo1clear', 'echo2clear', 'echo3clear', 'echo4clear', 'echo5clear'])
+    for (const t of REGION_TRACKS) if (!t.url) expect(t.id, t.key).toMatch(UUID)
+    // Shipped files (the void echoes) live in public/ and play once.
+    for (const t of REGION_TRACKS.filter((x) => x.url)) expect([t.url, t.once]).toEqual([`echoes/${t.id}.mp3`, true])
     expect(new Set([...THEMES, ...REGION_TRACKS].map((t) => t.id)).size).toBe(THEMES.length + REGION_TRACKS.length)
   })
   it('ability sound ids are file ids', () => {

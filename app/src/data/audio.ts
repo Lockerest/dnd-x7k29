@@ -3,7 +3,8 @@
 /** Where boss themes and ability sounds are hosted. */
 export const AUDIO_BASE = "https://cdn.creativeclaw.co/u/59c4c4dc/audio/"
 
-export type ThemeInfo = { key: string; name: string; id: string }
+/** url: a file shipped with the app (in public/) instead of the audio host; once: plays once instead of looping. */
+export type ThemeInfo = { key: string; name: string; id: string; url?: string; once?: boolean }
 
 /** Boss and region themes (file id on the audio host). */
 export const THEMES: ThemeInfo[] = [
@@ -1249,6 +1250,17 @@ export const REGION_TRACKS: ThemeInfo[] = [
   { key: 'seraphin', name: 'NPC: Seraphin Noctis', id: '94f95d9e-ee1e-4106-819a-c64206805ac4' },
   { key: 'veserin', name: 'NPC: Veserin Noctis', id: '56827ff9-6ce2-4d19-bbe6-80660fe96cbb' },
   { key: 'noctisduet', name: 'NPC: the Noctis sisters (duet)', id: '85e96ecc-9f66-429f-bf3a-818a9c98b75a' },
+  // The void echoes (Dec 5): his recorded voices + designed voices for the women; play once.
+  { key: 'echo1void', name: "Echo 1, void (Izat'al, Calden)", id: 'echo1-void', url: 'echoes/echo1-void.mp3', once: true },
+  { key: 'echo2void', name: "Echo 2, void (Izat'al, Bramwell)", id: 'echo2-void', url: 'echoes/echo2-void.mp3', once: true },
+  { key: 'echo3void', name: "Echo 3, void (Zarael, Izat'al, Morwen)", id: 'echo3-void', url: 'echoes/echo3-void.mp3', once: true },
+  { key: 'echo4void', name: "Echo 4, void (Izat'al)", id: 'echo4-void', url: 'echoes/echo4-void.mp3', once: true },
+  { key: 'echo5void', name: "Echo 5, void (Xibalba)", id: 'echo5-void', url: 'echoes/echo5-void.mp3', once: true },
+  { key: 'echo1clear', name: "Echo 1, bell tower (Izat'al, Calden)", id: 'echo1-clear', url: 'echoes/echo1-clear.mp3', once: true },
+  { key: 'echo2clear', name: "Echo 2, bell tower (Izat'al, Bramwell)", id: 'echo2-clear', url: 'echoes/echo2-clear.mp3', once: true },
+  { key: 'echo3clear', name: "Echo 3, bell tower (Zarael, Izat'al, Morwen)", id: 'echo3-clear', url: 'echoes/echo3-clear.mp3', once: true },
+  { key: 'echo4clear', name: "Echo 4, bell tower (Izat'al)", id: 'echo4-clear', url: 'echoes/echo4-clear.mp3', once: true },
+  { key: 'echo5clear', name: "Echo 5, bell tower (Xibalba)", id: 'echo5-clear', url: 'echoes/echo5-clear.mp3', once: true },
 ]
 
 /** The GM's base attack sounds on the audio host, by clip slot ("Import base attack sounds from web"). */

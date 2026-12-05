@@ -79,7 +79,12 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.50.0)
+## Status (Dec 2026, version 1.51.0)
+- 1.51.0: the void echoes are in REGION_TRACKS (keys echo1void..echo5void, echo1clear..echo5clear), shipped as files in app/public/echoes/
+  (ThemeInfo.url + once: play once, no loop; the CDN can't be uploaded to from the shell). Women = ElevenLabs v4 stock voices: Izat'al Ellen
+  (BIvP0GN1cAtSRTxNHnWS), Morwen Amelia, Zarael Nichalia, Xibalba Emma; Calden and Bramwell = his recordings (pitch-shifting him sounded
+  like helium). Mixing scripts (numpy/ffmpeg) were in the scratchpad: void = gibberish bed of chopped reversed takes + reversed whispers +
+  the real lines reversed with a reverse-reverb swell + low hum; clear = bell toll + lines in a stone-room reverb.
 - 1.50.0 (scheduled Saturday build, Dec 5): "Import pictures" in the GM's Enemies panel (`logic/pictureImport.ts`, `ui/PictureImport.tsx`).
   Many files at once, matched by file name to every enemy and hero on the table: full name beats name-without-copy-number beats the
   part before the comma ("Morwen.png" fits "Morwen, the Shadow of Calden" and copies); heroes match their own name, then their class

@@ -193,6 +193,7 @@ npm run build
    Defier's Rules tuned (his friend's ideas): dodges cost 5, then 15, 25, 35... (never free); parry 20, parry and counter 30 (flat); Brace replaces "Take it" (free: armour soaks 10 more, the move's pushes and knock-downs don't apply; exhausted heroes brace automatically); the sheet shows Armour next to AC (1.49.0).
    Mini sizes from the story: Aethelric 3x3 in all three fights, Morwen 1x1 (1.49.1).
    Import pictures (GM, Enemies panel): pick many portraits at once; each file is matched by name to the enemies and heroes on the table (or a hero's class) and saved as their portrait and token icon; a last word "portrait", "icon"/"token" or "art" sets only that (1.50.0).
+   The void echoes: 5 echoes in two versions each (void: backwards and layered; bell tower: clear), in the Dice card's Region music list; they play once. His recorded voices for Calden and Bramwell, designed ElevenLabs voices for Izat'al, Morwen, Zarael and Xibalba (1.51.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

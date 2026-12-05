@@ -1,4 +1,4 @@
-// Region music: one track looping in the background on the GM's screen, picked
+// Region music: one track (the void echoes play once) looping in the background on the GM's screen, picked
 // on the Dice card. It streams from the audio host (an <audio> element, so long
 // tracks need no decoding), fades out and pauses while a boss theme plays, and
 // fades back in when the boss theme stops.
@@ -74,8 +74,8 @@ export function createRegionPlayer(env: RegionEnv) {
       const t = REGION_TRACKS.find((x) => x.key === k)
       key = t ? t.key : null
       if (t) {
-        el = env.make(themeUrl(t.id))
-        el.loop = true
+        el = env.make(t.url ?? themeUrl(t.id))
+        el.loop = !t.once
         el.volume = 0
       }
       sync(boss)

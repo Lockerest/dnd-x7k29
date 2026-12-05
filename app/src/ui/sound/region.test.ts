@@ -64,6 +64,13 @@ describe('region music', () => {
     expect(t.play).toHaveBeenCalledTimes(1)
   })
 
+  it('a void echo is a file shipped with the app and plays once', () => {
+    const { p, made } = setup()
+    p.select('echo1void', false)
+    expect(made[0]!.url).toBe('echoes/echo1-void.mp3')
+    expect(made[0]!.loop).toBe(false)
+  })
+
   it('a boss theme fades it out and pauses it; when the theme stops it fades back in', async () => {
     const { p, made, run, step, ticking } = setup()
     p.select('frozennorth', false)
