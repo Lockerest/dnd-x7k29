@@ -14,6 +14,8 @@ export type PictureActions = {
   setBossArt: (id: string, data: string) => Promise<void>
   /** A monster skill's icon by its slug; null removes it (the GM). */
   setSkillIcon: (slug: string, data: string | null) => Promise<void>
+  /** Saves a picture to the library under a name slug (the GM); fills sheets of that name now and later. */
+  savePicture: (slug: string, kind: 'portrait' | 'icon' | 'art', data: string) => Promise<void>
   /** The GM's note on a boss move (Boss abilities list); empty removes it. */
   setSkillNote: (slug: string, text: string) => Promise<void>
 }
@@ -58,6 +60,13 @@ export function pictureActions(get: Get, save: Save, now: () => number): Picture
         if (data) await d.put(`skicons/${slug}`, { data })
         else await d.del(`skicons/${slug}`)
         await d.patch('meta', { skiv: st })
+      })
+    },
+    savePicture: async (slug, kind, data) => {
+      if (!get().dm) return
+      await save(async (d) => {
+        await d.put(`piclib/${slug}/${kind}`, { data })
+        await d.patch(`piclibx/${slug}`, { [kind]: 1 })
       })
     },
     setSkillNote: async (slug, text) => {

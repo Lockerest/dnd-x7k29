@@ -20,6 +20,7 @@ import { ClaimForm, ClaimWait, CreateCharacter, WaitApproval } from './screens/C
 import { JoinScreen } from './screens/JoinScreen'
 import { TableScreen } from './screens/Table'
 import { TableDisplay } from './screens/TableDisplay'
+import { useAutoPictures } from './useAutoPictures'
 import { useIconSet, useMarkers, usePictures } from './usePictures'
 import { liveMapId, shownMapId, type Maps } from '../logic/table'
 import { EncountersPanel } from './screens/EncountersPanel'
@@ -242,6 +243,8 @@ export function Game({
     return o
   }, [onTable, tables.enemies])
   const bossArt = usePictures(db, wantedArt, bossArtPath, tables)
+  // The picture library: sheets with no picture of their own get the one saved under their name.
+  const reloadPictures = useAutoPictures(db, status === 'live' && dm, tables.enemies, tables.chars, store.getState())
   // Monster skill icons (the GM's Enemies panel and the action menu).
   const skillIcons = useIconSet(db, 'skicons', onTable ? skillVersion : null, tables)
   // The GM's notes on boss moves (read when the Reference tab opens).
@@ -537,6 +540,7 @@ export function Game({
             icons={icons}
             skillIcons={skillIcons}
             onPlaySkill={fxp.playSkillSound}
+            onPicturesSaved={reloadPictures}
           />
         }
         encountersPanel={<EncountersPanel tables={tables} actions={{ ...store.getState(), encounters }} confirm={confirm} rand={rand} />}

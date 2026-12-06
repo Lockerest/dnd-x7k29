@@ -37,6 +37,7 @@ type Actions = Pick<
   | 'setIcon'
   | 'setPortrait'
   | 'setBossArt'
+  | 'savePicture'
   | 'setSkillIcon'
   | 'notice'
   | 'autoTurn'
@@ -61,6 +62,8 @@ export type EnemiesPanelProps = {
   skillIcons?: Record<string, string>
   /** Plays a skill's ability sound here; false when it has none. */
   onPlaySkill?: (name: string) => Promise<boolean>
+  /** After "Import pictures": read the picture library again. */
+  onPicturesSaved?: () => void
   /** The whole card folded to its title (this device). */
   shut?: boolean
   onShut?: (shut: boolean) => void
@@ -82,6 +85,7 @@ export function EnemiesPanel({
   onPlaySkill = async () => false,
   shut = false,
   onShut = () => {},
+  onPicturesSaved,
 }: EnemiesPanelProps) {
   const { enemies, chars, maps } = tables
   const order = enemyListOrder(enemies, Object.keys(enemies))
@@ -379,7 +383,7 @@ export function EnemiesPanel({
           </div>
         )
       })}
-      <PictureImport enemies={enemies} chars={chars} setIcon={actions.setIcon} setPortrait={actions.setPortrait} setBossArt={actions.setBossArt} />
+      <PictureImport enemies={enemies} chars={chars} setIcon={actions.setIcon} setPortrait={actions.setPortrait} setBossArt={actions.setBossArt} savePicture={actions.savePicture} onSaved={onPicturesSaved} />
       <h3>Add enemy</h3>
       <div className="addform">
         <input aria-label="Name" maxLength={30} placeholder="Name" value={form.name} onChange={set('name')} />

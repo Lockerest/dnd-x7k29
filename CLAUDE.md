@@ -79,7 +79,11 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.51.0)
+## Status (Dec 2026, version 1.52.0)
+- 1.52.0: PICTURE LIBRARY. Import pictures saves each file to `piclib/<slug>/<kind>` (+ index `piclibx/<slug>` = {portrait|icon|art: 1})
+  and applies it to matching sheets on the table; `ui/useAutoPictures.ts` (GM, live) gives any enemy/hero with no pv/iv/ba of that kind the
+  best-named library picture (`libraryFills`, same name rules), so new enemies, copies and deployed encounters fill themselves. Own pictures
+  are never replaced; re-import a file to change the library copy.
 - 1.51.0: the void echoes are in REGION_TRACKS (keys echo1void..echo5void, echo1clear..echo5clear), shipped as files in app/public/echoes/
   (ThemeInfo.url + once: play once, no loop; the CDN can't be uploaded to from the shell). Women = ElevenLabs v4 stock voices: Izat'al Ellen
   (BIvP0GN1cAtSRTxNHnWS), Morwen Amelia, Zarael Nichalia, Xibalba Emma; Calden and Bramwell = his recordings (pitch-shifting him sounded

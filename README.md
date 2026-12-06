@@ -194,6 +194,7 @@ npm run build
    Mini sizes from the story: Aethelric 3x3 in all three fights, Morwen 1x1 (1.49.1).
    Import pictures (GM, Enemies panel): pick many portraits at once; each file is matched by name to the enemies and heroes on the table (or a hero's class) and saved as their portrait and token icon; a last word "portrait", "icon"/"token" or "art" sets only that (1.50.0).
    The void echoes: 5 echoes in two versions each (void: backwards and layered; bell tower: clear), in the Dice card's Region music list; they play once. His recorded voices for Calden and Bramwell, designed ElevenLabs voices for Izat'al, Morwen, Zarael and Xibalba (1.51.0).
+   Picture library: "Import pictures" now saves every picture under its file name (piclib), and any enemy or hero added later with no portrait, token icon or boss art of its own gets the one of its name automatically (1.52.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

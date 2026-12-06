@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { matchPictures, pictureFile, pictureImportStatus, sheetNames } from './pictureImport'
+import { libraryFills, matchPictures, pictureFile, pictureImportStatus, sheetNames } from './pictureImport'
 
 describe('pictureFile', () => {
   it('reads the name and what the picture is for', () => {
@@ -46,7 +46,23 @@ describe('matchPictures', () => {
 
 describe('pictureImportStatus', () => {
   it('says what happened', () => {
-    expect(pictureImportStatus(1, [], [])).toBe('1 sheet updated')
-    expect(pictureImportStatus(3, ['a.png'], ['b.png'])).toBe("3 sheets updated; no enemy or hero named a.png; couldn't read b.png")
+    expect(pictureImportStatus(1, 1, [])).toBe('1 picture saved to the library; 1 sheet on the table updated')
+    expect(pictureImportStatus(3, 0, ['b.png'])).toBe("3 pictures saved to the library; 0 sheets on the table updated; couldn't read b.png")
+  })
+})
+
+describe('libraryFills', () => {
+  it('gives each sheet the library pictures it has none of yet', () => {
+    const enemies = { a: { name: 'Morwen, the Shadow of Calden' }, b: { name: 'Morwen 2', pv: 5, iv: 5 }, c: { name: 'Nobody' } } as never
+    const chars = { h: { name: 'Aurelia', cls: 'thief', iv: 3 } } as never
+    const index = { morwen: { portrait: 1, icon: 1 }, assassin: { portrait: 1, icon: 1 }, morwen_the_shadow_of_calden: { art: 1 } } as never
+    expect(libraryFills(index, enemies, chars)).toEqual([
+      { key: 'e:a', slug: 'morwen', kind: 'portrait' },
+      { key: 'e:a', slug: 'morwen', kind: 'icon' },
+      { key: 'e:a', slug: 'morwen_the_shadow_of_calden', kind: 'art' },
+      { key: 'c:h', slug: 'assassin', kind: 'portrait' },
+    ])
+    expect(libraryFills(null, enemies, chars)).toEqual([])
+    expect(libraryFills({ x: null } as never, enemies, chars)).toEqual([])
   })
 })

@@ -125,3 +125,17 @@ describe('ability icons', () => {
     expect([...pl.f.writes, ...def.f.writes.slice(2)]).toEqual([])
   })
 })
+
+describe('picture library', () => {
+  it('the GM saves a picture under its name and marks it in the index; players cannot', async () => {
+    const { s, f } = setup()
+    await s.getState().savePicture('morwen', 'portrait', 'data:m')
+    expect(f.writes).toEqual([
+      ['PUT', 'piclib/morwen/portrait', { data: 'data:m' }],
+      ['PATCH', 'piclibx/morwen', { portrait: 1 }],
+    ])
+    const pl = setup({}, 'player', 'a')
+    await pl.s.getState().savePicture('morwen', 'icon', 'data:m')
+    expect(pl.f.writes).toEqual([])
+  })
+})

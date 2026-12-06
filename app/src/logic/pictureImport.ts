@@ -1,5 +1,7 @@
 // "Import pictures": the GM picks many pictures at once (his Gemini portraits) and
-// each is matched by its file name to the enemies and heroes on the table.
+// each is saved to the table's picture library under its name (piclib/<slug>/<kind>,
+// indexed in piclibx) and given to the enemies and heroes of that name: those on the
+// table now, and any added later that have no picture of that kind yet.
 //   "Morwen.png"                       -> every sheet named Morwen (Morwen 2, Morwen, the Shadow of Calden...)
 //   "Aethelric, the First Defier.png"  -> only that sheet (a full name beats a short one)
 //   "Assassin.png"                     -> every Assassin hero (a hero's own name beats the class)
@@ -65,10 +67,27 @@ export function matchPictures(files: string[], enemies: Record<string, Enemy>, c
   return { targets, unmatched: files.filter((f) => !used.has(f)) }
 }
 
-/** The status line after an import. */
-export function pictureImportStatus(sheets: number, unmatched: string[], failed: string[]): string {
-  const parts = [`${sheets} sheet${sheets === 1 ? '' : 's'} updated`]
-  if (unmatched.length) parts.push(`no enemy or hero named ${unmatched.join(', ')}`)
+/** The status line after an import: pictures saved to the library, sheets on the table updated now. */
+export function pictureImportStatus(saved: number, sheets: number, failed: string[]): string {
+  const parts = [`${saved} picture${saved === 1 ? '' : 's'} saved to the library`, `${sheets} sheet${sheets === 1 ? '' : 's'} on the table updated`]
   if (failed.length) parts.push(`couldn't read ${failed.join(', ')}`)
   return parts.join('; ')
+}
+
+/** The picture library index (piclibx): name slug -> the kinds saved for it. */
+export type PicIndex = Record<string, Partial<Record<PictureKind, 1>>>
+
+/** A library picture a sheet is still missing. */
+export type LibraryFill = { key: string; slug: string; kind: PictureKind }
+
+const STAMP: Record<PictureKind, string> = { portrait: 'pv', icon: 'iv', art: 'ba' }
+
+/** For every enemy and hero, each picture it has none of yet that the library holds (best-named entry, same rules as an import). */
+export function libraryFills(index: PicIndex | null, enemies: Record<string, Enemy>, chars: Record<string, Character>): LibraryFill[] {
+  const names = Object.entries(index ?? {}).flatMap(([slug, kinds]) => Object.keys(kinds ?? {}).map((k) => `${slug} ${k}`))
+  const { targets } = matchPictures(names, enemies, chars)
+  return targets.flatMap((t) => {
+    const sheet = (t.key[0] === 'e' ? enemies : chars)[t.key.slice(2)] as Record<string, unknown>
+    return sheet[STAMP[t.kind]] ? [] : [{ key: t.key, slug: pictureFile(t.file).slug, kind: t.kind }]
+  })
 }
