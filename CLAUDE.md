@@ -398,5 +398,6 @@ the game's identity, art style and working habits the same from one chat to the 
   Echo lines (Dec 5): he records them himself (whispered, one file per line); Claude adds reverb, reverses, pitch-shifts the women up and makes
   gibberish decoys from his own takes; a void version and a clear bell-tower version per echo. Echo 3's ancestors line became Morwen's
   "They ride at dawn, Your Radiance..." (last words stay on the spool). Confirmed players: Duelist and Trickster; two still undecided.
-- Next: all seven regions' enemies are done. Then story, encounters, balance, French (if his friends
-  want it), solo mode last.
+- Next (Dec 5): setup is done. He's reviewing the English stories; his friends are fine with an English app, but HE narrates in
+  French, so once he approves the English stories, make French versions of the 7 story docs (the app stays English). Then: enemy
+  counts for regions 2-7 after the Niflheim playtest, ancestors' last words and goodbyes (his), solo mode last.
