@@ -289,7 +289,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "2d10",
       "range": 2,
       "target": "s",
-      "text": "Attack roll vs one hero up to 2 squares away. On a hit: damage, and CON save or poisoned (disadvantage on attacks) until the end of their next turn. Can be parried."
+      "text": "Attack roll vs one hero up to 2 squares away. On a hit: damage, and a CON save against 10 + his attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. Can be parried."
     },
     {
       "name": "Maggot Swarm",
@@ -340,7 +340,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "Phase 3 rule. At about 10% HP he roots himself in place (can’t move, can’t be pushed) and drains the forest: he heals back to about 20-25% HP over his next turns using Withering Drain. Destroying the roots (or the forest’s heart) stops it."
+      "text": "Phase 3 rule. At about 10% HP he roots himself in place (can’t move, can’t be pushed) and drains the forest: he heals back to about 20-25% HP over his next turns using Withering Drain. Four great roots hold him to the ground, one on each side of his base (AC 13, 150 HP each; fire deals double): when all four are cut, the drain stops and he can move again."
     },
     {
       "name": "Withering Drain",
@@ -354,7 +354,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "2d10",
       "range": 2,
       "target": "s",
-      "text": "Attack roll vs one hero up to 2 squares away. On a hit: damage, and CON save or poisoned (disadvantage on attacks) until the end of their next turn. Can be parried."
+      "text": "Attack roll vs one hero up to 2 squares away. On a hit: damage, and a CON save against 10 + his attack bonus or Rotting (Kernunos's vivid green rot): 1d6 at the start of each of their turns and no healing of any kind, for 2 turns. Rot landing on a hero who is already Rotting becomes Blight instead: 2d6 at once and disadvantage on CON saves until it ends. An ally can scrape it off (an action); any fire on them burns it away. Can be parried."
     },
     {
       "name": "Maggot Swarm",
@@ -739,7 +739,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Halfway boss of Odi'ram's lands, for a level 8 party: phase 1 HP 1,600, AC 18, size 2x2 (a tall knight, and devastating). Two actions per turn like the players: roll a d6 twice (1-6 in this order; Harvest Cleave takes both). He never stays still: after every action he may move up to 3 squares. At 0 HP he tears off his chains: phase 2 (Unchained Azael)."
+      "text": "GM rules. Halfway boss of Odi'ram's lands, for a level 7-8 party: phase 1 HP 1,600, AC 18, size 2x2 (a tall knight, and devastating). Two actions per turn like the players: roll a d6 twice (1-6 in this order; Harvest Cleave takes both). He never stays still: after every action he may move up to 3 squares. At 0 HP he tears off his chains: phase 2 (Unchained Azael)."
     }
   ],
   "Azael: phase 2 (unchained)": [
@@ -1520,7 +1520,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "4d8",
       "range": 6,
       "target": "a",
-      "text": "Telegraphed: the dragon inhales the turn before (announce the line). Next turn: a 6-square line of lightning, DEX save for half. Leaving the line avoids it; Dodge Roll works; can’t be parried. Fizzles if the dragon is stunned first."
+      "text": "Telegraphed: the dragon inhales the turn before (announce the line). Next turn: a 6-square line of lightning, DEX save for half. Leaving the line avoids it; Dodge Roll works; can’t be parried. Fizzles if the dragon is stunned first. Its lightning is golden: a hero who takes any damage from it is Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
     },
     {
       "name": "Coiling Gale",
@@ -1557,7 +1557,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "3d8",
       "range": 6,
       "target": "a",
-      "text": "Wager 1: a straight 6-square line of lightning from him. DEX save for half. Dodge only, can’t be parried."
+      "text": "Wager 1: a straight 6-square line of lightning from him. DEX save for half. Dodge only, can’t be parried. A hero who takes any damage from it is Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
     },
     {
       "name": "Wager: Spear Hurl",
@@ -1613,7 +1613,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "2d8",
       "range": 12,
       "target": "s",
-      "text": "Reaction, once per round, costs him nothing: when a hero more than 2 squares away hits him (arrow, bolt or spell), he hurls a bolt back at that hero: attack roll, 2d8 on a hit. Dodge only. Melee hits never trigger it."
+      "text": "Reaction, once per round, costs him nothing: when a hero more than 2 squares away hits him (arrow, bolt or spell), he hurls a bolt back at that hero: attack roll, 2d8 on a hit. Dodge only. Melee hits never trigger it. On a hit the hero is Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
     }
   ],
   "Nameless King: phase 3 (cloud dragon)": [
@@ -1636,7 +1636,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "3d8",
       "range": 6,
       "target": "a",
-      "text": "Wager 1: a straight 6-square line of lightning from him. DEX save for half. Dodge only, can’t be parried."
+      "text": "Wager 1: a straight 6-square line of lightning from him. DEX save for half. Dodge only, can’t be parried. A hero who takes any damage from it is Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
     },
     {
       "name": "Wager: Spear Hurl",
@@ -1692,7 +1692,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "2d8",
       "range": 12,
       "target": "s",
-      "text": "Reaction, once per round, costs him nothing: when a hero more than 2 squares away hits him (arrow, bolt or spell), he hurls a bolt back at that hero: attack roll, 2d8 on a hit. Dodge only. Melee hits never trigger it."
+      "text": "Reaction, once per round, costs him nothing: when a hero more than 2 squares away hits him (arrow, bolt or spell), he hurls a bolt back at that hero: attack roll, 2d8 on a hit. Dodge only. Melee hits never trigger it. On a hit the hero is Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
     },
     {
       "name": "Shape the Storm",
@@ -1706,7 +1706,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "3d8",
       "range": 20,
       "target": "a",
-      "text": "At the end of each of his turns, the cloud dragon marks 3 squares (show them). At the end of his next turn lightning strikes them: anyone on a marked square takes the damage, DEX save for half. Leaving the square avoids it completely."
+      "text": "At the end of each of his turns, the cloud dragon marks 3 squares (show them). At the end of his next turn lightning strikes them: anyone on a marked square takes the damage, DEX save for half. Leaving the square avoids it completely. A hero who takes any damage from it is Stormmarked. STORMMARKED (the Nameless King's golden lightning): for 2 turns the hero glows gold; golden lightning has advantage against them and they have disadvantage on saves against it. Lightning that hits a hero who is already Stormmarked makes them Thunderstruck instead: 2d6 more at once, and the bolt jumps to every hero within 1 square of them (they take the same 2d6 and become Stormmarked). Grounding clears it: kneel on bare stone (half your movement), or an ally grounds them (an action). Spread out in the storm."
     }
   ],
   "Odi'ram: phase 1 (titan)": [
@@ -1824,7 +1824,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "Passive, blue fire. Embers now burst at 2 instead of 4, for 15% of max HP (no save), then reset to 0. Removal unchanged: no fire damage this round = -1, safe spot at the end of the round = -1 more."
+      "text": "Passive, blue fire. Embers now burst at 2 instead of 4, for 15% of max HP (no save), then reset to 0. Removal unchanged: no fire damage this round = -1, safe spot at the end of the round = -1 more. THE CHOICE (GM rule): at 5% HP (70) he stops attacking and kneels. The heroes either finish him or let him put out his own fire (he lives as a stone god); see the Muspelheim story, beat 11."
     },
     {
       "name": "Boiling Ground",
@@ -2133,7 +2133,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced."
+      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced. GOLDEN ABILITIES deal her no damage (her own power); True abilities (weapon tier 4) and the Hexblade's Crimson ones hurt her normally."
     },
     {
       "name": "Crystals",
@@ -2198,7 +2198,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced."
+      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced. GOLDEN ABILITIES deal her no damage (her own power); True abilities (weapon tier 4) and the Hexblade's Crimson ones hurt her normally. PHASE 3: at half HP (2,000) she becomes the monster; keep this sheet and load the phase 3 set. If the heroes gave Briszt trophies, he bursts in first and her first phase 3 attack targets him: a hero who steps in front of him takes it, otherwise he dies (Alfheim story, beat 11)."
     },
     {
       "name": "Crystals",
@@ -2249,7 +2249,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced."
+      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced. GOLDEN ABILITIES deal her no damage (her own power); True abilities (weapon tier 4) and the Hexblade's Crimson ones hurt her normally. PHASE 3: at half HP (2,000) she becomes the monster; keep this sheet and load the phase 3 set. If the heroes gave Briszt trophies, he bursts in first and her first phase 3 attack targets him: a hero who steps in front of him takes it, otherwise he dies (Alfheim story, beat 11)."
     },
     {
       "name": "Crystals",
@@ -2314,7 +2314,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced."
+      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced. GOLDEN ABILITIES deal her no damage (her own power); True abilities (weapon tier 4) and the Hexblade's Crimson ones hurt her normally. PHASE 3: at half HP (2,000) she becomes the monster; keep this sheet and load the phase 3 set. If the heroes gave Briszt trophies, he bursts in first and her first phase 3 attack targets him: a hero who steps in front of him takes it, otherwise he dies (Alfheim story, beat 11)."
     },
     {
       "name": "Crystals",
@@ -2372,7 +2372,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced."
+      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced. GOLDEN ABILITIES deal her no damage (her own power); True abilities (weapon tier 4) and the Hexblade's Crimson ones hurt her normally. PHASE 3: at half HP (2,000) she becomes the monster; keep this sheet and load the phase 3 set. If the heroes gave Briszt trophies, he bursts in first and her first phase 3 attack targets him: a hero who steps in front of him takes it, otherwise he dies (Alfheim story, beat 11)."
     },
     {
       "name": "Crystals",
@@ -2451,7 +2451,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced."
+      "text": "GM rules. Every boss who died gave her their power: Aethelric, Kernunos, the Nameless King and Xibalba always do. The Echo moves of Arachne and Odi’ram exist only if the party killed them. A spared boss’s token works once in this fight (a hero uses it as an action): Arachne’s silk restrains her for 1 round, no save; Odi’ram’s ember cancels one of her big attacks as it is announced. GOLDEN ABILITIES deal her no damage (her own power); True abilities (weapon tier 4) and the Hexblade's Crimson ones hurt her normally."
     },
     {
       "name": "Crystals",
@@ -2486,7 +2486,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 1,
       "target": "s",
-      "text": "At 0 HP she does not fall: she begins to re-form at the start of her next turn (back to 10% HP). Only a hit from the Hexblade’s blade while she is at 0 finishes her for good: it devours her soul. Other damage does nothing while she is at 0."
+      "text": "At 0 HP she does not fall: she begins to re-form at the start of her next turn (back to 10% HP). Only a hit from the blade while she is at 0 finishes her for good: it devours her soul. The blade is the Hexblade's; with no Hexblade in the party, it's the one Odi'ram gave them (or that they found in his forge), in whoever's hands carry it. Other damage does nothing while she is at 0."
     },
     {
       "name": "Crowned Fang",
@@ -2673,7 +2673,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Mini-boss of Calden's Keep, for a level 2-3 party: HP 900, AC 16, size 2x2, speed 7. Roll a d6 (1-6 in this order). She commands the Knights of the Gravid Moon and stalks the party. FIRST MEETING (an ambush anywhere in the Keep): when she drops to 450 HP she vanishes into the shadows and the fight ends; keep her sheet as it is. SECOND MEETING (the Inner Court, two Revenant Hounds at her side): she comes back with the HP she had left and fights to the end."
+      "text": "GM rules. Mini-boss of Calden's Keep, for a level 2-3 party: HP 900, AC 16, size 1x1, speed 7. Roll a d6 (1-6 in this order). She commands the Knights of the Gravid Moon and stalks the party. FIRST MEETING (an ambush anywhere in the Keep): when she drops to 450 HP she vanishes into the shadows and the fight ends; keep her sheet as it is. SECOND MEETING (the Inner Court, two Revenant Hounds at her side): she comes back with the HP she had left and fights to the end."
     }
   ],
   "Niflheim: Knight of the Gravid Moon": [
@@ -4016,7 +4016,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Wall, guarding the west gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Thornspear Thrust, 2 Impaling Lunge, 3 Gladeguard Rush, 4 Rootfast, 5 Thornspear Thrust, 6 Thornspear Thrust. BARK BULWARK is always on (see its row). HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
+      "text": "GM rules. One of Kernunos's four knights, his generals (Naelithir Gladeguard elite), the Wall: he holds the west gate in front of its Oakendryad Warden, for a level 4 party: HP 600, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Thornspear Thrust, 2 Impaling Lunge, 3 Gladeguard Rush, 4 Rootfast, 5 Thornspear Thrust, 6 Thornspear Thrust. BARK BULWARK is always on (see its row). HEARTSEED: at 300 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 14 and fire damage on him deals +1d6. THE KEY: he carries the key to Halcyon Grove's North door; it drops when he dies and stays with the heroes. Elite: he comes back after an altar rest. The quarter rots only when its Warden dies, not the knight."
     }
   ],
   "Vanaheim: Naelithir Gladeguard, East knight (elite)": [
@@ -4060,7 +4060,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Rootcaller, guarding the east gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Glaive Thrust, 2 Glaive Sweep, 3 Rootcall, 4 Thicket Wall, 5 Rotvine Lash, 6 Glaive Thrust.  HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
+      "text": "GM rules. One of Kernunos's four knights, his generals (Naelithir Gladeguard elite), the Rootcaller: he holds the east gate in front of its Oakendryad Warden, for a level 5 party: HP 600, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Glaive Thrust, 2 Glaive Sweep, 3 Rootcall, 4 Thicket Wall, 5 Rotvine Lash, 6 Glaive Thrust. HEARTSEED: at 300 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 14 and fire damage on him deals +1d6. He carries no key: behind him waits the last Warden. Elite: he comes back after an altar rest. The quarter rots only when its Warden dies, not the knight."
     }
   ],
   "Vanaheim: Naelithir Gladeguard, South knight (elite)": [
@@ -4104,7 +4104,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Duelist, guarding the south gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Gladeblade Cut, 2 Answering Blade, 3 Knotwood Slam, 4 Thrice-Cut, 5 Rotting Edge, 6 Gladeblade Cut.  HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
+      "text": "GM rules. One of Kernunos's four knights, his generals (Naelithir Gladeguard elite), the Duelist: he holds the south gate in front of its Oakendryad Warden, for a level 5 party: HP 600, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Gladeblade Cut, 2 Answering Blade, 3 Knotwood Slam, 4 Thrice-Cut, 5 Rotting Edge, 6 Gladeblade Cut. HEARTSEED: at 300 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 14 and fire damage on him deals +1d6. THE KEY: he carries the key to Halcyon Grove's East door; it drops when he dies and stays with the heroes. Elite: he comes back after an altar rest. The quarter rots only when its Warden dies, not the knight."
     }
   ],
   "Vanaheim: Naelithir Gladeguard, North knight (elite)": [
@@ -4148,7 +4148,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. One of the Four Wardens of Kernunos (Naelithir Gladeguard), the Eldest, guarding the north gate of his forest, for a level 4-5 party: HP 1,200, AC 17, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Staff Strike, 2 Grove's Call, 3 Thornburst, 4 Plant the Staff, 5 Withering Crown, 6 Staff Strike. He is the oldest of the four; his dryads fight to the last while he lives. HEARTSEED: at 600 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 15 and fire damage on him deals +1d6. When he dies the seed turns black and his quarter of the forest begins to rot (it rots from the next scene there). Kernunos's grove opens only once all four Wardens are dead."
+      "text": "GM rules. One of Kernunos's four knights, his generals (Naelithir Gladeguard elite), the Eldest: he holds the north gate in front of its Oakendryad Warden, for a level 4 party: HP 600, AC 16, size 2x2, speed 5, can't be knocked prone. Roll a d6: 1 Staff Strike, 2 Grove's Call, 3 Thornburst, 4 Plant the Staff, 5 Withering Crown, 6 Staff Strike. He is the oldest of the four; his dryads fight to the last while he lives. HEARTSEED: at 300 HP his chest bark splits and Kernunos's seed glows gold through it: from then on his AC is 14 and fire damage on him deals +1d6. THE KEY: he carries the key to Halcyon Grove's South door; it drops when he dies and stays with the heroes. Elite: he comes back after an altar rest. The quarter rots only when its Warden dies, not the knight."
     }
   ],
   "Vanaheim: Oakendryad, West Warden (guardian)": [
@@ -4185,7 +4185,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Guardian: the West Warden of Kernunos (the Reaper), an Oakendryad guarding the west gate of his forest, for a level 5 party: HP 1500, AC 16, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Scythe Arm, 3 Thornvine Lash, 4 Rot Pollen, 5 Scythe Arm, 6 Oaken Stomp. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 750 HP the husk cracks and the petals can't close fully: from then on its AC is 14. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
+      "text": "GM rules. Guardian: the West Warden of Kernunos (the Reaper), an Oakendryad guarding the west gate of his forest, for a level 4 party: HP 1500, AC 16, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Scythe Arm, 3 Thornvine Lash, 4 Rot Pollen, 5 Scythe Arm, 6 Oaken Stomp. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 750 HP the husk cracks and the petals can't close fully: from then on its AC is 14. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
     }
   ],
   "Vanaheim: Oakendryad, East Warden (guardian)": [
@@ -4296,7 +4296,7 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "dice": "0",
       "range": 20,
       "target": "a",
-      "text": "GM rules. Guardian: the North Warden of Kernunos (the Juggernaut), an Oakendryad guarding the north gate of his forest, for a level 5 party: HP 1600, AC 17, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Scythe Arm, 3 Stoneclub Quake, 4 Blight Blossom, 5 Scythe Arm, 6 Oaken Stomp. The strongest of the four. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 800 HP the husk cracks and the petals can't close fully: from then on its AC is 15. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
+      "text": "GM rules. Guardian: the North Warden of Kernunos (the Juggernaut), an Oakendryad guarding the north gate of his forest, for a level 4 party: HP 1600, AC 17, size 3x3, speed 5, can't be pushed, pulled or knocked prone. Roll a d6: 1 Oaken Stomp, 2 Scythe Arm, 3 Stoneclub Quake, 4 Blight Blossom, 5 Scythe Arm, 6 Oaken Stomp. The strongest of the four. HEART IN THE BLOOM: the dryad inside the great flower holds Kernunos's heartseed for this quarter. The flower stays shut, except that each (Bloom) move opens it until the start of its next turn: while open, attacks against it have advantage and fire damage on it is doubled. Wait for the bloom, then strike. At 800 HP the husk cracks and the petals can't close fully: from then on its AC is 15. When it dies the seed turns black and its quarter of the forest begins to rot (from the next scene there). Kernunos's grove opens only once all four Wardens are dead. Its Naelithir Gladeguard knights patrol that quarter."
     }
   ],
   "Vanaheim: Miranil Gladehunter (hornblower, elite)": [

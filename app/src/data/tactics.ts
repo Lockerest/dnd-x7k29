@@ -12,7 +12,7 @@ export const TACTICS: Record<string, string> = {
   "Arachne: phase 2 (all)": "Now the spider: she fights from the ceiling and the webbed floor, picks off whoever is slowed or cocooned, and drops on clusters. Below 25% she bargains (Final Offer) rather than fights fair.",
   "Kernunos: phase 1 (all)": "The forest's protector: he charges whoever damages his trees, roots the archers, and blooms to heal when nobody carries fire. Retreats into the thickets to heal, never far.",
   "Kernunos: phase 2 (all)": "Betrayed and rotting: no more holding back. He goes for the healers first (no healing from Vomit of Decay) and keeps the party inside his spore clouds. Fights to the end.",
-  "Kernunos: phase 3 (rooted)": "Rooted and panicking: he can't move, so he drains everyone and punishes anyone in reach. Heroes who back out of range starve him; he wants them close.",
+  "Kernunos: phase 3 (rooted)": "Rooted and panicking: he can't move, so he drains every hero touching earth (stone or a perch keeps them safe) and punishes anyone in reach. Cutting his four roots stops the healing.",
   "Nameless King: phase 1 (storm rider)": "Mounted and above: he stays in the air, dives on whoever is alone, and breathes storms on clusters. Lands only when the dragon is hurt; heroes who climb Shōryū force his hand.",
   "Nameless King: phase 2 (on foot)": "A duelist king: he singles out the strongest melee hero and answers every ranged hit with a reprisal bolt. Gambles (Storm's Wager) when losing. Never retreats: it's his throne.",
   "Nameless King: phase 3 (cloud dragon)": "His last stand: the cloud dragon punishes marked squares while he duels. He goes for whoever just used a Golden ability (Sovereign's Theft). Fights to the end.",

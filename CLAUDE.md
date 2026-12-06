@@ -79,7 +79,16 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.52.0)
+## Status (Dec 2026, version 1.53.0)
+- 1.53.0 (Dec 5): FULL REVIEW of app + all 7 story docs. App fixes: Morwen rules 1x1; Gladeguard knights = elites (600 HP, AC 16,
+  Heartseed at 300 -> AC 14, carry the door keys W->North, N->South, S->East, E none; the quarter rots only with its Warden); Oakendryad
+  levels W/N 4, S/E 5; Kernunos Rot Claw gives Rotting, phase 3 has 4 roots (AC 13, 150 HP, fire x2) that stop the drain; the Nameless
+  King's lightning Stormmarks (Storm Breath, Thunder Lance, Reprisal, Cloud Dragon); Azael level 7-8; Odi'ram THE CHOICE at 5% (70 HP);
+  Izat'al: Golden abilities deal her no damage (True/Crimson do), phase 3 at half the dragon's HP (2,000) with Briszt's scene, the Last
+  Breath blade can be Odi'ram's gift when no Hexblade; Tether Dash 5 squares. Docs: Hexblade revives AT the altar (blade-warm, +1 Hunger);
+  white crystal = Aethelric (legendary res.), blue = NK (AC); spared Arachne leaves a silk thread token, spared Odi'ram an ember token
+  (Izat'al's Contract); Herald AC 18 folded/14 spread; NK phases swap when a sheet runs out (3rd = 900 HP); 2nd attunement at the start
+  of Muspelheim. Xibalba's kit teaches anchoring (no Drag on her moves, left as is).
 - 1.52.0: PICTURE LIBRARY. Import pictures saves each file to `piclib/<slug>/<kind>` (+ index `piclibx/<slug>` = {portrait|icon|art: 1})
   and applies it to matching sheets on the table; `ui/useAutoPictures.ts` (GM, live) gives any enemy/hero with no pv/iv/ba of that kind the
   best-named library picture (`libraryFills`, same name rules), so new enemies, copies and deployed encounters fill themselves. Own pictures

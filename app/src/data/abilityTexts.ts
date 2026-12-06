@@ -226,7 +226,7 @@ export const ABILITY_TEXTS: Record<string, string> = {
     'Attack, reach 2: three thrusts with one attack roll. On a hit, 3d8 + STR in total and the last thrust pulls the target 2 squares toward you (size 3+ isn’t pulled). On a miss, nothing.',
   'Spiral Lance (Golden)':
     'Golden form of Spiral Lance. Needs Spiral Lance equipped. Attack, reach 2: 4d8 + 4d6 + STR on a hit and a 2-square pull (not size 3+). Costs 10% of your max HP (never below 1 HP).',
-  'Tether Dash': 'Dash up to 4 squares straight to an enemy (no movement stamina, doesn’t provoke) and make one free Attack at it: 2d8 + STR on a hit.',
+  'Tether Dash': 'Dash up to 5 squares straight to an enemy (no movement stamina, doesn’t provoke) and make one free Attack at it: 2d8 + STR on a hit.',
   'Gravity Pull': 'No attack roll, range 4 squares: pull one enemy straight to you and hit it for 3d6 + STR. STR save to resist the pull (it still takes the damage). Size 3+ enemies aren’t pulled.',
   'Gravity Pull (Golden)':
     'Golden form of Gravity Pull. Needs Gravity Pull equipped. No attack roll, range 4: pull and 7d6 + STR (STR save resists only the pull; size 3+ not pulled). Costs 15% of your max HP (never below 1 HP).',
