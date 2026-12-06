@@ -79,7 +79,10 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.53.0)
+## Status (Dec 2026, version 1.53.1)
+- 1.53.1 (Dec 6): every multi-pose enemy's preset name is "Base, pose" (weapon/pose after a comma) so Import pictures can tell poses
+  apart ("Immortal Vanguard axe.png"); "Base.png" still fills all poses. Bailiff/Warden/Reverend/Watchman/Gladehunter presets split per pose.
+  He has "Enemy picture names.txt" (all 165 names, made from bossStats); remake it if names change.
 - 1.53.0 (Dec 5): FULL REVIEW of app + all 7 story docs. App fixes: Morwen rules 1x1; Gladeguard knights = elites (600 HP, AC 16,
   Heartseed at 300 -> AC 14, carry the door keys W->North, N->South, S->East, E none; the quarter rots only with its Warden); Oakendryad
   levels W/N 4, S/E 5; Kernunos Rot Claw gives Rotting, phase 3 has 4 roots (AC 13, 150 HP, fire x2) that stop the drain; the Nameless
