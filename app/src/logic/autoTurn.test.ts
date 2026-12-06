@@ -26,6 +26,8 @@ describe('the computer plays a monster', () => {
     expect((autoTurn('w', chars, { w: wolf() }, g, () => 0.5) as { attack: unknown }).attack).toEqual({ k: 'l' })
     // The nearer hero, whichever comes first; a single-target skill with no range reaches 1.
     expect(autoTurn('w', { b: hero({ name: 'Bram', mx: 9, my: 7 }), a: hero() }, { w: wolf({ sk: { s: { n: 'Snap', d: '1', r: 0, t: 's' } } }) }, g, () => 0.1)).toMatchObject({ target: 'c:a', attack: { k: 'sk', i: 's' } })
+    // A rules-only move (no damage) is never picked.
+    expect(autoTurn('w', { a: hero() }, { w: wolf({ sk: { g: { n: 'GM rules', d: '0', r: 20, t: 'a' } } }) }, g, () => 0.1)).toMatchObject({ attack: { k: 'h' } })
     // Ties go to the first hero.
     expect(autoTurn('w', { a: hero({ mx: 3, my: 1 }), b: hero({ name: 'Bram' }) }, { w: wolf() }, g, () => 0.9)).toMatchObject({ target: 'c:a' })
   })

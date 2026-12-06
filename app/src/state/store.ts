@@ -39,6 +39,8 @@ export type Tables = {
   showAll: boolean
   /** Mörk Borg rule (GM switch): enemies never roll to hit; their attacks land unless dodged or parried, and those cost half. */
   mb?: boolean
+  /** Solo mode (meta/solo = 1): one person plays every hero on the GM's screen and the computer plays the enemies. */
+  solo?: boolean
   /** meta/aic = 0 turns the drawn ability icons off (emoji instead). */
   drawnIcons: boolean
 }

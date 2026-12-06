@@ -13,6 +13,7 @@ import {
   unitOf,
   type Initiative,
 } from '../logic/initiative'
+import { approvedIds } from '../logic/characters'
 import type { Sheet } from '../logic/sheet'
 import { liveMapId, nextRound, type Maps } from '../logic/table'
 import type { Timers } from './sheetActions'
@@ -23,7 +24,7 @@ export type InitiativeActions = {
   startInitiative: () => Promise<void>
   /** Rolls unit i's initiative: a player their own hero (shared dice), the GM a monster. */
   rollInitiative: (i: number) => Promise<void>
-  /** GM: rolls every monster that has not rolled yet. */
+  /** GM: rolls every monster that has not rolled yet (in solo mode, every hero too). */
   rollMonsters: () => Promise<void>
   /** GM: once everyone has rolled, sorts the order and starts combat. */
   beginCombat: () => Promise<void>
@@ -31,6 +32,8 @@ export type InitiativeActions = {
   passTurn: () => Promise<void>
   /** GM: clears the turn order and ends combat. */
   endCombat: () => Promise<void>
+  /** Solo mode: plays the monster whose turn it is, then passes the turn (stops on a hero's turn). */
+  soloStep: () => Promise<void>
 }
 
 type Get = () => GameState
@@ -50,7 +53,27 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
     await save((d) => d.patch(`init/l/${i}`, { v }))
   }
 
+  /** Solo mode: a monster's turn starts by itself a moment after the turn passes to it. */
+  const soloNext = () => {
+    const { tables, dm } = get()
+    if (!dm || !tables.solo || currentTurnKey(tables.ini as Initiative | null)[0] !== 'e') return
+    later(() => void get().soloStep(), 1200)
+  }
+
   return {
+    soloStep: async () => {
+      const { tables, dm } = get()
+      const ini = tables.ini as Initiative
+      const k = currentTurnKey(ini)
+      if (!dm || !tables.solo || k[0] !== 'e') return
+      // Nobody left to fight: stop instead of passing turns between monsters forever.
+      if (!soloHeroesStanding(tables.chars as Record<string, Sheet>, ini.l)) return void (await get().log('Every hero is down. Solo mode stops here.'))
+      await get().autoTurn(k.slice(2))
+      // Only pass if the turn is still this monster's (the GM may have pressed Next turn meanwhile).
+      const now = get().tables.ini as Initiative
+      if (get().tables.solo && currentTurnKey(now) === k && now.r === ini.r) await get().passTurn()
+    },
+
     startInitiative: async () => {
       const { tables, chars, enemies } = state()
       const ini = startInitiative(chars, enemies, liveMapId(tables.maps as Maps, tables.cur))
@@ -72,7 +95,7 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
         await setRoll(i, monsterInitiative(t.o, rand))
         return get().log(`${t.o.name} rolls initiative`)
       }
-      if (u!.k !== `c:${session?.me}`) return
+      if (u!.k !== `c:${session?.me}` && !(dm && get().tables.solo)) return
       const bonus = heroInitiativeBonus(t.o)
       const [r] = await get().roll([20], bonus)
       await setRoll(i, r! + bonus)
@@ -84,7 +107,13 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
       if (!ini) return
       for (let i = 0; i < ini.l.length; i++) {
         const t = unitOf(chars, enemies, ini.l[i]!.k)
-        if (t && t.e && ini.l[i]!.v == null) await setRoll(i, monsterInitiative(t.o, rand))
+        if (!t || ini.l[i]!.v != null) continue
+        if (t.e) await setRoll(i, monsterInitiative(t.o, rand))
+        else if (get().tables.solo) {
+          const v = 1 + Math.floor(rand() * 20) + heroInitiativeBonus(t.o)
+          await setRoll(i, v)
+          await get().log(`${t.o.name} rolls initiative: ${v}`)
+        }
       }
     },
 
@@ -99,6 +128,7 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
       await save((d) => d.put('combat', true))
       const u0 = next.l[0] && unitOf(chars, enemies, next.l[0].k)
       await get().log(`Combat begins! ${u0 ? `${u0.o.name} goes first.` : ''}`)
+      soloNext()
     },
 
     passTurn: async () => {
@@ -117,6 +147,7 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
       await save((d) => d.put('init', next))
       const u = unitOf(get().tables.chars as Record<string, Sheet>, get().tables.enemies, next.l[next.t]!.k)
       if (u) await get().log(turnLine(next, wrapped, u.o.name as string))
+      soloNext()
     },
 
     endCombat: async () => {
@@ -127,3 +158,10 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
     },
   }
 }
+
+/** Solo mode keeps going while at least one hero is still standing. */
+export const soloHeroesStanding = (chars: Record<string, Sheet>, order: { k: string }[]) =>
+  approvedIds(chars).some((i) => (Number(chars[i]!.hp) || 0) > 0 && order.some((u) => u.k === `c:${i}`))
+
+/** The unit whose turn it is during combat ("" before combat or with no turn order). */
+export const currentTurnKey = (ini: Initiative | null) => (ini && ini.ph === 'go' ? (ini.l[ini.t]?.k ?? '') : '')

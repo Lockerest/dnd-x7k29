@@ -7,6 +7,7 @@ import { dodgeBase, PARRY_BASE, PARRY_COUNTER_BASE } from '../logic/board'
 import { fatigueFromDamage } from '../logic/health'
 import { climbBonus, climbHurt, climbInfo } from '../logic/climb'
 import { heroBoard } from '../logic/trueForm'
+import { moveText, reactionWindow } from '../logic/solo'
 import { ATTACK_RULES } from '../data/abilityTexts'
 import { gearBonus } from '../data/gear'
 import { SC } from '../data/rules'
@@ -64,7 +65,13 @@ export type AttackActions = {
   checkQte: () => Promise<void>
   /** The defender's choice: dodge, parry or none (take it). */
   answerQte: (kind: 'dodge' | 'parry' | 'parryc' | 'none') => Promise<void>
+  /** Solo mode: the last monster move and what it does, shown on the GM's screen until closed. */
+  moveCard: MoveCard | null
+  closeMoveCard: () => void
 }
+
+/** A monster move shown in solo mode: who used it, on whom, and its rules text. */
+export type MoveCard = { from: string; to: string; n: string; text: string }
 
 type Get = () => GameState
 type Set_ = (p: Partial<GameState>) => void
@@ -199,7 +206,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
           await save((d) => d.del('qte'))
           return finishSave(q!.res, q!.sv.t, total, crit, !!pre)
         }
-        const wait = pre || (mine && q!.res) ? 18000 : 3500
+        const wait = pre || (mine && q!.res) ? 18000 : reactionWindow(get().tables.solo)
         if (now() - t0 > wait) {
           await save((d) => d.del('qte'))
           if (pre) return finishSave(pre, null, total, crit, true)
@@ -264,8 +271,8 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
   }
 
   /** Rolls the defender's save and sends it to the attacker's device. */
-  const doSave = async (kind: string) => {
-    const c = get().tables.chars[get().session?.me ?? '']
+  const doSave = async (kind: string, id = get().session?.me ?? '') => {
+    const c = get().tables.chars[id]
     if (!c) return
     const dis = (kind === 'parry' || kind === 'parryc') && parryMode(c) === 'd'
     const res = await get().roll(dis ? [20, 20] : [20], saveBonus(c, kind))
@@ -338,6 +345,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       } else if (k === 'sk' && A.e) {
         const sk = sk0
         if (!sk) return
+        if (dm && tables.solo) set({ moveCard: { from: String(an), to: sk.t === 'a' ? 'everyone in reach' : String(tn), n: sk.n, text: moveText(Object.values(c.sk as Record<string, EnemySkill>).map((x) => x.n), sk.n) } })
         const r = Number(sk.r) || 1
         if (harmlessSkill(sk)) {
           const chars = get().tables.chars as Record<string, Sheet>
@@ -433,35 +441,41 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
     qte: null,
 
     checkQte: async () => {
-      const { dm, session } = get()
-      if (dm || !session) return
+      const { dm, session, tables } = get()
+      if (!session || (dm && !tables.solo)) return
       let q: Qte | null = null
       try {
         q = (await db()?.get<Qte>('qte')) ?? null
       } catch {
         return
       }
-      if (q && q.tid === session.me && !q.res) {
+      // In solo mode the GM's screen answers for every hero.
+      const forMe = (tid: string) => (dm ? !!tables.chars[tid] : tid === session.me)
+      if (q && forMe(q.tid) && !q.res) {
         if (qteSeen === q.id) return
         qteSeen = q.id
         if (q.pre) {
           await save((d) => d.put('qte/res', q.pre))
           set({ qte: q })
           later(() => get().qte?.id === q.id && set({ qte: null }), 4000)
-          await doSave(q.pre)
+          await doSave(q.pre, q.tid)
           return
         }
         set({ qte: q })
-        later(() => get().qte?.id === q.id && set({ qte: null }), 3000)
-      } else if (!q || q.tid !== session.me) set({ qte: null })
+        later(() => get().qte?.id === q.id && set({ qte: null }), reactionWindow(tables.solo) - 500)
+      } else if (!q || !forMe(q.tid)) set({ qte: null })
     },
 
     answerQte: async (kind) => {
+      const q = get().qte
       set({ qte: null })
       if (kind === 'none') return
       await save((d) => d.put('qte/res', kind))
-      await doSave(kind)
+      await doSave(kind, get().dm && q ? q.tid : undefined)
     },
+
+    moveCard: null,
+    closeMoveCard: () => set({ moveCard: null }),
   }
 }
 

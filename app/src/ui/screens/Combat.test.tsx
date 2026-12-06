@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Sheet } from '../../logic/sheet'
 import type { Qte } from '../../state/attackActions'
 import { emptyTables, type Tables } from '../../state/store'
-import { ActionMenu, InitiativeCall, QtePrompt } from './Combat'
+import { ActionMenu, InitiativeCall, MoveCardPanel, QtePrompt } from './Combat'
 
 afterEach(cleanup)
 
@@ -155,5 +155,23 @@ describe('the initiative call', () => {
       expect(container).toBeEmptyDOMElement()
       cleanup()
     }
+  })
+})
+
+describe('solo mode', () => {
+  it("the prompt names the hero that is hit and gives 12 seconds", () => {
+    const q: Qte = { id: 1, tid: 'a', total: 15, melee: true, par: true, from: 'Wolf' }
+    render(<QtePrompt qte={q} me="gm" tables={tables()} solo onAnswer={vi.fn()} />)
+    expect(screen.getByRole('alert')).toHaveTextContent('⚠ Wolf is attacking Lyra!Pick a reaction within 12 seconds, then roll the save')
+  })
+  it("the monster's move card shows what it does, and closes", () => {
+    const onClose = vi.fn()
+    const { container, rerender } = render(<MoveCardPanel card={null} onClose={onClose} />)
+    expect(container).toBeEmptyDOMElement()
+    rerender(<MoveCardPanel card={{ from: 'Wolf', to: 'Lyra', n: 'Bite', text: 'It bites.' }} onClose={onClose} />)
+    expect(screen.getByRole('status')).toHaveTextContent('Wolf: Bite on LyraIt bites.')
+    rerender(<MoveCardPanel card={{ from: 'Wolf', to: 'Lyra', n: 'Bite', text: '' }} onClose={onClose} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    expect(onClose).toHaveBeenCalled()
   })
 })

@@ -77,6 +77,7 @@ export type TableActions = Pick<
   | 'deletePin'
   | 'setIcon'
   | 'autoTurn'
+  | 'soloStep'
 >
 
 export type TableProps = {

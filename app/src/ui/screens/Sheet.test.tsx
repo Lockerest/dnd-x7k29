@@ -9,7 +9,7 @@ import { createGameStore, emptyTables, type GameStore, type Tables } from '../..
 import { fakeDb } from '../../testing/fakeDb'
 import { pickPicture } from '../../testing/fakeKit'
 import { FakeKit } from '../../testing/KitWrapper'
-import { CharacterCard, SheetScreen } from './Sheet'
+import { AddHero, CharacterCard, SheetScreen } from './Sheet'
 
 afterEach(cleanup)
 
@@ -356,5 +356,17 @@ describe('pictures on the sheet', () => {
       ['icons/a', { data: 'data:image/jpeg;96x96' }],
       ['chars/a', { iv: expect.any(Number) }],
     ])
+  })
+})
+
+describe('<AddHero />', () => {
+  it('the GM makes a hero by name and vocation', () => {
+    const onAdd = vi.fn()
+    render(<AddHero onAdd={onAdd} />)
+    fireEvent.change(screen.getByLabelText('Hero name'), { target: { value: 'Lyra' } })
+    fireEvent.change(screen.getByLabelText('Vocation'), { target: { value: 'duelist' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Add hero' }))
+    expect(onAdd).toHaveBeenCalledWith('duelist', 'Lyra')
+    expect(screen.getByLabelText('Hero name')).toHaveValue('')
   })
 })

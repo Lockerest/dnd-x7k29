@@ -79,7 +79,16 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.53.1)
+## Status (Dec 2026, version 1.54.0)
+- 1.54.0 (Dec 6): SOLO MODE v1 (his ask: test-play alone, controlling a party of 4 like a JRPG). meta/solo -> tables.solo; GM button
+  "Solo mode: on/off" on the Initiative card (before and during combat). In solo: GM's "Add hero" form on the Sheet view (newCharacter(cls,
+  name,'gm'), id h<time36>; useful outside solo too), GM can Roll each hero and "Roll everyone" (rollMonsters rolls heroes too); every
+  monster turn runs itself (passTurn/beginCombat -> soloNext -> 1.2 s -> soloStep = autoTurn then passTurn if the turn didn't move;
+  stops with "Every hero is down" if no standing hero is in the order); the GM screen polls prompts and answers for any hero (12 s
+  window, reactionWindow in logic/solo.ts); a monster's skill shows a bottom-left card with its move text (moveText finds the set holding
+  all its moves) so he applies effects by hand. autoTurn never picks rules-only rows (dice 0). Hero turns: he acts from the map/sheets
+  and presses Next turn. Wait for his playtest feedback before v2 (ideas: hero-turn focus, d6 tables for mini-bosses, smarter targets
+  from tactics.ts, pause button).
 - 1.53.1 (Dec 6): every multi-pose enemy's preset name is "Base, pose" (weapon/pose after a comma) so Import pictures can tell poses
   apart ("Immortal Vanguard axe.png"); "Base.png" still fills all poses. Bailiff/Warden/Reverend/Watchman/Gladehunter presets split per pose.
   He has "Enemy picture names.txt" (all 165 names, made from bossStats); remake it if names change.

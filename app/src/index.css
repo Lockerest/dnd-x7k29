@@ -366,6 +366,8 @@ button.warn{border-color:var(--hp)}
 .qte h2,.ask h2{margin:0}
 .qbar{height:8px;background:var(--hp);border-radius:4px;transform-origin:left;animation:qte 3s linear forwards;margin-top:6px}
 @keyframes qte{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.mvc{position:fixed;left:12px;bottom:12px;z-index:55;max-width:min(420px,92vw);max-height:40vh;overflow:auto;margin:0;box-shadow:0 8px 30px #000a}
+.mvc h3{margin:0 0 4px}
 
 /* Turn order */
 .rl{margin:6px 0 10px;padding-left:18px}.rl li.now{color:var(--ac);font-weight:600}

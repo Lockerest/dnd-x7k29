@@ -29,6 +29,7 @@ export function refreshPaths(dm: boolean, me: string): { path: string; query?: R
     { path: 'meta/aic' },
     { path: 'meta/skiv' },
     { path: 'meta/mbg' },
+    { path: 'meta/solo' },
   ]
 }
 
@@ -46,7 +47,7 @@ export async function refresh(store: GameStore, db: Db, migrated: Set<string>): 
   const { session, dm } = store.getState()
   if (!session) return null
   const r = await Promise.all(refreshPaths(dm, session.me).map((p) => db.get<unknown>(p.path, p.query)))
-  const [chars, enemies, maps, cur, rolls, claims, combat, ini, build, board, mki, snd, thv, sp, abv, aic, skiv, mbg] = r as [
+  const [chars, enemies, maps, cur, rolls, claims, combat, ini, build, board, mki, snd, thv, sp, abv, aic, skiv, mbg, solo] = r as [
     Tables['chars'] | null,
     Tables['enemies'] | null,
     Tables['maps'] | null,
@@ -73,6 +74,7 @@ export async function refresh(store: GameStore, db: Db, migrated: Set<string>): 
     showAll: abv === 1,
     drawnIcons: aic !== 0,
     mb: mbg === 1,
+    solo: solo === 1,
   }
   if (dm) {
     const writes: Promise<unknown>[] = []

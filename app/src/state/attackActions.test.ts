@@ -633,3 +633,35 @@ describe('odds and ends', () => {
     expect(f.writes.every((w) => (w[2] as { by?: string }).by !== 'a')).toBe(true)
   })
 })
+
+describe('solo mode', () => {
+  const prompt = (o: Partial<Qte> = {}): Qte => ({ id: 9, tid: 'a', total: 15, melee: true, par: true, from: 'Wolf', ...o })
+
+  it("the GM's screen answers the prompt for whichever hero is hit", async () => {
+    const { s, f } = setup({ chars: { a: hero() }, solo: true }, { rand: 0.5, hold: true, qte: () => prompt() })
+    await s.getState().checkQte()
+    expect(s.getState().qte).toEqual(prompt())
+    await s.getState().answerQte('dodge')
+    expect(f.writes.at(-1)).toEqual(['PUT', 'qte/sv', { r: 11, t: 12 }])
+    const ready = setup({ chars: { a: hero() }, solo: true }, { rand: 0.5, hold: true, qte: () => prompt({ pre: 'parry' }) })
+    await ready.s.getState().checkQte()
+    expect(ready.f.writes.map((w) => w[1])).toEqual(['qte/res', 'qte/sv'])
+    const stranger = setup({ chars: { a: hero() }, solo: true }, { qte: () => prompt({ tid: 'zz' }) })
+    stranger.s.setState({ qte: prompt() })
+    await stranger.s.getState().checkQte()
+    expect(stranger.s.getState().qte).toBeNull()
+  })
+
+  it("a monster's move shows what it does until closed", async () => {
+    const sk = { s1: { n: 'Rusted Cleave', d: '2d8', r: 1, t: 's' as const }, s2: { n: 'Gatebreaker Charge', d: '2d6', r: 1, t: 'a' as const } }
+    const { s } = setup({ chars: { a: hero() }, enemies: { w: wolf({ sk, hp: 300 }) }, solo: true }, { rand: 0.6 })
+    s.getState().openMenu('e:w', 'c:a')
+    await s.getState().act('sk', 's1')
+    expect(s.getState().moveCard).toMatchObject({ from: 'Wolf', to: 'Lyra', n: 'Rusted Cleave', text: expect.stringContaining('parried') })
+    s.getState().openMenu('e:w', 'c:a')
+    await s.getState().act('sk', 's2')
+    expect(s.getState().moveCard).toMatchObject({ to: 'everyone in reach', n: 'Gatebreaker Charge' })
+    s.getState().closeMoveCard()
+    expect(s.getState().moveCard).toBeNull()
+  })
+})

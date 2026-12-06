@@ -8,7 +8,7 @@ import { InitiativePanel } from './Initiative'
 
 afterEach(cleanup)
 
-const actions = () => ({ startInitiative: vi.fn(), rollInitiative: vi.fn(), rollMonsters: vi.fn(), beginCombat: vi.fn(), passTurn: vi.fn(), endCombat: vi.fn(), autoTurn: vi.fn(), setBoardSetting: vi.fn() })
+const actions = () => ({ startInitiative: vi.fn(), rollInitiative: vi.fn(), rollMonsters: vi.fn(), beginCombat: vi.fn(), passTurn: vi.fn(), endCombat: vi.fn(), autoTurn: vi.fn(), setBoardSetting: vi.fn(), soloStep: vi.fn() })
 const base = (o: Partial<Tables>): Tables => ({
   ...emptyTables(),
   maps: { m: { w: 500, h: 400, cols: 10, fog: 1 } },
@@ -93,5 +93,32 @@ describe('<InitiativePanel />', () => {
       expect(screen.queryByRole('button', { name: /^Run / })).toBeNull()
       cleanup()
     }
+  })
+})
+
+describe('<InitiativePanel /> in solo mode', () => {
+  it('switches solo mode, explains it, and lets the GM roll for heroes too', async () => {
+    const a = show(base({}), true)
+    fireEvent.click(screen.getByRole('button', { name: 'Solo mode: off' }))
+    expect(a.setBoardSetting).toHaveBeenCalledWith('solo', true)
+    cleanup()
+    show(base({ solo: true }), true)
+    expect(screen.getByText(/^Solo mode: you play every hero/)).toBeInTheDocument()
+    cleanup()
+    const r = show(base({ ini: rolling, solo: true }), true, 'gm')
+    expect(rows()[0]).toBe('Lyra waiting Roll')
+    fireEvent.click(screen.getByRole('button', { name: 'Roll everyone' }))
+    expect(r.rollMonsters).toHaveBeenCalled()
+    cleanup()
+    const go: Initiative = { ph: 'go', t: 1, r: 1, l: [{ k: 'c:a', v: 15 }, { k: 'e:w', v: 12 }] }
+    const g = show(base({ ini: go }), true, 'gm')
+    fireEvent.click(screen.getByRole('button', { name: 'Solo mode: off' }))
+    expect(g.setBoardSetting).toHaveBeenCalledWith('solo', true)
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(g.soloStep).toHaveBeenCalled()
+    cleanup()
+    show(base({ ini: go, solo: true }), true, 'gm')
+    expect(screen.getByRole('button', { name: 'Solo mode: on' })).toBeInTheDocument()
   })
 })

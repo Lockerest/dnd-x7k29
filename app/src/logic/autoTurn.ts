@@ -1,7 +1,9 @@
 // A monster's turn played by the computer (the GM's "Auto turn" button): it
 // picks the nearest hero, walks into reach if it can, then attacks with a skill
-// (half the time, when one reaches), a heavy attack or a light one. Same choices
+// (half the time, when one reaches; rules-only moves with no damage are skipped),
+// a heavy attack or a light one. Same choices
 // as the live page.
+import { harmlessSkill } from './attack'
 import { approvedIds } from './characters'
 import { gap, type Placed } from './combat'
 import type { Sheet } from './sheet'
@@ -59,7 +61,7 @@ export function autoTurn(id: string, chars: Record<string, Sheet>, enemies: Reco
   }
   const A2: Placed = { e: true, o: { ...e, ...pos } }
   if (gap(A2, t) > rng) return { kind: 'act', target: t.key, targetName: String(t.o.name), move, attack: null }
-  const sk = Object.entries(e.sk || {}).filter(([, q]) => (q.t === 'a' ? tg.some((tt) => gap(A2, tt) <= Math.max(1, +q.r || 2)) : gap(A2, t) <= (+q.r || 1)))
+  const sk = Object.entries(e.sk || {}).filter(([, q]) => !harmlessSkill(q) && (q.t === 'a' ? tg.some((tt) => gap(A2, tt) <= Math.max(1, +q.r || 2)) : gap(A2, t) <= (+q.r || 1)))
   let attack: { k: string; i?: string } = { k: 'l' }
   if (sk.length && rand() < 0.5) attack = { k: 'sk', i: sk[Math.floor(rand() * sk.length)]![0] }
   else if (rand() < 0.3) attack = { k: 'h' }

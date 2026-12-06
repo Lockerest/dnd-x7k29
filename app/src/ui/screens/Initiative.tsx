@@ -10,7 +10,7 @@ export type InitiativeProps = {
   dm: boolean
   me: string
   gmMap: string | null
-  actions: Pick<GameState, 'startInitiative' | 'rollInitiative' | 'rollMonsters' | 'beginCombat' | 'passTurn' | 'endCombat' | 'autoTurn' | 'setBoardSetting'>
+  actions: Pick<GameState, 'startInitiative' | 'rollInitiative' | 'rollMonsters' | 'beginCombat' | 'passTurn' | 'endCombat' | 'autoTurn' | 'setBoardSetting' | 'soloStep'>
 }
 
 const approved = (c: { ap?: unknown }) => c.ap !== false && c.ap !== 'no'
@@ -40,7 +40,14 @@ export function InitiativePanel({ tables, dm, me, gmMap, actions }: InitiativePr
             Start initiative
           </button>
           <button onClick={() => void actions.setBoardSetting('mb', !tables.mb)}>Combat rules: {tables.mb ? "Defier's Rules" : 'classic'}</button>
+          <button onClick={() => void actions.setBoardSetting('solo', !tables.solo)}>Solo mode: {tables.solo ? 'on' : 'off'}</button>
         </div>
+        {tables.solo && (
+          <p className="note">
+            Solo mode: you play every hero from this screen and the computer plays the monsters. Their turns run by themselves, each move shows what it does (bottom left: apply its effects by hand), and every hit on a hero
+            asks you to react, with 12 seconds to choose.
+          </p>
+        )}
         <p className="note">Everyone rolls initiative first. Combat starts once all have rolled.</p>
         {tables.mb && (
           <p className="note">
@@ -73,7 +80,7 @@ export function InitiativePanel({ tables, dm, me, gmMap, actions }: InitiativePr
                 u.v == null ? (
                   <>
                     <span className="sub">waiting</span>{' '}
-                    {(u.k === mine || (dm && t.e)) && (
+                    {(u.k === mine || (dm && (t.e || tables.solo))) && (
                       <span className="mini">
                         <button onClick={() => void actions.rollInitiative(i)}>Roll</button>
                       </span>
@@ -92,7 +99,7 @@ export function InitiativePanel({ tables, dm, me, gmMap, actions }: InitiativePr
       {dm &&
         (rolling ? (
           <div className="row mini">
-            <button onClick={() => void actions.rollMonsters()}>Roll enemies</button>
+            <button onClick={() => void actions.rollMonsters()}>{tables.solo ? 'Roll everyone' : 'Roll enemies'}</button>
             <button className="pri" disabled={!allRolled(ini, chars, tables.enemies)} onClick={() => void actions.beginCombat()}>
               Begin combat
             </button>
@@ -106,6 +113,7 @@ export function InitiativePanel({ tables, dm, me, gmMap, actions }: InitiativePr
             </button>
             <button onClick={() => void actions.startInitiative()}>New initiative</button>
             <button onClick={() => void actions.endCombat()}>End combat</button>
+            <button onClick={() => void Promise.resolve(actions.setBoardSetting('solo', !tables.solo)).then(() => actions.soloStep())}>Solo mode: {tables.solo ? 'on' : 'off'}</button>
           </div>
         ))}
     </div>

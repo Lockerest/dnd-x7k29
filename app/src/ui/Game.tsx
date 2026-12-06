@@ -26,7 +26,7 @@ import { liveMapId, shownMapId, type Maps } from '../logic/table'
 import { EncountersPanel } from './screens/EncountersPanel'
 import { EnemiesPanel } from './screens/EnemiesPanel'
 import { SheetScreen } from './screens/Sheet'
-import { InitiativeCall, QtePrompt } from './screens/Combat'
+import { InitiativeCall, MoveCardPanel, QtePrompt } from './screens/Combat'
 import { BoardScreen } from './screens/Board'
 import { BossAbilities } from './screens/BossAbilities'
 import { CinematicOverlay } from './CinematicOverlay'
@@ -214,6 +214,7 @@ export function Game({
   const tool = useStore(store, (s) => s.tool)
   const menu = useStore(store, (s) => s.menu)
   const qte = useStore(store, (s) => s.qte)
+  const moveCard = useStore(store, (s) => s.moveCard)
   const mapId = role === 'table' ? liveMapId(tables.maps as Maps, tables.cur) : shownMapId(tables.maps as Maps, tables.cur, dm, gmMap)
   const onTable = view === 'table'
   // The map on screen, and the map its pin is on (for the "you are here" overview).
@@ -257,12 +258,14 @@ export function Game({
       .catch(() => {})
   }, [db, dm, view])
 
-  // Players watch for an attack aimed at them (the 3-second dodge/parry prompt).
+  // Players watch for an attack aimed at them (the 3-second dodge/parry prompt);
+  // in solo mode the GM's screen watches for every hero.
+  const soloOn = !!tables.solo
   useEffect(() => {
-    if (!conn || conn.session.role !== 'player') return
+    if (!conn || (conn.session.role !== 'player' && !(conn.session.role === 'gm' && soloOn))) return
     const h = setInterval(() => void store.getState().checkQte(), qteEvery)
     return () => clearInterval(h)
-  }, [conn, store, qteEvery])
+  }, [conn, store, qteEvery, soloOn])
 
   // Shows a cinematic, with the boss picture when the script asks for it.
   const show = useCallback(
@@ -467,6 +470,7 @@ export function Game({
         onJump={() => setView('table')}
         onApprove={approve}
         onClaim={decideClaim}
+        onAddHero={(cls, name) => void store.getState().putCharacter(`h${now().toString(36)}`, newCharacter(cls, name, 'gm'))}
       />
     )
   else if (screen === 'table-display') body = <TableDisplay tables={tables} mapImages={mapImages} icons={icons} markers={markers} now={now} storage={storage} onLeave={leave} />
@@ -567,7 +571,8 @@ export function Game({
       {body}
       {screen === 'table' && (
         <>
-          <QtePrompt qte={qte} me={me} tables={tables} onAnswer={(k) => void store.getState().answerQte(k)} />
+          <QtePrompt qte={qte} me={me} tables={tables} solo={dm && !!tables.solo} onAnswer={(k) => void store.getState().answerQte(k)} />
+          {dm && tables.solo && <MoveCardPanel card={moveCard} onClose={store.getState().closeMoveCard} />}
           <InitiativeCall tables={tables} dm={dm} me={me} onRoll={(i) => void store.getState().rollInitiative(i)} />
         </>
       )}

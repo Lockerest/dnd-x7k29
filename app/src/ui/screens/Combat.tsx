@@ -8,7 +8,7 @@ import { unitOf, type Initiative } from '../../logic/initiative'
 import { isMyTurn, type Sheet } from '../../logic/sheet'
 import { abilityCost } from '../../logic/stamina'
 import { abilitySlug } from '../../logic/text'
-import { promptButtons, type Qte } from '../../state/attackActions'
+import { promptButtons, type MoveCard, type Qte } from '../../state/attackActions'
 import type { GameState, Tables } from '../../state/store'
 
 /** The icon key of a monster's skill. */
@@ -63,9 +63,9 @@ export function ActionMenu({ tables, dm, menu, actions, ask = (q) => window.prom
   )
 }
 
-/** The defender's prompt: pick a reaction within 3 seconds, then the save is rolled. */
-export function QtePrompt({ qte, me, tables, onAnswer }: { qte: Qte | null; me: string; tables: Tables; onAnswer: (k: 'dodge' | 'parry' | 'parryc' | 'none') => void }) {
-  const c = tables.chars[me] as Sheet | undefined
+/** The defender's prompt: pick a reaction within 3 seconds (12 in solo mode, for whichever hero is hit), then the save is rolled. */
+export function QtePrompt({ qte, me, tables, onAnswer, solo = false }: { qte: Qte | null; me: string; tables: Tables; onAnswer: (k: 'dodge' | 'parry' | 'parryc' | 'none') => void; solo?: boolean }) {
+  const c = tables.chars[solo && qte ? qte.tid : me] as Sheet | undefined
   if (!qte || !c) return null
   if (qte.pre)
     return (
@@ -79,8 +79,8 @@ export function QtePrompt({ qte, me, tables, onAnswer }: { qte: Qte | null; me: 
   const dodgeCost = abilityCost(c, qte.dr ? dodgeBase(Number(c.dgn) || 0) : 3)
   return (
     <div className="qte" role="alert">
-      <h2>⚠ {qte.from} is attacking you!</h2>
-      <p className="note">Pick a reaction within 3 seconds, then roll your save</p>
+      <h2>⚠ {qte.from} is attacking {solo ? c.name : 'you'}!</h2>
+      <p className="note">Pick a reaction within {solo ? '12' : '3'} seconds, then roll {solo ? 'the' : 'your'} save</p>
       <div className="row" style={{ justifyContent: 'center' }}>
         <button className="pri" disabled={!can} onClick={() => onAnswer('dodge')}>
           Dodge · {dodgeCost} St
@@ -97,7 +97,23 @@ export function QtePrompt({ qte, me, tables, onAnswer }: { qte: Qte | null; me: 
         )}
         <button onClick={() => onAnswer('none')}>{qte.dr ? 'Brace · free' : 'Take it'}</button>
       </div>
-      <div className="qbar" />
+      <div className="qbar" style={solo ? { animationDuration: '12s' } : undefined} />
+    </div>
+  )
+}
+
+/** Solo mode: the monster move that just happened and what it does, so the GM can apply its effects. */
+export function MoveCardPanel({ card, onClose }: { card: MoveCard | null; onClose: () => void }) {
+  if (!card) return null
+  return (
+    <div className="card mvc" role="status" aria-label="Monster move">
+      <h3>
+        {card.from}: {card.n} <span className="sub">on {card.to}</span>
+      </h3>
+      {card.text && <p className="note">{card.text}</p>}
+      <div className="row mini">
+        <button onClick={onClose}>Close</button>
+      </div>
     </div>
   )
 }

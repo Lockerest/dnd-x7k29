@@ -1,5 +1,7 @@
 // Character sheets: the player's own sheet, or every approved sheet for the GM.
 // Same sections, buttons and rules as the live page's sheet view.
+import { useState } from 'react'
+import type { ClassId } from '../../logic/types'
 import { heroBoard } from '../../logic/trueForm'
 import { CLASS_FRAMES, STAT_FIELDS } from '../../data/abilities'
 import { CLASSES } from '../../data/classes'
@@ -300,11 +302,39 @@ function Pills({ c }: { c: Sheet }) {
 export type SheetScreenProps = Omit<CardProps, 'id'> & {
   onApprove: (id: string, ok: boolean) => void
   onClaim: (id: string, ok: boolean) => void
+  /** GM: makes a hero straight away (solo play, or a player without a device). */
+  onAddHero?: (cls: ClassId, name: string) => void
+}
+
+/** GM: a new hero, already approved, played from this screen. */
+export function AddHero({ onAdd }: { onAdd: (cls: ClassId, name: string) => void }) {
+  const [name, setName] = useState('')
+  const [cls, setCls] = useState<ClassId>('fighter')
+  return (
+    <div className="row mini" aria-label="Add a hero">
+      <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Hero name" aria-label="Hero name" />
+      <select value={cls} onChange={(e) => setCls(e.target.value as ClassId)} aria-label="Vocation">
+        {(Object.entries(CLASSES) as [ClassId, (typeof CLASSES)[ClassId]][]).map(([k, v]) => (
+          <option key={k} value={k}>
+            {v.name}
+          </option>
+        ))}
+      </select>
+      <button
+        onClick={() => {
+          onAdd(cls, name)
+          setName('')
+        }}
+      >
+        Add hero
+      </button>
+    </div>
+  )
 }
 
 /** The sheet view: the GM's requests and every approved sheet, or the player's own sheet. */
 export function SheetScreen(p: SheetScreenProps) {
-  const { tables, dm, me, onApprove, onClaim } = p
+  const { tables, dm, me, onApprove, onClaim, onAddHero } = p
   if (!dm) {
     return <div className="solo">{tables.chars[me] && <CharacterCard id={me} {...p} />}</div>
   }
@@ -312,6 +342,7 @@ export function SheetScreen(p: SheetScreenProps) {
   return (
     <div className="sheets">
       <RequestPanels tables={tables} dm={dm} onApprove={onApprove} onClaim={onClaim} />
+      {onAddHero && <AddHero onAdd={onAddHero} />}
       {ids.length ? (
         <div className="grid">
           {ids.map((id) => (
