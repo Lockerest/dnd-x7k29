@@ -123,6 +123,14 @@ export function occupant(chars: Record<string, Sheet>, enemies: Record<string, E
   return null
 }
 
+/** Who a viewer sees on a square: the occupant, except a monster hidden from the heroes' sight when a player looks. */
+export function seenOccupant(chars: Record<string, Sheet>, enemies: Record<string, Enemy>, g: Grid, mapId: string | null, dm: boolean, x: number, y: number): string | null {
+  const k = occupant(chars, enemies, mapId, x, y)
+  if (!k || dm || k[0] !== 'e') return k
+  const seers = Object.values(chars).filter(approved)
+  return enemyHidden(g, seers, enemies[k.slice(2)]!) ? null : k
+}
+
 /** A hero walking n squares: free out of combat or while exhausted, else stamina per square. */
 export function walk(c: Sheet, n: number, x: number, y: number, combat: boolean): [Record<string, unknown>, string] {
   const cost = combat && !c.exh ? abilityCost(c, n) : 0

@@ -10,9 +10,12 @@ type Handlers = {
   onDrag?: (x: number, y: number) => void
   /** The pointer is released (or the drag cancelled). */
   onRelease?: () => void
+  /** The square under the mouse (not pressed), and leaving the map. */
+  onHover?: (x: number, y: number) => void
+  onLeave?: () => void
 }
 
-export function MapView({ onTap, onDrag, onRelease, style, ...p }: MapPicture & Handlers & { style?: React.CSSProperties }) {
+export function MapView({ onTap, onDrag, onRelease, onHover, onLeave, style, ...p }: MapPicture & Handlers & { style?: React.CSSProperties }) {
   const g: Grid = p.g
   const pressed = useRef(false)
   const cell = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -41,10 +44,12 @@ export function MapView({ onTap, onDrag, onRelease, style, ...p }: MapPicture & 
         onTap(c[0], c[1])
       }}
       onPointerMove={(e) => {
-        if (!pressed.current || !onDrag) return
         const c = cell(e)
-        if (c) onDrag(c[0], c[1])
+        if (!c) return
+        if (!pressed.current) return onHover?.(c[0], c[1])
+        onDrag?.(c[0], c[1])
       }}
+      onPointerLeave={() => onLeave?.()}
       onPointerUp={release}
       onPointerCancel={release}
       dangerouslySetInnerHTML={{ __html: mapSvg(p) }}

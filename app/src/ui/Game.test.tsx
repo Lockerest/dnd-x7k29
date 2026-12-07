@@ -444,6 +444,38 @@ describe('<Game /> table and map', () => {
     expect(await screen.findByText(/Tap a free square within 3 squares of the monster to jump there\./)).toBeInTheDocument()
   })
 
+  it("looking at a token loads its portrait once, top left, on this screen only", async () => {
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 0, width: 500, height: 400, right: 500, bottom: 400, x: 0, y: 0, toJSON: () => ({}) })
+    const storage = memory()
+    storage.setItem('st', JSON.stringify({ pin: 'dragon42', role: 'player', me: 'a' }))
+    const { fb } = setup(
+      {
+        tables: {
+          dragon42: {
+            meta: { dm: 'h' },
+            cur: 'm',
+            maps: { m: { name: 'Crypt', w: 500, h: 400, cols: 10 } },
+            mapimg: { m: { data: 'data:image/png;base64,TQ' } },
+            portraits: { w: { data: 'data:image/png;base64,UFc' } },
+            chars: { a: { name: 'Lyra', cls: 'archer', hp: 50, maxHp: 50, st: 50, maxSt: 100, mx: 2, my: 2, x10: true } },
+            enemies: { w: { name: 'Wolf', hp: 9, max: 9, mx: 3, my: 2, pv: 1, x10: true } },
+          },
+        },
+      },
+      { storage },
+    )
+    const map = await screen.findByRole('img', { name: 'Map: Crypt' })
+    fireEvent.pointerMove(map, { clientX: 125, clientY: 125 }) // Lyra: no portrait
+    fireEvent.pointerMove(map, { clientX: 175, clientY: 125 })
+    expect(await screen.findByRole('img', { name: 'Wolf' })).toHaveAttribute('src', 'data:image/png;base64,UFc')
+    fireEvent.pointerLeave(map)
+    fireEvent.pointerMove(map, { clientX: 175, clientY: 125 })
+    expect(screen.getByRole('img', { name: 'Wolf' })).toBeInTheDocument()
+    const calls = (fb.fetch as unknown as { mock: { calls: [string][] } }).mock.calls.filter(([u]) => u.includes('/portraits/w'))
+    expect(calls).toHaveLength(1)
+    vi.restoreAllMocks()
+  })
+
   it('"you are here": the overview shows the map whose pin leads here', async () => {
     const storage = memory()
     storage.setItem('st', JSON.stringify({ pin: 'dragon42', role: 'player', me: 'a' }))

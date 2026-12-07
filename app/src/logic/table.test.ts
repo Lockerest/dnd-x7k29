@@ -15,6 +15,7 @@ import {
   liveMapId,
   nextRound,
   occupant,
+  seenOccupant,
   onMap,
   placeEnemy,
   shownMapId,
@@ -70,6 +71,14 @@ describe('fog', () => {
     expect(enemyHidden(null, [], { mx: 0, my: 0 })).toBe(false)
     expect(enemyHidden(g, [], { mx: 1, my: 1 })).toBe(true)
     expect(enemyHidden(g, [], { mx: 0, my: 0, sz: 2 })).toBe(false)
+  })
+  it('what a viewer sees on a square: players never see a hidden monster', () => {
+    const chars = { a: { name: 'Lyra', hp: 5, mx: 0, my: 0, mp: 'm' } as Sheet }
+    const enemies = { w: { name: 'Wolf', hp: 5, mx: 1, my: 5, mp: 'm' } }
+    expect(seenOccupant(chars, enemies, g, 'm', false, 1, 5)).toBeNull()
+    expect(seenOccupant(chars, enemies, g, 'm', true, 1, 5)).toBe('e:w')
+    expect(seenOccupant(chars, enemies, g, 'm', false, 0, 0)).toBe('c:a')
+    expect(seenOccupant(chars, enemies, g, 'm', false, 3, 3)).toBeNull()
   })
   it('the fog path covers hidden squares', () => {
     const small = grid({ m: { w: 100, h: 100, cols: 2, fog: 1, fg: '1001' } }, 'm')!

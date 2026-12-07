@@ -79,7 +79,10 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.54.0)
+## Status (Dec 2026, version 1.55.0)
+- 1.55.0 (Dec 6): PORTRAIT PEEK (his idea, so players enjoy the portraits): hovering a token (MapView onHover/onLeave) or tapping it
+  shows its portrait top left (.peek, fixed, pointer-events none), local to that screen; seenOccupant (logic/table) keeps hidden
+  monsters hidden from players. Game loads portraits/<id> only for tokens looked at (peekSeen -> usePictures). No portrait = nothing shown.
 - 1.54.0 (Dec 6): SOLO MODE v1 (his ask: test-play alone, controlling a party of 4 like a JRPG). meta/solo -> tables.solo; GM button
   "Solo mode: on/off" on the Initiative card (before and during combat). In solo: GM's "Add hero" form on the Sheet view (newCharacter(cls,
   name,'gm'), id h<time36>; useful outside solo too), GM can Roll each hero and "Roll everyone" (rollMonsters rolls heroes too); every

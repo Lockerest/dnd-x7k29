@@ -244,6 +244,18 @@ export function Game({
     return o
   }, [onTable, tables.enemies])
   const bossArt = usePictures(db, wantedArt, bossArtPath, tables)
+  // Portraits of the tokens someone looks at on the map: loaded the first time each is looked at.
+  const [peekSeen, setPeekSeen] = useState<string[]>([])
+  const wantedPeek = useMemo(() => {
+    const o: Record<string, unknown> = {}
+    for (const k of peekSeen) {
+      const x = (k[0] === 'e' ? tables.enemies : tables.chars)[k.slice(2)] as { pv?: unknown } | undefined
+      if (x?.pv) o[k.slice(2)] = x.pv
+    }
+    return o
+  }, [peekSeen, tables.chars, tables.enemies])
+  const peekPics = usePictures(db, wantedPeek, portraitPath, tables)
+  const peekPortraits = useMemo(() => Object.fromEntries(peekSeen.flatMap((k) => (peekPics[k.slice(2)] ? [[k, peekPics[k.slice(2)]!]] : []))), [peekSeen, peekPics])
   // The picture library: sheets with no picture of their own get the one saved under their name.
   const reloadPictures = useAutoPictures(db, status === 'live' && dm, tables.enemies, tables.chars, store.getState())
   // Monster skill icons (the GM's Enemies panel and the action menu).
@@ -490,6 +502,8 @@ export function Game({
         actions={store.getState()}
         mapImages={mapImages}
         icons={icons}
+        peekPortraits={peekPortraits}
+        onPeek={(k) => setPeekSeen((s) => (s.includes(k) ? s : [...s, k]))}
         abilityImages={boardStamps ? abilityImages : {}}
         markers={markers}
         skillIcons={skillIcons}
@@ -596,3 +610,4 @@ export function Game({
 const mapImagePath = (id: string) => `mapimg/${id}`
 const iconPath = (id: string) => `icons/${id}`
 const bossArtPath = (id: string) => `bossart/${id}`
+const portraitPath = (id: string) => `portraits/${id}`

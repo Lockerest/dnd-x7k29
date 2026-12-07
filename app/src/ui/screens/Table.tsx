@@ -10,7 +10,7 @@ import { altarsOf, bonfiresOf, nearSpot } from '../../logic/geometry'
 import { abilityLocked, characterPills, cleanses, dismount, drinkFlask, hpChange, isMyTurn, lightHit, netRegen, signed, toggleFoeDown, type Sheet } from '../../logic/sheet'
 import { abilityCost, startTurn } from '../../logic/stamina'
 import { shortText } from '../../logic/text'
-import { alliesDown, doorsNear, enemyHidden, grid, liveMapId, onMap, shownMapId, type Maps } from '../../logic/table'
+import { alliesDown, doorsNear, enemyHidden, grid, liveMapId, onMap, seenOccupant, shownMapId, type Maps } from '../../logic/table'
 import { enemyPills } from '../../logic/enemies'
 import type { Enemy } from '../../logic/types'
 import type { GameState, Tables } from '../../state/store'
@@ -117,6 +117,20 @@ export type TableProps = {
   onClaim: (id: string, ok: boolean) => void
   /** Remembers whether the GM hid the side panel. */
   storage?: Pick<Storage, 'getItem' | 'setItem'>
+  /** Portraits of the units looked at on the map ("c:id" / "e:id"), and asking for one to be loaded. */
+  peekPortraits?: Record<string, string>
+  onPeek?: (key: string) => void
+}
+
+/** The portrait of the token under the mouse (or last tapped), top left of this screen only. */
+export function PortraitPeek({ name, src }: { name: string; src: string | undefined }) {
+  if (!src) return null
+  return (
+    <figure className="peek" aria-label={`Portrait: ${name}`}>
+      <img src={src} alt={name} />
+      <figcaption>{name}</figcaption>
+    </figure>
+  )
 }
 
 const approved = (c: { ap?: unknown }) => c.ap !== false && c.ap !== 'no'
@@ -509,6 +523,8 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
   const m = id ? (maps[id] as MapEntry) : undefined
   // A wall or fog drag shows on the map as it goes, and saves when released.
   const [draft, setDraft] = useState<[number, number][] | null>(null)
+  // The token being looked at: under the mouse, or the last one tapped.
+  const [peek, setPeek] = useState<string | null>(null)
   const painting = tool === 'wall' || tool === 'rev' || tool === 'hid'
   const shown =
     draft && m
@@ -535,6 +551,13 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
       </div>
     )
   const chars = tables.chars as Record<string, Sheet>
+  const lookAt = (x: number, y: number) => {
+    const k = seenOccupant(chars, tables.enemies, g, id, dm, x, y)
+    if (k === peek) return
+    setPeek(k)
+    if (k) p.onPeek?.(k)
+  }
+  const peeked = peek ? (peek[0] === 'e' ? tables.enemies[peek.slice(2)] : chars[peek.slice(2)]) : undefined
   const selected = dm ? sel : `c:${me}`
   const sid = selected?.slice(2) ?? ''
   const so = selected ? (selected[0] === 'e' ? tables.enemies[sid] : chars[sid]) : undefined
@@ -587,9 +610,12 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
         icons={p.icons}
         markers={p.markers}
         now={p.now()}
+        onHover={lookAt}
+        onLeave={() => setPeek(null)}
         onTap={(x, y) => {
           // Any tap closes the menu; tapping another token opens it on that token.
           actions.closeMenu()
+          lookAt(x, y)
           if (painting) return setDraft([[x, y]])
           if (tool !== 'move') return void actions.toolTap(x, y).then((r) => r && pinPrompts(maps as Record<string, MapEntry>, id!, r, ask, actions))
           void actions.tapMap(x, y, selected).then((r) => r && actions.openMenu(selected!, r.target))
@@ -601,6 +627,7 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
           setDraft(null)
         }}
       />
+      {peeked && <PortraitPeek name={String(peeked.name)} src={p.peekPortraits?.[peek!]} />}
       <ActionMenu tables={tables} dm={dm} menu={p.menu ?? null} actions={actions} ask={p.ask} skillIcons={p.skillIcons} />
       <p className="note">
         {info}

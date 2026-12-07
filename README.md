@@ -198,6 +198,7 @@ npm run build
    Full review: Morwen 1x1 in her rules; the Gladeguard knights are elites again in their rules (600 HP, AC 16, a key each, the quarter rots with the Warden); Oakendryad levels; Kernunos's Rot Claw gives Rotting and his rooted phase has four roots to cut; the Nameless King's lightning Stormmarks; Azael level 7-8; Odi'ram's choice at 5%; Izat'al: Golden abilities can't hurt her, phase 3 at half the dragon's HP with Briszt, and the blade can be carried by anyone without a Hexblade; Tether Dash 5 squares (1.53.0).
    Every pose has its own sheet name for pictures ("Immortal Vanguard, axe", "Thornweave Dryad, bow"...); the Gravebound and Gladehunter poses got their own Stats presets (1.53.1).
    SOLO MODE (Initiative card switch): the GM plays every hero from one screen (Add hero on the Sheet view, Roll everyone for initiative, every hero's dodge/parry prompt with 12 seconds) and the computer plays each monster's turn by itself, showing what its move does; auto turns skip rules-only moves (1.54.0).
+   Portrait peek: the token under the mouse (or the last one tapped) shows its portrait top left, on that screen only; hidden monsters stay hidden from players (1.55.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

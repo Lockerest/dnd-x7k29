@@ -27,6 +27,7 @@ const memory = () => {
 
 /** The answers the prompt boxes give (the special attack name by default). */
 const answers: (string | null)[] = []
+const peeks = vi.fn()
 function Harness({ store, storage, images, defaults }: { store: GameStore; storage: ReturnType<typeof memory>; images: boolean; defaults?: boolean }) {
   const tool = useStore(store, (s) => s.tool)
   const tables = useStore(store, (s) => s.tables)
@@ -58,6 +59,8 @@ function Harness({ store, storage, images, defaults }: { store: GameStore; stora
       onApprove={() => {}}
       onClaim={() => {}}
       dicePanel={<p>Dice card</p>}
+      peekPortraits={{ 'e:w': 'data:pw', 'c:a': 'data:pa' }}
+      onPeek={peeks}
     />
   )
 }
@@ -418,5 +421,29 @@ describe('the token icon from the status box', () => {
     const { f } = setup({ chars: { a: hero() } })
     await pickPicture('Icon')
     await vi.waitFor(() => expect(f.writes.map((w) => w[1])).toEqual(['icons/a', 'chars/a']))
+  })
+})
+
+describe('<TableScreen /> portraits', () => {
+  it("shows the portrait of the token under the mouse or last tapped, on this screen only; hidden monsters stay hidden", () => {
+    setup({ chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 5, mx: 4, my: 2 }, z: { name: 'Shade', hp: 5, mx: 6, my: 6 } } })
+    const map = screen.getByRole('img', { name: 'Map: Crypt' })
+    const at = (x: number, y: number) => ({ clientX: x * 50 + 25, clientY: y * 50 + 25 })
+    fireEvent.pointerMove(map, at(4, 2))
+    expect(screen.getByRole('figure', { name: 'Portrait: Wolf' })).toHaveTextContent('Wolf')
+    expect(peeks).toHaveBeenLastCalledWith('e:w')
+    fireEvent.pointerMove(map, at(4, 2))
+    expect(peeks).toHaveBeenCalledTimes(1)
+    fireEvent.pointerMove(map, at(2, 2))
+    expect(screen.getByRole('img', { name: 'Lyra' })).toHaveAttribute('src', 'data:pa')
+    fireEvent.pointerLeave(map)
+    expect(screen.queryByRole('figure')).toBeNull()
+    fireEvent.pointerMove(map, at(9, 9)) // outside the grid
+    fireEvent.pointerMove(map, at(6, 6)) // no portrait loaded
+    expect(screen.queryByRole('figure')).toBeNull()
+    fireEvent.pointerDown(map, at(4, 2))
+    expect(screen.getByRole('figure', { name: 'Portrait: Wolf' })).toBeInTheDocument()
+    fireEvent.pointerDown(map, at(0, 7))
+    expect(screen.queryByRole('figure')).toBeNull()
   })
 })
