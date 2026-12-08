@@ -79,7 +79,8 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.58.0)
+## Status (Dec 2026, version 1.58.1)
+- 1.58.1 (Dec 8): Azuri's 7 icons made from his Gemini portrait (cdn .../767fea04-d00c-4e66-9aaf-d8f8fef9eb52.jpg); credits left 25. Sounds still reused.
 - 1.58.0 (Dec 7): ALLY SWITCH: Enemy.al; EnemiesPanel button "Side: enemy/ally"; green token (mapSvg); pill "Ally"; players' tapMap on an
   ally returns null; autoTurn on an ally = notice only; soloStep skips ally turns (GM acts). AZURI set "Jotunheim: Azuri, the Wingless
   (sparring test)" (Sparring Rules, Grounded Lunge, Crescent Arc, Where Wings Were, Blue Fury, Is That All?, Ground Dancer; Fury-Fire
