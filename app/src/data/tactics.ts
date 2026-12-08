@@ -135,6 +135,7 @@ export const TACTICS: Record<string, string> = {
   "Vanaheim: Gravebound Watchman (sword and buckler)": "Shoves heroes back toward the pikes.",
   "Vanaheim: Gravebound Watchman (sword and axe)": "Hacks at whoever the pikes have stopped.",
   // Jotunheim
+  "Jotunheim: Azuri, the Wingless (sparring test)": "A test, not a kill: she picks the hero with the biggest weapon, dances in and out, and laughs at whoever hangs back. Yields at half HP or after 4 rounds. As an ally she hunts whatever threatens the weakest hero.",
   "Jotunheim: Harpy Margravine (mini-boss)": "A mother on her nest: she sings the party off the ledge and plunges on whoever touches an egg. Leaves the nest only when the eggs are gone.",
   "Jotunheim: The Wailing Matron (guardian)": "The rookery's queen: she sends the brood up and lunges with the long neck at whoever is under her. Never leaves the rookery.",
   "Jotunheim: Brood Harpy": "Snatches the lightest hero and drops them from height. Fights from the air; lands only to finish the fallen.",

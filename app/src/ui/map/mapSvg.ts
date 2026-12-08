@@ -191,9 +191,10 @@ export function mapSvg(p: MapPicture): string {
     const x = (o.mx + z / 2) * cs
     const y = ((o.my as number) + z / 2) * cs
     const r = cs * (z === 1 ? 0.4 : z * 0.47)
-    const sl = key === p.selected ? '#fff' : en ? 'var(--hp)' : '#000'
+    const ally = en && !!(o as Enemy).al
+    const sl = key === p.selected ? '#fff' : ally ? '#3fbf6a' : en ? 'var(--hp)' : '#000'
     const img = (o as { iv?: unknown }).iv && p.icons[id]
-    const ring = `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${en ? 'var(--hp)' : 'var(--ac)'};stroke:${sl};stroke-width:${cs / 10}"/>`
+    const ring = `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${ally ? '#3fbf6a' : en ? 'var(--hp)' : 'var(--ac)'};stroke:${sl};stroke-width:${cs / 10}"/>`
     const body = img
       ? ring +
         `<clipPath id="cp${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><image href="${img}" x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp${id})"/><circle cx="${x}" cy="${y}" r="${r}" style="fill:none;stroke:${sl};stroke-width:${cs / 10}"/>`

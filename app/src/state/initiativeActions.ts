@@ -65,7 +65,7 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
       const { tables, dm } = get()
       const ini = tables.ini as Initiative
       const k = currentTurnKey(ini)
-      if (!dm || !tables.solo || k[0] !== 'e') return
+      if (!dm || !tables.solo || k[0] !== 'e' || tables.enemies[k.slice(2)]?.al) return
       // Nobody left to fight: stop instead of passing turns between monsters forever.
       if (!soloHeroesStanding(tables.chars as Record<string, Sheet>, ini.l)) return void (await get().log('Every hero is down. Solo mode stops here.'))
       await get().autoTurn(k.slice(2))

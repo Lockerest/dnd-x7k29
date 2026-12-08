@@ -374,6 +374,7 @@ export function EnemiesPanel({
                     <button onClick={() => void actions.bossIntro(id)}>Boss intro</button>
                     <button onClick={() => void actions.setSpawn(id)}>Set spawn</button>
                     <button onClick={() => void actions.updateEnemy(id, { stun: !e.stun })}>{e.stun ? 'Unstun' : 'Stun'}</button>
+                    <button onClick={() => void actions.updateEnemy(id, { al: !e.al })}>Side: {e.al ? 'ally' : 'enemy'}</button>
                     <PictureButton process={bossArtImage} onPicture={(d) => actions.setBossArt(id, d)} onError={actions.notice}>
                       Boss art
                     </PictureButton>

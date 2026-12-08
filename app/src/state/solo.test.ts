@@ -72,7 +72,7 @@ describe('solo mode', () => {
     s.setState({ autoTurn: auto })
     await s.getState().soloStep()
     expect(evs(f)).toEqual(['Every hero is down. Solo mode stops here.'])
-    for (const t of [setup({ chars, enemies, ini: going(0), solo: true }), setup({ chars, enemies, ini: going(1) }), setup({ chars, enemies, ini: going(1), solo: true }, 'player', 'a'), setup({ chars, enemies, solo: true })]) {
+    for (const t of [setup({ chars, enemies: { w: { ...enemies.w!, al: true } }, ini: going(1), solo: true }), setup({ chars, enemies, ini: going(0), solo: true }), setup({ chars, enemies, ini: going(1) }), setup({ chars, enemies, ini: going(1), solo: true }, 'player', 'a'), setup({ chars, enemies, solo: true })]) {
       t.s.setState({ autoTurn: auto })
       await t.s.getState().soloStep()
     }

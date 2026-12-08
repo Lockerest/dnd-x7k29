@@ -79,7 +79,18 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.57.0)
+## Status (Dec 2026, version 1.58.0)
+- 1.58.0 (Dec 7): ALLY SWITCH: Enemy.al; EnemiesPanel button "Side: enemy/ally"; green token (mapSvg); pill "Ally"; players' tapMap on an
+  ally returns null; autoTurn on an ally = notice only; soloStep skips ally turns (GM acts). AZURI set "Jotunheim: Azuri, the Wingless
+  (sparring test)" (Sparring Rules, Grounded Lunge, Crescent Arc, Where Wings Were, Blue Fury, Is That All?, Ground Dancer; Fury-Fire
+  stacks), preset 1,400 HP AC 17 2x2 +7 spd 8 rank u (in the Jotunheim Bosses list). Icons and sounds REUSE existing files (credits were
+  109; he won't buy more): new art only if he asks. Story NPCs written into docs (Dec 7): KAELENOR (Alfheim beat 2, rose garden of her
+  fallen elven guard; Alfheim was the elves' city; Izat'al let her remember as punishment; tells Wren "It was on the left"; ally vs the
+  Immortal General at beat 9; epilogue), MORAX (Vanaheim beat 6, horned Halcyon villager sent hunting who refused the change, puts the
+  Kin down gently, the Alpha was her husband; ally vs the Alpha; she's the one who says "I hated him"), MORZAEL (Ginnungagap beat 1,
+  rift voyager from beyond this world, teaches anchors, never fights bosses; Bahamut hook "Izat'al isn't the first dragon to fall
+  from the stars, only the youngest"; leaves by her own rift at beat 10). Their stats/moves are NOT built (docs say run Captain /
+  Werewolf Kin Alpha numbers meanwhile). Kuton Sculpts has a winged figure coming that he may buy.
 - MINIS ON HAND (Dec 7, cap enemy counts per fight by these): Bestiarum multi-figure packs = that many different figures (Calden Keep:
   Phalanx x5, Accursed Servants x5, Hounds x3, Courtiers x3, Necrolytes x3). Loot Studios = one sculpt, he prints 2-3 copies. Archvillain
   (Gladeborn, Gravebound) and Rescale (Unchained Dynasty) = one figure per weapon pose. His bundles: Bestiarum (Calden Keep, Remade, Dark

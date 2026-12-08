@@ -30,6 +30,15 @@ describe('auto turn', () => {
     expect([...evs(st.f), ...evs(no.f)]).toEqual(['Wolf is stunned and cannot act', 'Wolf finds no one to attack'])
   })
 
+  it('an ally never takes an auto turn: the GM moves her by hand', async () => {
+    const { s, f } = setup({ chars: { a: hero() }, enemies: { w: wolf({ al: true, name: 'Azuri' }) } })
+    const notes: string[] = []
+    s.setState({ notice: (t: string) => void notes.push(t) })
+    await s.getState().autoTurn('w')
+    expect(notes).toEqual(['Azuri is an ally: move and act for her by hand.'])
+    expect(f.writes).toEqual([])
+  })
+
   it('walks into reach (saying so), then attacks; out of reach it only walks', async () => {
     const { s, f } = setup({ chars: { a: hero({ mx: 5, my: 1, ac: 99 }) }, enemies: { w: wolf({ mx: 1, my: 1 }) } })
     await s.getState().autoTurn('w')

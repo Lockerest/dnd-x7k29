@@ -64,6 +64,7 @@ export const linksTo = (all: Record<string, Enemy>, id: string) => Object.keys(a
 /** Short status labels under an enemy's name. */
 export function enemyPills(id: string, e: Enemy, chars: Record<string, { mon?: string | null; mt?: string }>): string[] {
   const x: string[] = []
+  if (e.al) x.push('Ally')
   if ((e.hp ?? 0) <= 0) x.push('Slain')
   if (e.stun) x.push(e.sg ? 'Staggered' : 'Stunned')
   if (Object.values(chars).some((c) => c.mon === id && c.mt === 'climb')) x.push("Has a rider: can't hit them except with an area attack")

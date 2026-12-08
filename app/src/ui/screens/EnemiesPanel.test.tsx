@@ -263,6 +263,11 @@ describe('<EnemiesPanel /> editor', () => {
     fireEvent.click(within(card('Aethelric')).getByRole('button', { name: 'Stun' }))
     expect(f.writes.at(-1)).toEqual(['PATCH', 'enemies/a', { stun: true }])
     expect(within(card('Aethelric')).getByRole('button', { name: 'Unstun' })).toBeInTheDocument()
+    fireEvent.click(within(card('Aethelric')).getByRole('button', { name: 'Side: enemy' }))
+    expect(f.writes.at(-1)).toEqual(['PATCH', 'enemies/a', { al: true }])
+    expect(within(card('Aethelric')).getByRole('button', { name: 'Side: ally' })).toBeInTheDocument()
+    fireEvent.click(within(card('Aethelric')).getByRole('button', { name: 'Side: ally' }))
+    expect(f.writes.at(-1)).toEqual(['PATCH', 'enemies/a', { al: false }])
     fireEvent.click(within(card('Aethelric')).getByRole('button', { name: 'Start phase 2: Aethelric (phase 2)' }))
     return vi
       .waitFor(() => expect(f.writes.some((w) => (w[2] as { ev?: string })?.ev?.endsWith('rises!'))).toBe(true))

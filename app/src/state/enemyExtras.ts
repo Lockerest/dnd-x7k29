@@ -43,6 +43,7 @@ export function enemyExtras(get: Get, save: Save, now: () => number, rand: () =>
       const e = enemies[id]
       const g = grid(maps as Maps, currentMapId(s.tables, s))
       if (!s.dm || !e || !g || (e.hp as number) <= 0 || e.mx == null || e.hd) return
+      if (e.al) return get().notice(`${e.name} is an ally: move and act for her by hand.`)
       const r = autoTurn(id, chars, enemies, g, rand)
       if (r.kind === 'stunned') return void (await get().log(`${e.name} is stunned and cannot act`))
       if (r.kind === 'nobody') return void (await get().log(`${e.name} finds no one to attack`))

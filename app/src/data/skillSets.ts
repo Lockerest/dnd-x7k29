@@ -7136,5 +7136,56 @@ export const SKILL_SETS: Record<string, SkillRow[]> = {
       "target": "a",
       "text": "GM rules. Mini-boss of Alfheim, champion of the golden city's arena, for a level 9-10 party of 4: HP 2,150, AC 17 (+1 per Landslide), size 1 (a giant of a man, but a man), speed 7, attack +10, can't be pushed or pulled. Oweyn, the Dread Mountain: a mortal warlord from the northern mountains who knelt to Izat'al of his own will. She let him keep his memories as a reward, so he remembers every one of his victories, and he has never lost in her arena. Fighting him is the city's favourite show: the hollow citizens cheer without knowing why. Roll a d6: 1 Mountain Smash, 2 Haft Jab, 3 Avalanche Charge, 4 Crushing Weight, 5 Dread Bellow, 6 Mountain Smash. AVALANCHE: the longer he isn't stopped, the harder he falls on you. Each time he hits a hero he gains 1 Landslide (max 3; mark it). Each Landslide gives +1d6 damage on all his attacks and +1 AC. At 3 Landslides he can't be frightened, restrained or slowed. STOP THE SLIDE: a beaten parry against him (any parry that takes no damage), or 100+ damage to him in one hit, staggers him: he loses all Landslides. At the end of a turn in which he hit no one, he loses 1. Parry him early and often, or he becomes the mountain. Stays dead. FADING (Izat'al's Golden Wave, the rule of Alfheim): every golden move that hits a hero, or that they fail a WIS save against, gives them 1 Fade (max 3), and the enemy that did it heals 50 HP. Each Fade gives -1 on WIS saves. At 3 Fade they are Hollowed: until the end of their next turn they have no reaction (no Dodge or Parry) and forget one equipped ability of their choice; then their Fade drops to 0. Remember to wake: a hero who spends half their movement and says aloud one thing their hero remembers since the capture (a death, a place, a name; never the same one twice in a fight) loses all Fade, and golden moves can't give them Fade until their next turn. An ally can call their name (an action: -1 Fade). The Hexblade never gains Fade. Hold on to what you remember. VOID DRAG (Xibalba's gravity, the rule of Ginnungagap): every void move that hits a hero, or that they fail a save against, gives them 1 Drag (max 3). Each Drag gives -1 square of speed, and every pull moves them 1 square further. At 3 Drag they are Held Down: prone, speed 0, and attacks against them have advantage until the end of their next turn; then their Drag drops to 0. Anchor to shed it: a hero who spends half their movement holding a pillar, a chain or an anchor stone loses all Drag, and pulls can't move them until their next turn. An ally can pull them free (an action: -1 Drag). Stay near the anchors."
     }
+  ],
+  "Jotunheim: Azuri, the Wingless (sparring test)": [
+    {
+      "name": "Sparring Rules",
+      "dice": "0",
+      "range": 20,
+      "target": "a",
+      "text": "GM rules. Azuri's test (Jotunheim beat 10), for a level 7 party: HP 1,400, AC 17, size 2x2, speed 8; the youngest Noctis sister, wingless (Taranis tore her wings off), a duelist with a curved blade. SPARRING: nobody dies. A hero who would drop to 0 HP stays at 1 and is out of the match. She yields when she reaches 700 HP or after 4 rounds; whoever is still standing then wins it. FURY-FIRE: her hair burns cold blue-white (her rage, not rot and not gold). Every time a hero hits her, she gains 1 Fury (max 3); each Fury adds +1d6 to her next hit, then Fury drops to 0. She goes for the hero with the biggest weapon first. Roll a d6 (1-6 in this order). As an ally (Side: ally on her sheet), she uses the same moves on the heroes' enemies, moved by hand; heroes can't target her."
+    },
+    {
+      "name": "Grounded Lunge",
+      "dice": "2d8",
+      "range": 3,
+      "target": "s",
+      "text": "She dashes up to 3 squares in a straight line and cuts. Attack roll against the target's AC. Can be parried or dodged. On a miss she still ends next to the target, off balance: the next attack against her has advantage. FURY-FIRE: her hair burns cold blue-white (her rage, not rot and not gold). Every time a hero hits her, she gains 1 Fury (max 3); each Fury adds +1d6 to her next hit, then Fury drops to 0."
+    },
+    {
+      "name": "Crescent Arc",
+      "dice": "2d6",
+      "range": 1,
+      "target": "a",
+      "text": "A full spin of the curved blade, trailing blue fire: every hero next to her makes a DEX save against 10 + her attack bonus, half damage on a success. Dodge only, can't be parried. FURY-FIRE: her hair burns cold blue-white (her rage, not rot and not gold). Every time a hero hits her, she gains 1 Fury (max 3); each Fury adds +1d6 to her next hit, then Fury drops to 0."
+    },
+    {
+      "name": "Where Wings Were",
+      "dice": "0",
+      "range": 1,
+      "target": "s",
+      "text": "No damage now. She drops into a low guard, scars to the wall. Until her next turn, the first melee attack against her is turned aside unless its roll beats her AC by 5 or more, and she answers with a 2d8 counter-cut (attack roll; dodge only). Ranged attacks and spells ignore the guard."
+    },
+    {
+      "name": "Blue Fury",
+      "dice": "2d8",
+      "range": 1,
+      "target": "s",
+      "text": "She spends all her Fury in one cut, her hair flaring white. Attack roll against the target's AC, +1d6 per Fury spent. Can be parried: a hero who parries it knocks her prone instead of taking a counter. FURY-FIRE: her hair burns cold blue-white (her rage, not rot and not gold). Every time a hero hits her, she gains 1 Fury (max 3); each Fury adds +1d6 to her next hit, then Fury drops to 0."
+    },
+    {
+      "name": "Is That All?",
+      "dice": "0",
+      "range": 6,
+      "target": "s",
+      "text": "No damage. She points her blade at one hero and laughs. That hero makes a WIS save against 10 + her attack bonus or, until the end of their next turn, has disadvantage on attacks against anyone but her. Can't be dodged or parried."
+    },
+    {
+      "name": "Ground Dancer",
+      "dice": "1d8",
+      "range": 1,
+      "target": "s",
+      "text": "A quick cut, then she slips away: attack roll against the target's AC, then she moves up to 3 squares without provoking. Can be parried or dodged. On a miss she still moves. FURY-FIRE: her hair burns cold blue-white (her rage, not rot and not gold). Every time a hero hits her, she gains 1 Fury (max 3); each Fury adds +1d6 to her next hit, then Fury drops to 0."
+    }
   ]
 }

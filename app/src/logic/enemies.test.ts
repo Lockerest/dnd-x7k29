@@ -74,6 +74,7 @@ describe('other enemy helpers', () => {
     expect(enemyPills('w', { hp: 0, stun: true, sg: true }, { c: { mon: 'w', mt: 'climb' } })).toEqual(['Slain', 'Staggered', "Has a rider: can't hit them except with an area attack"])
     expect(enemyPills('w', { hp: 5, stun: true }, { c: { mon: 'w', mt: '' } })).toEqual(['Stunned'])
     expect(enemyPills('w', { hp: 5 }, {})).toEqual([])
+    expect(enemyPills('w', { hp: 5, al: true }, {})).toEqual(['Ally'])
   })
   it('skill fields', () => {
     expect([skillFieldValue('a', true), skillFieldValue('a', false), skillFieldValue('r', '0'), skillFieldValue('r', '4'), skillFieldValue('n', 'Bite')]).toEqual([1, 0, 1, 4, 'Bite'])

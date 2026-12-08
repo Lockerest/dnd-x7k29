@@ -46,7 +46,7 @@ describe('classes and rules', () => {
 
 describe('skill sets', () => {
   it('63 sets of valid skills with unique names', () => {
-    expect(Object.keys(SKILL_SETS)).toHaveLength(171)
+    expect(Object.keys(SKILL_SETS)).toHaveLength(172)
     // Every move set has a Tactics line, and every Tactics line belongs to a set.
     expect(Object.keys(TACTICS).sort()).toEqual(Object.keys(SKILL_SETS).sort())
     for (const t of Object.values(TACTICS)) expect(t.length).toBeGreaterThan(30)

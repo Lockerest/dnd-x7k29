@@ -116,6 +116,12 @@ describe('tokens', () => {
     expect(pic({ map: fog, chars: { a: { name: 'Lyra', hp: 5, mx: 0, my: 0 } }, enemies, dm: true })).toContain('>H</text>')
   })
 
+  it('an ally is drawn green', () => {
+    const s = pic({ enemies: { z: { name: 'Azuri', hp: 5, mx: 0, my: 0, al: true } } })
+    expect(s).toContain('fill:#3fbf6a;stroke:#3fbf6a')
+    expect(pic({ enemies: { z: { name: 'Azuri', hp: 5, mx: 0, my: 0, al: true, iv: 1 } }, icons: { z: 'data:z' } })).toContain('href="data:z"')
+  })
+
   it('the selected token is ringed white', () => {
     expect(pic({ chars: { a: { name: 'Lyra', hp: 5, mx: 0, my: 0 } }, selected: 'c:a' })).toContain('stroke:#fff;stroke-width:5"')
     expect(pic({ chars: { a: { name: 'Lyra', hp: 5, mx: 0, my: 0 } } })).toContain('stroke:#000;stroke-width:5"')

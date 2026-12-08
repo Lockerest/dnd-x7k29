@@ -146,6 +146,7 @@ export const REGION_STATS: Record<string, Record<string, BossStats>> = {
     'Gravebound Watchman (sword and axe)': { name: 'Gravebound Watchman, sword and axe', max: 200, ac: 14, sz: 1, ab: 6, spd: 5, rk: 'n' },
   },
   'Jotunheim (Nameless King, level 6-7)': {
+    'Azuri, the Wingless (sparring test)': { name: 'Azuri, the Wingless', max: 1400, ac: 17, sz: 2, ab: 7, spd: 8, rk: 'u' },
     'Harpy Margravine (mini-boss)': { name: 'Harpy Margravine', max: 1300, ac: 16, sz: 2, ab: 7, spd: 0, rk: 'u' },
     'Harpy Hatchling': { name: 'Harpy Hatchling', max: 90, ac: 12, sz: 1, ab: 7, spd: 5, rk: 'n' },
     'The Wailing Matron (Harpy Brood guardian)': { name: 'The Wailing Matron', max: 1800, ac: 17, sz: 3, ab: 7, spd: 0, rk: 'u' },

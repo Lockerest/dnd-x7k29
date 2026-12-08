@@ -29,6 +29,15 @@ describe('tapping the map', () => {
     expect(f.writes).toHaveLength(3)
   })
 
+  it('a player tapping an ally gets no menu; the GM still does', async () => {
+    const t = { chars: { a: hero() }, enemies: { z: { name: 'Azuri', hp: 50, mx: 2, my: 1, al: true }, w: { name: 'Wolf', hp: 5, mx: 1, my: 2 } } }
+    const { s } = setup(t)
+    expect(await s.getState().tapMap(2, 1, null)).toBeNull()
+    expect(await s.getState().tapMap(1, 2, null)).toEqual({ target: 'e:w' })
+    const gm = setup(t, 'gm', 'gm')
+    expect(await gm.s.getState().tapMap(2, 1, 'c:a')).toEqual({ target: 'e:z' })
+  })
+
   it('placing a hero not yet on the map; the GM moves heroes anywhere', async () => {
     const { s, f } = setup({ chars: { a: hero({ mx: null }) } })
     await s.getState().tapMap(8, 6, null)

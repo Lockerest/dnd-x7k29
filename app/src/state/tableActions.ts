@@ -106,7 +106,9 @@ export function tableActions(get: Get, set: Set_, save: Save): TableActions {
       const chars = tables.chars as Record<string, Sheet>
       const seers = approvedIds(chars).map((i) => chars[i]!)
       const t0 = occupant(chars, tables.enemies, id, x, y)
-      const t = t0 && !dm && t0[0] === 'e' && enemyHidden(g, seers, tables.enemies[t0.slice(2)]!) ? null : t0
+      const te = t0 && t0[0] === 'e' ? tables.enemies[t0.slice(2)]! : null
+      // Players never act on a hidden monster, nor on an ally (no stray hits on her).
+      const t = te && !dm && (te.al || enemyHidden(g, seers, te)) ? null : t0
       if (t && t !== mk) return !dm && t[0] === 'c' ? null : { target: t }
       if (isEnemy) {
         // Only the GM selects monsters (a player's unit is always their own hero).
