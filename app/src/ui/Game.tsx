@@ -12,6 +12,7 @@ import { defaultDicePlayer, type DicePlayer } from './dice/player'
 import { newPlayerId, planJoin, type JoinKind } from '../logic/join'
 import { headerFor, screenFor, type View } from '../logic/screens'
 import type { ClassId } from '../logic/types'
+import { CLASSES } from '../data/classes'
 import { clearSession, loadPrefs, loadSession, savePrefs, saveSession, type Session } from '../state/session'
 import { createGameStore } from '../state/store'
 import { startSync, type AssetVersions } from '../state/sync'
@@ -419,6 +420,8 @@ export function Game({
         characters={approvedIds(tables.chars).map((id) => ({
           id,
           name: tables.chars[id]!.name ?? id,
+          cls: CLASSES[tables.chars[id]!.cls as ClassId]?.name ?? '',
+          level: Number(tables.chars[id]!.level) || 1,
         }))}
         onBack={() => setClaimMode(false)}
         onSend={(who, target) => {

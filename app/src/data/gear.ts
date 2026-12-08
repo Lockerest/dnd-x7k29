@@ -15,6 +15,44 @@ export const WEAPON_TIERS: WeaponTier[] = [
   { t: 4, label: 'Tier 4 (Xibalba has fallen)', light: '1d12', heavy: '2d10' },
 ]
 
+/** What each vocation's weapon is called before it has a name (tier 1). */
+export const WEAPON_BASE: Record<string, string> = {
+  fighter: 'Sword and shield',
+  warrior: 'Greatsword',
+  archer: 'Longbow',
+  mage: 'Staff',
+  thief: 'Twin daggers',
+  sorcerer: 'Archistaff',
+  spearhand: 'Duospear',
+  magickarcher: 'Magick bow',
+  trickster: 'Censer',
+  duelist: 'Broadsword and dagger',
+  hexblade: 'Bone whip-sword',
+}
+
+/** The ancestor whose soul is in each vocation's weapon: its name from the first reforge (tier 2). The Hexblade has none. */
+export const ANCESTORS: Record<string, string> = {
+  fighter: 'Ulfgar',
+  warrior: 'Roderick',
+  archer: 'Theron',
+  magickarcher: 'Brynhild',
+  mage: 'Oswin',
+  sorcerer: 'Rowena',
+  thief: 'Nyxia',
+  trickster: 'Soren',
+  spearhand: 'Elowen',
+  duelist: 'Mirelle',
+}
+
+/** The weapon's name: the GM's own name if he gave one, else the ancestor's from tier 2 (Valeria's is Astrid), else the plain weapon. */
+export function weaponName(c: { cls?: unknown; name?: unknown; wn?: unknown; wt?: unknown }): { name: string; base: string } {
+  const cls = String(c.cls ?? '')
+  const base = WEAPON_BASE[cls] ?? 'Weapon'
+  const own = typeof c.wn === 'string' && c.wn.trim() ? c.wn.trim() : ''
+  const anc = cls === 'fighter' && /^valeria$/i.test(String(c.name ?? '').trim()) ? 'Astrid' : ANCESTORS[cls]
+  return { name: own || (weaponTier(c).t >= 2 && anc ? anc : base), base }
+}
+
 /** A hero's weapon tier (1 to 4; 1 when unset). */
 export const weaponTier = (c: object): WeaponTier => WEAPON_TIERS[(clamp(Math.round(Number((c as { wt?: unknown }).wt) || 1), 4) || 1) - 1]!
 

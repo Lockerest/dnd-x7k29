@@ -159,6 +159,14 @@ select {
   text-align: left;
   gap: 2px;
 }
+.cls button[aria-checked="true"] {
+  outline: 2px solid var(--ac, #c9a227);
+}
+.cls .lvl {
+  float: right;
+  font-weight: normal;
+  color: var(--mu);
+}
 .cls small,
 .ab small,
 .gslot small {

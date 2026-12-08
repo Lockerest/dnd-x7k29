@@ -35,7 +35,7 @@ export function ClaimForm({
   onSend,
   onBack,
 }: {
-  characters: { id: string; name: string }[]
+  characters: { id: string; name: string; cls: string; level: number }[]
   onSend: (who: string, target: string) => void
   onBack: () => void
 }) {
@@ -49,16 +49,17 @@ export function ClaimForm({
           <span>Your name (so the GM knows who is asking)</span>
           <input value={who} onChange={(e) => setWho(e.target.value)} maxLength={30} placeholder="e.g. Sam" />
         </label>
-        <label className="field">
-          <span>Which character is yours?</span>
-          <select value={target} onChange={(e) => setTarget(e.target.value)}>
-            {characters.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <h3>Which character is yours?</h3>
+        <div className="cls" role="radiogroup" aria-label="Characters">
+          {characters.map((c) => (
+            <button key={c.id} role="radio" aria-checked={target === c.id} onClick={() => setTarget(c.id)}>
+              <b>
+                {c.name} <span className="lvl">Lv {c.level}</span>
+              </b>
+              <small>{c.cls}</small>
+            </button>
+          ))}
+        </div>
         <div className="row">
           <button className="pri" disabled={!characters.length} onClick={() => onSend(who, target)}>
             Ask the GM

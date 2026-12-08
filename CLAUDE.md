@@ -79,7 +79,12 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.55.0)
+## Status (Dec 2026, version 1.56.0)
+- 1.56.0 (Dec 7): WEAPON NAMES automatic (data/gear.ts weaponName): WEAPON_BASE per vocation at tier 1 (Sword and shield, Greatsword,
+  Longbow, Staff, Twin daggers, Archistaff, Duospear, Magick bow, Censer, Broadsword and dagger, Bone whip-sword), ANCESTORS name from
+  tier 2 (fighter Ulfgar, or Astrid if the hero is Valeria; the Hexblade has none); the GM's "Rename" box (wn) beats both. The sheet
+  shows "Weapon: Mirelle · Broadsword and dagger". The take-over list ("Which character is yours?") is name + vocation + Lv buttons.
+  1.55.1: Tiferet's sheets are "Tiferet, left half"/"right half" (one Tiferet.png; one turn, the second sheet is only an HP bar).
 - 1.55.0 (Dec 6): PORTRAIT PEEK (his idea, so players enjoy the portraits): hovering a token (MapView onHover/onLeave) or tapping it
   shows its portrait top left (.peek, fixed, pointer-events none), local to that screen; seenOccupant (logic/table) keeps hidden
   monsters hidden from players. Game loads portraits/<id> only for tokens looked at (peekSeen -> usePictures). No portrait = nothing shown.

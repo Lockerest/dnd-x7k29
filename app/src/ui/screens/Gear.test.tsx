@@ -16,6 +16,13 @@ const show = (c: Sheet, dm: boolean, own = dm) => {
 }
 
 describe('Weapon & accessories', () => {
+  it("the weapon has its plain name at tier 1, its ancestor's from tier 2", () => {
+    show(hero({ cls: 'duelist' }), false)
+    expect(screen.getByLabelText('Weapon name')).toHaveTextContent(/^Weapon: Broadsword and dagger$/)
+    cleanup()
+    show(hero({ cls: 'duelist', wt: 2 }), false)
+    expect(screen.getByLabelText('Weapon name')).toHaveTextContent('Weapon: Mirelle · Broadsword and dagger')
+  })
   it('at tier 4 the weapon card says Golden abilities are True now (not for the Hexblade)', () => {
     show(hero({ wt: 4 }), false)
     expect(screen.getByText(/True form: your Golden abilities are True now/)).toBeInTheDocument()
@@ -40,7 +47,8 @@ describe('Weapon & accessories', () => {
     const n = upd.mock.calls.length
     fireEvent.change(screen.getByLabelText('Accessory slot 2'), { target: { value: '' } }) // nothing to take off
     expect(upd).toHaveBeenCalledTimes(n)
-    const box = screen.getByLabelText('Weapon') as HTMLInputElement
+    expect(screen.getByLabelText('Weapon name')).toHaveTextContent('Weapon: Longbow')
+    const box = screen.getByLabelText('Rename') as HTMLInputElement
     fireEvent.blur(box, { target: { value: ' Dawnpiercer ' } })
     expect(patch).toHaveBeenLastCalledWith({ wn: 'Dawnpiercer' })
     fireEvent.blur(box, { target: { value: '  ' } })
@@ -53,8 +61,8 @@ describe('Weapon & accessories', () => {
     expect(screen.getByText(/Light attack 1d10 \+ STR/)).toBeInTheDocument()
     expect(screen.queryByLabelText('Weapon tier')).toBeNull()
     expect(screen.queryByLabelText('Give an accessory')).toBeNull()
-    expect(screen.getByLabelText('Weapon')).toBeDisabled() // only the GM names weapons
-    expect(screen.getByLabelText('Weapon')).toHaveValue('Old Fang')
+    expect(screen.queryByLabelText('Rename')).toBeNull() // only the GM names weapons
+    expect(screen.getByLabelText('Weapon name')).toHaveTextContent('Weapon: Old Fang · Weapon')
     expect(screen.getByText('+1 to every Parry roll.')).toBeInTheDocument()
     const two = screen.getByLabelText('Accessory slot 2')
     expect(two.querySelector('option[value="ring_parry"]')).toBeDisabled()
@@ -65,7 +73,7 @@ describe('Weapon & accessories', () => {
     show(hero({ a1: 'ring_iron', a2: 'zz' }), false, false)
     expect(screen.getByText('Iron Oath Ring (ring)')).toBeInTheDocument()
     expect(screen.getByText('Slot 2: empty')).toBeInTheDocument()
-    expect(screen.getByLabelText('Weapon')).toBeDisabled()
+    expect(screen.queryByLabelText('Rename')).toBeNull()
     expect(screen.queryByText(/No rings or amulets yet/)).toBeNull()
     cleanup()
     show(hero({ a1: 'zz' }), false, true)

@@ -200,6 +200,7 @@ npm run build
    SOLO MODE (Initiative card switch): the GM plays every hero from one screen (Add hero on the Sheet view, Roll everyone for initiative, every hero's dodge/parry prompt with 12 seconds) and the computer plays each monster's turn by itself, showing what its move does; auto turns skip rules-only moves (1.54.0).
    Portrait peek: the token under the mouse (or the last one tapped) shows its portrait top left, on that screen only; hidden monsters stay hidden from players (1.55.0).
    Tiferet's two half sheets are named "Tiferet, left half" and "Tiferet, right half", so one "Tiferet.png" gives both their pictures (1.55.1).
+   Weapon names: each vocation's plain weapon at tier 1 ("Broadsword and dagger"), the ancestor's name from tier 2 ("Mirelle"), or the GM's own; the take-over list shows each hero's name, vocation and level (1.56.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

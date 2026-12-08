@@ -1,8 +1,8 @@
-// The sheet's Weapon & accessories section: the hero's one signature weapon (a name
-// the GM gives as a reward at its first reforge, a tier the GM raises after the big falls) and the rings and
+// The sheet's Weapon & accessories section: the hero's one signature weapon (its plain name at tier 1,
+// its ancestor's name from the first reforge, or a name the GM types; a tier the GM raises after the big falls) and the rings and
 // amulets the GM gives out, any two of them worn.
 import { TRUE_TIER } from '../../logic/trueForm'
-import { ACCESSORIES, idList, WEAPON_TIERS, weaponTier } from '../../data/gear'
+import { ACCESSORIES, idList, WEAPON_TIERS, weaponName, weaponTier } from '../../data/gear'
 import { CLASS_STAT } from '../../data/rules'
 import { giveChange, takeChange, wearChange } from '../../logic/gear'
 import type { Change, Sheet } from '../../logic/sheet'
@@ -22,6 +22,7 @@ const label = (id: string) => `${ACCESSORIES[id]!.n} (${ACCESSORIES[id]!.kind})`
 
 export function Gear({ c, dm, own, upd, patch }: GearProps) {
   const w = weaponTier(c)
+  const wname = weaponName(c)
   const stat = (CLASS_STAT[c.cls as keyof typeof CLASS_STAT] ?? 'str').toUpperCase()
   const bag = idList(c.ao)
   const change = (x: Change | null) => x && upd(x)
@@ -29,13 +30,11 @@ export function Gear({ c, dm, own, upd, patch }: GearProps) {
     <section aria-label="Weapon and accessories">
       <h3>Weapon & accessories</h3>
       <div className="row mini">
-        <Field
-          label="Weapon"
-          value={c.wn as string | undefined}
-          placeholder={dm ? 'Name it at its first reforge' : 'Unnamed until its first reforge'}
-          disabled={!dm}
-          onSave={(v) => patch({ wn: v.trim() || null })}
-        />
+        <span aria-label="Weapon name">
+          Weapon: <b>{wname.name}</b>
+          {wname.name !== wname.base && <small> · {wname.base}</small>}
+        </span>
+        {dm && <Field label="Rename" value={c.wn as string | undefined} placeholder="Automatic" onSave={(v) => patch({ wn: v.trim() || null })} />}
         {dm ? (
           <label>
             Tier{' '}

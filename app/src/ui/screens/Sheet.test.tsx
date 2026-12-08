@@ -156,8 +156,8 @@ describe('<SheetScreen /> for a player', () => {
 
   it("wears a ring from the sheet; the weapon name is the GM's to give", () => {
     const { f } = setup({ chars: { a: hero({ ao: 'ring_iron', ac: 14 }) } })
-    expect(screen.getByLabelText('Weapon')).toBeDisabled()
-    expect(screen.getByLabelText('Weapon')).toHaveAttribute('placeholder', 'Unnamed until its first reforge')
+    expect(screen.queryByLabelText('Rename')).toBeNull()
+    expect(screen.getByLabelText('Weapon name')).toHaveTextContent(/^Weapon: /)
     fireEvent.change(screen.getByLabelText('Accessory slot 1'), { target: { value: 'ring_iron' } })
     expect(last(f)![2]).toMatchObject({ a1: 'ring_iron', ac: 15 })
   })
@@ -293,7 +293,7 @@ describe('<SheetScreen /> for the GM', () => {
 
   it('the GM names a weapon (a reward at its first reforge)', () => {
     const { f } = gm({ chars: { a: hero() } })
-    fireEvent.blur(screen.getByLabelText('Weapon'), { target: { value: 'Dawnpiercer' } })
+    fireEvent.blur(screen.getByLabelText('Rename'), { target: { value: 'Dawnpiercer' } })
     expect(last(f)).toEqual(['PATCH', 'chars/a', { wn: 'Dawnpiercer' }])
   })
 
