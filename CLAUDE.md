@@ -87,6 +87,15 @@ the game's identity, art style and working habits the same from one chat to the 
   peg = LIESEL, the elder's granddaughter, the flower girl). South: empty road (Kin never cross thresholds), Kin's den (Morax), duel gate.
   East: stone garden (Liesel's father, stone, holding her flowers), warren (tunnel peek at Kernunos), rootcaller gate. New sections:
   "Choices and what follows" (village, Sorana attacked = roots + lost truths, knights, Morax branches, Kernunos) and Briszt's reunion.
+  Dec 8: JOTUNHEIM, MUSPELHEIM, GINNUNGAGAP, ALFHEIM brought to the same depth (beat numbers kept; added "Things to find", choices and a
+  "Choices and what follows" section to each). Key new threads: Alithrax = sky-guard Captain Brann's dragon (mercy on the stair; horn-crown);
+  Azuri's torn wings kept in the aviary (tell her = she burns them); Aldrich holds ODI'RAM'S YOUNGEST DAUGHTER's face ("Tell my father I
+  didn't scream"); NK's helm = sisters or Briszt; Muspelheim: Odi'ram cracks 1 blade in 100, the Herald can be talked aside, Executioner =
+  twin judges Seren and Saren, telling Odi'ram about his son mid-fight = son taken to the Immortal General's train; Ginnungagap: drafting
+  hall, quiet room, feast table (Mother's chair), make Tiferet whole, Zarael's mask, Arch Watcher = Xibalba's nanny, answer to "Did Mother
+  send you?"; Alfheim: murals table, Oweyn spared by silencing the crowd, lanterns (Gilbert, Alfred, Oren), Briszt's own RING in the Heir's
+  hall (return it = he survives phase 3, his kind come back), words carried to Izat'al, kneeling to her = memories back but ancestor gone,
+  checklist table of earlier choices. Niflheim (locked) and Svartalfheim (approved) left as is.
 - 1.59.0 (Dec 8): LIVE SYNC (his ask: 2-3 s delay between screens). db/live.ts: withPoke wraps the Db (Game.tsx setConn) so every
   put/patch/post/del then PUTs meta/tick {".sv":"timestamp"}; watchPokes follows meta/tick with EventSource (Firebase streaming) and
   startSync's live option refreshes at once (a poke mid-refresh queues one more run). The 3 s poll stays as the fallback (classic page
