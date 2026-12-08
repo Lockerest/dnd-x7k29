@@ -96,6 +96,8 @@ the game's identity, art style and working habits the same from one chat to the 
   the collapsed cave after the first death, carries the ancestors away in Alfheim's epilogue; NYSSARA (Kuton, winged) = Odi'ram's fallen
   court lady pouring Azael's wine, sells secrets both ways (Muspelheim before beat 5; ally vs Azael if paid, else Azael is warned).
   DROPPED (sequel at most): Aurelia (also clashes with the Assassin's default name), Osvif, Morvayne, Thyra, Barbarian, Luneth, Vashti.
+  NPC SIZES (his rule, Dec 8): humans (Elfric/Draven, Elyssia) 1x1; every non-human NPC 2x2 (Noctis sisters, Kaelenor, Morax, Morzael,
+  Nyssara, Valdreth...); Sorana 3x3. Werewolf Kin Alpha stays 2x2.
   Azuri icons: give him the Gemini prompt first; once he sends the portrait, make her 7 icons from it (84 credits of his 109).
 - MINIS ON HAND (Dec 7, cap enemy counts per fight by these): Bestiarum multi-figure packs = that many different figures (Calden Keep:
   Phalanx x5, Accursed Servants x5, Hounds x3, Courtiers x3, Necrolytes x3). Loot Studios = one sculpt, he prints 2-3 copies. Archvillain
