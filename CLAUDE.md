@@ -95,7 +95,10 @@ the game's identity, art style and working habits the same from one chat to the 
   hall, quiet room, feast table (Mother's chair), make Tiferet whole, Zarael's mask, Arch Watcher = Xibalba's nanny, answer to "Did Mother
   send you?"; Alfheim: murals table, Oweyn spared by silencing the crowd, lanterns (Gilbert, Alfred, Oren), Briszt's own RING in the Heir's
   hall (return it = he survives phase 3, his kind come back), words carried to Izat'al, kneeling to her = memories back but ancestor gone,
-  checklist table of earlier choices. Niflheim (locked) and Svartalfheim (approved) left as is.
+  checklist table of earlier choices. Then Niflheim got Elyssia's scene (maps that keep what people forget) + a choices
+  section (Calden: kill/leave/feed/carry; feed the Exiled Castellan = twins fight together), Svartalfheim a choices section. STORY PDFs:
+  covers made in Python (storypdf/covers.py in the scratchpad: procedural blurred region scene + Cinzel matte-gold title), docs exported
+  with Claude_Docs export (pdf, letter); remake a region's PDF when its doc changes.
 - 1.59.0 (Dec 8): LIVE SYNC (his ask: 2-3 s delay between screens). db/live.ts: withPoke wraps the Db (Game.tsx setConn) so every
   put/patch/post/del then PUTs meta/tick {".sv":"timestamp"}; watchPokes follows meta/tick with EventSource (Firebase streaming) and
   startSync's live option refreshes at once (a poke mid-refresh queues one more run). The 3 s poll stays as the fallback (classic page
