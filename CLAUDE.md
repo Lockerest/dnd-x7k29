@@ -80,6 +80,8 @@ the game's identity, art style and working habits the same from one chat to the 
   for a long time, so remind him to say "push" before leaving.
 
 ## Status (Dec 2026, version 1.58.1)
+- REVIEW PROGRESS (Dec 8): he finished reading Svartalfheim ("it's great"), now on Vanaheim (loves the Niflheim vs Vanaheim contrast:
+  open misery vs a smiling paradise in denial). French versions come after he approves them all.
 - 1.58.1 (Dec 8): Azuri's 7 icons made from his Gemini portrait (cdn .../767fea04-d00c-4e66-9aaf-d8f8fef9eb52.jpg); credits left 25. Sounds still reused.
 - 1.58.0 (Dec 7): ALLY SWITCH: Enemy.al; EnemiesPanel button "Side: enemy/ally"; green token (mapSvg); pill "Ally"; players' tapMap on an
   ally returns null; autoTurn on an ally = notice only; soloStep skips ally turns (GM acts). AZURI set "Jotunheim: Azuri, the Wingless
