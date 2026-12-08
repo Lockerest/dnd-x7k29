@@ -7,7 +7,6 @@ import type { Board } from '../../logic/board'
 import type { Sheet } from '../../logic/sheet'
 import { createGameStore, emptyTables, type GameStore, type Tables } from '../../state/store'
 import { fakeDb } from '../../testing/fakeDb'
-import { pickPicture } from '../../testing/fakeKit'
 import { FakeKit } from '../../testing/KitWrapper'
 import { lightHit } from '../../logic/sheet'
 import { TableScreen } from './Table'
@@ -416,14 +415,6 @@ describe('more table cases', () => {
   })
 })
 
-describe('the token icon from the status box', () => {
-  it('a player sets their own icon', async () => {
-    const { f } = setup({ chars: { a: hero() } })
-    await pickPicture('Icon')
-    await vi.waitFor(() => expect(f.writes.map((w) => w[1])).toEqual(['icons/a', 'chars/a']))
-  })
-})
-
 describe('<TableScreen /> portraits', () => {
   it("shows the portrait of the token under the mouse or last tapped, on this screen only; hidden monsters stay hidden", () => {
     setup({ chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 5, mx: 4, my: 2 }, z: { name: 'Shade', hp: 5, mx: 6, my: 6 } } })
@@ -436,7 +427,9 @@ describe('<TableScreen /> portraits', () => {
     expect(peeks).toHaveBeenCalledTimes(1)
     fireEvent.pointerMove(map, at(2, 2))
     expect(screen.getByRole('img', { name: 'Lyra' })).toHaveAttribute('src', 'data:pa')
-    fireEvent.pointerLeave(map)
+    fireEvent.pointerLeave(map, { pointerType: 'touch' }) // a finger lifting off keeps it
+    expect(screen.getByRole('figure', { name: 'Portrait: Lyra' })).toBeInTheDocument()
+    fireEvent.pointerLeave(map, { pointerType: 'mouse' })
     expect(screen.queryByRole('figure')).toBeNull()
     fireEvent.pointerMove(map, at(9, 9)) // outside the grid
     fireEvent.pointerMove(map, at(6, 6)) // no portrait loaded
@@ -444,6 +437,11 @@ describe('<TableScreen /> portraits', () => {
     fireEvent.pointerDown(map, at(4, 2))
     expect(screen.getByRole('figure', { name: 'Portrait: Wolf' })).toBeInTheDocument()
     fireEvent.pointerDown(map, at(0, 7))
+    expect(screen.queryByRole('figure')).toBeNull()
+    fireEvent.pointerDown(map, at(4, 2))
+    fireEvent.pointerDown(map, at(4, 2)) // a tap on the map itself keeps it
+    expect(screen.getByRole('figure', { name: 'Portrait: Wolf' })).toBeInTheDocument()
+    fireEvent.pointerDown(document.body) // a tap anywhere else puts it away
     expect(screen.queryByRole('figure')).toBeNull()
   })
 })

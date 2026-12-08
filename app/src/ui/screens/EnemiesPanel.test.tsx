@@ -71,6 +71,8 @@ describe('<EnemiesPanel /> list', () => {
       [],
       { maps: { m1: { name: 'Frost Cave' } } },
     )
+    expect(document.querySelectorAll('.enemy')).toHaveLength(3) // phase 2 waits out of sight
+    fireEvent.click(screen.getByRole('button', { name: 'Show later phases (1)' }))
     const names = [...document.querySelectorAll('.enemy > .grow > .row b')].map((b) => b.textContent)
     expect(names).toEqual(['Aethelric', 'Aethelric (phase 2)', 'Aethelric (phase 3)', 'Wolf'])
     expect(within(card('Aethelric')).getByText('Undead · 4×4 · on Frost Cave')).toBeInTheDocument()
@@ -91,6 +93,10 @@ describe('<EnemiesPanel /> list', () => {
 
   it('a phase sheet not being fought shows only its name until its settings open', () => {
     const { r } = setup({ a: { name: 'King', hp: 40, max: 100, nx: 'b', type: 'Undead' }, b: { name: 'King on foot', hp: 90, max: 90, type: 'Undead' } }, [])
+    fireEvent.click(screen.getByRole('button', { name: 'Show later phases (1)' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Hide later phases' }))
+    expect(screen.queryByText('King on foot')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Show later phases (1)' }))
     expect(within(card('King')).getAllByRole('meter')).toHaveLength(1)
     expect(within(card('King on foot')).queryByRole('meter')).toBeNull()
     expect(within(card('King on foot')).queryByText(/Undead/)).toBeNull()
@@ -309,6 +315,28 @@ describe('<EnemiesPanel /> odd sheets', () => {
 })
 
 describe('<EnemiesPanel /> adding', () => {
+  it('adds a whole boss from the bestiary: every phase, its moves and theme, later phases out of sight', async () => {
+    const { store } = setup({}, [])
+    const pick = (label: string, value: string) => fireEvent.change(screen.getByRole('combobox', { name: label }), { target: { value } })
+    expect(within(screen.getByRole('combobox', { name: 'End boss' })).getAllByRole('option').map((o) => o.textContent)).toEqual(['End boss...', 'Aethelric: first encounter (cave)', 'Aethelric (Calden)'])
+    pick('End boss', '1')
+    await vi.waitFor(() => expect(Object.keys(store.getState().tables.enemies)).toHaveLength(2))
+    const sheets = Object.values(store.getState().tables.enemies)
+    expect(sheets.map((e) => e.name)).toEqual(['Aethelric', 'Aethelric, the First Defier'])
+    expect(sheets[0]).toMatchObject({ sw: true, hp: 2000 })
+    expect(sheets[0]!.th).toBeUndefined() // not stored on this table
+    expect(sheets[1]).toMatchObject({ th: 'firstdefier' })
+    expect(Object.keys(sheets[0]!.sk!).length).toBeGreaterThan(3)
+    expect(screen.queryByText('Aethelric, the First Defier')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Show later phases (1)' })).toBeInTheDocument()
+    pick('Region', '2')
+    expect(within(screen.getByRole('combobox', { name: 'End boss' })).getAllByRole('option')[1]).toHaveTextContent('Kernunos')
+    pick('Commons', '0')
+    pick('Bosses', '0')
+    // (this test's dice repeat, so only check the new names arrived)
+    await vi.waitFor(() => expect(Object.values(store.getState().tables.enemies).map((e) => e.name)).toEqual(expect.arrayContaining(['Thornweave Dryad, claws', 'Oakendryad, West Warden'])))
+  })
+
   it('adds an enemy with the form values, then clears the form', async () => {
     const { f, store } = setup({})
     const type = (l: string, v: string) => fireEvent.change(screen.getByLabelText(l), { target: { value: v } })
@@ -335,23 +363,18 @@ describe('<EnemiesPanel /> adding', () => {
 })
 
 describe('pictures in the Enemies panel', () => {
-  it("the GM's icon, portrait and boss art buttons save each picture; skill icons can be set, changed and removed", async () => {
+  it("the GM's boss art button saves its picture; skill icons can be set, changed and removed", async () => {
     const { f } = setup({ w: { name: 'Wolf', hp: 5, iv: 1, sk: { a: { n: 'Bite', d: '1d6', r: 1, t: 's' }, b: { n: 'Howl', d: '1d4', r: 1, t: 's' } } } })
     expect(document.querySelector('img.av')).toHaveAttribute('src', 'data:w')
-    await pickPicture('Icon', 1) // the token's (the skills come first)
-    await pickPicture('Portrait')
+    expect(screen.queryByRole('button', { name: 'Portrait' })).toBeNull()
     await pickPicture('Boss art')
     const bite = screen.getByLabelText('Skill Bite')
     expect(bite.querySelector('img.abi')).toHaveAttribute('src', 'data:bite')
     expect(within(bite).getByRole('button', { name: 'Change icon' })).toBeInTheDocument()
     fireEvent.click(within(bite).getByRole('button', { name: 'No icon' }))
     await pickPicture('Icon', 0) // Howl's
-    await vi.waitFor(() => expect(f.writes.length).toBeGreaterThanOrEqual(10))
+    await vi.waitFor(() => expect(f.writes.length).toBeGreaterThanOrEqual(6))
     expect(f.writes.map((w) => `${w[0]} ${w[1]}`)).toEqual([
-      'PUT icons/w',
-      'PATCH enemies/w',
-      'PUT portraits/w',
-      'PATCH enemies/w',
       'PUT bossart/w',
       'PATCH enemies/w',
       'DELETE skicons/bite',
@@ -359,10 +382,8 @@ describe('pictures in the Enemies panel', () => {
       'PUT skicons/howl',
       'PATCH meta',
     ])
-    expect(f.writes[0]![2]).toEqual({ data: 'data:image/jpeg;96x96' })
-    expect(f.writes[2]![2]).toEqual({ data: 'data:image/jpeg;420x560' })
-    expect(f.writes[4]![2]).toEqual({ data: 'data:image/webp;200x100' })
-    expect(f.writes[8]![2]).toEqual({ data: 'data:image/png;96x96' })
+    expect(f.writes[0]![2]).toEqual({ data: 'data:image/webp;200x100' })
+    expect(f.writes[4]![2]).toEqual({ data: 'data:image/png;96x96' })
   })
 })
 

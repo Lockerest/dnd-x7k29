@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { AETHELRIC_75, AETHELRIC_SLAM_VIDEO } from '../../data/cinematics'
 import { PHASE_CLIPS } from '../../data/cutscenes'
 import { bossStatsPatch, STAT_GROUPS, statPreset } from '../../data/bossStats'
+import { CATALOG, catalogSheets } from '../../data/enemyCatalog'
 import { SKILL_SETS } from '../../data/skillSets'
 import { enemyFieldChange, enemyPills, hpStep, NEW_SKILL, newEnemy, randomKey, rankOf, RANKS, skillFieldValue, type NewEnemyForm } from '../../logic/enemies'
 import { enemyListOrder, waitingPhases } from '../../logic/phases'
@@ -13,7 +14,7 @@ import type { GameState, Tables } from '../../state/store'
 import { Field, Meter } from '../parts'
 import { PictureButton } from '../PictureButton'
 import { PictureImport } from '../PictureImport'
-import { bossArtImage, portraitImage, squareIcon, tokenIcon } from '../images'
+import { bossArtImage, squareIcon } from '../images'
 import { abilitySlug } from '../../logic/text'
 
 // Built once: the phase-change clip choices are the same for every sheet.
@@ -90,6 +91,9 @@ export function EnemiesPanel({
   const { enemies, chars, maps } = tables
   const order = enemyListOrder(enemies, Object.keys(enemies))
   const [form, setForm] = useState<NewEnemyForm>(EMPTY_FORM)
+  const [region, setRegion] = useState(0)
+  // Phase sheets waiting their turn stay out of the list unless the GM asks to see them.
+  const [allPhases, setAllPhases] = useState(false)
   const set = (k: keyof NewEnemyForm) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value })
 
   const field = (id: string, e: Enemy, f: string, v: string | boolean) => void actions.updateEnemy(id, enemyFieldChange(e, f, v))
@@ -114,7 +118,12 @@ export function EnemiesPanel({
     <div className="card" aria-label="Enemies">
       {head}
       {!order.length && <p className="note">None in sight.</p>}
-      {order.map(([id, depth]) => {
+      {waiting.size > 0 && (
+        <button className="mini" onClick={() => setAllPhases(!allPhases)}>
+          {allPhases ? 'Hide later phases' : `Show later phases (${waiting.size})`}
+        </button>
+      )}
+      {order.filter(([id]) => allPhases || !waiting.has(id) || open.includes(id)).map(([id, depth]) => {
         const e = enemies[id]!
         const isOpen = open.includes(id)
         const mapName = e.mp && maps[e.mp] ? String((maps[e.mp] as { name?: string }).name ?? '') : ''
@@ -365,12 +374,6 @@ export function EnemiesPanel({
                     <button onClick={() => void actions.bossIntro(id)}>Boss intro</button>
                     <button onClick={() => void actions.setSpawn(id)}>Set spawn</button>
                     <button onClick={() => void actions.updateEnemy(id, { stun: !e.stun })}>{e.stun ? 'Unstun' : 'Stun'}</button>
-                    <PictureButton process={tokenIcon} onPicture={(d) => actions.setIcon(`e:${id}`, d)} onError={actions.notice}>
-                      Icon
-                    </PictureButton>
-                    <PictureButton process={portraitImage} onPicture={(d) => actions.setPortrait(id, d)} onError={actions.notice}>
-                      Portrait
-                    </PictureButton>
                     <PictureButton process={bossArtImage} onPicture={(d) => actions.setBossArt(id, d)} onError={actions.notice}>
                       Boss art
                     </PictureButton>
@@ -384,6 +387,48 @@ export function EnemiesPanel({
         )
       })}
       <PictureImport enemies={enemies} chars={chars} setIcon={actions.setIcon} setPortrait={actions.setPortrait} setBossArt={actions.setBossArt} savePicture={actions.savePicture} onSaved={onPicturesSaved} />
+      <h3>Add from the bestiary</h3>
+      <div className="row mini" aria-label="Add from the bestiary">
+        <select aria-label="Region" value={region} onChange={(x) => setRegion(Number(x.target.value))}>
+          {CATALOG.map((r, i) => (
+            <option key={r.region} value={i}>
+              {r.region}
+            </option>
+          ))}
+        </select>
+        {(
+          [
+            ['commons', 'Commons'],
+            ['bosses', 'Bosses'],
+            ['end', 'End boss'],
+          ] as const
+        ).map(([list, label]) => (
+          <select
+            key={list}
+            aria-label={label}
+            value=""
+            onChange={(x) => {
+              const entry = CATALOG[region]![list][Number(x.target.value)]!
+              const sheets = catalogSheets(
+                entry,
+                () => randomKey('e', 6, rand),
+                (ix) => randomKey('s', 4, rand) + ix,
+                (key) => themes.some((t) => t.key === key),
+              )
+              void (async () => {
+                for (const [id, sheet] of sheets) await actions.addEnemy(id, sheet)
+              })()
+            }}
+          >
+            <option value="">{label}...</option>
+            {CATALOG[region]![list].map((en, i) => (
+              <option key={en.label} value={i}>
+                {en.label}
+              </option>
+            ))}
+          </select>
+        ))}
+      </div>
       <h3>Add enemy</h3>
       <div className="addform">
         <input aria-label="Name" maxLength={30} placeholder="Name" value={form.name} onChange={set('name')} />

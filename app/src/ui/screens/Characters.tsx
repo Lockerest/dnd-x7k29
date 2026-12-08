@@ -2,23 +2,41 @@
 // waiting screens while the GM decides.
 import { useState } from 'react'
 import { CLASSES } from '../../data/classes'
+import { defaultName } from '../../data/gear'
 import type { ClassId } from '../../logic/types'
 
-export function CreateCharacter({ onCreate, onClaimMode }: { onCreate: (cls: ClassId, name: string) => void; onClaimMode: () => void }) {
+export function CreateCharacter({
+  onCreate,
+  onClaimMode,
+}: {
+  onCreate: (cls: ClassId, name: string, fem: boolean) => void
+  onClaimMode: () => void
+}) {
   const [name, setName] = useState('')
+  const [fem, setFem] = useState(false)
   return (
     <div className="solo">
       <div className="card">
         <h2>Create your character</h2>
         <label className="field">
-          <span>Name</span>
+          <span>Name (leave empty to use the name under your vocation)</span>
           <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Character name" />
         </label>
         <h3>Vocation</h3>
+        <div className="row" role="radiogroup" aria-label="Fighter">
+          <span>Fighter:</span>
+          <button role="radio" aria-checked={!fem} onClick={() => setFem(false)}>
+            Male (Torvald)
+          </button>
+          <button role="radio" aria-checked={fem} onClick={() => setFem(true)}>
+            Female (Valeria)
+          </button>
+        </div>
         <div className="cls">
           {(Object.entries(CLASSES) as [ClassId, (typeof CLASSES)[ClassId]][]).map(([k, v]) => (
-            <button key={k} onClick={() => onCreate(k, name)}>
+            <button key={k} onClick={() => onCreate(k, name, fem)}>
               <b>{v.name}</b>
+              <span className="lvl">{defaultName(k, fem)}</span>
               <small>{v.description}</small>
             </button>
           ))}

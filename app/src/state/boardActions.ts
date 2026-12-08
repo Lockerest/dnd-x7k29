@@ -1,5 +1,6 @@
 // Ability board actions for the game store: the GM's editor and settings, and
 // players equipping and attuning. The rules are in logic/abilityBoard.ts.
+import { defaultName } from '../data/gear'
 import type { Db } from '../db/client'
 import { attuneChange, boardFieldValue, equipChange, NEW_ABILITY, type EquipResult } from '../logic/abilityBoard'
 import { boardOrDefault, goldenHidden, upgradeBoard, upgradeEquip, type Board } from '../logic/board'
@@ -93,8 +94,10 @@ export function boardActions(get: Get, set: Set_, save: Save, now: () => number 
       }
       for (const [id, c] of Object.entries(get().tables.chars)) {
         const eq = upgradeEquip((c as { eq?: unknown }).eq)
-        if (!eq) continue
-        await get().updateCharacter(id, { eq } as Parameters<GameState['updateCharacter']>[1], 'Pilfer became Garrote')
+        if (eq) await get().updateCharacter(id, { eq } as Parameters<GameState['updateCharacter']>[1], 'Pilfer became Garrote')
+        const h = c as { name?: unknown; cls?: unknown }
+        const story = defaultName(String(h.cls))
+        if (h.name === 'Nameless' && story !== 'Nameless') await get().updateCharacter(id, { name: story }, 'Took the story name')
       }
     },
     replaceBoard: async (b) => {

@@ -79,7 +79,16 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.56.0)
+## Status (Dec 2026, version 1.57.0)
+- 1.57.0 (Dec 7): BESTIARY PICKER (data/enemyCatalog.ts: CATALOG per region = commons (rank n presets), bosses (rank u presets + that region's
+  halfway and secret bosses), end (main boss; Izat'al = 4 picks, one per phase-2 outcome); catalogSheets builds every phase: preset stats,
+  move set (regionSetKey fixes the preset/set spelling differences), theme if the table has it, phase clip (gvu), links nx + sw (fresh HP at 0)
+  or pg gate (keeps HP: Kernunos 10 -> "Kernunos, Rooted", Izat'al 50 -> "Izat'al, the Monster"); Aethelric's cave fight = pg 75 + scene + slam clip;
+  Tiferet = both halves; Gladehunters add their rider sheet. Selecting adds at once. Waiting phases are hidden from the Enemies list
+  ("Show later phases (N)"). DEFAULT NAMES (gear.ts HERO_NAMES/defaultName): empty name = story name, shown under each vocation; Fighter
+  Male (Torvald) / Female (Valeria) radio, female stores fem: true (ancestor Astrid); the GM's screen renames old "Nameless" heroes.
+  Portrait peek: only a mouse leaving clears it (touch lift kept), a tap off the map hides it. Removed the per-sheet Icon/Portrait buttons
+  (enemies and heroes); pictures come from Import pictures (Boss art and skill/ability icon buttons stay).
 - 1.56.0 (Dec 7): WEAPON NAMES automatic (data/gear.ts weaponName): WEAPON_BASE per vocation at tier 1 (Sword and shield, Greatsword,
   Longbow, Staff, Twin daggers, Archistaff, Duospear, Magick bow, Censer, Broadsword and dagger, Bone whip-sword), ANCESTORS name from
   tier 2 (fighter Ulfgar, or Astrid if the hero is Valeria; the Hexblade has none); the GM's "Rename" box (wn) beats both. The sheet

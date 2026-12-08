@@ -2,7 +2,7 @@
 // player's own status, quick actions and abilities), the map, and the enemies.
 // Same layout and buttons as the live page's table view.
 import { heroBoard } from '../../logic/trueForm'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CLASSES } from '../../data/classes'
 import { boardIndex, boardOrDefault, DEFAULT_SPOILERS, equippedIds, goldenHidden, sheetAbilities, spoilerList, type Board } from '../../logic/board'
 import { approvedIds } from '../../logic/characters'
@@ -24,8 +24,6 @@ import { canEndTurn, type Initiative } from '../../logic/initiative'
 import { paintFog, paintWalls, type MapEntry, type Tool } from '../../logic/mapTools'
 import { browserImages, type ImageKit } from '../images'
 import { MapTools } from './MapTools'
-import { PictureButton } from '../PictureButton'
-import { tokenIcon } from '../images'
 import { pinPrompts, toolNote } from './mapPrompts'
 
 export type TableActions = Pick<
@@ -284,9 +282,6 @@ function StatusBox({ id, tables, dm, me, gmMap, actions, icons }: TableProps & {
                   {signed(n)}
                 </button>
               ))}
-            <PictureButton process={tokenIcon} onPicture={(d) => actions.setIcon(`c:${id}`, d)} onError={actions.notice}>
-              Icon
-            </PictureButton>
           </div>
           {(c.mt || carried.length > 0) && (
             <div className="row mini">
@@ -525,6 +520,13 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
   const [draft, setDraft] = useState<[number, number][] | null>(null)
   // The token being looked at: under the mouse, or the last one tapped.
   const [peek, setPeek] = useState<string | null>(null)
+  // Tapping anywhere off the map puts the portrait away (taps on the map pick their own square).
+  useEffect(() => {
+    if (!peek) return
+    const away = (e: PointerEvent) => !(e.target as Element | null)?.closest?.('#map') && setPeek(null)
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [peek])
   const painting = tool === 'wall' || tool === 'rev' || tool === 'hid'
   const shown =
     draft && m

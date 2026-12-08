@@ -44,12 +44,30 @@ export const ANCESTORS: Record<string, string> = {
   duelist: 'Mirelle',
 }
 
-/** The weapon's name: the GM's own name if he gave one, else the ancestor's from tier 2 (Valeria's is Astrid), else the plain weapon. */
-export function weaponName(c: { cls?: unknown; name?: unknown; wn?: unknown; wt?: unknown }): { name: string; base: string } {
+/** Each vocation's default hero name (the story's names). The Fighter is Torvald, or Valeria when the player picks female. */
+export const HERO_NAMES: Record<string, string> = {
+  fighter: 'Torvald',
+  warrior: 'Darian',
+  archer: 'Hadrian',
+  magickarcher: 'Freya',
+  mage: 'Corvus',
+  sorcerer: 'Sigrid',
+  thief: 'Aurelia',
+  trickster: 'Maelor',
+  spearhand: 'Seraphina',
+  duelist: 'Lyra',
+  hexblade: 'Morgana',
+}
+
+/** The default name for a new hero of this vocation. */
+export const defaultName = (cls: string, fem?: boolean) => (cls === 'fighter' && fem ? 'Valeria' : (HERO_NAMES[cls] ?? 'Nameless'))
+
+/** The weapon's name: the GM's own name if he gave one, else the ancestor's from tier 2 (a female Fighter's is Astrid), else the plain weapon. */
+export function weaponName(c: { cls?: unknown; name?: unknown; wn?: unknown; wt?: unknown; fem?: unknown }): { name: string; base: string } {
   const cls = String(c.cls ?? '')
   const base = WEAPON_BASE[cls] ?? 'Weapon'
   const own = typeof c.wn === 'string' && c.wn.trim() ? c.wn.trim() : ''
-  const anc = cls === 'fighter' && /^valeria$/i.test(String(c.name ?? '').trim()) ? 'Astrid' : ANCESTORS[cls]
+  const anc = cls === 'fighter' && (c.fem === true || /^valeria$/i.test(String(c.name ?? '').trim())) ? 'Astrid' : ANCESTORS[cls]
   return { name: own || (weaponTier(c).t >= 2 && anc ? anc : base), base }
 }
 

@@ -131,6 +131,14 @@ describe('the Thief became the Assassin: Pilfer is now Garrote', () => {
     expect(f.writes).toHaveLength(2)
   })
 
+  it('a hero still called Nameless takes its vocation\'s story name', async () => {
+    const { s, f } = setup({ chars: { n: { name: 'Nameless', cls: 'duelist', level: 1 }, m: { name: 'Nameless', cls: 'x', level: 1 } } } as Partial<Tables>)
+    await s.getState().upgradeSaved()
+    expect(f.writes.map((w) => [w[1], (w[2] as { name?: string }).name])).toEqual([
+      ['chars/n', 'Lyra'],
+    ])
+  })
+
   it('players never write it, and a board already on Garrote is left alone', async () => {
     const pl = setup({ board: old, chars } as Partial<Tables>, 'player', 'a')
     await pl.s.getState().upgradeSaved()

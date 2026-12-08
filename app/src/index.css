@@ -159,7 +159,8 @@ select {
   text-align: left;
   gap: 2px;
 }
-.cls button[aria-checked="true"] {
+.cls button[aria-checked="true"],
+.row button[role="radio"][aria-checked="true"] {
   outline: 2px solid var(--ac, #c9a227);
 }
 .cls .lvl {

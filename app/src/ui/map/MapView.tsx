@@ -49,7 +49,8 @@ export function MapView({ onTap, onDrag, onRelease, onHover, onLeave, style, ...
         if (!pressed.current) return onHover?.(c[0], c[1])
         onDrag?.(c[0], c[1])
       }}
-      onPointerLeave={() => onLeave?.()}
+      // A finger lifting off also "leaves": only a mouse leaving clears the hover.
+      onPointerLeave={(e) => e.pointerType === 'mouse' && onLeave?.()}
       onPointerUp={release}
       onPointerCancel={release}
       dangerouslySetInnerHTML={{ __html: mapSvg(p) }}

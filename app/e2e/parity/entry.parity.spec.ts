@@ -64,8 +64,8 @@ test('a new character is the same sheet', async ({ legacy, page }) => {
     await page.locator(`[data-a="make"][data-k="${cls}"]`).click()
     await expect.poll(() => legacy.writes.length).toBeGreaterThan(0)
     const put = legacy.writes.find((w) => w.method === 'PUT' && w.path === `chars/${me}`)!.body
-    // The name box holds at most 40 characters in both apps.
-    expect(put).toEqual(newCharacter(cls as ClassId, name.slice(0, 40), me))
+    // The name box holds at most 40 characters in both apps. With no name the app gives the vocation's story name; the backup page says Nameless.
+    expect(put).toEqual({ ...newCharacter(cls as ClassId, name.slice(0, 40), me), ...(name.trim() ? {} : { name: 'Nameless' }) })
   }
 })
 

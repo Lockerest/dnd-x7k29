@@ -796,22 +796,20 @@ test('pictures: portraits, token icons, boss art, skill and ability icons come o
   const file = { name: 'pic.png', mimeType: 'image/png', buffer: Buffer.from(b64, 'base64') }
   const T = 'tables/dragon42'
 
-  // The new app: the hero's portrait and icon on the sheet, the wolf's pictures and skill icon, the ability icon.
-  await next.getByRole('button', { name: 'Sheet' }).click()
-  await next.getByLabel('Set portrait file').setInputFiles(file)
-  await expect.poll(() => mine.get(`${T}/chars/p1/pv`)).not.toBeNull()
-  await next.getByLabel('Set icon file').setInputFiles(file)
-  await expect.poll(() => mine.get(`${T}/chars/p1/iv`)).not.toBeNull()
-  await next.getByRole('button', { name: 'Table' }).click()
+  // The new app: the hero's and the wolf's portrait and token icon from Import pictures, the boss art and skill icon, the ability icon.
   await next.getByRole('button', { name: "Show or hide Wolf's settings" }).click()
   const wolf = next.getByLabel('Enemies')
-  await wolf.getByLabel('Icon file').nth(1).setInputFiles(file)
+  await wolf.getByLabel('Picture files').setInputFiles([
+    { ...file, name: 'Lyra.png' },
+    { ...file, name: 'Wolf.png' },
+  ])
+  await expect.poll(() => mine.get(`${T}/chars/p1/pv`)).not.toBeNull()
+  await expect.poll(() => mine.get(`${T}/chars/p1/iv`)).not.toBeNull()
   await expect.poll(() => mine.get(`${T}/enemies/w/iv`)).not.toBeNull()
-  await wolf.getByLabel('Portrait file').setInputFiles(file)
   await expect.poll(() => mine.get(`${T}/enemies/w/pv`)).not.toBeNull()
   await wolf.getByLabel('Boss art file').setInputFiles(file)
   await expect.poll(() => mine.get(`${T}/enemies/w/ba`)).not.toBeNull()
-  await wolf.getByLabel('Icon file').nth(0).setInputFiles(file)
+  await wolf.getByLabel('Icon file').setInputFiles(file)
   await expect.poll(() => mine.get(`${T}/skicons/bite`)).not.toBeNull()
   await next.getByRole('button', { name: 'Abilities' }).click()
   await next.getByLabel('Custom icon image file').setInputFiles(file)

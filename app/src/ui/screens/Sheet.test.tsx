@@ -7,7 +7,6 @@ import type { Board } from '../../logic/board'
 import type { Sheet } from '../../logic/sheet'
 import { createGameStore, emptyTables, type GameStore, type Tables } from '../../state/store'
 import { fakeDb } from '../../testing/fakeDb'
-import { pickPicture } from '../../testing/fakeKit'
 import { FakeKit } from '../../testing/KitWrapper'
 import { AddHero, CharacterCard, SheetScreen } from './Sheet'
 
@@ -345,17 +344,10 @@ it('players never see join or takeover requests', async () => {
 })
 
 describe('pictures on the sheet', () => {
-  it('a player sets their portrait and token icon', async () => {
-    const { f } = setup({ chars: { a: hero() } }, { role: 'player', me: 'a' })
-    await pickPicture('Set portrait')
-    await pickPicture('Set icon')
-    await vi.waitFor(() => expect(f.writes).toHaveLength(4))
-    expect(f.writes.map((w) => [w[1], w[2]])).toEqual([
-      ['portraits/a', { data: 'data:image/jpeg;420x560' }],
-      ['chars/a', { pv: expect.any(Number) }],
-      ['icons/a', { data: 'data:image/jpeg;96x96' }],
-      ['chars/a', { iv: expect.any(Number) }],
-    ])
+  it('pictures come from the GM\'s import: no portrait or icon buttons on the sheet', () => {
+    setup({ chars: { a: hero() } }, { role: 'player', me: 'a' })
+    expect(screen.queryByRole('button', { name: 'Set portrait' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Set icon' })).toBeNull()
   })
 })
 

@@ -42,7 +42,10 @@ describe('characters', () => {
   })
   it('a new character uses the class table', () => {
     expect(newCharacter('archer', '  Lyra ', 'p1')).toMatchObject({ name: 'Lyra', cls: 'archer', hp: 165, maxHp: 165, st: 100, maxSt: 100, rg: 20, ap: false, x10: true, log: ['Joined the party'] })
-    expect(newCharacter('mage', '', 'gm')).toMatchObject({ name: 'Nameless', ap: true, st: 140 })
+    expect(newCharacter('mage', '', 'gm')).toMatchObject({ name: 'Corvus', ap: true, st: 140 })
+    expect(newCharacter('fighter', ' ', 'p1')).toMatchObject({ name: 'Torvald' })
+    expect(newCharacter('fighter', '', 'p1', true)).toMatchObject({ name: 'Valeria', fem: true })
+    expect(newCharacter('archer', '', 'p1', true)).not.toHaveProperty('fem')
   })
   it('takeover requests', () => {
     expect(claimRequest('  Sam  ', 'c1', 5)).toEqual({ who: 'Sam', target: 'c1', st: 'pending', ts: 5 })

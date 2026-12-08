@@ -1,5 +1,6 @@
 // New characters, GM approval and device takeover requests.
 import { CLASSES } from '../data/classes'
+import { defaultName } from '../data/gear'
 import type { ClassId } from './types'
 
 type Approvable = { ap?: boolean | string }
@@ -13,11 +14,12 @@ export const approvedIds = (chars: Record<string, Approvable>) => Object.keys(ch
 /** Characters waiting for the GM (new or declined). */
 export const pendingIds = (chars: Record<string, Approvable>) => Object.keys(chars).filter((i) => !isApproved(chars[i]!) || chars[i]!.ap === false)
 
-/** A fresh level 1 sheet. Characters the GM makes are approved at once. */
-export function newCharacter(cls: ClassId, name: string, me: string) {
+/** A fresh level 1 sheet. Characters the GM makes are approved at once. No name = the vocation's story name. */
+export function newCharacter(cls: ClassId, name: string, me: string, fem = false) {
   const k = CLASSES[cls]
   return {
-    name: name.trim() || 'Nameless',
+    ...(fem && cls === 'fighter' ? { fem: true } : {}),
+    name: name.trim() || defaultName(cls, fem),
     cls,
     level: 1,
     ac: 12,

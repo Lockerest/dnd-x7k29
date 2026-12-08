@@ -126,13 +126,17 @@ describe('phase-change clips', () => {
 
 describe('weapon names', () => {
   it('plain at tier 1, the ancestor from tier 2, the GM’s own name above both; the Hexblade keeps her blade', async () => {
-    const { weaponName, WEAPON_BASE, ANCESTORS } = await import('./gear')
+    const { weaponName, WEAPON_BASE, ANCESTORS, defaultName } = await import('./gear')
     const { CLASSES } = await import('./classes')
     for (const k of Object.keys(CLASSES)) expect(WEAPON_BASE[k], k).toBeTruthy()
     expect(Object.keys(ANCESTORS)).toHaveLength(Object.keys(CLASSES).length - 1)
     expect(weaponName({ cls: 'fighter' })).toEqual({ name: 'Sword and shield', base: 'Sword and shield' })
     expect(weaponName({ cls: 'fighter', wt: 2, name: 'Torvald' }).name).toBe('Ulfgar')
     expect(weaponName({ cls: 'fighter', wt: 3, name: ' valeria ' }).name).toBe('Astrid')
+    expect(weaponName({ cls: 'fighter', wt: 2, name: 'Freydis', fem: true }).name).toBe('Astrid')
+    expect(defaultName('archer')).toBe('Hadrian')
+    expect(defaultName('fighter', true)).toBe('Valeria')
+    expect(defaultName('nobody')).toBe('Nameless')
     expect(weaponName({ cls: 'hexblade', wt: 4 }).name).toBe('Bone whip-sword')
     expect(weaponName({ cls: 'mage', wt: 2, wn: ' Ash ' }).name).toBe('Ash')
     expect(weaponName({ cls: 'mage', wt: 2, wn: '  ' }).name).toBe('Oswin')

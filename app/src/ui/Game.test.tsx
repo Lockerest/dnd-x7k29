@@ -124,6 +124,11 @@ describe('<Game /> characters', () => {
     type(/Table PIN/, 'dragon42')
     click('Join as player')
     expect(await screen.findByRole('heading', { name: 'Create your character' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Archer\s*Hadrian/ })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('radio', { name: 'Female (Valeria)' }))
+    expect(screen.getByRole('button', { name: /^Fighter\s*Valeria/ })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('radio', { name: 'Male (Torvald)' }))
+    expect(screen.getByRole('button', { name: /^Fighter\s*Torvald/ })).toBeInTheDocument()
     type(/^Name/, 'Lyra')
     click(/^Archer/)
     expect(await screen.findByRole('heading', { name: 'Waiting to be allowed to play' })).toBeInTheDocument()
@@ -219,6 +224,9 @@ describe('<Game /> Game Master', () => {
     // A hero alone (the board already on Garrote) is fixed too.
     fb.set('tables/dragon42/chars/b', { name: 'Kit', cls: 'thief', hp: 100, maxHp: 100, x10: true, eq: { thief_pilfer: true } })
     await vi.waitFor(() => expect(fb.get('tables/dragon42/chars/b/eq')).toEqual({ thief_garrote: true }))
+    // A hero made before the story names were in takes its vocation's name.
+    fb.set('tables/dragon42/chars/c', { name: 'Nameless', cls: 'archer', hp: 100, maxHp: 100, x10: true })
+    await vi.waitFor(() => expect(fb.get('tables/dragon42/chars/c/name')).toBe('Hadrian'))
   })
 
   it("the Boss abilities list on the Reference tab, with the GM's notes", async () => {
@@ -468,7 +476,7 @@ describe('<Game /> table and map', () => {
     fireEvent.pointerMove(map, { clientX: 125, clientY: 125 }) // Lyra: no portrait
     fireEvent.pointerMove(map, { clientX: 175, clientY: 125 })
     expect(await screen.findByRole('img', { name: 'Wolf' })).toHaveAttribute('src', 'data:image/png;base64,UFc')
-    fireEvent.pointerLeave(map)
+    fireEvent.pointerLeave(map, { pointerType: 'mouse' })
     fireEvent.pointerMove(map, { clientX: 175, clientY: 125 })
     expect(screen.getByRole('img', { name: 'Wolf' })).toBeInTheDocument()
     const calls = (fb.fetch as unknown as { mock: { calls: [string][] } }).mock.calls.filter(([u]) => u.includes('/portraits/w'))

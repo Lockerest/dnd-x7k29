@@ -186,7 +186,7 @@ export function Game({
   useEffect(() => {
     if (status !== 'live' || !dm) return
     const b = tables.board as Board | null
-    const old = (b && upgradeBoard(b) !== b) || Object.values(tables.chars).some((c) => upgradeEquip((c as { eq?: unknown }).eq))
+    const old = (b && upgradeBoard(b) !== b) || Object.values(tables.chars).some((c) => upgradeEquip((c as { eq?: unknown }).eq) || (c as { name?: unknown }).name === 'Nameless')
     if (old) void store.getState().upgradeSaved()
   }, [status, dm, tables.board, tables.chars, store])
 
@@ -413,7 +413,7 @@ export function Game({
 
   let body: React.ReactNode
   if (screen === 'join') body = <JoinScreen onJoin={(k, p, g) => void join(k, p, g)} busy={busy} />
-  else if (screen === 'create') body = <CreateCharacter onCreate={(cls: ClassId, name) => void store.getState().putCharacter(me, newCharacter(cls, name, me))} onClaimMode={() => setClaimMode(true)} />
+  else if (screen === 'create') body = <CreateCharacter onCreate={(cls: ClassId, name, fem) => void store.getState().putCharacter(me, newCharacter(cls, name, me, fem))} onClaimMode={() => setClaimMode(true)} />
   else if (screen === 'claim-form')
     body = (
       <ClaimForm
