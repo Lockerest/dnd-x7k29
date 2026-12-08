@@ -82,6 +82,11 @@ the game's identity, art style and working habits the same from one chat to the 
 ## Status (Dec 2026, version 1.59.0)
 - REVIEW PROGRESS (Dec 8): he finished reading Svartalfheim ("it's great"), now on Vanaheim (loves the Niflheim vs Vanaheim contrast:
   open misery vs a smiling paradise in denial). French versions come after he approves them all.
+  Dec 8: VANAHEIM REBUILT to 19 beats (his note: quarters felt like gate -> Sorana -> boss): each quarter = way in, secret + choice,
+  gate. West: endless harvest, scarecrow field (Oren + his mother Marta the baker). North: the hunt (horns), trophy lodge (masks; empty
+  peg = LIESEL, the elder's granddaughter, the flower girl). South: empty road (Kin never cross thresholds), Kin's den (Morax), duel gate.
+  East: stone garden (Liesel's father, stone, holding her flowers), warren (tunnel peek at Kernunos), rootcaller gate. New sections:
+  "Choices and what follows" (village, Sorana attacked = roots + lost truths, knights, Morax branches, Kernunos) and Briszt's reunion.
 - 1.59.0 (Dec 8): LIVE SYNC (his ask: 2-3 s delay between screens). db/live.ts: withPoke wraps the Db (Game.tsx setConn) so every
   put/patch/post/del then PUTs meta/tick {".sv":"timestamp"}; watchPokes follows meta/tick with EventSource (Firebase streaming) and
   startSync's live option refreshes at once (a poke mid-refresh queues one more run). The 3 s poll stays as the fallback (classic page
