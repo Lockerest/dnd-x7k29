@@ -91,6 +91,12 @@ the game's identity, art style and working habits the same from one chat to the 
   rift voyager from beyond this world, teaches anchors, never fights bosses; Bahamut hook "Izat'al isn't the first dragon to fall
   from the stars, only the youngest"; leaves by her own rift at beat 10). Their stats/moves are NOT built (docs say run Captain /
   Werewolf Kin Alpha numbers meanwhile). Kuton Sculpts has a winged figure coming that he may buy.
+  Dec 8 NPCs (docs written): ELYSSIA = Niflheim cartographer (Elfric's neighbour; Kuton Elyssia mini); ELFRIC's mini = Kuton Draven
+  painted old; VALDRETH (Kuton, no wings, ravens) = Valkyrie who came too late for the four souls (Thubacane bound them first): seen in
+  the collapsed cave after the first death, carries the ancestors away in Alfheim's epilogue; NYSSARA (Kuton, winged) = Odi'ram's fallen
+  court lady pouring Azael's wine, sells secrets both ways (Muspelheim before beat 5; ally vs Azael if paid, else Azael is warned).
+  DROPPED (sequel at most): Aurelia (also clashes with the Assassin's default name), Osvif, Morvayne, Thyra, Barbarian, Luneth, Vashti.
+  Azuri icons: give him the Gemini prompt first; once he sends the portrait, make her 7 icons from it (84 credits of his 109).
 - MINIS ON HAND (Dec 7, cap enemy counts per fight by these): Bestiarum multi-figure packs = that many different figures (Calden Keep:
   Phalanx x5, Accursed Servants x5, Hounds x3, Courtiers x3, Necrolytes x3). Loot Studios = one sculpt, he prints 2-3 copies. Archvillain
   (Gladeborn, Gravebound) and Rescale (Unchained Dynasty) = one figure per weapon pose. His bundles: Bestiarum (Calden Keep, Remade, Dark
