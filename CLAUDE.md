@@ -80,6 +80,13 @@ the game's identity, art style and working habits the same from one chat to the 
   for a long time, so remind him to say "push" before leaving.
 
 ## Status (Dec 2026, version 1.57.0)
+- MINIS ON HAND (Dec 7, cap enemy counts per fight by these): Bestiarum multi-figure packs = that many different figures (Calden Keep:
+  Phalanx x5, Accursed Servants x5, Hounds x3, Courtiers x3, Necrolytes x3). Loot Studios = one sculpt, he prints 2-3 copies. Archvillain
+  (Gladeborn, Gravebound) and Rescale (Unchained Dynasty) = one figure per weapon pose. His bundles: Bestiarum (Calden Keep, Remade, Dark
+  Denizens, Echoes of the Seraphim, Wilds parts 1-3, Knights of... Alithraxx); Archvillain Gladeborn (Kernunos) + Gravebound (Cadmus); Rescale
+  Unchained Dynasty; Loot Studios Rise of the Draconians, Expedition to the Underworld, Curse of Torpor, Flames of Wrath, Web of Tyranny.
+  Niflheim counts + path map: "Niflheim enemy counts and paths.txt" and "Niflheim minis at once.txt" (sent Dec 7). Other regions' counts
+  wait for the Niflheim playtest. Idea pending his answer: Azuri (Kuton Sculpts) as a third Noctis sister (the fighter/rebel).
 - 1.57.0 (Dec 7): BESTIARY PICKER (data/enemyCatalog.ts: CATALOG per region = commons (rank n presets), bosses (rank u presets + that region's
   halfway and secret bosses), end (main boss; Izat'al = 4 picks, one per phase-2 outcome); catalogSheets builds every phase: preset stats,
   move set (regionSetKey fixes the preset/set spelling differences), theme if the table has it, phase clip (gvu), links nx + sw (fresh HP at 0)
