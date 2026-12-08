@@ -86,13 +86,13 @@ the game's identity, art style and working habits the same from one chat to the 
   Denizens, Echoes of the Seraphim, Wilds parts 1-3, Knights of... Alithraxx); Archvillain Gladeborn (Kernunos) + Gravebound (Cadmus); Rescale
   Unchained Dynasty; Loot Studios Rise of the Draconians, Expedition to the Underworld, Curse of Torpor, Flames of Wrath, Web of Tyranny.
   Niflheim counts + path map: "Niflheim enemy counts and paths.txt" and "Niflheim minis at once.txt" (sent Dec 7). Other regions' counts
-  wait for the Niflheim playtest. AZURI (Kuton Sculpts) = third Noctis sister, written into the Jotunheim doc (Dec 7): youngest, WINGLESS, curved
+  wait for the Niflheim playtest. AZURI (Kuton Sculpts) = third Noctis sister, written into the Jotunheim doc (Dec 7): youngest, wings TORN OFF by Taranis when she tried to avenge their father (scars), curved
   blade, duelist/rebel; went up alone to kill Taranis and lost; hair burns cold blue-white fire = her rage (NOT rot, NOT green);
   Seraphin = eldest, greatsword; Veserin = sorceress, elbow thorns. Beat 10: Azuri's sparring test (0 HP -> 1 and out; she yields at
   half HP or 4 rounds; heroes win = compliment, she wins = "Seems you'll need me"). OPTIONAL, his call pending: sisters help vs Taranis
   (Seraphin holds Shoryu's jaws in ph1, Veserin blocks one cloud-dragon square in ph3, Azuri fights in ph2 if she won, ph2 +600 HP);
   needs an ALLY NPC switch in the app (not built: GM-controlled, players can't target). Azuri's test stats/moves not built yet.
-  He also has Kuton Sculpts Morzael, Kaelenor, Morax (barbarian, giant axe): maybe NPCs here or in the sequel; he'll send pictures.
+  Kuton Sculpts Kaelenor (gold-armoured elf, greatsword, skulls and roses), Morax (ram-horned barbarian, fur, wrapped club/axe), Morzael (grey-skinned elf, star-bladed spear, cloak): ideas only, not placed (Dec 7).
 - 1.57.0 (Dec 7): BESTIARY PICKER (data/enemyCatalog.ts: CATALOG per region = commons (rank n presets), bosses (rank u presets + that region's
   halfway and secret bosses), end (main boss; Izat'al = 4 picks, one per phase-2 outcome); catalogSheets builds every phase: preset stats,
   move set (regionSetKey fixes the preset/set spelling differences), theme if the table has it, phase clip (gvu), links nx + sw (fresh HP at 0)
