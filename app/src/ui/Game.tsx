@@ -16,6 +16,7 @@ import { CLASSES } from '../data/classes'
 import { clearSession, loadPrefs, loadSession, savePrefs, saveSession, type Session } from '../state/session'
 import { createGameStore } from '../state/store'
 import { startSync, type AssetVersions } from '../state/sync'
+import { watchPokes, withPoke } from '../db/live'
 import { errorText } from '../util/errors'
 import { ClaimForm, ClaimWait, CreateCharacter, WaitApproval } from './screens/Characters'
 import { JoinScreen } from './screens/JoinScreen'
@@ -147,7 +148,7 @@ export function Game({
     const saved: Session = { pin: s.pin, role: s.role, me: s.me ?? '' }
     const d = createDb(s.pin, { fetch: fetchImpl })
     d.get('meta').then(
-      (meta) => (meta ? setConn({ db: d, session: saved }) : clearSession(storage, hash, STORAGE_PREFIX)),
+      (meta) => (meta ? setConn({ db: withPoke(d), session: saved }) : clearSession(storage, hash, STORAGE_PREFIX)),
       () => {}, // Offline: stay on the join screen and keep the saved session for next time.
     )
   }, [storage, hash, fetchImpl])
@@ -160,6 +161,7 @@ export function Game({
     conn.db.keys('themes').then(setThemeKeys, () => setThemeKeys([]))
     return startSync(store, conn.db, {
       every,
+      live: (poke) => watchPokes(conn.db, poke),
       onVersions: (v) => {
         setMarkerVersion(v.mapIcons)
         setSoundVersion(v.sounds)
@@ -379,7 +381,7 @@ export function Game({
       remember(plan.session)
       setView('table')
       setClaimMode(false)
-      setConn({ db: d, session: plan.session })
+      setConn({ db: withPoke(d), session: plan.session })
     } catch (e) {
       setError(`Connection problem: ${errorText(e)}`)
     } finally {

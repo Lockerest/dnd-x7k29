@@ -371,12 +371,33 @@ describe('sync', () => {
       onVersions: versions,
       timers: { set: ((fn: () => void) => ((tick = fn), 1)) as unknown as typeof setInterval, clear: clear as unknown as typeof clearInterval },
     })
-    tick() // overlaps the first refresh: skipped
-    await vi.waitFor(() => expect(versions).toHaveBeenCalledTimes(1))
-    tick()
+    tick() // overlaps the first refresh: runs once more right after it
+    tick() // still one extra run, not two
     await vi.waitFor(() => expect(versions).toHaveBeenCalledTimes(2))
+    await new Promise((r) => setTimeout(r, 10))
+    expect(versions).toHaveBeenCalledTimes(2)
+    tick()
+    await vi.waitFor(() => expect(versions).toHaveBeenCalledTimes(3))
     stop()
     expect(clear).toHaveBeenCalledWith(1)
+  })
+  it('startSync refreshes at once when another screen saves, and stops listening', async () => {
+    const f = fakeDb(tree())
+    const s = createGameStore(() => f.db)
+    s.getState().connect({ pin: 't', role: 'player', me: 'a' })
+    let poke: () => void = () => {}
+    const unwatch = vi.fn()
+    const versions = vi.fn()
+    const stop = startSync(s, f.db, {
+      onVersions: versions,
+      timers: { set: (() => 1) as unknown as typeof setInterval, clear: (() => {}) as unknown as typeof clearInterval },
+      live: (p) => ((poke = p), unwatch),
+    })
+    await vi.waitFor(() => expect(versions).toHaveBeenCalledTimes(1))
+    poke()
+    await vi.waitFor(() => expect(versions).toHaveBeenCalledTimes(2))
+    stop()
+    expect(unwatch).toHaveBeenCalled()
   })
   it('startSync shows errors and keeps going; real timers by default', async () => {
     const f = fakeDb(tree())

@@ -79,9 +79,13 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.58.1)
+## Status (Dec 2026, version 1.59.0)
 - REVIEW PROGRESS (Dec 8): he finished reading Svartalfheim ("it's great"), now on Vanaheim (loves the Niflheim vs Vanaheim contrast:
   open misery vs a smiling paradise in denial). French versions come after he approves them all.
+- 1.59.0 (Dec 8): LIVE SYNC (his ask: 2-3 s delay between screens). db/live.ts: withPoke wraps the Db (Game.tsx setConn) so every
+  put/patch/post/del then PUTs meta/tick {".sv":"timestamp"}; watchPokes follows meta/tick with EventSource (Firebase streaming) and
+  startSync's live option refreshes at once (a poke mid-refresh queues one more run). The 3 s poll stays as the fallback (classic page
+  writes don't stamp). Ask him at the next session whether it feels instant.
 - 1.58.1 (Dec 8): Azuri's 7 icons made from his Gemini portrait (cdn .../767fea04-d00c-4e66-9aaf-d8f8fef9eb52.jpg); credits left 25. Sounds still reused.
 - 1.58.0 (Dec 7): ALLY SWITCH: Enemy.al; EnemiesPanel button "Side: enemy/ally"; green token (mapSvg); pill "Ally"; players' tapMap on an
   ally returns null; autoTurn on an ally = notice only; soloStep skips ally turns (GM acts). AZURI set "Jotunheim: Azuri, the Wingless

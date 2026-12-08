@@ -1,5 +1,5 @@
 // Keeps the store in step with the database: a quick read of the small tables
-// every few seconds (like the live page), Game Master migrations, and the asset
+// every few seconds (like the live page) and at once when another screen saves, Game Master migrations, and the asset
 // versions so big downloads (themes, sounds, icons) can reload lazily.
 import type { Db } from '../db/client'
 import { scaleCharacter, scaleEnemy } from '../logic/health'
@@ -111,14 +111,24 @@ const versionsOf = (build: unknown, thv: unknown, snd: unknown, skiv: unknown, m
 export function startSync(
   store: GameStore,
   db: Db,
-  opts: { every?: number; onVersions?: (v: AssetVersions) => void; timers?: { set: typeof setInterval; clear: typeof clearInterval } } = {},
+  opts: {
+    every?: number
+    onVersions?: (v: AssetVersions) => void
+    timers?: { set: typeof setInterval; clear: typeof clearInterval }
+    /** Follows other screens' saves live; calls its argument to refresh at once. Returns a stop function. */
+    live?: (poke: () => void) => () => void
+  } = {},
 ): () => void {
   // Wrapped: browsers refuse setInterval called as a method of another object ("Illegal invocation").
   const timers = opts.timers ?? { set: ((f: () => void, ms: number) => setInterval(f, ms)) as typeof setInterval, clear: ((h: number) => clearInterval(h)) as typeof clearInterval }
   const migrated = new Set<string>()
   let busy = false
-  const tick = async () => {
-    if (busy) return
+  let again = false
+  const tick = async (): Promise<void> => {
+    if (busy) {
+      again = true // a change arrived mid-refresh: read once more right after
+      return
+    }
     busy = true
     try {
       const r = await refresh(store, db, migrated)
@@ -128,8 +138,16 @@ export function startSync(
     } finally {
       busy = false
     }
+    if (again) {
+      again = false
+      return tick()
+    }
   }
   void tick()
   const h = timers.set(() => void tick(), opts.every ?? 3000)
-  return () => timers.clear(h)
+  const stopLive = opts.live?.(() => void tick())
+  return () => {
+    timers.clear(h)
+    stopLive?.()
+  }
 }

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest'
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest'
 import { gmPinHash } from '../logic/join'
 import type { DicePlayer, DiceJob } from './dice/player'
@@ -185,7 +185,8 @@ describe('<Game /> characters', () => {
     expect(await screen.findByText("The GM didn't approve linking this device.")).toBeInTheDocument()
     click('Back')
     expect(await screen.findByRole('heading', { name: 'Create your character' })).toBeInTheDocument()
-    expect(fb.writes.at(-1)).toEqual(['DELETE', '/tables/dragon42/claims/p1', null])
+    await waitFor(() => expect(fb.writes.filter((w) => !String(w[1]).endsWith('/meta/tick')).at(-1)).toEqual(['DELETE', '/tables/dragon42/claims/p1', null]))
+    expect(fb.writes.at(-1)).toEqual(['PUT', '/tables/dragon42/meta/tick', { '.sv': 'timestamp' }])
   })
 
   it('nameless characters and missing targets read sensibly', async () => {

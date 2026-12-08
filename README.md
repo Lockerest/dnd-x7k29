@@ -204,6 +204,7 @@ npm run build
    Bestiary picker (Enemies panel): pick a region, then a Common, a Boss or the End boss, and it is added at once with its stats, moves, theme and phase clip, every phase linked behind it (later phases stay out of the list until "Show later phases"). Heroes get their story name by default (the Fighter picks Torvald or Valeria); portrait taps work on phones; the per-sheet Icon and Portrait buttons are gone (use Import pictures) (1.57.0).
    Ally switch: any enemy sheet can be flipped to "Side: ally" (green token, players can't target it, auto turns and solo mode leave it to the GM); Azuri, the Wingless (Jotunheim, sparring test) added to the bestiary (1.58.0).
    Azuri's own move icons, painted from her portrait (1.58.1).
+   Faster sync: every save stamps meta/tick and every screen follows it live, so changes show on the other screens in well under a second (the 3-second refresh stays as a fallback) (1.59.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity
