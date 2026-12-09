@@ -99,6 +99,12 @@ the game's identity, art style and working habits the same from one chat to the 
   section (Calden: kill/leave/feed/carry; feed the Exiled Castellan = twins fight together), Svartalfheim a choices section. STORY PDFs:
   covers made in Python (storypdf/covers.py in the scratchpad: procedural blurred region scene + Cinzel matte-gold title), docs exported
   with Claude_Docs export (pdf, letter); remake a region's PDF when its doc changes.
+- ELYSSIA = ELFRIC'S DAUGHTER (Dec 9, his idea; written into the Niflheim doc + one Svartalfheim block): she maps his slipping memories;
+  he was really jailed for HER forbidden maps of the Keep (took the blame); he asks the heroes to keep her home, she asks to come to the
+  gate (take her = side path, skip a forest fight; keep her = she follows, found hurt at the Shattered Gate); Elfric dead = she charges for
+  maps and blames them; feast = his arrow shield, she goes south; Svartalfheim: her torn map in a web, "Turned back", she's alive.
+  NPC portraits: Elfric done (saved in /home/claude/bestiary/npc), Elyssia prompt given; next Fateweaver, Thubacane, Briszt, Sorana, Morax,
+  Seraphin, Veserin, Nyssara, Odi'ram's son, Morzael, Kaelenor, Valdreth; then an "Allies and NPCs" section per bestiary book.
 - BESTIARY PDFs (Dec 9, his ask: a D&D-style monster book to read while hosting): one per region, made in the scratchpad /home/claude/bestiary
   (data.json exported from CATALOG + SKILL_SETS + TACTICS by a throwaway vitest; build.py = HTML stat blocks (Cinzel + EB Garamond, 2 columns,
   rules box, moves with dice x10 and average, tactics); print.mjs = Playwright PDF; under.py = parchment under every page but the cover; covers
