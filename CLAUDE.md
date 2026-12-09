@@ -47,7 +47,7 @@ the game's identity, art style and working habits the same from one chat to the 
   fades out and pauses while a boss theme plays, then fades back in. Tracks so far: Frozen North (snowy forest),
   Calden's Keep (inside), Desidia's dream-wing, Caves of Ifstrid, Drow Queen's caves, Vanaheim, Cadmus's forgotten kingdom, Jotunheim, Aldrich's golden palace,
   Muspelheim (Tenjin's area shares it), Ginnungagap, Alfheim, "Altar (rest)" (play it while the party rests at an altar),
-  the Niflheim village, and NPC themes (Fateweaver, Thubacane, Sorana, Briszt, Seraphin, Veserin, the Noctis duet for their last
+  the Niflheim village, and NPC themes (Fateweaver, Thubacaine, Sorana, Briszt, Seraphyn, Vesryn, the Noctis duet for their last
   meeting). All made with Lyria (1.40.0). Halfway and secret bosses have themes in THEMES; multi-phase ones keep theirs in phase 2. Add a region's track there when he sends one.
 - If his upload fails, his PC is linked: read the file from his Downloads folder instead.
 
@@ -79,7 +79,8 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.63.0)
+## Status (Dec 2026, version 1.63.1)
+- NAMES (Dec 9, his spelling): Thubacaine, Seraphyn, Vesryn (docs, app labels, notes renamed; audio ids stay thubacane/seraphin/veserin). Seraphina (Spearhand hero) unchanged.
 - REVIEW PROGRESS (Dec 8): he finished reading Svartalfheim ("it's great"), now on Vanaheim (loves the Niflheim vs Vanaheim contrast:
   open misery vs a smiling paradise in denial). French versions come after he approves them all.
   Dec 8: VANAHEIM REBUILT to 19 beats (his note: quarters felt like gate -> Sorana -> boss): each quarter = way in, secret + choice,
@@ -103,8 +104,8 @@ the game's identity, art style and working habits the same from one chat to the 
   he was really jailed for HER forbidden maps of the Keep (took the blame); he asks the heroes to keep her home, she asks to come to the
   gate (take her = side path, skip a forest fight; keep her = she follows, found hurt at the Shattered Gate); Elfric dead = she charges for
   maps and blames them; feast = his arrow shield, she goes south; Svartalfheim: her torn map in a web, "Turned back", she's alive.
-  NPC portraits: Elfric done (saved in /home/claude/bestiary/npc), Elyssia prompt given; next Fateweaver, Thubacane, Briszt, Sorana, Morax,
-  Seraphin, Veserin, Nyssara, Odi'ram's son, Morzael, Kaelenor, Valdreth; then an "Allies and NPCs" section per bestiary book.
+  NPC portraits: Elfric done (saved in /home/claude/bestiary/npc), Elyssia prompt given; next Fateweaver, Thubacaine, Briszt, Sorana, Morax,
+  Seraphyn, Vesryn, Nyssara, Odi'ram's son, Morzael, Kaelenor, Valdreth; then an "Allies and NPCs" section per bestiary book.
 - BESTIARY PDFs (Dec 9, his ask: a D&D-style monster book to read while hosting): one per region, made in the scratchpad /home/claude/bestiary
   (data.json exported from CATALOG + SKILL_SETS + TACTICS by a throwaway vitest; build.py = HTML stat blocks (Cinzel + EB Garamond, 2 columns,
   rules box, moves with dice x10 and average, tactics); print.mjs = Playwright PDF; under.py = parchment under every page but the cover; covers
@@ -162,7 +163,7 @@ the game's identity, art style and working habits the same from one chat to the 
   from the stars, only the youngest"; leaves by her own rift at beat 10). Their stats/moves are NOT built (docs say run Captain /
   Werewolf Kin Alpha numbers meanwhile). Kuton Sculpts has a winged figure coming that he may buy.
   Dec 8 NPCs (docs written): ELYSSIA = Niflheim cartographer (Elfric's neighbour; Kuton Elyssia mini); ELFRIC's mini = Kuton Draven
-  painted old; VALDRETH (Kuton, no wings, ravens) = Valkyrie who came too late for the four souls (Thubacane bound them first): seen in
+  painted old; VALDRETH (Kuton, no wings, ravens) = Valkyrie who came too late for the four souls (Thubacaine bound them first): seen in
   the collapsed cave after the first death, carries the ancestors away in Alfheim's epilogue; NYSSARA (Kuton, winged) = Odi'ram's fallen
   court lady pouring Azael's wine, sells secrets both ways (Muspelheim before beat 5; ally vs Azael if paid, else Azael is warned).
   DROPPED (sequel at most): Aurelia (also clashes with the Assassin's default name), Osvif, Morvayne, Thyra, Barbarian, Luneth, Vashti.
@@ -177,9 +178,9 @@ the game's identity, art style and working habits the same from one chat to the 
   Niflheim counts + path map: "Niflheim enemy counts and paths.txt" and "Niflheim minis at once.txt" (sent Dec 7). Other regions' counts
   wait for the Niflheim playtest. AZURI (Kuton Sculpts) = third Noctis sister, written into the Jotunheim doc (Dec 7): youngest, wings TORN OFF by Taranis when she tried to avenge their father (scars), curved
   blade, duelist/rebel; went up alone to kill Taranis and lost; hair burns cold blue-white fire = her rage (NOT rot, NOT green);
-  Seraphin = eldest, greatsword; Veserin = sorceress, elbow thorns. Beat 10: Azuri's sparring test (0 HP -> 1 and out; she yields at
+  Seraphyn = eldest, greatsword; Vesryn = sorceress, elbow thorns. Beat 10: Azuri's sparring test (0 HP -> 1 and out; she yields at
   half HP or 4 rounds; heroes win = compliment, she wins = "Seems you'll need me"). OPTIONAL, his call pending: sisters help vs Taranis
-  (Seraphin holds Shoryu's jaws in ph1, Veserin blocks one cloud-dragon square in ph3, Azuri fights in ph2 if she won, ph2 +600 HP);
+  (Seraphyn holds Shoryu's jaws in ph1, Vesryn blocks one cloud-dragon square in ph3, Azuri fights in ph2 if she won, ph2 +600 HP);
   needs an ALLY NPC switch in the app (not built: GM-controlled, players can't target). Azuri's test stats/moves not built yet.
   Kuton Sculpts Kaelenor (gold-armoured elf, greatsword, skulls and roses), Morax (ram-horned barbarian, fur, wrapped club/axe), Morzael (grey-skinned elf, star-bladed spear, cloak): ideas only, not placed (Dec 7).
 - 1.57.0 (Dec 7): BESTIARY PICKER (data/enemyCatalog.ts: CATALOG per region = commons (rank n presets), bosses (rank u presets + that region's
@@ -309,7 +310,7 @@ the game's identity, art style and working habits the same from one chat to the 
   sets are listed in e2e/parity/kept.ts CHANGED. Izat'al's green crystal: magic immunity kept, reworded (no single-target
   spell ability until it's destroyed; he says it's mostly redundant since players should break the crystals). His old alpha
   heroes get deleted and remade, so no HP upgrade for saved heroes is needed.
-- Story idea (Nov 28): Thubacane, the enslaved master smith (Bestiarum Dark Denizens diorama, same pack as
+- Story idea (Nov 28): Thubacaine, the enslaved master smith (Bestiarum Dark Denizens diorama, same pack as
   the Fateweaver), is an NPC held by Arachne. He studies the heroes' weapons, works on them in secret and
   says the truth will come "when the time is right". Each weapon tier (after Arachne, the Nameless King,
   Xibalba; beaten, not necessarily killed) is when a weapon gets its name and a piece of the hero's lost
@@ -319,7 +320,7 @@ the game's identity, art style and working habits the same from one chat to the 
   allies and friends. They all died fighting Izat'al; only he, the strongest, survived and was condemned to serve.
   That's why they remember nothing before their capture. In the opening cave, when Aethelric charges his golden wave
   and they feel the power burning inside them, it's their own souls waking up, with him as the catalyst. Each weapon
-  reforge (Thubacane) brings back more, and the weapons' names are the heroes' true names. The Hexblade is the
+  reforge (Thubacaine) brings back more, and the weapons' names are the heroes' true names. The Hexblade is the
   exception: not one of the old allies, just someone who ended up with them (immune to the Wave). Open question for
   the story: how the dead allies came back (bound to the Golden power? kept by Izat'al?).
   The first-death speech ("Rise, if you would, for that is our curse", after Dark Souls 3's Lothric brothers) is
@@ -350,8 +351,8 @@ the game's identity, art style and working habits the same from one chat to the 
     sisters reveal that he is Izat'al's true son and tell the party his true name (name still open). If Kutan Sculpts releases
     a third Noctis, the three sisters could be like the three Fates.
 - World plan (Nov 29): only two real settlements, the village by the prison in Niflheim and Izat'al's golden city in
-  Alfheim. NPCs: Fateweaver and Thubacane (Svartalfheim), Sorana the Eldritch giantess (Vanaheim), the Noctis
-  sisters Seraphin and Veserin (Kutan Sculpts, winged horned giantesses) in Jotunheim, who reveal the Nameless
+  Alfheim. NPCs: Fateweaver and Thubacaine (Svartalfheim), Sorana the Eldritch giantess (Vanaheim), the Noctis
+  sisters Seraphyn and Vesryn (Kutan Sculpts, winged horned giantesses) in Jotunheim, who reveal the Nameless
   King's past. Jotunheim stays sparse: Harpy Brood line (hatchlings, harpies, brood mother, elder blue brood
   mother), Alithrax, Aldrich's Congregation; more lore than fights. Rescale's Unchained Dynasty oni army
   (Immortals, boar-riding Vanguard, Oni Colossus, the Immortal General on a beast) is planned for Alfheim as
@@ -500,7 +501,7 @@ the game's identity, art style and working habits the same from one chat to the 
 - SVARTALFHEIM STORY DRAFTED (Dec 1): Claude Doc "Svartalfheim: Story" (claude.ai/artifact/VNG9ZAomc9dZXV246AQFzM), 13 beats, 3 altars,
   3 bonfires, level 3 -> 4 after the pit. Memory = whisper-webs; table rule: the webs listen (anything said within 2 squares of a white web,
   Arachne hears; fire clears it). Fateweaver reads two threads per hero (Hexblade = a cut). Fleshsmith = grieving mother keeping her
-  daughter's soul in stitched bodies with Arachne's soul-silk (mirror of the heroes); Triumvirate is her masterwork. Thubacane chained
+  daughter's soul in stitched bodies with Arachne's soul-silk (mirror of the heroes); Triumvirate is her masterwork. Thubacaine chained
   by a silk cord until Arachne is spared or dies. Drow Queen secret area reveals Arachne's secret: a silver spool of the four defiers' last
   words (the boon). Spared: spool + info (Kernunos's deal, crystals) + she gives her own grey crystal. Killed: spool lost. First reforge
   (tier 2): ancestor name + flashback beside young Aethelric; with the spool, the ancestor's last words too. Ends with Sorana glimpsed.
@@ -513,12 +514,12 @@ the game's identity, art style and working habits the same from one chat to the 
   Vanaheim claude.ai/artifact/GjuNCxKE2PthSnFmUGK59Y (tree rings; four gates rot their quarters; Sorana W/N/S/E, last warning at East;
   Corrupted Idol = the last priestess; Cadmus's kingdom swallowed the night of the deal; Kernunos learns the betrayal in phase 2).
   Jotunheim claude.ai/artifact/BPwPPsVk3Zoud2yNyXYXad (storm-glass; Noctis sisters = the old king's daughters, NK's half-sisters:
-  Seraphin, Veserin, both; NK's true name = blank, his to choose; speaking it costs him an action once a fight; city falls when he dies,
+  Seraphyn, Vesryn, both; NK's true name = blank, his to choose; speaking it costs him an action once a fight; city falls when he dies,
   the sisters carry the heroes down to Muspelheim). Muspelheim claude.ai/artifact/FYZ7dYx9twRR54wWbwny4W (ash-shapes; second reforge
   tier 3 at the start = descendant reveal; Azael = Izat'al's overseer; Odi'ram hid the blade in a sleeping bloodline; Tenjin's red shard
   = same sky-stuff as the blade; Odi'ram's gift blank; rift). Ginnungagap claude.ai/artifact/39t8a1CR8yfVg962SS9MsZ (level 9 on landing;
   Seraphim = failed heirs; 5 echo placements, lines his; tier 4 at Xibalba's death; third memory: the four's death, Aethelric "Come back
-  for me", Thubacane forged the weapons and bound the souls). Alfheim claude.ai/artifact/4stz3as5PRYuh9BF6qR3yv (gilded murals; clear
+  for me", Thubacaine forged the weapons and bound the souls). Alfheim claude.ai/artifact/4stz3as5PRYuh9BF6qR3yv (gilded murals; clear
   echoes at the bell tower; Izat'al calls the ancestors by name; the blade drinks her; epilogue: memories return, ancestors say goodbye).
   Settled Dec 1: NK's true name is TARANIS. The Knight of the Gravid Moon is SIR BRAMWELL (crossed out on the Niflheim roster). Odi'ram's
   gift = the truth that only the blade can kill her; with no Hexblade player he gives the blade itself (kept in his forge; found there if
@@ -527,7 +528,7 @@ the game's identity, art style and working habits the same from one chat to the 
   audio still to make once he approves the lines.
 - STORY ADDITIONS (Dec 5; written into the region docs): BAHAMUT (Loot Studios, "father of dragons") stays OUT of this campaign: sequel final
   boss, Izat'al was his daughter sent to conquer this world. BRISZT THE CARAVANEER (he is the caravan; face one end, legs the other; digs his own
-  tunnels, can't fit through doors; senses magic): Arachne's hauler, met at Thubacane's forge (Svartalfheim beat 6), works for the heroes once
+  tunnels, can't fit through doors; senses magic): Arachne's hauler, met at Thubacaine's forge (Svartalfheim beat 6), works for the heroes once
   Arachne is spared/dead. Deal: heroes take a trophy from each boss/guardian; he tunnels up at the NEXT bonfire, takes it, points to one ring or
   amulet; keep it = he says nothing. Says he does it because bosses block his tunnels; fears Izat'al (goes quiet, legs twitch); trophies' payoff (Dec 5): he bursts into Izat'al's throne room at the dragon's half HP, throws the trophies at her and mocks her = phase 3 trigger; her first phase-3 attack targets him, a hero who stands in front saves him, else he dies ("Worth it."). Purpose was
   open. Never gives memories ("ask the Lady"). Absent in Jotunheim (waits at the stair) and Ginnungagap; back in Muspelheim (smith's quarters) and
@@ -538,7 +539,7 @@ the game's identity, art style and working habits the same from one chat to the 
   WREN (Alfheim beat 2): from the blade's bloodline, the Wave half-works on her, everyone thinks she's mad; guides the heroes; epilogue: sane.
 - WAVE RULE (Dec 5): the Wave keeps only what is Izat'al's. Only the six guardians (crystal-leavers, under her contract) make kills that stay
   dead; the heroes' gold is their ancestors' borrowed souls, so their kills rewind; secret bosses never signed, so theirs rewind too. In-game
-  answer (Thubacane or Sorana): "The Wave keeps what belongs to her. Your gold doesn't." Written into the Niflheim doc's true past.
+  answer (Thubacaine or Sorana): "The Wave keeps what belongs to her. Your gold doesn't." Written into the Niflheim doc's true past.
   Echo lines (Dec 5): he records them himself (whispered, one file per line); Claude adds reverb, reverses, pitch-shifts the women up and makes
   gibberish decoys from his own takes; a void version and a clear bell-tower version per echo. Echo 3's ancestors line became Morwen's
   "They ride at dawn, Your Radiance..." (last words stay on the spool). Confirmed players: Duelist and Trickster; two still undecided.
