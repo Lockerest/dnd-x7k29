@@ -206,6 +206,7 @@ npm run build
    Azuri's own move icons, painted from her portrait (1.58.1).
    Faster sync: every save stamps meta/tick and every screen follows it live, so changes show on the other screens in well under a second (the 3-second refresh stays as a fallback) (1.59.0).
    Attack scenes: the purple synthwave stage and its scrolling gold grid are gone; the scene now shows the battle map on screen, blurred, behind the fighters, with drifting dust (a dark warm stage when no map is shown) (1.59.1).
+   Monster turns: on its own turn in combat a monster walks only as far as its speed (the highlighted area shrinks as it moves, like a hero's) and has 2 actions; after the second its turn ends by itself. Its menu is now the light attack plus its own skills (no heavy, area, special or push). Players get an End turn button in Quick actions, the flask works only on your own turn in combat, and ability pictures load on the table screen without visiting Abilities first (1.60.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

@@ -111,6 +111,9 @@ describe('reach and moving', () => {
     expect(r['0,2']).toBe(2)
     expect(r['8,0']).toBeUndefined()
     expect(Object.keys(enemyReach({ mx: 7, my: 5 }, grid(maps, 'm')!)).length).toBeGreaterThan(10)
+    // In combat what it already walked this turn is taken off (out of combat it is ignored).
+    expect(Object.keys(enemyReach({ mx: 7, my: 5, spd: 3, mvd: 3 }, grid(maps, 'm')!, true))).toEqual(['7,5'])
+    expect(Object.keys(enemyReach({ mx: 7, my: 5, spd: 3, mvd: 3 }, grid(maps, 'm')!)).length).toBeGreaterThan(10)
   })
   it('walking: free out of combat or exhausted; in combat stamina per square, exhausting if short', () => {
     expect(walk(hero(), 3, 4, 1, false)).toEqual([{ mx: 4, my: 1 }, 'Moved 3 squares'])

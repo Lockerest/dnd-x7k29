@@ -19,13 +19,11 @@ export type MenuProps = {
   dm: boolean
   menu: { a: string; t: string } | null
   actions: Pick<GameState, 'act' | 'closeMenu'>
-  /** Asks for the name of a special attack (the browser's box by default). */
-  ask?: (q: string) => string | null
   /** Monster skill icons by skill slug, shown on their buttons. */
   skillIcons?: Record<string, string>
 }
 
-export function ActionMenu({ tables, dm, menu, actions, ask = (q) => window.prompt(q), skillIcons = {} }: MenuProps) {
+export function ActionMenu({ tables, dm, menu, actions, skillIcons = {} }: MenuProps) {
   if (!menu) return null
   const chars = tables.chars as Record<string, Sheet>
   const a = unitOf(chars, tables.enemies, menu.a) as U | null
@@ -41,12 +39,7 @@ export function ActionMenu({ tables, dm, menu, actions, ask = (q) => window.prom
             key={`${b.k}${b.i ?? ''}`}
             className={b.primary ? 'pri' : b.warn ? 'warn' : ''}
             disabled={b.disabled}
-            onClick={() => {
-              if (b.k !== 'sp') return void actions.act(b.k, b.i)
-              const nm = ask('Name of the special attack?')
-              if (nm) void actions.act('sp', nm)
-              else actions.closeMenu()
-            }}
+            onClick={() => void actions.act(b.k, b.i)}
           >
             {b.k === 'sk' && skillIcons[skillSlug(a, b.i)] && <img className="abi" src={skillIcons[skillSlug(a, b.i)]} alt="" />}
             {b.label}

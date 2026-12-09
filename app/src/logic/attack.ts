@@ -59,14 +59,13 @@ export function actionMenu(a: U, t: U, ctx: MenuContext): Menu {
       warn: !a.e && !!inf.cs && (c.st as number) < inf.cs,
     })
   bt('l', undefined, attackFor(a, 'l', undefined, ctx.board, ctx.hideGolden)!)
-  bt('h', undefined, attackFor(a, 'h', undefined, ctx.board, ctx.hideGolden)!)
+  // A monster's only basic button is the light attack (its opportunity attack); its real moves are its skills.
+  if (!a.e) bt('h', undefined, attackFor(a, 'h', undefined, ctx.board, ctx.hideGolden)!)
   if (a.e) {
-    buttons.push({ k: 'aoe', label: 'Area attack (everyone nearby)', disabled: false, warn: false })
     for (const [k2, s2] of Object.entries((c.sk || {}) as Record<string, EnemySkill>)) {
       const area = s2.t === 'a'
       buttons.push({ k: 'sk', i: k2, label: `${s2.n}${area ? ' (area)' : ` · range ${Number(s2.r) || 1}`}`, disabled: !(area || d <= (Number(s2.r) || 1)), warn: false })
     }
-    buttons.push({ k: 'sp', label: 'Special attack…', disabled: false, warn: false })
   } else
     sheetAbilities(c, ctx.board, ctx.hideGolden).forEach((x, i) => {
       if (boardIndex(ctx.board).attack[x[0]]) bt('ab', i, attackFor(a, 'ab', i, ctx.board, ctx.hideGolden)!)
@@ -74,7 +73,7 @@ export function actionMenu(a: U, t: U, ctx: MenuContext): Menu {
   if (!a.e && c.ctr) buttons.push({ k: 'ctr', label: 'Counter attack (free)', disabled: !(d <= (WEAPON_REACH[c.cls as keyof typeof WEAPON_REACH] || 1)), warn: false, primary: true })
   const climb = !a.e && t.e && tz >= CLIMB_SIZE ? climbInfo(t.o) : null
   if (climb) buttons.push({ k: 'mount', label: `Climb (${abilityCost(c, 2)} St)`, disabled: !(climb.ok && near && can && !c.mt), warn: false })
-  if (tz === 1) {
+  if (tz === 1 && !a.e) {
     buttons.push({ k: 'push', label: `Push (${abilityCost(c, 1)} St)`, disabled: !(near && can), warn: false })
     if (!a.e && t.e && t.o.stun) buttons.push({ k: 'pick', label: `Pick up (${abilityCost(c, 2)} St)`, disabled: !(near && can), warn: false })
   }

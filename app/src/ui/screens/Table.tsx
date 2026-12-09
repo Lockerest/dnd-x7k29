@@ -268,7 +268,7 @@ function StatusBox({ id, tables, dm, me, gmMap, actions, icons }: TableProps & {
                 Start of turn {signed(netRegen(c))}
               </button>
             )}
-            <button disabled={(c.fl as number) < 1} onClick={() => upd(drinkFlask(c))}>
+            <button disabled={(c.fl as number) < 1 || (!!tables.combat && !dm && !isMyTurn(tables.ini, `c:${id}`))} onClick={() => upd(drinkFlask(c))}>
               Flask {c.fl}/{c.maxFl}
             </button>
             {canEndTurn(tables.ini as Initiative | null, id, dm) && (
@@ -358,6 +358,11 @@ function QuickActions({ id, tables, dm, actions, abilityImages }: TableProps & {
     <div className="card sb">
       <h3>Quick actions (2 per round)</h3>
       <div className="row mini">
+        {canEndTurn(tables.ini as Initiative | null, id, dm) && (
+          <button className="pri" onClick={() => void actions.passTurn()}>
+            End turn
+          </button>
+        )}
         {sheetAbilities(c, board, goldenHidden(dm, tables.sp)).map(([name, cost, , r], i) =>
           ix.attack[name] || r === 'r' ? null : (
             <button
@@ -630,7 +635,7 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
         }}
       />
       {peeked && <PortraitPeek name={String(peeked.name)} src={p.peekPortraits?.[peek!]} />}
-      <ActionMenu tables={tables} dm={dm} menu={p.menu ?? null} actions={actions} ask={p.ask} skillIcons={p.skillIcons} />
+      <ActionMenu tables={tables} dm={dm} menu={p.menu ?? null} actions={actions} skillIcons={p.skillIcons} />
       <p className="note">
         {info}
         {dm ? toolNote(tool, m!) : ''}

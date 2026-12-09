@@ -203,13 +203,14 @@ export function Game({
       .join(',')
   }, [tables.board])
   useEffect(() => {
-    if (!db || (view !== 'board' && view !== 'ref') || !boardStamps || boardStamps === imageStamps.current) return
+    // Loaded on any screen (the table's ability buttons and attack scenes use them too).
+    if (!db || !boardStamps || boardStamps === imageStamps.current) return
     imageStamps.current = boardStamps
     db.get<Record<string, { data?: string }>>('abicons').then(
       (d) => setAbilityImages(Object.fromEntries(Object.entries(d || {}).flatMap(([k, v]) => (v?.data ? [[k, v.data]] : [])))),
       () => (imageStamps.current = ''), // try again on the next refresh (any change to the board)
     )
-  }, [db, view, boardStamps, tables.board])
+  }, [db, boardStamps, tables.board])
 
   // Map pictures, token icons and custom markers for the table and the projector.
   const gmMap = useStore(store, (s) => s.gmMap)

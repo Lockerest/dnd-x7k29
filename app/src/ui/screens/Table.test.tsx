@@ -410,8 +410,17 @@ describe('more table cases', () => {
     click('End turn', screen.getByLabelText('Status: Lyra'))
     await vi.waitFor(() => expect(f.writes.map((w) => w[1])).toEqual(['init', 'rolls']))
     cleanup()
-    setup({ chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 5 } }, ini: { ...go, t: 1, l: [{ k: 'e:w', v: 9 }, { k: 'c:a', v: 1 }] } })
+    // The Quick actions card has its own End turn button too.
+    const q = setup({ chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 5, mx: 5, my: 5 } }, ini: go, combat: true })
+    click('End turn', screen.getByRole('heading', { name: 'Quick actions (2 per round)' }).parentElement!)
+    await vi.waitFor(() => expect(q.f.writes.map((w) => w[1])).toEqual(['init', 'rolls']))
+    cleanup()
+    setup({ chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 5 } }, ini: { ...go, t: 1, l: [{ k: 'e:w', v: 9 }, { k: 'c:a', v: 1 }] }, combat: true })
     expect(screen.queryByRole('button', { name: 'End turn' })).toBeNull()
+    cleanup()
+    // Not your turn in combat: no flask either.
+    setup({ chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 5 } }, ini: { ...go, t: 0, l: [{ k: 'e:w', v: 9 }, { k: 'c:a', v: 1 }] }, combat: true })
+    expect(screen.getByRole('button', { name: /Flask/ })).toBeDisabled()
   })
 })
 

@@ -54,6 +54,11 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
   }
 
   /** Solo mode: a monster's turn starts by itself a moment after the turn passes to it. */
+  /** A monster whose turn starts gets its actions and movement back. */
+  const freshTurn = async (k: string) => {
+    const e = k.startsWith('e:') ? get().tables.enemies[k.slice(2)] : undefined
+    if (e && (e.used || e.mvd)) await get().updateEnemy(k.slice(2), { used: 0, mvd: 0 })
+  }
   const soloNext = () => {
     const { tables, dm } = get()
     if (!dm || !tables.solo || currentTurnKey(tables.ini as Initiative | null)[0] !== 'e') return
@@ -126,6 +131,7 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
       setIni(next, true)
       await save((d) => d.put('init', next))
       await save((d) => d.put('combat', true))
+      if (next.l[0]) await freshTurn(next.l[0].k)
       const u0 = next.l[0] && unitOf(chars, enemies, next.l[0].k)
       await get().log(`Combat begins! ${u0 ? `${u0.o.name} goes first.` : ''}`)
       soloNext()
@@ -145,6 +151,7 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
       }
       setIni(next)
       await save((d) => d.put('init', next))
+      await freshTurn(next.l[next.t]!.k)
       const u = unitOf(get().tables.chars as Record<string, Sheet>, get().tables.enemies, next.l[next.t]!.k)
       if (u) await get().log(turnLine(next, wrapped, u.o.name as string))
       soloNext()

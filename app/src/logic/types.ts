@@ -86,6 +86,9 @@ export type Enemy = {
   cls?: string
   /** On the heroes' side: players can't target it, monsters' auto turns ignore it, the GM moves it by hand. */
   al?: boolean
+  /** Actions used and squares moved on its current turn in combat (reset when its turn starts). */
+  used?: number
+  mvd?: number
   sk?: Record<string, EnemySkill>
   x10?: boolean
   [k: string]: unknown

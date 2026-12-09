@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.59.1)
+## Status (Dec 2026, version 1.60.0)
 - REVIEW PROGRESS (Dec 8): he finished reading Svartalfheim ("it's great"), now on Vanaheim (loves the Niflheim vs Vanaheim contrast:
   open misery vs a smiling paradise in denial). French versions come after he approves them all.
   Dec 8: VANAHEIM REBUILT to 19 beats (his note: quarters felt like gate -> Sorana -> boss): each quarter = way in, secret + choice,
@@ -99,6 +99,12 @@ the game's identity, art style and working habits the same from one chat to the 
   section (Calden: kill/leave/feed/carry; feed the Exiled Castellan = twins fight together), Svartalfheim a choices section. STORY PDFs:
   covers made in Python (storypdf/covers.py in the scratchpad: procedural blurred region scene + Cinzel matte-gold title), docs exported
   with Claude_Docs export (pdf, letter); remake a region's PDF when its doc changes.
+- 1.60.0 (Dec 8, from his playtest): MONSTER TURNS: Enemy.used/mvd; on its own turn in combat a monster's tap-move is limited to
+  enemyReach(e,g,combat) (speed+bon minus mvd; map highlight shrinks) and adds mvd; off its turn the GM still places freely. Each monster
+  action on its own turn (light attack or skill) counts (countEnemyAction in attackActions, MONSTER_ACTIONS 2); after the 2nd: log + passTurn.
+  freshTurn resets used/mvd when its turn starts (passTurn, beginCombat). Monster menu = Light attack + skills only (heavy/area/special/push
+  removed; parity test filters them). Player End turn also in Quick actions; flask only on your own turn in combat; abicons load on every view.
+  He said the 2.5D camera seems to do little (answered). Next he tests a boss phase change (Aethelric).
 - 1.59.1 (Dec 8): attack scene backdrop = the shown battle map blurred (Scene backdrop prop, EffectsOptions.backdrop from Game's
   mapImages[mapId]); synthwave purple sky + gold grid floor removed, warm dark stage + drifting dust instead. He confirmed live sync feels
   instant. He asked about 3D animated attacks from the Tripo models: answered (possible but costly; not built).

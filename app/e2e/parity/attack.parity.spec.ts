@@ -146,7 +146,9 @@ test('the action menu (menuHtml)', async ({ legacy }) => {
     const m = actionMenu(A, T, { dm: c.dm, myTurn: isMyTurn(c.ini, c.a), board: def, hideGolden: goldenHidden(c.dm, null), enemies: c.enemies })
     return { ...m, buttons: m.buttons.map((b) => ({ k: b.k, ...(b.i != null ? { i: String(b.i) } : {}), label: b.label, disabled: b.disabled, warn: b.warn, primary: !!b.primary })) }
   })
-  expect(mine.map(noClimb)).toEqual((page as typeof mine).map(noClimb))
+  // Changed in 1.60.0: a monster's menu is its light attack and its own skills (no heavy, area, special or push).
+  const theirs = (page as typeof mine).map((m, n) => (m && xs[n]!.a[0] === 'e' ? { ...m, buttons: m.buttons.filter((b) => !['h', 'aoe', 'sp', 'push'].includes(b.k)) } : m))
+  expect(mine.map(noClimb)).toEqual(theirs.map(noClimb))
 })
 
 /** Presses one menu button on both sides and compares the saves. */

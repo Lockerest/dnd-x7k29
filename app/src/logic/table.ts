@@ -83,10 +83,10 @@ export function heroReach(c: Sheet & { spd?: number }, g: Grid, combat: boolean)
   return d
 }
 
-/** Squares a monster's top-left corner can reach: speed + bonus, its whole size must fit. */
-export function enemyReach(e: Enemy & { spd?: number; bon?: number }, g: Grid): Record<string, number> {
+/** Squares a monster's top-left corner can reach: speed + bonus (less what it already moved this turn in combat), its whole size must fit. */
+export function enemyReach(e: Enemy & { spd?: number; bon?: number }, g: Grid, combat = false): Record<string, number> {
   const z = e.sz || 1
-  const lim = (e.spd || 6) + (e.bon || 0)
+  const lim = (e.spd || 6) + (e.bon || 0) - (combat ? e.mvd || 0 : 0)
   const free = (a: number, b: number) => {
     if (a < 0 || b < 0 || a + z > g.cols || b + z > g.rows) return false
     for (let i = 0; i < z; i++) for (let j = 0; j < z; j++) if (g.walls.has(K(a + i, b + j))) return false

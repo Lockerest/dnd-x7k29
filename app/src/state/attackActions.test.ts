@@ -229,6 +229,23 @@ describe('a monster attacks a hero', () => {
     expect(f.writes.find((w) => w[1] === 'chars/a')![2]).toMatchObject({ hp: 10, fa: 40, log: ['Wolf hits for 40 (fatigue 8%)'] })
   })
 
+  it('on its own turn in combat a monster has 2 actions: after the second its turn ends by itself', async () => {
+    const ini = { ph: 'go', t: 0, r: 1, l: [{ k: 'e:w', n: 12 }, { k: 'c:a', n: 5 }] }
+    const { s, f } = setup({ combat: true, ini, chars: { a: hero({ hp: 500, maxHp: 500 }) }, enemies: { w: wolf() } }, { rand: 0.6 })
+    s.getState().openMenu('e:w', 'c:a')
+    await s.getState().act('l')
+    expect(f.writes.filter((w) => w[1] === 'enemies/w').map((w) => w[2])).toEqual([{ used: 1 }])
+    s.getState().openMenu('e:w', 'c:a')
+    await s.getState().act('l')
+    expect(evs(f)).toContain('Wolf has used both actions: next turn')
+    expect((s.getState().tables.ini as { t: number }).t).toBe(1)
+    // Off its turn (or out of combat) nothing is counted.
+    const off = setup({ chars: { a: hero() }, enemies: { w: wolf() } }, { rand: 0.6 })
+    off.s.getState().openMenu('e:w', 'c:a')
+    await off.s.getState().act('l')
+    expect(off.f.writes.some((w) => w[1] === 'enemies/w')).toBe(false)
+  })
+
   it('misses are announced; a monster with a rider rolls twice and takes the lower', async () => {
     const miss = setup({ chars: { a: hero({ ac: 30 }) }, enemies: { w: wolf() } }, { rand: 0.6 })
     miss.s.getState().openMenu('e:w', 'c:a')

@@ -109,18 +109,14 @@ describe('the action menu', () => {
     expect(actionMenu(hero(), near, ctx({ enemies: { c: { name: 'Imp', hd: 'c:a' } } })).buttons.find((b) => b.k === 'throw')!.disabled).toBe(false)
   })
 
-  it("a monster's menu: area attack, its skills, a special attack; it cannot hit its rider", () => {
+  it("a monster's menu: the light attack and its skills only; it cannot hit its rider", () => {
     const sk = { s1: { n: 'Bite', d: '1d8', r: 1, t: 's' as const }, s2: { n: 'Roar', d: '2d6', r: 0, t: 'a' as const }, s3: { n: 'Spit', d: '1d4', r: 0, t: 's' as const } }
     const m = actionMenu(monster({ sk }), hero({ mx: 5 }), ctx({ dm: true }))
     expect(m.buttons.map((b) => [b.k, b.i, b.label, b.disabled])).toEqual([
       ['l', undefined, 'Light attack', true],
-      ['h', undefined, 'Heavy attack', true],
-      ['aoe', undefined, 'Area attack (everyone nearby)', false],
       ['sk', 's1', 'Bite · range 1', true],
       ['sk', 's2', 'Roar (area)', false],
       ['sk', 's3', 'Spit · range 1', true],
-      ['sp', undefined, 'Special attack…', false],
-      ['push', undefined, 'Push (10 St)', true],
     ])
     const rider = actionMenu(monster(), hero({ mt: 'climb', mon: 'w', mx: 3 }), ctx({ dm: true }))
     expect(rider.buttons[0]!.disabled).toBe(true)

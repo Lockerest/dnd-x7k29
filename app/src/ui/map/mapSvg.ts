@@ -135,7 +135,7 @@ export function mapSvg(p: MapPicture): string {
   const sEnemy = p.selected?.[0] === 'e'
   const so = p.selected ? (sEnemy ? enemies[sid] : chars[sid]) : undefined
   const c = so && !sEnemy ? (so as Sheet) : null
-  const R: Record<string, number> = c && c.mx != null ? heroReach(c, g, p.combat) : so && sEnemy && so.mx != null ? enemyReach(so as Enemy, g) : {}
+  const R: Record<string, number> = c && c.mx != null ? heroReach(c, g, p.combat) : so && sEnemy && so.mx != null ? enemyReach(so as Enemy, g, p.combat) : {}
   let v = `<defs><pattern id="hatch" width="${cs / 4}" height="${cs / 4}" patternUnits="userSpaceOnUse"><path d="M0 0L${cs / 4} ${cs / 4}M${cs / 4} 0L0 ${cs / 4}" style="stroke:#000;stroke-width:${cs / 22}"/></pattern></defs><image href="${p.image}" width="${m.w}" height="${m.h}"/>`
   for (const k in R) {
     if (!R[k]) continue

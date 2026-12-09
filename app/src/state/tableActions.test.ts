@@ -53,6 +53,16 @@ describe('tapping the map', () => {
     expect(gm.f.writes[0]).toEqual(['PATCH', 'enemies/w', { mx: 8, my: 6, mp: 'm', hx: 8, hy: 6, hm: 'm' }])
   })
 
+  it("on a monster's own turn in combat it only walks as far as its speed allows, and the squares add up", async () => {
+    const ini = { ph: 'go', t: 0, r: 1, l: [{ k: 'e:w', n: 10 }] }
+    const gm = setup({ combat: true, ini, enemies: { w: { name: 'Wolf', hp: 5, spd: 2, mx: 0, my: 0 } } }, 'gm', 'gm')
+    await gm.s.getState().tapMap(5, 0, 'e:w')
+    expect(gm.s.getState().error).toMatch(/Out of reach/)
+    expect(gm.f.writes).toEqual([])
+    await gm.s.getState().tapMap(2, 2, 'e:w')
+    expect(gm.f.writes[0]![2]).toMatchObject({ mx: 2, my: 2, mvd: 2 })
+  })
+
   it('tapping another token returns it as the target; a player tapping a hero does nothing', async () => {
     const { s } = setup({ chars: { a: hero(), b: hero({ name: 'Bo', mx: 5, my: 5 }) }, enemies: { w: { name: 'Wolf', hp: 5, mx: 2, my: 2 } } })
     expect(await s.getState().tapMap(2, 2, null)).toEqual({ target: 'e:w' })

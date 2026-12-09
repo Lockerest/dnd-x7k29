@@ -2,10 +2,13 @@
 // the GM's round and rest buttons, combat on or off, doors, helping allies up, the
 // hidden words, and which map players see. The rules are in logic/table.ts.
 import type { Db } from '../db/client'
+import type { Enemy } from '../logic/types'
+import type { Initiative } from '../logic/initiative'
+import { currentTurnKey } from './initiativeActions'
 import { revealAround } from '../logic/geometry'
 import type { Sheet } from '../logic/sheet'
 import { isMyTurn as isMyTurnFor } from '../logic/sheet'
-import { doorCheck, enemyHidden, grid, heroReach, nextRound, occupant, placeEnemy, spoilerValue, walk, type Maps } from '../logic/table'
+import { doorCheck, enemyHidden, enemyReach, grid, heroReach, nextRound, occupant, placeEnemy, spoilerValue, walk, type Maps } from '../logic/table'
 import { approvedIds } from '../logic/characters'
 import { currentMapId } from './sheetActions'
 import type { GameState } from './store'
@@ -112,6 +115,16 @@ export function tableActions(get: Get, set: Set_, save: Save): TableActions {
       if (t && t !== mk) return !dm && t[0] === 'c' ? null : { target: t }
       if (isEnemy) {
         // Only the GM selects monsters (a player's unit is always their own hero).
+        // On its own turn in combat it walks like a hero: only as far as it has speed left.
+        if (tables.combat && currentTurnKey(tables.ini as Initiative | null) === mk && (o as Enemy).mx != null) {
+          const n = enemyReach(o as Enemy, g, true)[`${x},${y}`]
+          if (n === undefined) {
+            get().notice('Out of reach: it has no movement left for that square this turn.')
+            return null
+          }
+          await get().updateEnemy(sid, { ...placeEnemy(o, g, x, y), mvd: ((o as Enemy).mvd || 0) + n })
+          return null
+        }
         await get().updateEnemy(sid, placeEnemy(o, g, x, y))
         return null
       }

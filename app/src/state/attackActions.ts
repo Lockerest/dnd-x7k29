@@ -47,6 +47,8 @@ import type { EnemySkill } from '../logic/types'
 import { currentMapId } from './sheetActions'
 import type { Timers } from './sheetActions'
 import type { GameState } from './store'
+import { currentTurnKey } from './initiativeActions'
+import type { Initiative } from '../logic/initiative'
 
 /** The prompt shown to a defender: who attacks, the total to beat, and whether Parry works. */
 /** The defender's prompt. dr: Defier's Rules prices (free first dodge, parry with or without a counter). */
@@ -280,162 +282,188 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
     await save((d) => d.put('qte/sv', { r, t: r + saveBonus(c, kind) }))
   }
 
+  /** The monster that just acted on its own turn, if any (set by actOnce). */
+  let enemyActed: string | null = null
+  /** A monster's action on its own turn counts; with both used, its turn ends by itself. */
+  const countEnemyAction = async (key: string) => {
+    const t = get().tables
+    const id = key.slice(2)
+    const e = t.enemies[id]
+    if (!t.combat || !e || currentTurnKey(t.ini as Initiative | null) !== key) return
+    const used = (e.used || 0) + 1
+    await get().updateEnemy(id, { used })
+    if (used >= MONSTER_ACTIONS) {
+      await get().log(`${e.name} has used both actions: next turn`)
+      await get().passTurn()
+    }
+  }
+
+  const actOnce = async (k: string, i?: string | number) => {
+    const { menu, dm, session, tables } = get()
+    const A = menu && ent(menu.a)
+    const T = menu && ent(menu.t)
+    if (!A || !T) return set({ menu: null })
+    if (!dm && A.id !== session?.me) return
+    const c = A.o
+    const sk0 = k === 'sk' ? (((c.sk || {}) as Record<string, EnemySkill>)[i as string] ?? null) : null
+    if (A.e && !T.e && T.o.mon === A.id && T.o.mt && k !== 'aoe' && k !== 'sp' && !(k === 'sk' && sk0?.t === 'a')) return get().notice('It cannot attack its rider, only use an area attack.')
+    const an = c.name
+    const tn = T.o.name
+    const near = adjacent(A, T)
+    const tz = T.e ? T.o.sz || 1 : 1
+    const myTurn = isMyTurn(tables.ini, A.key)
+    const act = async (cost: number, msg: string, extra?: Record<string, unknown>) => {
+      const r = payForAction(A, cost, msg, extra, dm, myTurn)
+      if (r.patch) await get().updateCharacter(A.id, r.patch, r.msg)
+      return r.status
+    }
+    const b = heroBoard(board(), A.o)
+    const ix = boardIndex(b)
+    const charged = new Set(
+      Object.values(b)
+        .filter((e) => e && e.ch)
+        .map((e) => e.n),
+    )
+
+    if (k === 'l' || k === 'h' || k === 'ab' || k === 'ctr') {
+      const inf = attackFor(A, k === 'ctr' ? 'l' : (k as 'l' | 'h' | 'ab'), i as number, b, goldenHidden(dm, tables.sp))
+      if (!inf) return
+      if (k === 'ab' && !A.e && charged.has(inf.label) && c.chg !== inf.label) {
+        get().notice('')
+        if (await act(inf.cost, `${inf.label}: charging (takes the whole round)`, { chg: inf.label, used: 2, ddg: false, pry: false, ...abilityExtra(c, ix.hpCost[inf.label], false) }))
+          await say(`${an} gathers power for ${inf.label}! They are wide open until their next turn.`)
+        return
+      }
+      if (gap(A, T) > inf.rng) return get().notice(`Out of range: ${inf.label} reaches ${inf.rng} square${inf.rng > 1 ? 's' : ''}.`)
+      get().notice('')
+      let go = true
+      if (k === 'ctr') await get().updateCharacter(A.id, { ctr: false }, 'Counter-attack!')
+      else {
+        const isCh = k === 'ab' && charged.has(inf.label)
+        go = !!(await act(isCh ? 0 : inf.cost, `${inf.label} on ${tn}`, k === 'ab' ? abilityExtra(c, ix.hpCost[inf.label], isCh) : {}))
+      }
+      set({ menu: null })
+      if (!go) return
+      if (A.e) enemyActed = A.key
+      // Some abilities roll each hit on its own (Rending Combo) or change the roll (Arrowstorm -2).
+      const rule = k === 'ab' ? ATTACK_RULES[inf.label] : undefined
+      const one = rule?.tb ? { ...inf, tb: inf.tb + rule.tb } : inf
+      if (!rule?.hits) return resolve(A, T, one)
+      for (const [n, dice] of rule.hits.entries()) {
+        const tgt = ent(T.key)
+        if (!tgt || (tgt.o.hp as number) <= 0) break
+        await say(`${an}: ${inf.label}, hit ${n + 1} of ${rule.hits.length}`)
+        await resolve(A, tgt, { ...one, dmg: dice })
+      }
+      return
+    } else if (k === 'sk' && A.e) {
+      const sk = sk0
+      if (!sk) return
+      if (dm && tables.solo) set({ moveCard: { from: String(an), to: sk.t === 'a' ? 'everyone in reach' : String(tn), n: sk.n, text: moveText(Object.values(c.sk as Record<string, EnemySkill>).map((x) => x.n), sk.n) } })
+      const r = Number(sk.r) || 1
+      if (harmlessSkill(sk)) {
+        const chars = get().tables.chars as Record<string, Sheet>
+        const tg =
+          sk.t === 'a'
+            ? approvedIds(chars)
+                .map((id) => ent(`c:${id}`)!)
+                .filter((tt) => (tt.o.hp as number) > 0 && tt.o.mx != null && gap(A, tt) <= Math.max(1, Number(sk.r) || 2))[0]
+            : gap(A, T) <= r
+              ? T
+              : null
+        if (!tg) return get().notice(`Out of range: ${sk.n} reaches ${r} square(s).`)
+        enemyActed = A.key
+        await say(`${an} uses ${sk.n}${sk.t === 'a' ? '!' : ` on ${tg.o.name}`}.`)
+        await fx({ a: A.key, t: tg.key, k: effectKind(sk.n, true, r), o: 'hit', d: 0, c: false, an, tn: tg.o.name, l: sk.n, ha: isHeavy(tg.o) })
+        return
+      }
+      if (sk.t === 'a') {
+        enemyActed = A.key
+        await say(`${an} uses ${sk.n}!`)
+        set({ menu: null })
+        for (const id of approvedIds(get().tables.chars)) {
+          const tt = ent(`c:${id}`)!
+          if ((tt.o.hp as number) <= 0 || tt.o.mx == null) continue
+          if (gap(A, tt) <= Math.max(1, Number(sk.r) || 2)) await resolve(A, tt, { ...skillAttack(c, sk, 99, true), area: true })
+        }
+        return
+      }
+      if (gap(A, T) > r) return get().notice(`Out of range: ${sk.n} reaches ${r} square(s).`)
+      set({ menu: null })
+      enemyActed = A.key
+      await resolve(A, T, skillAttack(c, sk, r, !!sk.a))
+      return
+    } else if (k === 'aoe' && A.e) {
+      const inf = areaAttack(c)
+      await say(`${an} unleashes an area attack!`)
+      set({ menu: null })
+      for (const id of approvedIds(get().tables.chars)) {
+        const tt = ent(`c:${id}`)!
+        if ((tt.o.hp as number) <= 0 || tt.o.mx == null) continue
+        if (gap(A, tt) <= Math.max(2, c.er || 1)) await resolve(A, tt, inf)
+      }
+      return
+    } else if (k === 'sp') {
+      // The name comes with the button (the page asks for it in a box).
+      const nm = String(i ?? '').trim()
+      if (nm) await say(`${an} uses ${nm.slice(0, 40)} on ${tn}`)
+    } else if (k === 'mount' && near && T.e && !A.e && !c.mt && climbInfo(T.o).ok) {
+      if ((await act(2, `Climbed ${tn}`, { mt: 'climb', mon: T.id, mx: T.o.mx, my: T.o.my })) === 1) {
+        const { dc } = climbInfo(T.o)
+        const bb = climbBonus(c)
+        const [r] = await get().roll([20], bb)
+        const dice = climbHurt(r! + bb, dc)
+        if (!dice) await say(`${an} climbs onto ${tn} (${r! + bb} vs ${dc}): a clean climb`)
+        else {
+          const dmg = (await get().roll(Array<number>(dice).fill(6), 0)).reduce((x, y) => x + y, 0) * SC
+          const cc = get().tables.chars[A.id] as Sheet
+          const hp = Math.max(0, (cc.hp as number) - dmg)
+          await get().updateCharacter(A.id, { hp, ...fatigueFromDamage(cc, dmg, hp), ...(hp ? {} : { mt: '', mon: null }) }, `Hurt climbing ${tn}: -${dmg} HP`)
+          await say(`${an} gets onto ${tn} but misses the climb (${r! + bb} vs ${dc}) and takes ${dmg} damage${hp ? '' : ', and falls'}`)
+        }
+      }
+    } else if (k === 'push' && near && tz === 1) {
+      if ((await act(1, `Pushed ${tn}`)) === 1) {
+        const t = get().tables
+        const r = pushResult(A, T, grid(t.maps as Maps, currentMapId(t, get())), taken)
+        if (r.kind === 'moved') {
+          await upd(T, { mx: r.x, my: r.y }, `Pushed by ${an}`)
+          await say(`${an} pushes ${tn} back (STR contest)`)
+        } else if (r.kind === 'wall') {
+          if (T.e) await get().updateEnemy(T.id, { stun: true, rec: true })
+          else await get().updateCharacter(T.id, { stn: true }, 'Slammed into a wall: STUNNED')
+          await say(`${an} slams ${tn} into the wall: stunned!`)
+        } else await say(`${an} tries to push ${tn} but something blocks the way`)
+      }
+    } else if (k === 'pick' && near && T.e && T.o.stun && tz === 1 && !A.e) {
+      if ((await act(2, `Picked up ${tn}`)) === 1) {
+        await get().updateEnemy(T.id, { hd: A.key, mx: c.mx, my: c.my })
+        await say(`${an} picks up the stunned ${tn}`)
+      }
+    } else if (k === 'throw' && T.e && !A.e) {
+      const en = get().tables.enemies
+      const hid = Object.keys(en).find((x) => en[x]!.hd === A.key)
+      const H = hid ? en[hid] : undefined
+      if (H && hid !== T.id && Math.max(Math.abs((T.o.mx as number) - (c.mx as number)), Math.abs((T.o.my as number) - (c.my as number))) <= 5 && (await act(2, `Threw ${H.name}`)) === 1) {
+        const t = get().tables
+        const land = throwLanding(T, grid(t.maps as Maps, currentMapId(t, get())), taken)
+        await get().updateEnemy(hid!, land ? { hd: null, mx: land[0], my: land[1] } : { hd: null })
+        await say(`${an} hurls ${H.name} at ${tn}!`)
+        await poise(T.id, 3 * SC)
+      }
+    }
+    set({ menu: null })
+  }
+
   return {
     menu: null,
     openMenu: (a, t) => set({ menu: { a, t } }),
     closeMenu: () => set({ menu: null }),
 
     act: async (k, i) => {
-      const { menu, dm, session, tables } = get()
-      const A = menu && ent(menu.a)
-      const T = menu && ent(menu.t)
-      if (!A || !T) return set({ menu: null })
-      if (!dm && A.id !== session?.me) return
-      const c = A.o
-      const sk0 = k === 'sk' ? (((c.sk || {}) as Record<string, EnemySkill>)[i as string] ?? null) : null
-      if (A.e && !T.e && T.o.mon === A.id && T.o.mt && k !== 'aoe' && k !== 'sp' && !(k === 'sk' && sk0?.t === 'a')) return get().notice('It cannot attack its rider, only use an area attack.')
-      const an = c.name
-      const tn = T.o.name
-      const near = adjacent(A, T)
-      const tz = T.e ? T.o.sz || 1 : 1
-      const myTurn = isMyTurn(tables.ini, A.key)
-      const act = async (cost: number, msg: string, extra?: Record<string, unknown>) => {
-        const r = payForAction(A, cost, msg, extra, dm, myTurn)
-        if (r.patch) await get().updateCharacter(A.id, r.patch, r.msg)
-        return r.status
-      }
-      const b = heroBoard(board(), A.o)
-      const ix = boardIndex(b)
-      const charged = new Set(
-        Object.values(b)
-          .filter((e) => e && e.ch)
-          .map((e) => e.n),
-      )
-
-      if (k === 'l' || k === 'h' || k === 'ab' || k === 'ctr') {
-        const inf = attackFor(A, k === 'ctr' ? 'l' : (k as 'l' | 'h' | 'ab'), i as number, b, goldenHidden(dm, tables.sp))
-        if (!inf) return
-        if (k === 'ab' && !A.e && charged.has(inf.label) && c.chg !== inf.label) {
-          get().notice('')
-          if (await act(inf.cost, `${inf.label}: charging (takes the whole round)`, { chg: inf.label, used: 2, ddg: false, pry: false, ...abilityExtra(c, ix.hpCost[inf.label], false) }))
-            await say(`${an} gathers power for ${inf.label}! They are wide open until their next turn.`)
-          return
-        }
-        if (gap(A, T) > inf.rng) return get().notice(`Out of range: ${inf.label} reaches ${inf.rng} square${inf.rng > 1 ? 's' : ''}.`)
-        get().notice('')
-        let go = true
-        if (k === 'ctr') await get().updateCharacter(A.id, { ctr: false }, 'Counter-attack!')
-        else {
-          const isCh = k === 'ab' && charged.has(inf.label)
-          go = !!(await act(isCh ? 0 : inf.cost, `${inf.label} on ${tn}`, k === 'ab' ? abilityExtra(c, ix.hpCost[inf.label], isCh) : {}))
-        }
-        set({ menu: null })
-        if (!go) return
-        // Some abilities roll each hit on its own (Rending Combo) or change the roll (Arrowstorm -2).
-        const rule = k === 'ab' ? ATTACK_RULES[inf.label] : undefined
-        const one = rule?.tb ? { ...inf, tb: inf.tb + rule.tb } : inf
-        if (!rule?.hits) return resolve(A, T, one)
-        for (const [n, dice] of rule.hits.entries()) {
-          const tgt = ent(T.key)
-          if (!tgt || (tgt.o.hp as number) <= 0) break
-          await say(`${an}: ${inf.label}, hit ${n + 1} of ${rule.hits.length}`)
-          await resolve(A, tgt, { ...one, dmg: dice })
-        }
-        return
-      } else if (k === 'sk' && A.e) {
-        const sk = sk0
-        if (!sk) return
-        if (dm && tables.solo) set({ moveCard: { from: String(an), to: sk.t === 'a' ? 'everyone in reach' : String(tn), n: sk.n, text: moveText(Object.values(c.sk as Record<string, EnemySkill>).map((x) => x.n), sk.n) } })
-        const r = Number(sk.r) || 1
-        if (harmlessSkill(sk)) {
-          const chars = get().tables.chars as Record<string, Sheet>
-          const tg =
-            sk.t === 'a'
-              ? approvedIds(chars)
-                  .map((id) => ent(`c:${id}`)!)
-                  .filter((tt) => (tt.o.hp as number) > 0 && tt.o.mx != null && gap(A, tt) <= Math.max(1, Number(sk.r) || 2))[0]
-              : gap(A, T) <= r
-                ? T
-                : null
-          if (!tg) return get().notice(`Out of range: ${sk.n} reaches ${r} square(s).`)
-          await say(`${an} uses ${sk.n}${sk.t === 'a' ? '!' : ` on ${tg.o.name}`}.`)
-          await fx({ a: A.key, t: tg.key, k: effectKind(sk.n, true, r), o: 'hit', d: 0, c: false, an, tn: tg.o.name, l: sk.n, ha: isHeavy(tg.o) })
-          return
-        }
-        if (sk.t === 'a') {
-          await say(`${an} uses ${sk.n}!`)
-          set({ menu: null })
-          for (const id of approvedIds(get().tables.chars)) {
-            const tt = ent(`c:${id}`)!
-            if ((tt.o.hp as number) <= 0 || tt.o.mx == null) continue
-            if (gap(A, tt) <= Math.max(1, Number(sk.r) || 2)) await resolve(A, tt, { ...skillAttack(c, sk, 99, true), area: true })
-          }
-          return
-        }
-        if (gap(A, T) > r) return get().notice(`Out of range: ${sk.n} reaches ${r} square(s).`)
-        set({ menu: null })
-        await resolve(A, T, skillAttack(c, sk, r, !!sk.a))
-        return
-      } else if (k === 'aoe' && A.e) {
-        const inf = areaAttack(c)
-        await say(`${an} unleashes an area attack!`)
-        set({ menu: null })
-        for (const id of approvedIds(get().tables.chars)) {
-          const tt = ent(`c:${id}`)!
-          if ((tt.o.hp as number) <= 0 || tt.o.mx == null) continue
-          if (gap(A, tt) <= Math.max(2, c.er || 1)) await resolve(A, tt, inf)
-        }
-        return
-      } else if (k === 'sp') {
-        // The name comes with the button (the page asks for it in a box).
-        const nm = String(i ?? '').trim()
-        if (nm) await say(`${an} uses ${nm.slice(0, 40)} on ${tn}`)
-      } else if (k === 'mount' && near && T.e && !A.e && !c.mt && climbInfo(T.o).ok) {
-        if ((await act(2, `Climbed ${tn}`, { mt: 'climb', mon: T.id, mx: T.o.mx, my: T.o.my })) === 1) {
-          const { dc } = climbInfo(T.o)
-          const bb = climbBonus(c)
-          const [r] = await get().roll([20], bb)
-          const dice = climbHurt(r! + bb, dc)
-          if (!dice) await say(`${an} climbs onto ${tn} (${r! + bb} vs ${dc}): a clean climb`)
-          else {
-            const dmg = (await get().roll(Array<number>(dice).fill(6), 0)).reduce((x, y) => x + y, 0) * SC
-            const cc = get().tables.chars[A.id] as Sheet
-            const hp = Math.max(0, (cc.hp as number) - dmg)
-            await get().updateCharacter(A.id, { hp, ...fatigueFromDamage(cc, dmg, hp), ...(hp ? {} : { mt: '', mon: null }) }, `Hurt climbing ${tn}: -${dmg} HP`)
-            await say(`${an} gets onto ${tn} but misses the climb (${r! + bb} vs ${dc}) and takes ${dmg} damage${hp ? '' : ', and falls'}`)
-          }
-        }
-      } else if (k === 'push' && near && tz === 1) {
-        if ((await act(1, `Pushed ${tn}`)) === 1) {
-          const t = get().tables
-          const r = pushResult(A, T, grid(t.maps as Maps, currentMapId(t, get())), taken)
-          if (r.kind === 'moved') {
-            await upd(T, { mx: r.x, my: r.y }, `Pushed by ${an}`)
-            await say(`${an} pushes ${tn} back (STR contest)`)
-          } else if (r.kind === 'wall') {
-            if (T.e) await get().updateEnemy(T.id, { stun: true, rec: true })
-            else await get().updateCharacter(T.id, { stn: true }, 'Slammed into a wall: STUNNED')
-            await say(`${an} slams ${tn} into the wall: stunned!`)
-          } else await say(`${an} tries to push ${tn} but something blocks the way`)
-        }
-      } else if (k === 'pick' && near && T.e && T.o.stun && tz === 1 && !A.e) {
-        if ((await act(2, `Picked up ${tn}`)) === 1) {
-          await get().updateEnemy(T.id, { hd: A.key, mx: c.mx, my: c.my })
-          await say(`${an} picks up the stunned ${tn}`)
-        }
-      } else if (k === 'throw' && T.e && !A.e) {
-        const en = get().tables.enemies
-        const hid = Object.keys(en).find((x) => en[x]!.hd === A.key)
-        const H = hid ? en[hid] : undefined
-        if (H && hid !== T.id && Math.max(Math.abs((T.o.mx as number) - (c.mx as number)), Math.abs((T.o.my as number) - (c.my as number))) <= 5 && (await act(2, `Threw ${H.name}`)) === 1) {
-          const t = get().tables
-          const land = throwLanding(T, grid(t.maps as Maps, currentMapId(t, get())), taken)
-          await get().updateEnemy(hid!, land ? { hd: null, mx: land[0], my: land[1] } : { hd: null })
-          await say(`${an} hurls ${H.name} at ${tn}!`)
-          await poise(T.id, 3 * SC)
-        }
-      }
-      set({ menu: null })
+      enemyActed = null
+      await actOnce(k, i)
+      if (enemyActed) await countEnemyAction(enemyActed)
     },
 
     qte: null,
@@ -478,6 +506,9 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
     closeMoveCard: () => set({ moveCard: null }),
   }
 }
+
+/** A monster's actions on its own turn. */
+export const MONSTER_ACTIONS = 2
 
 /** A Dodge Roll (DEX) or Parry (STR) save bonus: the stat modifier plus worn rings and amulets. */
 export const saveBonus = (c: Record<string, unknown>, kind: string) =>

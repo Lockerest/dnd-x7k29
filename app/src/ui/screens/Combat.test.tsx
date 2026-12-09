@@ -52,16 +52,12 @@ describe('the action menu', () => {
     expect(actions.act).toHaveBeenCalledWith('ab', expect.any(Number))
   })
 
-  it("a monster's special attack asks for its name; no name closes the menu", () => {
+  it("a monster's menu: light attack and its skills only (no heavy, area, special or push)", () => {
     const actions = { act: vi.fn(), closeMenu: vi.fn() }
-    const ask = vi.fn().mockReturnValueOnce('Tail Swipe').mockReturnValueOnce(null)
-    render(<ActionMenu tables={tables()} dm menu={{ a: 'e:w', t: 'c:a' }} actions={actions} ask={ask} />)
-    const sp = screen.getByText(/Special attack/)
-    fireEvent.click(sp)
-    expect(ask).toHaveBeenCalledWith('Name of the special attack?')
-    expect(actions.act).toHaveBeenCalledWith('sp', 'Tail Swipe')
-    fireEvent.click(sp)
-    expect(actions.closeMenu).toHaveBeenCalledTimes(1)
+    render(<ActionMenu tables={tables()} dm menu={{ a: 'e:w', t: 'c:a' }} actions={actions} />)
+    expect(screen.queryByText(/Special attack|Heavy attack|Area attack|Push/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /Light attack/ }))
+    expect(actions.act).toHaveBeenCalledWith('l', undefined)
   })
 
   it("a monster's skills show their icons when they have one", () => {
@@ -71,15 +67,6 @@ describe('the action menu', () => {
     expect(screen.getByRole('button', { name: /Bite/ }).querySelector('img')).toHaveAttribute('src', 'data:bite')
     expect(screen.getByRole('button', { name: /Howl/ }).querySelector('img')).toBeNull()
     expect(screen.getByRole('button', { name: /Light attack/ }).querySelector('img')).toBeNull()
-  })
-
-  it("uses the browser's box by default", () => {
-    const actions = { act: vi.fn(), closeMenu: vi.fn() }
-    const p = vi.spyOn(window, 'prompt').mockReturnValue('Roar')
-    render(<ActionMenu tables={tables()} dm menu={{ a: 'e:w', t: 'c:a' }} actions={actions} />)
-    fireEvent.click(screen.getByText(/Special attack/))
-    expect(actions.act).toHaveBeenCalledWith('sp', 'Roar')
-    p.mockRestore()
   })
 })
 
