@@ -312,6 +312,7 @@ export function Game({
     drawnIcons: tables.drawnIcons,
     picture: (k) => portraits[k.slice(2)] ?? icons[k.slice(2)] ?? null,
     shownMap: mapId,
+    backdrop: mapImages[mapId ?? ''] ?? null,
     cols: Number((tables.maps[mapId ?? ''] as { cols?: number } | undefined)?.cols) || 24,
     engine: soundEngine,
     themeVersion,

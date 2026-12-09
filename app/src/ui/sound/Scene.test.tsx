@@ -24,6 +24,7 @@ const show = (o: Partial<SceneProps> & { scene?: SceneProps['scene'] } = {}) => 
       abilityImages={o.abilityImages ?? {}}
       drawnIcons={o.drawnIcons ?? false}
       picture={o.picture ?? (() => null)}
+      backdrop={o.backdrop}
       onDone={onDone}
       setTimer={(f, ms) => timers.push([f, ms])}
     />,
@@ -32,6 +33,15 @@ const show = (o: Partial<SceneProps> & { scene?: SceneProps['scene'] } = {}) => 
 }
 
 describe('the attack scene', () => {
+  it('shows the battle map blurred behind the fighters, flat or in 2.5D', () => {
+    const flat = show({ backdrop: 'data:map' }).scn
+    expect(flat.querySelector('.stage > .bd')).toHaveStyle({ backgroundImage: 'url("data:map")' })
+    cleanup()
+    const deep = show({ s25: true, backdrop: 'data:map' }).scn
+    expect([...deep.querySelector('.cam')!.children].slice(0, 4).map((e) => e.className)).toEqual(['bd', 'mid', 'flr', 'dust'])
+    expect(deep.querySelector('.stage > .bd')).toBeNull()
+  })
+
   it('a plain slash: caption, both figures (initials without pictures), the hit number; fades and ends on time', () => {
     const { scn, timers, onDone } = show()
     expect(screen.getByRole('img', { name: 'Lyra attacks Wolf' })).toBe(scn)

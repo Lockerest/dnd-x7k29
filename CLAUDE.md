@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.59.0)
+## Status (Dec 2026, version 1.59.1)
 - REVIEW PROGRESS (Dec 8): he finished reading Svartalfheim ("it's great"), now on Vanaheim (loves the Niflheim vs Vanaheim contrast:
   open misery vs a smiling paradise in denial). French versions come after he approves them all.
   Dec 8: VANAHEIM REBUILT to 19 beats (his note: quarters felt like gate -> Sorana -> boss): each quarter = way in, secret + choice,
@@ -99,6 +99,9 @@ the game's identity, art style and working habits the same from one chat to the 
   section (Calden: kill/leave/feed/carry; feed the Exiled Castellan = twins fight together), Svartalfheim a choices section. STORY PDFs:
   covers made in Python (storypdf/covers.py in the scratchpad: procedural blurred region scene + Cinzel matte-gold title), docs exported
   with Claude_Docs export (pdf, letter); remake a region's PDF when its doc changes.
+- 1.59.1 (Dec 8): attack scene backdrop = the shown battle map blurred (Scene backdrop prop, EffectsOptions.backdrop from Game's
+  mapImages[mapId]); synthwave purple sky + gold grid floor removed, warm dark stage + drifting dust instead. He confirmed live sync feels
+  instant. He asked about 3D animated attacks from the Tripo models: answered (possible but costly; not built).
 - 1.59.0 (Dec 8): LIVE SYNC (his ask: 2-3 s delay between screens). db/live.ts: withPoke wraps the Db (Game.tsx setConn) so every
   put/patch/post/del then PUTs meta/tick {".sv":"timestamp"}; watchPokes follows meta/tick with EventSource (Firebase streaming) and
   startSync's live option refreshes at once (a poke mid-refresh queues one more run). The 3 s poll stays as the fallback (classic page

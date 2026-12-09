@@ -32,6 +32,8 @@ export type EffectsOptions = {
   abilityImages: Record<string, string>
   drawnIcons: boolean
   picture: (key: string) => string | null
+  /** The battle map on screen (its picture), shown blurred behind attack scenes. */
+  backdrop?: string | null
   /** The map shown here and its columns, for where the wave starts. */
   shownMap: string | null
   cols: number
@@ -314,6 +316,7 @@ export function useEffectsPlayer(o: EffectsOptions) {
       abilityImages={o.abilityImages}
       drawnIcons={o.drawnIcons}
       picture={o.picture}
+      backdrop={o.backdrop}
       onDone={() => setScenes((q) => q.slice(1))}
     />
   )

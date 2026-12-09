@@ -18,6 +18,8 @@ export type SceneProps = {
   drawnIcons: boolean
   /** A token's picture by its key ("c:id" or "e:id"). */
   picture: (key: string) => string | null
+  /** The battle map on screen, blurred behind the fighters (none: a plain dark stage). */
+  backdrop?: string | null
   onDone: () => void
   /** Timers (tests pass fake ones). */
   setTimer?: (f: () => void, ms: number) => unknown
@@ -35,7 +37,7 @@ function Figure({ k, name, cls, picture }: { k: string; name: string; cls: strin
   )
 }
 
-export function SceneOverlay({ scene: f, s25, board, abilityImages, drawnIcons, picture, onDone, setTimer = (fn, ms) => setTimeout(fn, ms) }: SceneProps) {
+export function SceneOverlay({ scene: f, s25, board, abilityImages, drawnIcons, picture, backdrop, onDone, setTimer = (fn, ms) => setTimeout(fn, ms) }: SceneProps) {
   const [out, setOut] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -119,6 +121,7 @@ export function SceneOverlay({ scene: f, s25, board, abilityImages, drawnIcons, 
   return (
     <div ref={ref} className={`scn${s25 ? ' s25' : ''}${out ? ' out' : ''}`} role="img" aria-label={`${f.an || ''} attacks ${f.tn || ''}`}>
       <div className="stage">
+        {backdrop && !s25 && <div className="bd" style={{ backgroundImage: `url("${backdrop}")` }} />}
         <div className="cap">
           {f.an || ''} ➜ {f.tn || ''}
           {f.l ? ` · ${f.l}` : ''}
@@ -126,10 +129,17 @@ export function SceneOverlay({ scene: f, s25, board, abilityImages, drawnIcons, 
         {s25 ? (
           <>
             <div className="cam">
-              <div className="sky" />
-              <div className="far" />
+              {backdrop ? (
+                <div className="bd" style={{ backgroundImage: `url("${backdrop}")` }} />
+              ) : (
+                <>
+                  <div className="sky" />
+                  <div className="far" />
+                </>
+              )}
               <div className="mid" />
               <div className="flr" />
+              <div className="dust" />
               {body}
             </div>
             <div className="vig" />

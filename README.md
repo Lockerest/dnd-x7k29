@@ -205,6 +205,7 @@ npm run build
    Ally switch: any enemy sheet can be flipped to "Side: ally" (green token, players can't target it, auto turns and solo mode leave it to the GM); Azuri, the Wingless (Jotunheim, sparring test) added to the bestiary (1.58.0).
    Azuri's own move icons, painted from her portrait (1.58.1).
    Faster sync: every save stamps meta/tick and every screen follows it live, so changes show on the other screens in well under a second (the 3-second refresh stays as a fallback) (1.59.0).
+   Attack scenes: the purple synthwave stage and its scrolling gold grid are gone; the scene now shows the battle map on screen, blurred, behind the fighters, with drifting dust (a dark warm stage when no map is shown) (1.59.1).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

@@ -462,25 +462,27 @@ textarea {
 .scn .abadge span.nm{font:700 12px "Source Sans 3",sans-serif;color:#fc6;text-shadow:0 2px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .scn{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);animation:scin .25s both;pointer-events:none}
 .scn.out{animation:scout .4s both}
-.scn .stage{position:relative;width:min(92vw,640px);height:min(58vh,380px);background:linear-gradient(#1d1b33,#0b0b14 74%,#2b2015 74%);border:3px solid var(--ac);border-radius:12px;overflow:hidden}
-.scn.s25 .stage{background:#07060d;perspective:700px}
+.scn .stage{position:relative;width:min(92vw,640px);height:min(58vh,380px);background:linear-gradient(#2a2622,#100e0c 74%,#241b12 74%);border:3px solid var(--ac);border-radius:12px;overflow:hidden}
+.scn.s25 .stage{background:#0b0908;perspective:700px}
 .scn.s25 .cam{position:absolute;inset:0;transform-style:flat;animation:cam25 2.1s ease-in-out both;transform-origin:50% 62%}
-.scn.s25 .sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 22%,#3a2f55 0,#1a1630 38%,#07060d 80%)}
-.scn.s25 .far{position:absolute;left:-6%;right:-6%;bottom:30%;height:34%;background:#0f0d1c;clip-path:polygon(0 100%,0 62%,7% 40%,13% 58%,20% 22%,28% 55%,36% 34%,44% 60%,52% 18%,60% 52%,68% 30%,76% 58%,84% 26%,92% 54%,100% 36%,100% 100%);opacity:.9;animation:drf1 4s ease-in-out infinite alternate}
+.scn.s25 .sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 22%,#4a4036 0,#221c18 40%,#0b0908 82%)}
+.scn.s25 .far{position:absolute;left:-6%;right:-6%;bottom:30%;height:34%;background:#17120e;clip-path:polygon(0 100%,0 62%,7% 40%,13% 58%,20% 22%,28% 55%,36% 34%,44% 60%,52% 18%,60% 52%,68% 30%,76% 58%,84% 26%,92% 54%,100% 36%,100% 100%);opacity:.9;animation:drf1 4s ease-in-out infinite alternate}
 .scn.s25 .mid{position:absolute;left:-10%;right:-10%;bottom:24%;height:30%;background:radial-gradient(ellipse 30% 55% at 20% 70%,#ffffff22,transparent),radial-gradient(ellipse 35% 50% at 62% 60%,#ffffff1a,transparent),radial-gradient(ellipse 28% 45% at 90% 75%,#ffffff22,transparent);filter:blur(6px);animation:drf2 3s ease-in-out infinite alternate}
-.scn.s25 .flr{position:absolute;left:-20%;right:-20%;bottom:0;height:34%;background:linear-gradient(#171326,#0a0911);transform-origin:50% 0;overflow:hidden;border-top:1px solid #fc66}
-.scn.s25 .flr::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#f2c14e33 1px,transparent 1px),linear-gradient(90deg,#f2c14e26 1px,transparent 1px);background-size:100% 26px,64px 100%;transform:perspective(260px) rotateX(58deg);transform-origin:50% 0;animation:gscr 1.6s linear infinite}
+.scn.s25 .flr{position:absolute;left:-20%;right:-20%;bottom:0;height:34%;background:linear-gradient(#1d1712,#0b0908);transform-origin:50% 0;overflow:hidden;border-top:1px solid #fc63}
 .scn.s25 .fig img{border:none;border-radius:0;box-shadow:none;background:none;-webkit-mask-image:radial-gradient(ellipse 60% 66% at 50% 40%,#000 42%,transparent 100%);mask-image:radial-gradient(ellipse 60% 66% at 50% 40%,#000 42%,transparent 100%);animation:brth 2.6s ease-in-out infinite;transform-origin:50% 100%}
 .scn.s25 .fig .em{border:none;background:radial-gradient(circle,#ffffff22,transparent 70%)}
 .scn.s25 .fig::after{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:14px;background:radial-gradient(ellipse,#000b,transparent 70%);z-index:-1}
 .scn.s25 .fig{width:min(29%,164px);bottom:30%}
 .scn.s25 .fx{width:min(29%,164px);bottom:30%}
 .scn.s25 .fig::after{display:none}
-.scn.s25 .mist{position:absolute;left:0;right:0;bottom:27%;height:12%;background:linear-gradient(transparent,#1a1630cc 60%,#0a0911ee);filter:blur(3px);pointer-events:none;z-index:3}
+.scn.s25 .mist{position:absolute;left:0;right:0;bottom:27%;height:12%;background:linear-gradient(transparent,#2a221bcc 60%,#0b0908ee);filter:blur(3px);pointer-events:none;z-index:3}
 .scn .fxg{position:absolute;bottom:52%;left:20%;width:84px;height:84px;opacity:0;pointer-events:none;z-index:4;filter:drop-shadow(0 0 10px var(--gc,#fc6)) drop-shadow(0 0 22px var(--gc,#fc6))}
 .scn .fxg svg{width:100%;height:100%;fill:none;stroke:var(--gc,#fc6);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .scn .fxg.fly{animation:gfly 1.05s .3s both}
 .scn .fxg.pop{left:66%;animation:gpop .7s .55s both}
+.scn .bd{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(5px) brightness(.55) saturate(1.15);animation:bdz 3.2s ease-out both}
+.scn.s25 .bd~.flr{background:linear-gradient(#0000,#000b);border-top:none}
+.scn.s25 .dust{position:absolute;inset:0;background-image:radial-gradient(#fff7 1px,transparent 1.6px),radial-gradient(#fc69 1px,transparent 1.6px);background-size:90px 110px,140px 160px;background-position:0 0,40px 60px;animation:dust 6s linear infinite;opacity:.55;pointer-events:none}
 .scn.s25 .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#000b 100%);pointer-events:none}
 .scn.s25 .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flsh .5s .55s both;pointer-events:none}
 .scn.s25 .cap{z-index:5}
@@ -526,7 +528,8 @@ textarea {
 @keyframes cam25{0%{transform:scale(1.02) translateX(1.5%)}45%{transform:scale(1.05) translateX(-1%)}52%{transform:scale(1.13) translateX(0)}60%{transform:scale(1.07) translate(-.8%,.6%)}70%{transform:scale(1.07) translate(.6%,-.4%)}100%{transform:scale(1.04) translateX(-1.5%)}}
 @keyframes drf1{to{transform:translateX(2.2%)}}
 @keyframes drf2{from{transform:translateX(3%)}to{transform:translateX(-3%)}}
-@keyframes gscr{to{background-position:0 26px,0 0}}
+@keyframes bdz{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes dust{to{background-position:30px -110px,10px -100px}}
 @keyframes brth{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018) translateY(-.5%)}}
 @keyframes gfly{0%{opacity:0;left:20%;transform:scale(.4) rotate(-20deg)}15%{opacity:1;transform:scale(1) rotate(0)}62%{opacity:1;left:64%;transform:scale(1.1)}74%{opacity:1;left:66%;transform:scale(2)}100%{opacity:0;left:66%;transform:scale(2.8)}}
 @keyframes gpop{0%{opacity:0;transform:scale(.3) rotate(-25deg)}30%{opacity:1;transform:scale(1.7) rotate(0)}100%{opacity:0;transform:scale(2.6)}}
