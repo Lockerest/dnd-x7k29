@@ -6,7 +6,8 @@ import { boardIndex, boardOrDefault, type Board } from '../logic/board'
 import { altarsOf, bonfiresOf, nearSpot, revealAround, waveCenter, type MapData } from '../logic/geometry'
 import { abilityLocked, altarRest, bonfireRest, healAmount, isMyTurn, payForAbility, respawnPatches, revive, type Sheet } from '../logic/sheet'
 import { approvedIds } from '../logic/characters'
-import { parseDice } from '../logic/text'
+import { parseDice, shortText } from '../logic/text'
+import { BLOOD_MARK } from '../logic/bloodMark'
 import { gearBonus } from '../data/gear'
 import { bonusOf, clamp, proficiency } from '../logic/stats'
 import type { GameState, Tables } from './store'
@@ -158,6 +159,16 @@ export function sheetActions(get: Get, set: Set_, save: Save, now: () => number,
         const bb = bonusOf(c, check.b) + proficiency(c)
         const [r] = await get().roll([20], bb)
         await get().log(`${c.name} tries ${name}: ${r! + bb}`)
+      } else {
+        // Everything else (marks, stances, buffs) is applied by the GM: say what was used and what it does.
+        const b = boardOrDefault(tables.board as Board | null)
+        const e = Object.values(b).find((x) => x?.n === name)
+        const what = e ? e.sd || shortText(e.t) : ''
+        await get().log(`${c.name} uses ${name}${what ? `: ${what}` : ''}`)
+        if (name === BLOOD_MARK) {
+          set({ marking: id })
+          get().notice('Blood Mark: tap the enemy to mark (within 6 squares).')
+        }
       }
     },
   }

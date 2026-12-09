@@ -30,6 +30,7 @@ import {
   readied,
   saveResult,
   skillAttack,
+  saveOf,
   throwLanding,
   type Attack,
   type U,
@@ -41,6 +42,7 @@ import { unitOf } from '../logic/initiative'
 import { isMyTurn, type Sheet } from '../logic/sheet'
 import { spend } from '../logic/stamina'
 import { mod } from '../logic/stats'
+import { MARK_HEAL, marked } from '../logic/bloodMark'
 import { grid, occupant, type Maps } from '../logic/table'
 import { parseDice } from '../logic/text'
 import type { EnemySkill } from '../logic/types'
@@ -107,7 +109,18 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
     if (p.stun) await say(`${e!.name} is staggered!`)
   }
 
-  const applyDamage = async (a: U, t: U, dmg: number, inf: Attack) => {
+  const applyDamage = async (a: U, t: U, dmg0: number, inf: Attack) => {
+    let dmg = dmg0
+    // Blood Mark: the Hexblade's hits on her marked enemy deal +1d4 and heal her 20.
+    const tb = get().tables
+    const bm = !a.e && t.e && marked(a.o as Sheet, t.id, tb.enemies[t.id], tb.ini as Initiative | null)
+    if (bm) {
+      const [x] = await get().roll([4], 0)
+      dmg += x! * SC
+      const cc = get().tables.chars[a.id]!
+      await get().updateCharacter(a.id, { hp: Math.min((cc.hp as number) + MARK_HEAL, (cc.maxHp as number) ?? Infinity) }, `Blood Mark: healed ${MARK_HEAL}`)
+      await say(`Blood Mark: +${x! * SC} damage on ${t.o.name}, ${a.o.name} heals ${MARK_HEAL}`)
+    }
     const ts = now()
     const r = hitChanges(a, t, dmg, !!inf.heavy, get().tables.enemies, ts)
     await fx(fxEvent(a, t, inf, 'hit', dmg, !!inf.crit))
@@ -234,6 +247,40 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       return deal(crit, 1, true)
     }
 
+    if (inf.sv && !t.e) {
+      // A save move: no attack roll, the hero rolls the named save against 10 + the monster's attack bonus.
+      const st = inf.sv.stat
+      const bb = mod(t.o[st] as number | undefined)
+      const [r] = await get().roll([20], bb)
+      const dc = 10 + inf.tb
+      const ok = r! + bb >= dc
+      const head = `${an} uses ${inf.label} on ${tn}: ${st.toUpperCase()} save ${r! + bb} vs ${dc}`
+      const on = inf.sv.on
+      if (!ok) {
+        await say(`${head}: fails, full damage${on === 'effect' ? ' and the effect' : ''}`)
+        return deal(false, 1, true)
+      }
+      if (on === 'half') {
+        await say(`${head}: success, half damage`)
+        return deal(false, 0.5)
+      }
+      if (on === 'effect') {
+        await say(`${head}: success, the damage lands but not the effect`)
+        return deal(false, 1, true)
+      }
+      await scene('dodge')
+      return say(`${head}: success, no damage`)
+    }
+    if (inf.rider && !t.e) {
+      // The hit lands as usual; then the hero rolls the save the move names for its effect.
+      const st = inf.rider.stat
+      const out = { ...inf, rider: null }
+      await resolve(a, t, out)
+      const bb = mod(t.o[st] as number | undefined)
+      const [r] = await get().roll([20], bb)
+      const dc = 10 + inf.tb
+      return say(`${tn} ${st.toUpperCase()} save vs ${inf.label}: ${r! + bb} vs ${dc}: ${r! + bb >= dc ? 'resists the effect' : 'fails: apply the effect (if the move hit)'}`)
+    }
     if (inf.auto) {
       await say(`${an} uses ${inf.label} on ${tn}${inf.area ? ' (area attack: a readied Dodge Roll can avoid it)' : ' (targeted, no attack roll)'}`)
       return inf.area ? onHit(10, 10 + (inf.tb || 4)) : onHit(0, 0)
@@ -359,7 +406,12 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
     } else if (k === 'sk' && A.e) {
       const sk = sk0
       if (!sk) return
-      if (dm && tables.solo) set({ moveCard: { from: String(an), to: sk.t === 'a' ? 'everyone in reach' : String(tn), n: sk.n, text: moveText(Object.values(c.sk as Record<string, EnemySkill>).map((x) => x.n), sk.n) } })
+      const text = moveText(Object.values(c.sk as Record<string, EnemySkill>).map((x) => x.n), sk.n)
+      if (dm && tables.solo) set({ moveCard: { from: String(an), to: sk.t === 'a' ? 'everyone in reach' : String(tn), n: sk.n, text } })
+      // A move whose text asks for a save: with no attack roll the save decides the damage; after an attack roll it decides the effect.
+      const svr = saveOf(text)
+      const withRoll = /attack roll/i.test(text) && !/no attack roll/i.test(text)
+      const svx = svr ? (withRoll ? { rider: svr } : { sv: svr }) : {}
       const r = Number(sk.r) || 1
       if (harmlessSkill(sk)) {
         const chars = get().tables.chars as Record<string, Sheet>
@@ -384,14 +436,14 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
         for (const id of approvedIds(get().tables.chars)) {
           const tt = ent(`c:${id}`)!
           if ((tt.o.hp as number) <= 0 || tt.o.mx == null) continue
-          if (gap(A, tt) <= Math.max(1, Number(sk.r) || 2)) await resolve(A, tt, { ...skillAttack(c, sk, 99, true), area: true })
+          if (gap(A, tt) <= Math.max(1, Number(sk.r) || 2)) await resolve(A, tt, { ...skillAttack(c, sk, 99, true), area: true, ...svx })
         }
         return
       }
       if (gap(A, T) > r) return get().notice(`Out of range: ${sk.n} reaches ${r} square(s).`)
       set({ menu: null })
       enemyActed = A.key
-      await resolve(A, T, skillAttack(c, sk, r, !!sk.a))
+      await resolve(A, T, { ...skillAttack(c, sk, r, !!sk.a), ...svx })
       return
     } else if (k === 'aoe' && A.e) {
       const inf = areaAttack(c)

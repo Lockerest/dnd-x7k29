@@ -364,7 +364,9 @@ test('using abilities: stamina, actions, turns, Golden HP costs and reactions', 
       s.getState().applySnapshot({ ...s.getState().tables, board })
       await s.getState().castAbility('a', ab[0], ab[1], ab[3] === 'r')
     })
-    expect(noTs(noRestFlag(mine)), JSON.stringify({ c, ab })).toEqual(noTs(theirs))
+    // The new app also logs what a plain ability does (1.61.0); the page did not.
+    const said = (w: W) => w[1] === 'rolls' && / uses /.test(String((w[2] as { ev?: string } | undefined)?.ev))
+    expect(noTs(noRestFlag(mine.filter((w) => !said(w)))), JSON.stringify({ c, ab })).toEqual(noTs(theirs))
   }
   expect(pressed).toBeGreaterThan(20)
 })
@@ -463,7 +465,9 @@ test('healing and check abilities roll their dice and apply the result', async (
     // The page shows its dice first, then applies the result.
     await expect.poll(async () => (await legacy.run<W[]>('__w')).filter(([, p]) => p !== 'meta').length, { timeout: 15000 }).toBe(mine.length)
     const theirs = (await legacy.run<W[]>('__w')).filter(([, p]) => p !== 'meta')
-    expect(noTs(noRestFlag(mine)), JSON.stringify({ c, ab })).toEqual(noTs(theirs))
+    // The new app also logs what a plain ability does (1.61.0); the page did not.
+    const said = (w: W) => w[1] === 'rolls' && / uses /.test(String((w[2] as { ev?: string } | undefined)?.ev))
+    expect(noTs(noRestFlag(mine.filter((w) => !said(w)))), JSON.stringify({ c, ab })).toEqual(noTs(theirs))
     done++
   }
   expect(done).toBeGreaterThan(9)

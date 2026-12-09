@@ -617,6 +617,60 @@ describe('odds and ends', () => {
     expect(evs(bash.f)[0]).toBe('Wolf uses Bash on Lyra (targeted, no attack roll)')
   })
 
+  it('save moves: the hero rolls the named save vs 10 + its attack bonus instead of an attack roll', async () => {
+    const sk = {
+      f: { n: 'Frostbite Cleave', d: '3d8', r: 2, t: 'a' as const },
+      v: { n: 'Silencing Verse', d: '1d8', r: 6, t: 's' as const },
+      m: { n: 'Marrow Trample', d: '2d8', r: 1, t: 's' as const },
+      n: { n: 'Thread Needle', d: '2d6', r: 3, t: 's' as const },
+    }
+    const run = async (i: string, h: Partial<Sheet>) => {
+      const x = setup({ chars: { a: hero({ hp: 300, maxHp: 300, ...h }) }, enemies: { w: wolf({ sk }) } }, { rand: 0.6 })
+      x.s.getState().openMenu('e:w', 'c:a')
+      await x.s.getState().act('sk', i)
+      const hp = x.f.writes.filter((w) => w[1] === 'chars/a').map((w) => (w[2] as { hp?: number }).hp).filter((v) => v != null)
+      return { ev: evs(x.f), hp: hp.at(-1) }
+    }
+    // d20 rolls 13 (rand 0.6), d8s roll 5: DC 14.
+    const fail = await run('f', { dex: 10 })
+    expect(fail.ev).toContain('Wolf uses Frostbite Cleave on Lyra: DEX save 13 vs 14: fails, full damage')
+    expect(fail.hp).toBe(150)
+    const half = await run('f', { dex: 12 })
+    expect(half.ev).toContain('Wolf uses Frostbite Cleave on Lyra: DEX save 14 vs 14: success, half damage')
+    expect(half.hp).toBe(225)
+    const none = await run('v', { wis: 12 })
+    expect(none.ev).toContain('Wolf uses Silencing Verse on Lyra: WIS save 14 vs 14: success, no damage')
+    expect(none.hp).toBeUndefined()
+    const effFail = await run('m', {})
+    expect(effFail.ev).toContain('Wolf uses Marrow Trample on Lyra: STR save 15 vs 14: success, the damage lands but not the effect')
+    const effMiss = await run('m', { str: 8 })
+    expect(effMiss.ev).toContain('Wolf uses Marrow Trample on Lyra: STR save 12 vs 14: fails, full damage and the effect')
+    const rider = await run('n', { str: 8 })
+    expect(rider.ev.at(-1)).toBe('Lyra STR save vs Thread Needle: 12 vs 14: fails: apply the effect (if the move hit)')
+    const riderOk = await run('n', {})
+    expect(riderOk.ev.at(-1)).toBe('Lyra STR save vs Thread Needle: 15 vs 14: resists the effect')
+  })
+
+  it('Blood Mark: her hits on the marked enemy deal +1d4 and heal her 20, until it ends or the enemy falls', async () => {
+    const run = async (h: Partial<Sheet>, ini?: Tables['ini']) => {
+      const x = setup({ chars: { a: hero({ hp: 30, maxHp: 50, ...h }) }, enemies: { w: wolf({ hp: 300, max: 300 }) }, ...(ini ? { ini } : {}) }, { rand: 0.6 })
+      x.s.getState().openMenu('c:a', 'e:w')
+      await x.s.getState().act('l')
+      return { ev: evs(x.f), a: x.s.getState().tables.chars.a! }
+    }
+    const on = await run({ bm: 'w', bmr: 3 })
+    expect(on.ev).toContain('Blood Mark: +30 damage on Wolf, Lyra heals 20')
+    expect(on.a.hp).toBe(50)
+    const full = await run({ bm: 'w', bmr: 3, hp: 45 })
+    expect(full.a.hp).toBe(50)
+    const noMax = await run({ bm: 'w', bmr: 3, maxHp: undefined })
+    expect(noMax.a.hp).toBe(50)
+    const over = await run({ bm: 'w', bmr: 3 }, { ph: 'go', t: 0, r: 4, l: [{ k: 'c:a' }, { k: 'e:w' }] })
+    expect(over.ev.join()).not.toContain('Blood Mark')
+    const other = await run({ bm: 'x', bmr: 3 })
+    expect(other.ev.join()).not.toContain('Blood Mark')
+  })
+
   it('a monster without skills, a harmless area skill with no reach, refused mounts and pick-ups', async () => {
     const plain = setup({ chars: { a: hero() }, enemies: { w: wolf() } })
     plain.s.getState().openMenu('e:w', 'c:a')

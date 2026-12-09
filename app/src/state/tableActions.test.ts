@@ -248,3 +248,30 @@ describe('jumping off a monster', () => {
     expect(f.writes[0]![2]).toMatchObject({ mx: 7, my: 5 })
   })
 })
+
+describe('Blood Mark: the next tap picks the enemy', () => {
+  const t = { chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 9, mx: 3, my: 1 }, f: { name: 'Far', hp: 9, mx: 9, my: 7 } } }
+  it('marks an enemy within 6 squares for 3 rounds', async () => {
+    const { s, f } = setup(t)
+    s.setState({ marking: 'a' })
+    expect(await s.getState().tapMap(3, 1, null)).toBeNull()
+    expect(f.writes[0]![2]).toMatchObject({ bm: 'w', bmr: 3, log: ['Blood Mark on Wolf'] })
+    expect(f.writes[1]![2]).toMatchObject({ ev: 'Lyra marks Wolf with Blood Mark for 3 rounds: her hits on it deal +1d4 and heal her 20' })
+    expect(s.getState().marking).toBeNull()
+  })
+  it('loses the mark on an empty square, a hero, a far enemy or a missing hero', async () => {
+    for (const [x, y, me, msg] of [
+      [5, 5, 'a', 'no enemy there'],
+      [1, 1, 'a', 'no enemy there'],
+      [9, 7, 'a', 'more than 6 squares'],
+      [3, 1, 'zz', 'no enemy there'],
+    ] as const) {
+      const { s, f } = setup(t)
+      s.setState({ marking: me })
+      await s.getState().tapMap(x, y, null)
+      expect(s.getState().error).toContain(msg)
+      expect(f.writes).toEqual([])
+      expect(s.getState().marking).toBeNull()
+    }
+  })
+})

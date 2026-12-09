@@ -223,9 +223,23 @@ describe('using abilities', () => {
     await s.getState().castAbility('a', 'Smoke', 2, false)
     await s.getState().castAbility('b', 'Smoke', 2, false)
     await s.getState().castAbility('zz', 'Smoke', 2, false)
-    expect(f.writes).toEqual([['PATCH', 'chars/a', { st: 30, used: 1, ua: true, log: ['Used Smoke (-20 St)'] }]])
+    expect(f.writes).toEqual([
+      ['PATCH', 'chars/a', { st: 30, used: 1, ua: true, log: ['Used Smoke (-20 St)'] }],
+      ['POST', 'rolls', { ev: 'Lyra uses Smoke', ts: 100000 }],
+    ])
     await s.getState().castAbility('a', 'Smoke (Golden)', 1, false)
-    expect(f.writes[1]![2]).toMatchObject({ st: 20, hp: 50, used: 2 })
+    expect(f.writes[2]![2]).toMatchObject({ st: 20, hp: 50, used: 2 })
+  })
+
+  it('says what a plain ability does, and Blood Mark waits for a tap on the enemy', async () => {
+    const b2: Board = { ...board, m: { n: 'Blood Mark', k: 'util', c: 1, sd: 'Mark one enemy' }, v: { n: 'Veil', k: 'util', c: 1, t: 'Hide in shadow. More words here.' } }
+    const { s, f } = setup({ chars: { a: hero() }, board: b2 }, { role: 'player', me: 'a' })
+    await s.getState().castAbility('a', 'Blood Mark', 1, false)
+    expect(f.writes[1]![2]).toMatchObject({ ev: 'Lyra uses Blood Mark: Mark one enemy' })
+    expect(s.getState().marking).toBe('a')
+    expect(s.getState().error).toMatch(/tap the enemy/)
+    await s.getState().castAbility('a', 'Veil', 1, false)
+    expect((f.writes.at(-1)![2] as { ev: string }).ev).toMatch(/^Lyra uses Veil: Hide in shadow/)
   })
 
   it("a readied Dodge Roll counts toward the Defier's Rules dodge ladder (only with that switch on)", async () => {

@@ -266,7 +266,7 @@ test('a player uses their sheet in the new app; the GM on the live page sees the
   await expect.poll(() => db.get('tables/dragon42/chars/p1/st')).toBe(100)
   await expect.poll(() => db.get('tables/dragon42/enemies/w/hp'), { timeout: 10_000 }).toBe(30)
   const events = () => Object.values((db.get('tables/dragon42/rolls') as object) || {}).map((r: { ev?: string; wave?: object }) => r.ev ?? (r.wave ? 'wave' : '?'))
-  await expect.poll(events).toEqual(['wave', 'The Golden Wave sweeps across the land...', 'The monsters return to their posts (unique foes stay dead)'])
+  await expect.poll(events).toEqual(['Lyra uses Dodge Roll', 'wave', 'The Golden Wave sweeps across the land...', 'The monsters return to their posts (unique foes stay dead)'])
 
   // The GM, still on the live page, sees the same sheet.
   await gm.addInitScript(() => localStorage.setItem('st', '{"pin":"dragon42","role":"gm","me":"gm"}'))

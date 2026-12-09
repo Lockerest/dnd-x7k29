@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.60.0)
+## Status (Dec 2026, version 1.61.0)
 - REVIEW PROGRESS (Dec 8): he finished reading Svartalfheim ("it's great"), now on Vanaheim (loves the Niflheim vs Vanaheim contrast:
   open misery vs a smiling paradise in denial). French versions come after he approves them all.
   Dec 8: VANAHEIM REBUILT to 19 beats (his note: quarters felt like gate -> Sorana -> boss): each quarter = way in, secret + choice,
@@ -99,6 +99,13 @@ the game's identity, art style and working habits the same from one chat to the 
   section (Calden: kill/leave/feed/carry; feed the Exiled Castellan = twins fight together), Svartalfheim a choices section. STORY PDFs:
   covers made in Python (storypdf/covers.py in the scratchpad: procedural blurred region scene + Cinzel matte-gold title), docs exported
   with Claude_Docs export (pdf, letter); remake a region's PDF when its doc changes.
+- 1.61.0 (Dec 8, playtest: Frostbite Cleave one-shot Morgana, no save rolled): SAVES: saveOf(text) in logic/attack.ts reads "<STAT> save" from a
+  skill's text (moveText) -> on 'half' | 'none' | 'effect'. No attack roll in the text = inf.sv: the hero rolls d20 + stat mod vs 10 + ab instead of
+  the dodge prompt (half/no damage/effect-only on success, logged). Text with an attack roll = inf.rider: normal hit, then the save is rolled and
+  logged for the effect only (GM applies). Every hero ability without heal/check now logs "X uses Y: <short text>". BLOOD MARK (logic/bloodMark.ts):
+  casting sets store.marking, next map tap on an enemy within 6 marks it (sheet bm = enemy id, bmr = last round); applyDamage adds 1d4 x10 and heals
+  her 20 on hits vs the marked, standing enemy, logged. Other effects of hero abilities are still GM-applied. Next: Morgana 3D (he sends views);
+  he plays solo with Hexblade, Mystic Spearhand, Magick Archer, Fighter; a friend may make it 5 players.
 - 1.60.0 (Dec 8, from his playtest): MONSTER TURNS: Enemy.used/mvd; on its own turn in combat a monster's tap-move is limited to
   enemyReach(e,g,combat) (speed+bon minus mvd; map highlight shrinks) and adds mvd; off its turn the GM still places freely. Each monster
   action on its own turn (light attack or skill) counts (countEnemyAction in attackActions, MONSTER_ACTIONS 2); after the 2nd: log + passTurn.

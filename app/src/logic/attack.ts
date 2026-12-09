@@ -18,7 +18,21 @@ import type { AttackInfo, Enemy, EnemySkill } from './types'
 export type U = { e: boolean; id: string; o: Sheet & Enemy; key: string }
 
 /** Attack numbers plus what abilities add: auto-hit, area, critical. */
-export type Attack = AttackInfo & { auto?: number | boolean; area?: boolean; crit?: boolean }
+export type Attack = AttackInfo & { auto?: number | boolean; area?: boolean; crit?: boolean; sv?: SaveRule | null; rider?: SaveRule | null }
+
+/** A monster move the hero resists with a save. on: what a success does (half damage, no damage, or only stops the effect). */
+export type SaveRule = { stat: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'; on: 'half' | 'none' | 'effect' }
+
+/** The save a move's text asks for ("DEX save for half", "CON save: fail = full damage and ..."), or null. */
+export function saveOf(text: string): SaveRule | null {
+  const m = /\b(STR|DEX|CON|INT|WIS|CHA)\s+save/i.exec(text)
+  if (!m) return null
+  const seg = text.slice(m.index, m.index + 160)
+  const stat = m[1]!.toLowerCase() as SaveRule['stat']
+  if (/\bhalf\b(?!\s+(movement|speed))/i.test(seg)) return { stat, on: 'half' }
+  if (/fail[\s,:=]{0,4}(full damage|damage|the damage|\d+d\d+)|success,? nothing/i.test(seg)) return { stat, on: 'none' }
+  return { stat, on: 'effect' }
+}
 
 const sizeOf = (u: U) => (u.e ? u.o.sz || 1 : 1)
 

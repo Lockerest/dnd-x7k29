@@ -94,6 +94,12 @@ describe('initiative actions', () => {
     expect(evs(f).at(-1)).toBe("Round 2. It's Lyra's turn")
   })
 
+  it('a monster whose turn starts gets its movement back', async () => {
+    const { s, f } = setup({ chars, enemies: { ...enemies, w: { ...enemies.w!, mvd: 3 } }, ini: going(0) })
+    await s.getState().passTurn()
+    expect(f.writes.find((w) => w[1] === 'enemies/w')![2]).toEqual({ used: 0, mvd: 0 })
+  })
+
   it("a player ends only their own turn, and not the round's last; nothing outside combat", async () => {
     const mine = setup({ chars, enemies, ini: going(0) }, 'player', 'a')
     await mine.s.getState().passTurn()

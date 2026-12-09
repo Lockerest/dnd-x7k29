@@ -10,6 +10,8 @@ import type { Sheet } from '../logic/sheet'
 import { isMyTurn as isMyTurnFor } from '../logic/sheet'
 import { doorCheck, enemyHidden, enemyReach, grid, heroReach, nextRound, occupant, placeEnemy, spoilerValue, walk, type Maps } from '../logic/table'
 import { approvedIds } from '../logic/characters'
+import { gap } from '../logic/combat'
+import { MARK_HEAL, MARK_RANGE, MARK_ROUNDS, markEnd } from '../logic/bloodMark'
 import { currentMapId } from './sheetActions'
 import type { GameState } from './store'
 
@@ -66,6 +68,27 @@ export function tableActions(get: Get, set: Set_, save: Save): TableActions {
     for (const i of Object.keys(e)) if (e[i]!.hd === key) await get().updateEnemy(i, { mx: x, my: y })
   }
 
+  /** Blood Mark: the tapped enemy (within 6 squares of the Hexblade) is marked for 3 rounds. */
+  const markAt = async (x: number, y: number): Promise<TapResult> => {
+    const { marking, tables } = get()
+    set({ marking: null })
+    const c = tables.chars[marking!] as Sheet | undefined
+    const id = currentMapId(tables, get())
+    const t0 = occupant(tables.chars as Record<string, Sheet>, tables.enemies, id, x, y)
+    const e = t0?.[0] === 'e' ? tables.enemies[t0.slice(2)] : undefined
+    if (!c || !e) {
+      get().notice('Blood Mark: no enemy there, the mark is lost.')
+      return null
+    }
+    if (gap({ e: false, o: c }, { e: true, o: e }) > MARK_RANGE) {
+      get().notice(`Blood Mark: ${e.name} is more than ${MARK_RANGE} squares away, the mark is lost.`)
+      return null
+    }
+    await get().updateCharacter(marking!, { bm: t0!.slice(2), bmr: markEnd(tables.ini as Initiative | null) }, `Blood Mark on ${e.name}`)
+    await get().log(`${c.name} marks ${e.name} with Blood Mark for ${MARK_ROUNDS} rounds: her hits on it deal +1d4 and heal her ${MARK_HEAL}`)
+    return null
+  }
+
   /** Landing a jump off a monster: a free square within 3 squares of it. */
   const jumpTo = async (x: number, y: number): Promise<TapResult> => {
     const { jump, tables } = get()
@@ -101,6 +124,7 @@ export function tableActions(get: Get, set: Set_, save: Save): TableActions {
       const { tables, dm, session } = st
       const me = session?.me ?? ''
       if (st.jump) return jumpTo(x, y)
+      if (st.marking) return markAt(x, y)
       const mk = dm ? selected : `c:${me}`
       const sid = mk?.slice(2) ?? ''
       const isEnemy = mk?.[0] === 'e'

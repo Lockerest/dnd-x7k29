@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseDice } from './text'
 import {
+  saveOf,
   armourSoak,
   abilityExtra,
   actionMenu,
@@ -245,5 +246,16 @@ describe('monster skills', () => {
 describe("Defier's Rules armour", () => {
   it('soaks (AC - 10) x 5, never below 0; AC 12 when unknown', () => {
     expect([armourSoak(14), armourSoak(8), armourSoak()]).toEqual([20, 0, 10])
+  })
+})
+
+describe('saves named by a move', () => {
+  it('reads the stat and what a success does', () => {
+    expect(saveOf('No attack roll. DEX save for half.')).toEqual({ stat: 'dex', on: 'half' })
+    expect(saveOf('WIS save against 10 + its attack bonus: fail, damage and silenced')).toEqual({ stat: 'wis', on: 'none' })
+    expect(saveOf('DEX save against 10 + its attack bonus; fail, 2d6 and 1 Fade; success, nothing.')).toEqual({ stat: 'dex', on: 'none' })
+    expect(saveOf('CON save: fail = slowed (half movement) until the end of their turn')).toEqual({ stat: 'con', on: 'effect' })
+    expect(saveOf('STR save or knocked prone.')).toEqual({ stat: 'str', on: 'effect' })
+    expect(saveOf('A plain hit.')).toBeNull()
   })
 })

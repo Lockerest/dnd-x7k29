@@ -62,6 +62,8 @@ export type GameState = {
   setGmMap: (id: string | null) => void
   /** A hero jumping off the monster they climb: the next map tap picks where they land. */
   jump: { id: string; on: string } | null
+  /** A hero who just cast Blood Mark: the next map tap on an enemy marks it. */
+  marking: string | null
   startJump: (id: string) => void
   cancelJump: () => void
   connect: (s: Session) => void
@@ -149,6 +151,7 @@ export function createGameStore(db: () => Db | null = () => null, now: () => num
       gmMap: null,
       setGmMap: (gmMap) => set({ gmMap }),
       jump: null,
+      marking: null,
       startJump: (id) => {
         const c = get().tables.chars[id]
         if (c?.mon) set({ jump: { id, on: c.mon as string } })
@@ -156,11 +159,11 @@ export function createGameStore(db: () => Db | null = () => null, now: () => num
       cancelJump: () => set({ jump: null }),
       connect: (s) => {
         lastSig = ''
-        set({ session: s, dm: s.role === 'gm', gmMap: null, jump: null, status: 'connecting', error: '', tables: emptyTables() })
+        set({ session: s, dm: s.role === 'gm', gmMap: null, jump: null, marking: null, status: 'connecting', error: '', tables: emptyTables() })
       },
       disconnect: () => {
         lastSig = ''
-        set({ session: null, dm: false, gmMap: null, jump: null, status: 'idle', error: '', tables: emptyTables(), encounters: null })
+        set({ session: null, dm: false, gmMap: null, jump: null, marking: null, status: 'idle', error: '', tables: emptyTables(), encounters: null })
       },
       applySnapshot: (t) => {
         const sig = signature(t)
