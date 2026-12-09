@@ -80,7 +80,7 @@ the game's identity, art style and working habits the same from one chat to the 
   for a long time, so remind him to say "push" before leaving.
 
 ## Status (Dec 2026, version 1.63.1)
-- NAMES (Dec 9, his spelling): Thubacaine, Seraphyn, Vesryn; Odi'ram's son = VULCAN (named in the Muspelheim doc) (docs, app labels, notes renamed; audio ids stay thubacane/seraphin/veserin). Seraphina (Spearhand hero) unchanged.
+- NAMES (Dec 9, his spelling): Thubacaine, Seraphyn, Vesryn; Odi'ram's son = VULCAN (named in the Muspelheim doc) ; male NPCs added Dec 9: Halcyon ELDER (Lycan druid mini, wolf pelt = the first villager he sent hunting), CAPTAIN BRANN's ghost (Bestiarum Hawk Knight; appears at Alithrax's mercy death), HROLF (Alfheim fountain guard unmasked = Thulean Warrior mini, a Niflheim northman) (docs, app labels, notes renamed; audio ids stay thubacane/seraphin/veserin). Seraphina (Spearhand hero) unchanged.
 - REVIEW PROGRESS (Dec 8): he finished reading Svartalfheim ("it's great"), now on Vanaheim (loves the Niflheim vs Vanaheim contrast:
   open misery vs a smiling paradise in denial). French versions come after he approves them all.
   Dec 8: VANAHEIM REBUILT to 19 beats (his note: quarters felt like gate -> Sorana -> boss): each quarter = way in, secret + choice,
