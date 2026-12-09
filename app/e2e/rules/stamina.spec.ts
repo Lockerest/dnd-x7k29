@@ -28,8 +28,10 @@ test.describe('turn(): start of a character turn', () => {
     expect(msg).toBe('Drained while climbing: fell off, exhausted!')
   })
 
-  test('exhaustion counts down, two rounds by default', async ({ legacy }) => {
-    const [p, msg] = await legacy.run<TurnResult>('turn({st:0,rg:20,maxSt:100,exh:true})')
+  test('exhaustion counts down, one round by default (1.63.0)', async ({ legacy }) => {
+    const [p0] = await legacy.run<TurnResult>('turn({st:0,rg:20,maxSt:100,exh:true})')
+    expect(p0).toMatchObject({ exh: false, exn: 0 })
+    const [p, msg] = await legacy.run<TurnResult>('turn({st:0,rg:20,maxSt:100,exh:true,exn:2})')
     expect(p).toMatchObject({ exh: true, exn: 1 })
     expect(msg).toBe('Still exhausted (1 round left)')
   })

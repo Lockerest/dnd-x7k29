@@ -553,7 +553,8 @@ describe('<Game /> solo mode', () => {
     const { fb } = setup({
       tables: {
         dragon42: {
-          meta: { dm: h, solo: 1 },
+          meta: { dm: h, solo: 1, p5: 1 },
+          enemies: { w: { name: 'Wolf', hp: 80, max: 80 } },
           cur: 'm',
           maps: { m: { name: 'Crypt', w: 500, h: 400, cols: 10 } },
           chars: { a: { name: 'Lyra', cls: 'fighter', hp: 50, maxHp: 50, st: 50, maxSt: 100, dex: 12, mx: 2, my: 2, x10: true } },
@@ -564,6 +565,8 @@ describe('<Game /> solo mode', () => {
     type(/Table PIN/, 'dragon42')
     type(/Game Master PIN/, 'secret')
     click('Open as Game Master')
+    // A party of 5: the GM's screen raises enemy HP by 25%.
+    await vi.waitFor(() => expect(fb.get('tables/dragon42/enemies/w')).toMatchObject({ hp: 1000, max: 1000, p5: 1 })) // old sheet: x10 first, then +25%
     click(await screen.findByRole('button', { name: 'Sheet' }).then((b) => b.textContent!))
     fireEvent.change(await screen.findByLabelText('Hero name'), { target: { value: 'Bram' } })
     click('Add hero')

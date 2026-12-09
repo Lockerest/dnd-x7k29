@@ -4,6 +4,9 @@ import { SC } from '../data/rules'
 import { clamp } from './stats'
 import type { Character } from './types'
 
+
+/** Rounds a hero stays exhausted (his call, Dec 9: 1, was 2): free again at the start of the next round. */
+export const EXHAUST_ROUNDS = 1
 export type Patch = Partial<Character> & Record<string, unknown>
 
 /** Stamina cost of an ability: table cost x SC, +15% per death (max 3 deaths). */
@@ -35,7 +38,7 @@ export function startTurn(c: Character & { st: number; rg: number; maxSt: number
   const st = c.st + (c.ua ? 0 : c.rg) - drain
   let msg = c.ua ? 'New round (no stamina back: used an ability last turn)' : 'New round'
   if (c.exh) {
-    const left = (c.exn || 2) - 1
+    const left = (c.exn || EXHAUST_ROUNDS) - 1
     if (left > 0) {
       p.exh = true
       p.exn = left

@@ -79,7 +79,7 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.62.0)
+## Status (Dec 2026, version 1.63.0)
 - REVIEW PROGRESS (Dec 8): he finished reading Svartalfheim ("it's great"), now on Vanaheim (loves the Niflheim vs Vanaheim contrast:
   open misery vs a smiling paradise in denial). French versions come after he approves them all.
   Dec 8: VANAHEIM REBUILT to 19 beats (his note: quarters felt like gate -> Sorana -> boss): each quarter = way in, secret + choice,
@@ -99,14 +99,21 @@ the game's identity, art style and working habits the same from one chat to the 
   section (Calden: kill/leave/feed/carry; feed the Exiled Castellan = twins fight together), Svartalfheim a choices section. STORY PDFs:
   covers made in Python (storypdf/covers.py in the scratchpad: procedural blurred region scene + Cinzel matte-gold title), docs exported
   with Claude_Docs export (pdf, letter); remake a region's PDF when its doc changes.
+- 1.63.0 (Dec 9): EXHAUSTION lasts 1 round (EXHAUST_ROUNDS in logic/stamina.ts; same stamina costs; backup page too): free at the next round's
+  start. PARTY OF 5 (his call: +25% enemy HP, or one more unit only if he has the minis): GM button "Party: 4 heroes / 5 heroes" (meta/p5 ->
+  tables.p5); ui/usePartySize.ts (GM, live) applies logic/partySize.ts partyFixes: every enemy without p5 gets max/hp x1.25 + p5: 1 (switching
+  back divides and clears p5), so new, copied and deployed enemies are scaled once. Extra units stay his call by minis on hand.
+  MORGANA 3D (Dec 9): redone with arms down, the spine-whip coiled on her right arm with hooks in the skin (his idea); front/left/back/right via
+  Gemini (the back view had to be fixed: Gemini mirrors it, flipping fixes sides but not elbows/hands); GLB fb01780c...; whip came out
+  segmented, he'll fix it with putty. Each hero so far took 2 tries (160 credits); credits left 795. Next: Mystic Spearhand, then Magick
+  Archer, then Fighter or Warrior (front line). He should update the players' rules.txt handout (exhaustion now 1 round).
 - 1.62.0 (Dec 8): CONDITIONS automated (logic/conditions.ts): Sheet.cd = {slowed|poisoned|restrained|frightened|blinded|silenced|rotting|burning|
   staggered: rounds}; prone stays pr. Read from the move text: failClause (after "<STAT> save", cut at success/save =) on a failed save or failed
   rider save after a hit, hitClause ("On a hit ...") when the hit lands. "until they break free" = FREE (9, GM removes). startTurn ticks them (0 ->
   gone next round); slowed halves heroReach, restrained 0; poisoned/frightened/blinded = disadvantage on hero attacks; Rotting blocks flask and
   heal abilities; rot/burning 1d6x10 at round start (state/conditionTicks.ts). Map: condFx in mapSvg (SMIL: boot + purple arrow, green bubbles +
   skull, pulsing rot ring, chains, flames, 😨, 🔇, 💫, dark blind veil). GM: "Conditions" row on the status card (✕ to remove, select to add).
-  Not yet: conditions on enemies, region stacks (Stormmarked, Embers, Drag, Fade, Calcify, Slumber, Gilded) stay GM-tracked. EXHAUSTION question
-  (Dec 8): now exn 2 = lose your next turn, defenceless until the turn after; recommended 1 (defenceless until your next turn); awaiting his call.
+  Not yet: conditions on enemies, region stacks (Stormmarked, Embers, Drag, Fade, Calcify, Slumber, Gilded) stay GM-tracked. EXHAUSTION: see 1.63.0.
   SEQUEL (his idea, not this campaign): world "Andromeda"; Bahamut as Merlin-like final boss, Izat'al's dragon siblings as bosses (the Unchained
   Dynasty time dragon = eldest, foresaw it all); Bestiarum + Flesh of Gods minis.
 - 1.61.0 (Dec 8, playtest: Frostbite Cleave one-shot Morgana, no save rolled): SAVES: saveOf(text) in logic/attack.ts reads "<STAT> save" from a

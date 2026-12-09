@@ -34,8 +34,9 @@ describe('startTurn', () => {
     expect(startTurn({ ...base, cd: { slowed: 1 } })[1]).toBe('New round')
   })
   it('exactly 0 while climbing also falls', () => expect(startTurn({ ...base, st: 20, mt: 'climb' })[0].exh).toBe(true))
-  it('exhaustion counts down from 2 by default', () => {
-    const [p, msg] = startTurn({ ...base, exh: true })
+  it('exhaustion lasts 1 round by default: free again at the next round', () => {
+    expect(startTurn({ ...base, exh: true })[0]).toMatchObject({ exh: false, exn: 0 })
+    const [p, msg] = startTurn({ ...base, exh: true, exn: 2 })
     expect(p).toMatchObject({ exh: true, exn: 1 })
     expect(msg).toBe('Still exhausted (1 round left)')
   })

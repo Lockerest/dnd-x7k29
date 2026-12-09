@@ -277,7 +277,7 @@ describe('sync', () => {
   it('reads the same small paths as the live page', () => {
     expect(refreshPaths(true, 'gm').map((p) => p.path)).toContain('claims')
     expect(refreshPaths(false, 'c1').map((p) => p.path)).toContain('claims/c1')
-    expect(refreshPaths(true, 'gm')).toHaveLength(19)
+    expect(refreshPaths(true, 'gm')).toHaveLength(20)
   })
   it('migrates old maps', () => {
     expect(mapMigration({ bf: { a: { x: 1 } } })).toEqual({ v2: 1, al: [{ x: 1 }], bf: null })

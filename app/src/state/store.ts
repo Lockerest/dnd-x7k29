@@ -41,6 +41,8 @@ export type Tables = {
   mb?: boolean
   /** Solo mode (meta/solo = 1): one person plays every hero on the GM's screen and the computer plays the enemies. */
   solo?: boolean
+  /** Party of 5 (meta/p5 = 1): enemies get 25% more HP. */
+  p5?: boolean
   /** meta/aic = 0 turns the drawn ability icons off (emoji instead). */
   drawnIcons: boolean
 }

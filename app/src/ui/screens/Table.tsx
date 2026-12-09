@@ -599,7 +599,7 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
       : e
         ? `Red squares: this enemy can move up to ${(e.spd || 6) + (e.bon || 0)} squares (speed ${e.spd || 6} + bonus ${e.bon || 0}). Tap the map to move it, or tap a character to act on it.`
         : c!.exh
-          ? `Exhausted (${c!.exn || 2} rounds left): you can only move 2 squares at a time, free of stamina.`
+          ? `Exhausted (until the next round): you can only move 2 squares at a time, free of stamina.`
           : tables.combat
             ? `Combat: moving costs 1 stamina per square, ${lim} squares left this round. Green is affordable, amber means you'd run out of stamina and become exhausted.`
             : `Out of combat: move up to ${sp} squares for free (green). Tap an enemy token to attack or interact.`

@@ -41,6 +41,7 @@ export function InitiativePanel({ tables, dm, me, gmMap, actions }: InitiativePr
           </button>
           <button onClick={() => void actions.setBoardSetting('mb', !tables.mb)}>Combat rules: {tables.mb ? "Defier's Rules" : 'classic'}</button>
           <button onClick={() => void actions.setBoardSetting('solo', !tables.solo)}>Solo mode: {tables.solo ? 'on' : 'off'}</button>
+          <button onClick={() => void actions.setBoardSetting('p5', !tables.p5)}>Party: {tables.p5 ? '5 heroes (enemy HP +25%)' : '4 heroes'}</button>
         </div>
         {tables.solo && (
           <p className="note">

@@ -17,7 +17,7 @@ export type BoardActions = {
   /** GM: replaces the whole board (default or 9-class abilities). */
   replaceBoard: (b: Board) => Promise<void>
   /** GM: drawn icons on or off, and whether players see locked abilities. */
-  setBoardSetting: (setting: 'drawnIcons' | 'showAll' | 'mb' | 'solo', on: boolean) => Promise<void>
+  setBoardSetting: (setting: 'drawnIcons' | 'showAll' | 'mb' | 'solo' | 'p5', on: boolean) => Promise<void>
   /** This player equips (learn) or unequips an ability. */
   equip: (key: string, learn: boolean) => Promise<void>
   /** This player attunes an equipped Golden ability. */
@@ -107,7 +107,7 @@ export function boardActions(get: Get, set: Set_, save: Save, now: () => number 
     setBoardSetting: async (setting, on) => {
       if (!get().dm) return
       set({ tables: { ...get().tables, [setting]: on } })
-      await save((d) => d.patch('meta', { [setting === 'drawnIcons' ? 'aic' : setting === 'mb' ? 'mbg' : setting === 'solo' ? 'solo' : 'abv']: on ? 1 : 0 }))
+      await save((d) => d.patch('meta', { [setting === 'drawnIcons' ? 'aic' : setting === 'mb' ? 'mbg' : setting === 'solo' || setting === 'p5' ? setting : 'abv']: on ? 1 : 0 }))
     },
     equip: async (key, learn) => {
       const m = mine()

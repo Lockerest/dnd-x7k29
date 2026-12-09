@@ -236,7 +236,7 @@ describe('sheet buttons', () => {
     const all = characterPills(hero({ mt: 'climb', exh: true, stn: true, ddg: true, pry: true, chg: 'Meteor', ctr: true, hp: 0, dth: 2, ft: 3, pr: true, conds: 'Poisoned' }))
     expect(all.map((p) => p.text)).toEqual([
       'Mounted: -40 St/round',
-      'Exhausted · 2 rd',
+      'Exhausted · 1 rd',
       'Stunned',
       'Dodging',
       'Parrying',
@@ -248,7 +248,7 @@ describe('sheet buttons', () => {
       'Prone',
       'Poisoned',
     ])
-    expect(all.filter((p) => p.bad).map((p) => p.text)).toEqual(['Exhausted · 2 rd', 'Stunned', 'Dead', 'Prone'])
+    expect(all.filter((p) => p.bad).map((p) => p.text)).toEqual(['Exhausted · 1 rd', 'Stunned', 'Dead', 'Prone'])
     expect(characterPills(hero({ mt: 'down', exh: true, exn: 3 })).map((p) => p.text)).toEqual(['On a downed foe', 'Exhausted · 3 rd'])
   })
 

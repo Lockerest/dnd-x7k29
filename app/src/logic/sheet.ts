@@ -1,6 +1,7 @@
 // What the character sheet's buttons and boxes do: each returns the change to save
 // and the log line, exactly like the live page's handlers for the sheet.
 import { condPills, has } from './conditions'
+import { EXHAUST_ROUNDS } from './stamina'
 import { SC } from '../data/rules'
 import { gearBonus } from '../data/gear'
 import { attunedSet, PARRY_LABELS, PARRY_SETTINGS, type Board } from './board'
@@ -44,7 +45,7 @@ export type Change = [patch: Record<string, unknown>, msg?: string]
 export function characterPills(c: Sheet): { text: string; bad: boolean }[] {
   const x: string[] = []
   if (c.mt) x.push(c.mt === 'climb' ? 'Mounted: -40 St/round' : 'On a downed foe')
-  if (c.exh) x.push(`Exhausted · ${c.exn || 2} rd`)
+  if (c.exh) x.push(`Exhausted · ${c.exn || EXHAUST_ROUNDS} rd`)
   if (c.stn) x.push('Stunned')
   if (c.ddg) x.push('Dodging')
   if (c.pry) x.push('Parrying')

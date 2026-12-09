@@ -88,6 +88,8 @@ export type Enemy = {
   cls?: string
   /** On the heroes' side: players can't target it, monsters' auto turns ignore it, the GM moves it by hand. */
   al?: boolean
+  /** HP already raised 25% for a party of 5 (logic/partySize.ts). */
+  p5?: number | null
   /** Actions used and squares moved on its current turn in combat (reset when its turn starts). */
   used?: number
   mvd?: number

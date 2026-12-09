@@ -23,6 +23,7 @@ import { JoinScreen } from './screens/JoinScreen'
 import { TableScreen } from './screens/Table'
 import { TableDisplay } from './screens/TableDisplay'
 import { useAutoPictures } from './useAutoPictures'
+import { usePartySize } from './usePartySize'
 import { useIconSet, useMarkers, usePictures } from './usePictures'
 import { liveMapId, shownMapId, type Maps } from '../logic/table'
 import { EncountersPanel } from './screens/EncountersPanel'
@@ -262,6 +263,8 @@ export function Game({
   const peekPortraits = useMemo(() => Object.fromEntries(peekSeen.flatMap((k) => (peekPics[k.slice(2)] ? [[k, peekPics[k.slice(2)]!]] : []))), [peekSeen, peekPics])
   // The picture library: sheets with no picture of their own get the one saved under their name.
   const reloadPictures = useAutoPictures(db, status === 'live' && dm, tables.enemies, tables.chars, store.getState())
+  // A party of 5: every enemy on the table gets 25% more HP (and loses it again when switched back).
+  usePartySize(status === 'live' && dm, !!tables.p5, tables.enemies, store.getState().updateEnemy)
   // Monster skill icons (the GM's Enemies panel and the action menu).
   const skillIcons = useIconSet(db, 'skicons', onTable ? skillVersion : null, tables)
   // The GM's notes on boss moves (read when the Reference tab opens).
