@@ -261,6 +261,8 @@ describe('sheet buttons', () => {
     expect(staminaChange(hero(), 100)).toEqual([{ st: 120 }])
     expect(drinkFlask(hero())).toEqual([{ fl: 1, hp: 100 }, 'Drank a flask (+40 HP)'])
     expect(drinkFlask(hero({ fl: 0 }))).toBeNull()
+    expect(drinkFlask(hero({ cd: { rotting: 1 } }))).toBeNull()
+    expect(characterPills(hero({ cd: { slowed: 1 } }))).toEqual([{ text: 'Slowed · half speed', bad: true }])
     expect(drinkFlask(hero({ fl: undefined }))).toBeNull()
     expect(netRegen(hero())).toBe(15)
     expect(netRegen(hero({ mt: 'climb' }))).toBe(-25)

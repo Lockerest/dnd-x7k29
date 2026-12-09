@@ -231,6 +231,13 @@ describe('using abilities', () => {
     expect(f.writes[2]![2]).toMatchObject({ st: 20, hp: 50, used: 2 })
   })
 
+  it('healing does nothing while Rotting', async () => {
+    const { s, f } = setup({ chars: { a: hero({ cd: { rotting: 1 } }) }, board }, { role: 'player', me: 'a' })
+    await s.getState().castAbility('a', 'Mend', 2, false)
+    expect(f.writes).toEqual([])
+    expect(s.getState().error).toMatch(/Rotting/)
+  })
+
   it('says what a plain ability does, and Blood Mark waits for a tap on the enemy', async () => {
     const b2: Board = { ...board, m: { n: 'Blood Mark', k: 'util', c: 1, sd: 'Mark one enemy' }, v: { n: 'Veil', k: 'util', c: 1, t: 'Hide in shadow. More words here.' } }
     const { s, f } = setup({ chars: { a: hero() }, board: b2 }, { role: 'player', me: 'a' })

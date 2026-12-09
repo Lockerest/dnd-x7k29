@@ -2,6 +2,7 @@
 // reach squares, walls, wall edges and doors, the grid, altars, bonfires, guilds,
 // pins, the entry flag, fog and tokens. Built as SVG text so it can be compared
 // with the live page's own drawing.
+import type { Conds } from '../../logic/conditions'
 import type { Sheet } from '../../logic/sheet'
 import { abilityCost } from '../../logic/stamina'
 import { enemyHidden, enemyReach, fogHidden, fogPath, heroReach, onMap, type Grid, type Seer } from '../../logic/table'
@@ -82,8 +83,57 @@ function tomb(o: { mx?: number | null; my?: number | null; sz?: number; name?: s
   return `<g><path d="M${x - w / 2} ${y + h / 2}V${y - h * 0.1}A${w / 2} ${w / 2} 0 0 1 ${x + w / 2} ${y - h * 0.1}V${y + h / 2}Z" style="fill:#8a8d94;stroke:#2b2d33;stroke-width:${cs * 0.05}px"/><text x="${x}" y="${y}" text-anchor="middle" style="font:700 ${cs * 0.26}px sans-serif;fill:#2b2d33">✝</text><text x="${x}" y="${y + h / 2 + cs * 0.28}" text-anchor="middle" style="font:700 ${cs * 0.26}px sans-serif;fill:#fff;stroke:#000;stroke-width:${cs * 0.06}px;paint-order:stroke">${esc((o.name || '').slice(0, 14))}</text></g>`
 }
 
-/** Spinning stars over a stunned token, falling arrows over an exhausted hero. */
-function effects(o: { stun?: unknown; stn?: unknown; exh?: unknown }, en: boolean, x: number, y: number, r: number, cs: number) {
+/** Small looping animations for a hero's conditions (logic/conditions.ts). */
+export function condFx(cd: Conds | null | undefined, x: number, y: number, r: number, cs: number): string {
+  if (!cd) return ''
+  const t = `stroke:#000;stroke-width:${cs * 0.03}px;paint-order:stroke`
+  const glyph = (gx: number, gy: number, s: string, size: number, extra = '', style = '') =>
+    `<text x="${gx}" y="${gy}" text-anchor="middle" dy=".35em" style="font-size:${cs * size}px;${style}">${extra}${s}</text>`
+  const rise = (attr: string, from: number, to: number, dur: number, begin: number) =>
+    `<animate attributeName="${attr}" values="${from};${to}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/>`
+  const pulse = (a: string, values: string, dur: number) => `<animate attributeName="${a}" values="${values}" dur="${dur}s" repeatCount="indefinite"/>`
+  const shake = (dx: number, dy: number, dur: number) =>
+    `<animateTransform attributeName="transform" type="translate" values="0 0;${dx} ${dy};${-dx} 0;0 0" dur="${dur}s" repeatCount="indefinite"/>`
+  let v = ''
+  // Rot: a sickly green ring breathing in and out, dark blotches fading in turn.
+  if (cd.rotting != null)
+    v +=
+      `<circle cx="${x}" cy="${y}" r="${r}" style="fill:none;stroke:#4f8f1f;stroke-width:${cs * 0.07}px">${pulse('r', `${r};${r * 1.18};${r}`, 1.6)}${pulse('opacity', '.9;.3;.9', 1.6)}</circle>` +
+      [
+        [-0.35, 0.2],
+        [0.3, -0.25],
+        [0.15, 0.4],
+      ]
+        .map(([dx, dy], i) => `<circle cx="${x + dx! * r}" cy="${y + dy! * r}" r="${cs * 0.07}" style="fill:#2f4d12">${pulse('opacity', i % 2 ? '.2;.8;.2' : '.8;.2;.8', 1.6)}</circle>`)
+        .join('')
+  if (cd.blinded != null) v += `<circle cx="${x}" cy="${y}" r="${r}" style="fill:#000">${pulse('opacity', '.35;.6;.35', 2)}</circle>`
+  // Poison: green bubbles rising off the token, a green skull at its shoulder.
+  if (cd.poisoned != null)
+    v +=
+      [-0.4, 0, 0.4].map((k, i) => `<circle cx="${x + k * r}" cy="${y}" r="${cs * 0.06}" style="fill:#6fe05a;stroke:#1d5e12;stroke-width:${cs * 0.015}px;opacity:0">${rise('cy', y + r * 0.3, y - r * 1.3, 1.4, i * 0.45)}</circle>`).join('') +
+      glyph(x + r * 0.8, y - r * 0.8, '☠', 0.28, '', `fill:#6fe05a;${t}`)
+  if (cd.burning != null)
+    v += [-0.35, 0.35].map((k, i) => `<text x="${x + k * r}" y="${y}" text-anchor="middle" style="font-size:${cs * 0.26}px;opacity:0">${rise('y', y + r * 0.2, y - r * 1.1, 1.1, i * 0.5)}🔥</text>`).join('')
+  // Slowed: a boot with a purple arrow sliding down beside it.
+  if (cd.slowed != null)
+    v +=
+      glyph(x - r * 0.8, y + r * 0.75, '👢', 0.28) +
+      `<text x="${x - r * 1.15}" y="${y}" text-anchor="middle" style="font-size:${cs * 0.24}px;fill:#a46bff;${t};opacity:0">${rise('y', y - r * 0.3, y + r * 0.6, 1, 0)}▼</text>`
+  if (cd.restrained != null) v += glyph(x + r * 0.8, y + r * 0.75, '⛓', 0.28, shake(cs * 0.03, 0, 0.5), `fill:#d8d8d8;${t}`)
+  if (cd.frightened != null) v += glyph(x - r * 0.8, y - r * 0.8, '😨', 0.26, shake(cs * 0.02, cs * 0.01, 0.25))
+  if (cd.silenced != null) v += glyph(x, y + r * 1.05, '🔇', 0.24, pulse('opacity', '1;.4;1', 1.5))
+  if (cd.staggered != null)
+    v += glyph(x, y - r * 1.05, '💫', 0.26, `<animateTransform attributeName="transform" type="rotate" values="-15 ${x} ${y - r * 1.05};15 ${x} ${y - r * 1.05};-15 ${x} ${y - r * 1.05}" dur="1s" repeatCount="indefinite"/>`)
+  return v ? `<g style="pointer-events:none">${v}</g>` : ''
+}
+
+/** Spinning stars over a stunned token, falling arrows over an exhausted hero, then its conditions. */
+function effects(o: { stun?: unknown; stn?: unknown; exh?: unknown; cd?: unknown }, en: boolean, x: number, y: number, r: number, cs: number) {
+  return effectsBase(o, en, x, y, r, cs) + condFx(o.cd as Conds | null, x, y, r, cs)
+}
+
+function effectsBase(o: { stun?: unknown; stn?: unknown; exh?: unknown }, en: boolean, x: number, y: number, r: number, cs: number) {
+
   const stun = en ? o.stun : o.stn
   const t = `stroke:#000;stroke-width:${cs * 0.03}px;paint-order:stroke`
   if (stun) {

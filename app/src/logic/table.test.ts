@@ -97,6 +97,9 @@ describe('reach and moving', () => {
     expect(r['2,0']).toBe(2)
     expect(r['3,1']).toBeUndefined() // three steps away
     expect(heroReach(hero({ mx: 1, my: 3, spd: 1 }), g, false)['0,3']).toBeUndefined() // the wall edge between columns 0 and 1 on row 3
+    expect(Object.keys(heroReach(hero({ cd: { restrained: 1 } }), g, false))).toEqual(['1,1'])
+    expect(heroReach(hero({ spd: 4, cd: { slowed: 1 } }), g, false)['1,3']).toBe(2)
+    expect(heroReach(hero({ spd: 4, cd: { slowed: 1 } }), g, false)['1,4']).toBeUndefined()
     expect(Object.keys(heroReach(hero({ exh: true }), g, false)).length).toBeLessThan(Object.keys(heroReach(hero(), g, false)).length)
     expect(heroReach(hero({ stn: true }), g, false)).toEqual({ '1,1': 0 })
     expect(heroReach(hero({ mvd: 6 }), g, true)).toEqual({ '1,1': 0 })

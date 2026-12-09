@@ -1,5 +1,6 @@
 // What the character sheet's buttons and boxes do: each returns the change to save
 // and the log line, exactly like the live page's handlers for the sheet.
+import { condPills, has } from './conditions'
 import { SC } from '../data/rules'
 import { gearBonus } from '../data/gear'
 import { attunedSet, PARRY_LABELS, PARRY_SETTINGS, type Board } from './board'
@@ -54,7 +55,8 @@ export function characterPills(c: Sheet): { text: string; bad: boolean }[] {
   if (c.ft) x.push(`Fatigue · max HP -${c.ft}% · rest at a bonfire or altar to clear`)
   if (c.pr) x.push('Prone')
   if (c.conds) x.push(c.conds)
-  return x.map((text) => ({ text, bad: /Exh|Prone|Stun|Dead/.test(text) }))
+  const cp = condPills(c)
+  return [...x.map((text) => ({ text, bad: /Exh|Prone|Stun|Dead/.test(text) })), ...cp.map((text) => ({ text, bad: true }))]
 }
 
 /** "+20" / "-5" */
@@ -68,7 +70,7 @@ export const staminaChange = (c: Sheet, n: number): Change => [{ st: clamp((c.st
 
 /** A flask heals 40% of max HP (rounded down; 50% with the Pilgrim’s Pendant). Null with none left. */
 export function drinkFlask(c: Sheet): Change | null {
-  if (!((c.fl as number) > 0)) return null
+  if (!((c.fl as number) > 0) || has(c, 'rotting')) return null
   const h = Math.floor(((c.maxHp as number) * (40 + gearBonus(c, 'flask'))) / 100)
   return [{ fl: (c.fl as number) - 1, hp: clamp((c.hp as number) + h, c.maxHp as number) }, `Drank a flask (+${h} HP)`]
 }

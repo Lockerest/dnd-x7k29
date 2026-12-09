@@ -8,6 +8,7 @@ import { abilityLocked, altarRest, bonfireRest, healAmount, isMyTurn, payForAbil
 import { approvedIds } from '../logic/characters'
 import { parseDice, shortText } from '../logic/text'
 import { BLOOD_MARK } from '../logic/bloodMark'
+import { has } from '../logic/conditions'
 import { gearBonus } from '../data/gear'
 import { bonusOf, clamp, proficiency } from '../logic/stats'
 import type { GameState, Tables } from './store'
@@ -142,6 +143,7 @@ export function sheetActions(get: Get, set: Set_, save: Save, now: () => number,
       const c = tables.chars[id] as Sheet | undefined
       if (!c || abilityLocked(c, reaction, dm, isMyTurn(tables.ini, `c:${id}`))) return
       const ix = boardIndex(boardOrDefault(tables.board as Board | null))
+      if (ix.heal[name] && has(c, 'rotting')) return get().notice(`${c.name} is Rotting: healing does nothing until the rot is gone.`)
       const [p, msg] = payForAbility(c, name, cost, reaction, ix.hpCost[name])
       // Defier's Rules: count the dodge (the first of a round is free, then 20, 30...).
       if (tables.mb && name === 'Dodge Roll') p.dgn = (Number(c.dgn) || 0) + 1

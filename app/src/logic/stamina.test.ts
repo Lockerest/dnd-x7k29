@@ -27,6 +27,12 @@ describe('startTurn', () => {
     expect(p).toMatchObject({ st: 0, mt: '', mon: null, exh: true })
     expect(msg).toBe('Drained while climbing: fell off, exhausted!')
   })
+  it('conditions count down at the start of the round, and the log says which ended', () => {
+    const [p, msg] = startTurn({ ...base, cd: { slowed: 1, poisoned: 0 } })
+    expect(p.cd).toEqual({ slowed: 0 })
+    expect(msg).toBe('New round · no longer poisoned')
+    expect(startTurn({ ...base, cd: { slowed: 1 } })[1]).toBe('New round')
+  })
   it('exactly 0 while climbing also falls', () => expect(startTurn({ ...base, st: 20, mt: 'climb' })[0].exh).toBe(true))
   it('exhaustion counts down from 2 by default', () => {
     const [p, msg] = startTurn({ ...base, exh: true })

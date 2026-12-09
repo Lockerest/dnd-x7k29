@@ -16,6 +16,7 @@ import {
 import { approvedIds } from '../logic/characters'
 import type { Sheet } from '../logic/sheet'
 import { liveMapId, nextRound, type Maps } from '../logic/table'
+import { roundDots } from './conditionTicks'
 import type { Timers } from './sheetActions'
 import type { GameState } from './store'
 
@@ -148,6 +149,7 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
         const r = nextRound(chars, enemies)
         for (const [id, p, m] of r.heroes) await get().updateCharacter(id, p, m)
         for (const [id, p] of r.monsters) await get().updateEnemy(id, p)
+        await roundDots(get, r.heroes.map((h) => h[0]))
       }
       setIni(next)
       await save((d) => d.put('init', next))

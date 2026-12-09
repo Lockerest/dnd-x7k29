@@ -3,6 +3,7 @@
 // helping allies up. Same rules as the live page's mapId, fogHid, eHid, reach,
 // reachE, occ, the map tap handler, tick, the door button and "Help up".
 import { abilityCost, startTurn } from './stamina'
+import { has } from './conditions'
 import { recover } from './combat'
 import { geometry, lineOfSight, blocked, VIEW_RANGE, type Geometry, type MapData } from './geometry'
 import type { Sheet } from './sheet'
@@ -57,12 +58,14 @@ const K = (x: number, y: number) => `${x},${y}`
 
 /**
  * Squares a hero can reach, with the number of steps. Speed (2 while exhausted, 0
- * stunned), less what they already moved this round in combat. Walls and wall
+ * stunned or restrained, halved when slowed), less what they already moved this round in combat. Walls and wall
  * edges block; diagonals can't cut a wall corner.
  */
 export function heroReach(c: Sheet & { spd?: number }, g: Grid, combat: boolean): Record<string, number> {
   const sp = c.spd || 6
-  const lim = (c.stn ? 0 : c.exh ? 2 : sp) - (combat ? c.mvd || 0 : 0)
+  // Restrained: speed 0. Slowed: half speed (rounded down).
+  const base = c.stn || has(c, 'restrained') ? 0 : c.exh ? 2 : sp
+  const lim = (has(c, 'slowed') ? Math.floor(base / 2) : base) - (combat ? c.mvd || 0 : 0)
   const d: Record<string, number> = { [K(c.mx as number, c.my as number)]: 0 }
   const q: [number, number][] = [[c.mx as number, c.my as number]]
   while (q.length) {

@@ -5,7 +5,7 @@ import type { MapData } from '../../logic/geometry'
 import type { Sheet } from '../../logic/sheet'
 import { grid } from '../../logic/table'
 import type { Enemy } from '../../logic/types'
-import { esc, mapSvg, type MapPicture } from './mapSvg'
+import { condFx, esc, mapSvg, type MapPicture } from './mapSvg'
 
 const M: MapData = { name: 'Crypt', w: 500, h: 400, cols: 10 }
 const pic = (o: Partial<MapPicture> & { map?: MapData } = {}): string => {
@@ -125,6 +125,20 @@ describe('tokens', () => {
   it('the selected token is ringed white', () => {
     expect(pic({ chars: { a: { name: 'Lyra', hp: 5, mx: 0, my: 0 } }, selected: 'c:a' })).toContain('stroke:#fff;stroke-width:5"')
     expect(pic({ chars: { a: { name: 'Lyra', hp: 5, mx: 0, my: 0 } } })).toContain('stroke:#000;stroke-width:5"')
+  })
+})
+
+describe('condition animations', () => {
+  it('draws each condition on the hero and nothing without any', () => {
+    const all = { slowed: 1, poisoned: 1, restrained: 1, frightened: 1, blinded: 1, silenced: 1, rotting: 1, burning: 1, staggered: 1 }
+    const s = condFx(all, 50, 50, 20, 50)
+    for (const g of ['👢', '☠', '⛓', '😨', '🔇', '💫', '🔥', '▼']) expect(s).toContain(g)
+    expect(s).toContain('attributeName="cy"') // rising bubbles
+    expect(s).toContain('stroke:#4f8f1f') // rot ring
+    expect(condFx(null, 0, 0, 1, 1)).toBe('')
+    expect(condFx({}, 0, 0, 1, 1)).toBe('')
+    const map = pic({ chars: { a: { name: 'Lyra', hp: 9, mx: 1, my: 1, pv: 1, cd: { slowed: 1 } } as Sheet } })
+    expect(map).toContain('👢')
   })
 })
 

@@ -275,3 +275,25 @@ describe('Blood Mark: the next tap picks the enemy', () => {
     }
   })
 })
+
+describe('rot and fire at the start of a round', () => {
+  it('rotting and burning heroes take 1d6 x10 each; ended or dead ones take nothing', async () => {
+    const { s, f } = setup({
+      chars: {
+        a: hero({ hp: 100, maxHp: 100, cd: { rotting: 1, burning: 1 } }),
+        b: hero({ name: 'Bo', hp: 100, maxHp: 100, cd: { rotting: 0 } }),
+        c: hero({ name: 'Cy', hp: 0, cd: { burning: 2 } }),
+      },
+    }, 'gm', 'gm')
+    await s.getState().nextRoundAll()
+    const t = s.getState().tables.chars
+    expect(t.a!.hp).toBe(20)
+    expect(t.a!.cd).toEqual({ rotting: 0, burning: 0 })
+    expect(t.b!.hp).toBe(100)
+    expect(t.b!.cd).toBeNull()
+    expect(t.c!.hp).toBe(0)
+    const ev = f.writes.flatMap((w) => ((w[2] as { ev?: string })?.ev ? [(w[2] as { ev: string }).ev] : []))
+    expect(ev).toContain('Lyra takes 40 from the rot')
+    expect(ev).toContain('Lyra takes 40 from burning')
+  })
+})

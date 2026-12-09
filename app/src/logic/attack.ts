@@ -18,7 +18,7 @@ import type { AttackInfo, Enemy, EnemySkill } from './types'
 export type U = { e: boolean; id: string; o: Sheet & Enemy; key: string }
 
 /** Attack numbers plus what abilities add: auto-hit, area, critical. */
-export type Attack = AttackInfo & { auto?: number | boolean; area?: boolean; crit?: boolean; sv?: SaveRule | null; rider?: SaveRule | null }
+export type Attack = AttackInfo & { auto?: number | boolean; area?: boolean; crit?: boolean; sv?: SaveRule | null; rider?: SaveRule | null; text?: string }
 
 /** A monster move the hero resists with a save. on: what a success does (half damage, no damage, or only stops the effect). */
 export type SaveRule = { stat: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'; on: 'half' | 'none' | 'effect' }

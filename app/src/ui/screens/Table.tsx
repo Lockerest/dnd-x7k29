@@ -7,6 +7,7 @@ import { CLASSES } from '../../data/classes'
 import { boardIndex, boardOrDefault, DEFAULT_SPOILERS, equippedIds, goldenHidden, sheetAbilities, spoilerList, type Board } from '../../logic/board'
 import { approvedIds } from '../../logic/characters'
 import { altarsOf, bonfiresOf, nearSpot } from '../../logic/geometry'
+import { CONDS, has, setCond, type CondKey } from '../../logic/conditions'
 import { abilityLocked, characterPills, cleanses, dismount, drinkFlask, hpChange, isMyTurn, lightHit, netRegen, signed, toggleFoeDown, type Sheet } from '../../logic/sheet'
 import { abilityCost, startTurn } from '../../logic/stamina'
 import { shortText } from '../../logic/text'
@@ -268,7 +269,7 @@ function StatusBox({ id, tables, dm, me, gmMap, actions, icons }: TableProps & {
                 Start of turn {signed(netRegen(c))}
               </button>
             )}
-            <button disabled={(c.fl as number) < 1 || (!!tables.combat && !dm && !isMyTurn(tables.ini, `c:${id}`))} onClick={() => upd(drinkFlask(c))}>
+            <button disabled={!drinkFlask(c) || (!!tables.combat && !dm && !isMyTurn(tables.ini, `c:${id}`))} onClick={() => upd(drinkFlask(c))}>
               Flask {c.fl}/{c.maxFl}
             </button>
             {canEndTurn(tables.ini as Initiative | null, id, dm) && (
@@ -283,6 +284,23 @@ function StatusBox({ id, tables, dm, me, gmMap, actions, icons }: TableProps & {
                 </button>
               ))}
           </div>
+          {dm && (
+            <div className="row mini" aria-label={`Conditions: ${c.name}`}>
+              {CONDS.filter((x) => has(c, x.k)).map((x) => (
+                <button key={x.k} title="Remove" onClick={() => upd(setCond(c, x.k, false))}>
+                  ✕ {x.label}
+                </button>
+              ))}
+              <select aria-label="Add a condition" value="" onChange={(e) => e.target.value && upd(setCond(c, e.target.value as CondKey, true))}>
+                <option value="">Add condition…</option>
+                {CONDS.filter((x) => !has(c, x.k)).map((x) => (
+                  <option key={x.k} value={x.k}>
+                    {x.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
           {(c.mt || carried.length > 0) && (
             <div className="row mini">
               {c.mt && (

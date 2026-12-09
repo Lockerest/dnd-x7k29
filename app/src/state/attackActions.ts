@@ -43,6 +43,7 @@ import { isMyTurn, type Sheet } from '../logic/sheet'
 import { spend } from '../logic/stamina'
 import { mod } from '../logic/stats'
 import { MARK_HEAL, marked } from '../logic/bloodMark'
+import { attackPenalty, condsIn, failClause, hitClause, inflict, type Conds } from '../logic/conditions'
 import { grid, occupant, type Maps } from '../logic/table'
 import { parseDice } from '../logic/text'
 import type { EnemySkill } from '../logic/types'
@@ -247,6 +248,15 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       return deal(crit, 1, true)
     }
 
+    const hpNow = () => Number(get().tables.chars[t.id]!.hp) || 0
+    /** The conditions a clause of the move's text gives this hero (still standing), put on their sheet and logged. */
+    const afflict = async (clause: string) => {
+      const { list, n } = condsIn(clause)
+      if (!list.length || hpNow() <= 0) return
+      const [p, words] = inflict(get().tables.chars[t.id]!.cd as Conds, list, n)
+      await get().updateCharacter(t.id, p, `${inf.label}: ${words}`)
+      await say(`${tn} is ${words}${n > 1 ? ` (${n} rounds)` : ''}`)
+    }
     if (inf.sv && !t.e) {
       // A save move: no attack roll, the hero rolls the named save against 10 + the monster's attack bonus.
       const st = inf.sv.stat
@@ -258,7 +268,8 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       const on = inf.sv.on
       if (!ok) {
         await say(`${head}: fails, full damage${on === 'effect' ? ' and the effect' : ''}`)
-        return deal(false, 1, true)
+        await deal(false, 1, true)
+        return afflict(failClause(inf.text!))
       }
       if (on === 'half') {
         await say(`${head}: success, half damage`)
@@ -274,12 +285,25 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
     if (inf.rider && !t.e) {
       // The hit lands as usual; then the hero rolls the save the move names for its effect.
       const st = inf.rider.stat
-      const out = { ...inf, rider: null }
+      const out = { ...inf, rider: null, text: '' }
+      const hp0 = hpNow()
       await resolve(a, t, out)
+      // Missed, dodged or parried: no save needed.
+      if (hpNow() >= hp0) return
       const bb = mod(t.o[st] as number | undefined)
       const [r] = await get().roll([20], bb)
       const dc = 10 + inf.tb
-      return say(`${tn} ${st.toUpperCase()} save vs ${inf.label}: ${r! + bb} vs ${dc}: ${r! + bb >= dc ? 'resists the effect' : 'fails: apply the effect (if the move hit)'}`)
+      const ok = r! + bb >= dc
+      await say(`${tn} ${st.toUpperCase()} save vs ${inf.label}: ${r! + bb} vs ${dc}: ${ok ? 'resists the effect' : 'fails'}`)
+      if (!ok) await afflict(failClause(inf.text!))
+      return
+    }
+    if (inf.text && !t.e && hitClause(inf.text)) {
+      // A move that inflicts something on a hit (no save): it sticks when the hit lands.
+      const hp0 = hpNow()
+      await resolve(a, t, { ...inf, text: '' })
+      if (hpNow() < hp0) await afflict(hitClause(inf.text))
+      return
     }
     if (inf.auto) {
       await say(`${an} uses ${inf.label} on ${tn}${inf.area ? ' (area attack: a readied Dodge Roll can avoid it)' : ' (targeted, no attack roll)'}`)
@@ -301,6 +325,13 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
         const rs = await get().roll([20, 20], inf.tb)
         await say(`${an} strikes from on top of ${tn}: advantage`)
         return fin(Math.max(rs[0]!, rs[1]!), inf.tb)
+      }
+      // Poisoned, frightened or blinded: disadvantage.
+      const bad = attackPenalty(a.o)
+      if (bad) {
+        const rs = await get().roll([20, 20], inf.tb)
+        await say(`${an} attacks at disadvantage (${bad})`)
+        return fin(Math.min(rs[0]!, rs[1]!), inf.tb)
       }
       const [r] = await get().roll([20], inf.tb)
       return fin(r!, inf.tb)
@@ -411,7 +442,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
       // A move whose text asks for a save: with no attack roll the save decides the damage; after an attack roll it decides the effect.
       const svr = saveOf(text)
       const withRoll = /attack roll/i.test(text) && !/no attack roll/i.test(text)
-      const svx = svr ? (withRoll ? { rider: svr } : { sv: svr }) : {}
+      const svx = { text, ...(svr ? (withRoll ? { rider: svr } : { sv: svr }) : {}) }
       const r = Number(sk.r) || 1
       if (harmlessSkill(sk)) {
         const chars = get().tables.chars as Record<string, Sheet>

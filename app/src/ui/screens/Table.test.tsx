@@ -454,3 +454,21 @@ describe('<TableScreen /> portraits', () => {
     expect(screen.queryByRole('figure')).toBeNull()
   })
 })
+
+describe('conditions on the status card', () => {
+  it('the GM adds and removes conditions by hand; players only see them', async () => {
+    const { f } = setup({ chars: { a: hero({ cd: { slowed: 1 } }) } }, { role: 'gm', me: 'gm' })
+    const row = screen.getByLabelText('Conditions: Lyra')
+    expect(screen.getByLabelText('Status: Lyra')).toHaveTextContent('Slowed · half speed')
+    fireEvent.change(within(row).getByLabelText('Add a condition'), { target: { value: 'poisoned' } })
+    await vi.waitFor(() => expect(f.writes[0]![2]).toMatchObject({ cd: { slowed: 1, poisoned: 1 }, log: ['Poisoned (GM)'] }))
+    fireEvent.change(within(row).getByLabelText('Add a condition'), { target: { value: '' } })
+    click('✕ Slowed', row)
+    await vi.waitFor(() => expect(f.writes.at(-1)![2]).toMatchObject({ log: expect.arrayContaining(['No longer slowed']) }))
+  })
+  it('players get no condition controls, and no flask while Rotting', () => {
+    setup({ chars: { a: hero({ cd: { rotting: 1 } }) } })
+    expect(screen.queryByLabelText('Conditions: Lyra')).toBeNull()
+    expect(screen.getByRole('button', { name: /Flask/ })).toBeDisabled()
+  })
+})

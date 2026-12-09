@@ -10,6 +10,7 @@ import type { Sheet } from '../logic/sheet'
 import { isMyTurn as isMyTurnFor } from '../logic/sheet'
 import { doorCheck, enemyHidden, enemyReach, grid, heroReach, nextRound, occupant, placeEnemy, spoilerValue, walk, type Maps } from '../logic/table'
 import { approvedIds } from '../logic/characters'
+import { roundDots } from './conditionTicks'
 import { gap } from '../logic/combat'
 import { MARK_HEAL, MARK_RANGE, MARK_ROUNDS, markEnd } from '../logic/bloodMark'
 import { currentMapId } from './sheetActions'
@@ -176,6 +177,7 @@ export function tableActions(get: Get, set: Set_, save: Save): TableActions {
       const r = nextRound(tables.chars as Record<string, Sheet>, tables.enemies)
       for (const [i, p, m] of r.heroes) await get().updateCharacter(i, p, m)
       for (const [i, p] of r.monsters) await get().updateEnemy(i, p)
+      await roundDots(get, r.heroes.map((h) => h[0]))
     },
 
     restAll: async (kind) => {

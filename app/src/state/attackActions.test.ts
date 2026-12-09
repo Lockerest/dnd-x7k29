@@ -646,9 +646,43 @@ describe('odds and ends', () => {
     const effMiss = await run('m', { str: 8 })
     expect(effMiss.ev).toContain('Wolf uses Marrow Trample on Lyra: STR save 12 vs 14: fails, full damage and the effect')
     const rider = await run('n', { str: 8 })
-    expect(rider.ev.at(-1)).toBe('Lyra STR save vs Thread Needle: 12 vs 14: fails: apply the effect (if the move hit)')
+    expect(rider.ev.at(-1)).toBe('Lyra STR save vs Thread Needle: 12 vs 14: fails')
     const riderOk = await run('n', {})
     expect(riderOk.ev.at(-1)).toBe('Lyra STR save vs Thread Needle: 15 vs 14: resists the effect')
+  })
+
+  it('conditions: a failed save, a failed rider save after a hit, or a hit that inflicts one; heroes attack at disadvantage', async () => {
+    const sk = {
+      p: { n: 'Spore Burst', d: '1d6', r: 3, t: 'a' as const },
+      f: { n: 'Fang Bite', d: '2d10', r: 1, t: 's' as const },
+      h: { n: 'Hamstring Cut', d: '1d8', r: 1, t: 's' as const },
+    }
+    const run = async (i: string, h: Partial<Sheet>) => {
+      const x = setup({ chars: { a: hero({ hp: 300, maxHp: 300, ...h }) }, enemies: { w: wolf({ sk }) } }, { rand: 0.6 })
+      x.s.getState().openMenu('e:w', 'c:a')
+      await x.s.getState().act('sk', i)
+      return { ev: evs(x.f), a: x.s.getState().tables.chars.a! }
+    }
+    const spore = await run('p', { con: 10 })
+    expect(spore.ev).toContain('Lyra is poisoned')
+    expect(spore.a.cd).toEqual({ poisoned: 1 })
+    expect((await run('p', { con: 10, hp: 10 })).a.cd).toBeUndefined() // fell to the damage
+    expect((await run('p', { con: 14 })).a.cd).toBeUndefined() // saved
+    expect((await run('f', { con: 8 })).a.cd).toEqual({ slowed: 1 })
+    const x2 = setup({ chars: { a: hero({ hp: 300, maxHp: 300, wis: 8 }) }, enemies: { w: wolf({ sk: { v: { n: 'Silencing Verse', d: '1d8', r: 6, t: 's' as const } } }) } }, { rand: 0.6 })
+    x2.s.getState().openMenu('e:w', 'c:a')
+    await x2.s.getState().act('sk', 'v')
+    expect(evs(x2.f)).toContain('Lyra is silenced (2 rounds)')
+    const bitMiss = await run('f', { con: 8, ac: 30 })
+    expect(bitMiss.a.cd).toBeUndefined()
+    expect(bitMiss.ev.join()).not.toContain('CON save')
+    expect((await run('h', {})).a.cd).toEqual({ slowed: 1 })
+    expect((await run('h', { ac: 30 })).a.cd).toBeUndefined()
+    // A poisoned hero attacks at disadvantage.
+    const x = setup({ chars: { a: hero({ cd: { poisoned: 1 } }) }, enemies: { w: wolf() } }, { rand: 0.6 })
+    x.s.getState().openMenu('c:a', 'e:w')
+    await x.s.getState().act('l')
+    expect(evs(x.f)).toContain('Lyra attacks at disadvantage (poisoned)')
   })
 
   it('Blood Mark: her hits on the marked enemy deal +1d4 and heal her 20, until it ends or the enemy falls', async () => {

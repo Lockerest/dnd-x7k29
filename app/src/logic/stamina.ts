@@ -1,4 +1,5 @@
 // Turn start, stamina costs and exhaustion.
+import { tickConds, type Conds } from './conditions'
 import { SC } from '../data/rules'
 import { clamp } from './stats'
 import type { Character } from './types'
@@ -40,6 +41,11 @@ export function startTurn(c: Character & { st: number; rg: number; maxSt: number
       p.exn = left
       msg = `Still exhausted (${left} round${left > 1 ? 's' : ''} left)`
     } else p.exn = 0
+  }
+  if (c.cd) {
+    const t = tickConds(c.cd as Conds)
+    p.cd = t.cd
+    if (t.ended.length) msg += ` · no longer ${t.ended.join(', ')}`
   }
   if (drain && st <= 0) {
     p.st = 0
