@@ -105,7 +105,7 @@ the game's identity, art style and working habits the same from one chat to the 
   gate (take her = side path, skip a forest fight; keep her = she follows, found hurt at the Shattered Gate); Elfric dead = she charges for
   maps and blames them; feast = his arrow shield, she goes south; Svartalfheim: her torn map in a web, "Turned back", she's alive.
   NPC portraits: Elfric done (saved in /home/claude/bestiary/npc), Elyssia prompt given; next Fateweaver, Thubacaine, Briszt, Sorana, Morax,
-  Seraphyn, Vesryn, Nyssara, Odi'ram's son, Morzael, Kaelenor, Valdreth; then an "Allies and NPCs" section per bestiary book.
+  Seraphyn, Vesryn, Nyssara, Odi'ram's son, Morzael, Kaelenor, Valdreth; ALL 14 NPC portraits done (Dec 9, npc/ + npcsm/); bestiary books now end with an "Allies and NPCs" section (bestiary/npcs.py: who, at the table, in a fight; build.py adds it; under.py also drops a footer-only last page).
 - BESTIARY PDFs (Dec 9, his ask: a D&D-style monster book to read while hosting): one per region, made in the scratchpad /home/claude/bestiary
   (data.json exported from CATALOG + SKILL_SETS + TACTICS by a throwaway vitest; build.py = HTML stat blocks (Cinzel + EB Garamond, 2 columns,
   rules box, moves with dice x10 and average, tactics); print.mjs = Playwright PDF; under.py = parchment under every page but the cover; covers
