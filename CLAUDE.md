@@ -104,7 +104,8 @@ the game's identity, art style and working habits the same from one chat to the 
   rules box, moves with dice x10 and average, tactics); print.mjs = Playwright PDF; under.py = parchment under every page but the cover; covers
   from storypdf/covers.py with subtitle "BESTIARY"). Pictures: drop files named like the enemy into pics/ and rebuild. The shell can't reach
   cdn.creativeclaw.co or firebaseio.com (proxy), so pictures need his files or those domains allowed in his claude.ai Capabilities settings.
-  Remake the PDFs when moves or stats change.
+  Remake the PDFs when moves or stats change. Dec 9: he allowed cdn.creativeclaw.co and the firebaseio domain, so portraits come from the
+  table's piclib (ask him for the table PIN; never write it here) and move icons from SKILL_ICONS; every enemy has a portrait except Azuri.
 - 1.63.0 (Dec 9): EXHAUSTION lasts 1 round (EXHAUST_ROUNDS in logic/stamina.ts; same stamina costs; backup page too): free at the next round's
   start. PARTY OF 5 (his call: +25% enemy HP, or one more unit only if he has the minis): GM button "Party: 4 heroes / 5 heroes" (meta/p5 ->
   tables.p5); ui/usePartySize.ts (GM, live) applies logic/partySize.ts partyFixes: every enemy without p5 gets max/hp x1.25 + p5: 1 (switching
