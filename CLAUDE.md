@@ -113,7 +113,9 @@ the game's identity, art style and working habits the same from one chat to the 
   = the hollow old man by the well (remind = he dies shielding a hero / end him / leave him = walks away in the epilogue); Gilbert's lantern asks
   "Is Hedda fed?"; Thubacaine's confession at the empty smithy (forgive = sharpened weapons + flasks refilled, teaches Vulcan / don't = hammer left
   on the anvil); epilogue "One more soul": Aethelric's soul joins the ancestors ("This one waited the longest"). He'll confirm 4 or 5 players
-  (5 = one more ancestor in that scene). Ancestors' last words + goodbyes: his to write (offered to draft).
+  (5 = one more ancestor in that scene). LAST WORDS (Svartalfheim spool, first reforge) and GOODBYES (Alfheim epilogue) written for all 11 ancestors
+  (Dec 10, his OK; goodbyes end with a vague warning: they sense something coming, never name it). Alfheim now ENDS with the sky going dark:
+  Bahamut (unnamed) asks "Who killed my daughter?" = hook for the sequel.
 - NIFLHEIM TWISTS (Dec 9, in the doc + PDF): Gilbert's bread on the cart (daughter Hedda, 9); the inn's guest book (six riders, four
   names scratched out, one in a hero's own hand; pays off at the first reforge); Morwen's tax buys livestock to feed Calden (kill her
   before the Jailer = one villager lost per altar rest); altar 3 never went dark because Aethelric fed it every night. HEDDA (beat 2,
