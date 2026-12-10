@@ -211,6 +211,7 @@ npm run build
    Conditions: when a hero fails a monster's save (or takes a hit that says so) the move's slowed, poisoned, restrained, frightened, blinded, silenced, Rotting, burning, staggered or prone goes on their sheet by itself, counts down each round and shows a small looping animation on their token (boot and purple arrow, green bubbles and skull, pulsing rot ring, chains, flames...). Slowed halves speed, restrained stops it, poisoned/frightened/blinded attack at disadvantage, Rotting blocks flasks and heals, rot and burning deal 1d6 x10 each round. The GM adds or removes any condition by hand on the status card (1.62.0).
    Exhaustion lasts 1 round (was 2): a hero who runs out of stamina is free again at the start of the next round (backup page too). New GM switch on the Initiative card, "Party: 4 heroes / 5 heroes": with 5, every enemy on the table (and every one added later) gets 25% more HP, and switching back undoes it (1.63.0).
    NPC music names now say Thubacaine, Seraphyn Noctis and Vesryn Noctis (1.63.1).
+   The projector's real-size view no longer slides with the party (it centres once; Center on party re-centres); tapping a token pins its portrait with a "Bigger" button; phones get map zoom (−/+, Center on me) with scroll-safe taps (1.64.0).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

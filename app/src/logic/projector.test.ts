@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { realSizeBox, turnedDrag, turnedSize } from './projector'
+import { partyCentre, realSizeBox, turnedDrag, turnedSize } from './projector'
 
 describe('turning the projector picture', () => {
   it('a quarter turn swaps the sides', () => {
@@ -18,6 +18,13 @@ describe('turning the projector picture', () => {
 
   it('real size keeps the projector width for millimetres when turned', () => {
     // 1000 px over 1000 mm: 1 px per mm, whatever the turned area is.
-    expect(realSizeBox({ sq: 25, pw: 1000 }, 800, 1000, 10, 8, 500, 400, [], [0, 0], 1000).width).toBe(250)
+    expect(realSizeBox({ sq: 25, pw: 1000 }, 800, 1000, 10, 500, 400, partyCentre(10, 8, []), [0, 0], 1000).width).toBe(250)
+  })
+})
+
+describe('the middle of the party', () => {
+  it('is the map centre with nobody on it, else the average square centre', () => {
+    expect(partyCentre(10, 8, [])).toEqual([5, 4])
+    expect(partyCentre(10, 8, [{ mx: 1, my: 1 }, { mx: 3, my: 5 }])).toEqual([2.5, 3.5])
   })
 })

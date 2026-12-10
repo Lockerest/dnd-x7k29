@@ -3,7 +3,7 @@ import '@testing-library/jest-dom/vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { emptyTables, type Tables } from '../../state/store'
-import { realSizeBox } from '../../logic/projector'
+import { partyCentre, realSizeBox } from '../../logic/projector'
 import { TableDisplay, type FullScreen } from './TableDisplay'
 
 afterEach(cleanup)
@@ -23,8 +23,8 @@ const tables = (t: Partial<Tables> = {}): Tables => ({
 
 describe('real size', () => {
   it('scales squares to millimetres and centres on the party (or the map), plus the drag', () => {
-    expect(realSizeBox({ sq: 25, pw: 1000 }, 1000, 800, 10, 8, 500, 400, [{ mx: 2, my: 2 }], [0, 0])).toEqual({ width: 250, height: 200, left: 1000 / 2 - 2.5 * 25, top: 400 - 2.5 * 25 })
-    expect(realSizeBox({}, 1200, 800, 10, 8, 500, 400, [], [10, -5])).toEqual({ width: 250, height: 200, left: 600 - 5 * 25 + 10, top: 400 - 4 * 25 - 5 })
+    expect(realSizeBox({ sq: 25, pw: 1000 }, 1000, 800, 10, 500, 400, partyCentre(10, 8, [{ mx: 2, my: 2 }]), [0, 0])).toEqual({ width: 250, height: 200, left: 1000 / 2 - 2.5 * 25, top: 400 - 2.5 * 25 })
+    expect(realSizeBox({}, 1200, 800, 10, 500, 400, partyCentre(10, 8, []), [10, -5])).toEqual({ width: 250, height: 200, left: 600 - 5 * 25 + 10, top: 400 - 4 * 25 - 5 })
   })
 })
 
@@ -70,6 +70,25 @@ describe('<TableDisplay />', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Table settings' }))
     fireEvent.click(screen.getByRole('button', { name: 'Leave table view' }))
     expect(onLeave).toHaveBeenCalled()
+  })
+
+  it('real size stays still while the party walks; Center on party (or a new map) centres it again', () => {
+    const storage = memory({ tv: '{"mode":"real"}' })
+    const view = (t: Tables) => <TableDisplay tables={t} mapImages={{ m: 'data:m', n: 'data:n' }} icons={{}} markers={{}} now={() => 1} storage={storage} onLeave={vi.fn()} size={() => ({ w: 1000, h: 800 })} />
+    const { rerender } = render(view(tables({ chars: {} })))
+    const map = () => screen.getByRole('img', { name: /Map:/ })
+    const empty = parseFloat(map().style.left)
+    rerender(view(tables()))
+    const start = parseFloat(map().style.left)
+    expect(start).not.toBe(empty)
+    rerender(view(tables({ chars: { a: { name: 'Lyra', hp: 5, mx: 8, my: 7 } } })))
+    expect(parseFloat(map().style.left)).toBe(start)
+    fireEvent.click(screen.getByRole('button', { name: 'Table settings' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Center on party' }))
+    expect(parseFloat(map().style.left)).toBeLessThan(start)
+    const moved = parseFloat(map().style.left)
+    rerender(view(tables({ maps: { m: MAP, n: { ...MAP, name: 'Hall' } }, cur: 'n', chars: { a: { name: 'Lyra', hp: 5, mx: 1, my: 1, mp: 'n' } } })))
+    expect(parseFloat(map().style.left)).toBeGreaterThan(moved)
   })
 
   it('miniatures: tokens become black squares; the picture turns, and drags follow the turn', () => {

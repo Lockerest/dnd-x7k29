@@ -1,12 +1,12 @@
 // The projector view (#table): the live map filling the screen, either fitted or
-// at real size for miniatures, following the party. A small gear opens the settings;
+// at real size for miniatures, centred on the party. A small gear opens the settings;
 // the map buttons show the world map or an unlocked region map, and full screen.
 import { useEffect, useRef, useState } from 'react'
 import type { Sheet } from '../../logic/sheet'
 import { grid, liveMapId, onMap, type Maps } from '../../logic/table'
 import type { Tables } from '../../state/store'
 import { MapView } from '../map/MapView'
-import { realSizeBox, turnedDrag, turnedSize, type TvSettings } from '../../logic/projector'
+import { partyCentre, realSizeBox, turnedDrag, turnedSize, type TvSettings } from '../../logic/projector'
 import { unlockedRegions, worldMapId, type MapEntry } from '../../logic/mapTools'
 
 /** The page's full screen switch (the browser's own, passed in for tests). */
@@ -104,10 +104,18 @@ export function TableDisplay({
     transform: `translate(-50%, -50%) rotate(${rot}deg)`,
     overflow: 'hidden',
   }
+  // Real size: the view centres on the party once, then stays still, so the map never slides under the
+  // miniatures. "Center on party" (or another map) centres it again.
+  const party = g ? (Object.values(chars).filter((c) => c.ap !== false && c.ap !== 'no' && c.mx != null && onMap(c, id)) as { mx: number; my: number }[]) : []
+  const centre = g ? partyCentre(g.cols, g.rows, party) : null
+  const [anchor, setAnchor] = useState<{ id: string; c: [number, number] } | null>(null)
+  const fresh = !!id && party.length > 0 && anchor?.id !== id
+  // React's way to adjust state from what's on screen: set during render, it re-renders at once.
+  if (fresh) setAnchor({ id: id!, c: centre! })
   let style: React.CSSProperties = { width: '100%', height: '100%', left: 0, top: 0 }
   if (g && tv.mode === 'real') {
-    const party = Object.values(chars).filter((c) => c.ap !== false && c.ap !== 'no' && c.mx != null && onMap(c, id)) as { mx: number; my: number }[]
-    const b = realSizeBox(tv, area.w, area.h, g.cols, g.rows, g.m.w as number, g.m.h as number, party, pan, screen.w)
+    const c = anchor?.id === id ? anchor.c : centre!
+    const b = realSizeBox(tv, area.w, area.h, g.cols, g.m.w as number, g.m.h as number, c, pan, screen.w)
     style = { width: `${b.width}px`, height: `${b.height}px`, left: `${b.left}px`, top: `${b.top}px` }
   }
   return (
@@ -196,7 +204,7 @@ export function TableDisplay({
               Projected width (mm) <input type="number" value={tv.pw || 1200} onChange={(e) => save({ ...tv, pw: Number(e.target.value) || 1200 })} style={{ width: 90 }} />
             </label>
           </div>
-          <p className="note">Measure the width of the projected picture on the table, in millimetres. In real size the view follows the party, and you can drag it to move.</p>
+          <p className="note">Measure the width of the projected picture on the table, in millimetres. In real size the view centres on the party once and then stays still, so the map never slides under the miniatures. Drag it to move it, or press Center on party.</p>
           <div className="row">
             <label className="sub">
               <input type="checkbox" checked={!!tv.bk} onChange={(e) => save({ ...tv, bk: e.target.checked })} style={{ width: 'auto' }} /> Miniatures on the table: every token is a black square, so
@@ -216,7 +224,14 @@ export function TableDisplay({
           </div>
           <p className="note">Turn it a quarter when the projector's long side runs along the table's length, so the map reads the right way from your seat.</p>
           <div className="row">
-            <button onClick={() => setPan([0, 0])}>Center on party</button>
+            <button
+              onClick={() => {
+                setPan([0, 0])
+                setAnchor(null)
+              }}
+            >
+              Center on party
+            </button>
             <button onClick={() => setPanel(false)}>Close</button>
             <button onClick={onLeave}>Leave table view</button>
           </div>

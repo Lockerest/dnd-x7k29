@@ -557,3 +557,11 @@ textarea {
 .peek{position:fixed;top:64px;left:12px;z-index:40;margin:0;width:min(220px,40vw);background:var(--bg);border:1px solid #8884;border-radius:10px;padding:6px;box-shadow:0 8px 30px #000a;pointer-events:none}
 .peek img{display:block;width:100%;border-radius:6px}
 .peek figcaption{font-size:13px;text-align:center;margin-top:4px}
+.peek .peekz{pointer-events:auto;display:block;width:100%;margin-top:6px;padding:6px}
+.peekbig{position:fixed;inset:0;z-index:60;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+.peekbig img{max-width:100%;max-height:calc(100% - 40px);object-fit:contain;border-radius:8px}
+.peekbig p{color:#ddd;margin:8px 0 0;font-size:14px}
+.zoomer{align-items:center;gap:6px}
+.zoomer button{min-width:44px;min-height:40px;font-size:18px}
+.mapbox.zoomed{overflow:auto;max-height:75vh;border:1px solid var(--ln);border-radius:8px;margin:8px 0;-webkit-overflow-scrolling:touch}
+.mapbox.zoomed #map{border:0;border-radius:0;margin:0}

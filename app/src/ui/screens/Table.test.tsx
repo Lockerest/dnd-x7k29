@@ -455,6 +455,69 @@ describe('<TableScreen /> portraits', () => {
   })
 })
 
+describe('<TableScreen /> big portraits and zoom', () => {
+  const at = (x: number, y: number) => ({ clientX: x * 50 + 25, clientY: y * 50 + 25 })
+  it('a tapped portrait stays while the mouse moves away, and opens big', () => {
+    setup({ chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 5, mx: 4, my: 2 } } })
+    const map = screen.getByRole('img', { name: 'Map: Crypt' })
+    fireEvent.pointerMove(map, at(4, 2))
+    expect(screen.queryByRole('button', { name: /Bigger/ })).toBeNull() // hover only: no button
+    fireEvent.pointerDown(map, at(4, 2))
+    fireEvent.pointerUp(map, at(4, 2))
+    fireEvent.pointerMove(map, at(2, 2)) // pinned: hovering elsewhere keeps it
+    fireEvent.pointerLeave(map, { pointerType: 'mouse' })
+    expect(screen.getByRole('figure', { name: 'Portrait: Wolf' })).toBeInTheDocument()
+    fireEvent.pointerDown(screen.getByRole('button', { name: /Bigger/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Bigger/ }))
+    const big = screen.getByRole('dialog', { name: 'Big portrait: Wolf' })
+    expect(within(big).getByRole('img', { name: 'Wolf' })).toHaveAttribute('src', 'data:pw')
+    fireEvent.pointerDown(big)
+    fireEvent.click(big)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.getByRole('figure', { name: 'Portrait: Wolf' })).toBeInTheDocument()
+  })
+
+  it('zoom: remembered, wider map, centring, and taps only count when the finger lifts without sliding', () => {
+    const { storage } = setup({ chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 5, mx: 4, my: 2 } } })
+    expect(screen.getByRole('button', { name: 'Zoom out' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
+    expect(screen.getByRole('button', { name: 'Zoom in' })).toBeDisabled()
+    expect(storage.m.get('mz')).toBe('3')
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }))
+    const map = screen.getByRole('img', { name: 'Map: Crypt' })
+    expect(map.style.width).toBe('250%')
+    fireEvent.click(screen.getByRole('button', { name: 'Center on me' }))
+    fireEvent.pointerDown(map, at(4, 2))
+    expect(screen.queryByRole('figure')).toBeNull() // not yet: waits for the lift
+    fireEvent.pointerUp(map, at(4, 2))
+    expect(screen.getByRole('figure', { name: 'Portrait: Wolf' })).toBeInTheDocument()
+    fireEvent.pointerDown(map, at(0, 7))
+    fireEvent.pointerUp(map, at(3, 7)) // slid: a scroll, not a tap
+    expect(screen.getByRole('figure', { name: 'Portrait: Wolf' })).toBeInTheDocument()
+    fireEvent.pointerDown(map, at(0, 7))
+    fireEvent.pointerCancel(map)
+    fireEvent.pointerUp(map, at(0, 7))
+    expect(screen.getByRole('figure', { name: 'Portrait: Wolf' })).toBeInTheDocument()
+    cleanup()
+    setup({ chars: { a: hero() } }, { storage })
+    expect(screen.getByText('Zoom 2.5×')).toBeInTheDocument()
+  })
+
+  it('the GM centres on the selected unit, monster or hero', () => {
+    const storage = memory()
+    storage.setItem('mz', '2')
+    setup({ chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 5, mx: 4, my: 2 } } }, { role: 'gm', me: 'gm', storage })
+    fireEvent.click(screen.getByRole('button', { name: /Wolf/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Center on selected' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lyra' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Center on selected' }))
+    expect(screen.getByText('Zoom 2×')).toBeInTheDocument()
+  })
+})
+
 describe('conditions on the status card', () => {
   it('the GM adds and removes conditions by hand; players only see them', async () => {
     const { f } = setup({ chars: { a: hero({ cd: { slowed: 1 } }) } }, { role: 'gm', me: 'gm' })

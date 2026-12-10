@@ -2,7 +2,7 @@
 // player's own status, quick actions and abilities), the map, and the enemies.
 // Same layout and buttons as the live page's table view.
 import { heroBoard } from '../../logic/trueForm'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CLASSES } from '../../data/classes'
 import { boardIndex, boardOrDefault, DEFAULT_SPOILERS, equippedIds, goldenHidden, sheetAbilities, spoilerList, type Board } from '../../logic/board'
 import { approvedIds } from '../../logic/characters'
@@ -121,14 +121,30 @@ export type TableProps = {
   onPeek?: (key: string) => void
 }
 
-/** The portrait of the token under the mouse (or last tapped), top left of this screen only. */
-export function PortraitPeek({ name, src }: { name: string; src: string | undefined }) {
+/** The portrait of the token under the mouse (or last tapped), top left of this screen only.
+ * A tapped token's portrait stays put and gets a button to see it big. */
+export function PortraitPeek({ name, src, onZoom }: { name: string; src: string | undefined; onZoom?: () => void }) {
   if (!src) return null
   return (
     <figure className="peek" aria-label={`Portrait: ${name}`}>
       <img src={src} alt={name} />
       <figcaption>{name}</figcaption>
+      {onZoom && (
+        <button className="peekz" onClick={onZoom}>
+          🔍 Bigger
+        </button>
+      )}
     </figure>
+  )
+}
+
+/** A portrait filling the screen; any tap closes it. */
+export function PortraitZoom({ name, src, onClose }: { name: string; src: string; onClose: () => void }) {
+  return (
+    <div className="peekbig" role="dialog" aria-label={`Big portrait: ${name}`} onClick={onClose}>
+      <img src={src} alt={name} />
+      <p>{name} · tap to close</p>
+    </div>
   )
 }
 
@@ -541,12 +557,21 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
   const m = id ? (maps[id] as MapEntry) : undefined
   // A wall or fog drag shows on the map as it goes, and saves when released.
   const [draft, setDraft] = useState<[number, number][] | null>(null)
-  // The token being looked at: under the mouse, or the last one tapped.
+  // The token being looked at: under the mouse, or the last one tapped (pinned: the mouse can leave).
   const [peek, setPeek] = useState<string | null>(null)
-  // Tapping anywhere off the map puts the portrait away (taps on the map pick their own square).
+  const [pinned, setPinned] = useState(false)
+  const [big, setBig] = useState(false)
+  // How far the map is zoomed on this device (phones), kept between visits.
+  const [zoom, setZoomState] = useState(() => safe(() => Number(p.storage?.getItem('mz')) || 1, 1))
+  const setZoom = (z: number) => {
+    setZoomState(z)
+    safe(() => p.storage?.setItem('mz', String(z)), undefined)
+  }
+  const box = useRef<HTMLDivElement>(null)
+  // Tapping anywhere off the map (or the portrait) puts the portrait away (taps on the map pick their own square).
   useEffect(() => {
     if (!peek) return
-    const away = (e: PointerEvent) => !(e.target as Element | null)?.closest?.('#map') && setPeek(null)
+    const away = (e: PointerEvent) => !(e.target as Element | null)?.closest?.('#map, .peek, .peekbig') && setPeek(null)
     document.addEventListener('pointerdown', away)
     return () => document.removeEventListener('pointerdown', away)
   }, [peek])
@@ -560,6 +585,17 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
       : maps
   const g = grid(shown as Maps, id)
   const image = id ? p.mapImages[id] : undefined
+  // Zoomed in: keep the selected unit (your hero) in the middle of the window when it moves.
+  const focus = (dm ? sel : `c:${me}`) ?? ''
+  const fu = focus[0] === 'e' ? tables.enemies[focus.slice(2)] : (tables.chars as Record<string, Sheet>)[focus.slice(2)]
+  const [fx, fy] = [fu?.mx, fu?.my]
+  const centre = () => {
+    const el = box.current
+    if (!el || !g || fx == null || fy == null) return
+    el.scrollLeft = ((fx + 0.5) / g.cols) * el.scrollWidth - el.clientWidth / 2
+    el.scrollTop = (((fy + 0.5) * g.cs) / (g.m.h as number)) * el.scrollHeight - el.clientHeight / 2
+  }
+  useEffect(centre, [zoom, fx, fy, id, !!g]) // eslint-disable-line react-hooks/exhaustive-deps
   const picker = dm && <MapTools tables={tables} id={id} tool={tool} actions={actions} images={p.images ?? browserImages()} ask={ask} confirm={p.confirm ?? ((q) => window.confirm(q))} />
   if (!ids.length)
     return (
@@ -576,10 +612,13 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
       </div>
     )
   const chars = tables.chars as Record<string, Sheet>
-  const lookAt = (x: number, y: number) => {
+  const lookAt = (x: number, y: number, tap = false) => {
     const k = seenOccupant(chars, tables.enemies, g, id, dm, x, y)
+    if (tap) setPinned(!!k)
+    else if (pinned) return
     if (k === peek) return
     setPeek(k)
+    setBig(false)
     if (k) p.onPeek?.(k)
   }
   const peeked = peek ? (peek[0] === 'e' ? tables.enemies[peek.slice(2)] : chars[peek.slice(2)]) : undefined
@@ -624,6 +663,17 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
           ))}
         </div>
       )}
+      <div className="row mini zoomer">
+        <button aria-label="Zoom out" disabled={zoom <= 1} onClick={() => setZoom(Math.max(1, zoom - 0.5))}>
+          −
+        </button>
+        <small>Zoom {zoom}×</small>
+        <button aria-label="Zoom in" disabled={zoom >= 3} onClick={() => setZoom(Math.min(3, zoom + 0.5))}>
+          +
+        </button>
+        {zoom > 1 && <button onClick={centre}>{dm ? 'Center on selected' : 'Center on me'}</button>}
+      </div>
+      <div ref={box} className={zoom > 1 ? 'mapbox zoomed' : 'mapbox'}>
       <MapView
         g={g}
         image={image}
@@ -635,12 +685,14 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
         icons={p.icons}
         markers={p.markers}
         now={p.now()}
-        onHover={lookAt}
-        onLeave={() => setPeek(null)}
+        onHover={(x, y) => lookAt(x, y)}
+        onLeave={() => !pinned && setPeek(null)}
+        tapOnRelease={zoom > 1 && !painting}
+        style={zoom > 1 ? { width: `${zoom * 100}%`, maxWidth: 'none', margin: 0 } : undefined}
         onTap={(x, y) => {
           // Any tap closes the menu; tapping another token opens it on that token.
           actions.closeMenu()
-          lookAt(x, y)
+          lookAt(x, y, true)
           if (painting) return setDraft([[x, y]])
           if (tool !== 'move') return void actions.toolTap(x, y).then((r) => r && pinPrompts(maps as Record<string, MapEntry>, id!, r, ask, actions))
           void actions.tapMap(x, y, selected).then((r) => r && actions.openMenu(selected!, r.target))
@@ -652,7 +704,9 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
           setDraft(null)
         }}
       />
-      {peeked && <PortraitPeek name={String(peeked.name)} src={p.peekPortraits?.[peek!]} />}
+      </div>
+      {peeked && <PortraitPeek name={String(peeked.name)} src={p.peekPortraits?.[peek!]} onZoom={pinned ? () => setBig(true) : undefined} />}
+      {peeked && big && p.peekPortraits?.[peek!] && <PortraitZoom name={String(peeked.name)} src={p.peekPortraits[peek!]!} onClose={() => setBig(false)} />}
       <ActionMenu tables={tables} dm={dm} menu={p.menu ?? null} actions={actions} skillIcons={p.skillIcons} />
       <p className="note">
         {info}
