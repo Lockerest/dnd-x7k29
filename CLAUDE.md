@@ -79,7 +79,14 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.63.1)
+## Status (Dec 2026, version 1.64.1)
+- 1.64.0-1.64.1 (Dec 9): projector real-size view centres once then stays still (partyCentre; Center on party re-centres); tapped token pins
+  its portrait with "Bigger" (full-screen PortraitZoom), fades after PEEK_MS 6 s; map zoom row (1-3x, per device 'mz', Center on me; zoomed =
+  scroll box + tapOnRelease so a finger slide scrolls instead of moving). LIVE TEST (Dec 9, local build against his real table, GM + 4
+  players + phone + projector via Playwright in /home/claude/livetest; he gave the table PIN and GM password in chat, never write them in
+  files): fixed GM can roll initiative for any hero (absent player), lost HP taps (withPoke counts saves via db.writes; refresh skips a read
+  that overlapped a save), "Start this phase" on the next sheet when the GM drops a boss to 0 by hand, View as player = players' table,
+  Defier's Rules help text. Not testable here: real finger swipes, sound. Test heroes Lyra/Freya/Maelor/Torvald were left on his table.
 - NAMES (Dec 9, his spelling): Thubacaine, Seraphyn, Vesryn; Odi'ram's son = VULCAN (named in the Muspelheim doc) ; male NPCs added Dec 9: Halcyon ELDER (Lycan druid mini, wolf pelt = the first villager he sent hunting), CAPTAIN BRANN's ghost (Bestiarum Hawk Knight; appears at Alithrax's mercy death), HROLF (Alfheim fountain guard unmasked = Thulean Warrior mini, a Niflheim northman) (docs, app labels, notes renamed; audio ids stay thubacane/seraphin/veserin). Seraphina (Spearhand hero) unchanged.
 - REVIEW PROGRESS (Dec 8): he finished reading Svartalfheim ("it's great"), now on Vanaheim (loves the Niflheim vs Vanaheim contrast:
   open misery vs a smiling paradise in denial). French versions come after he approves them all.
