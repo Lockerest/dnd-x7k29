@@ -212,6 +212,7 @@ npm run build
    Exhaustion lasts 1 round (was 2): a hero who runs out of stamina is free again at the start of the next round (backup page too). New GM switch on the Initiative card, "Party: 4 heroes / 5 heroes": with 5, every enemy on the table (and every one added later) gets 25% more HP, and switching back undoes it (1.63.0).
    NPC music names now say Thubacaine, Seraphyn Noctis and Vesryn Noctis (1.63.1).
    The projector's real-size view no longer slides with the party (it centres once; Center on party re-centres); tapping a token pins its portrait with a "Bigger" button; phones get map zoom (−/+, Center on me) with scroll-safe taps (1.64.0).
+   Live-test fixes: the GM can roll initiative for an absent player's hero; quick taps on HP buttons no longer get lost (a refresh that overlaps a save is skipped); a boss brought to 0 by hand shows "Start this phase" on its next sheet; "View as player" shows the players' table; a tapped portrait fades after 6 s; the Defier's Rules help text has the current dodge/parry/brace costs (1.64.1).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

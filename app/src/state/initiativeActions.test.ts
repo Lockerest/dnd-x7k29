@@ -36,9 +36,10 @@ describe('initiative actions', () => {
     await gm.s.getState().rollInitiative(2)
     expect(gm.f.writes[0]).toEqual(['PATCH', 'init/l/2', { v: 13 }])
     expect(evs(gm.f)).toEqual(['Wolf rolls initiative'])
-    await gm.s.getState().rollInitiative(0) // the GM does not roll for heroes
     await gm.s.getState().rollInitiative(9)
     expect(gm.f.writes).toHaveLength(2)
+    await gm.s.getState().rollInitiative(0) // the GM can roll for a hero too (an absent player)
+    expect(gm.f.writes.map((w) => w[1])).toContain('init/l/0')
 
     const pl = setup({ chars, enemies, ini: rolling([]) }, 'player', 'a')
     await pl.s.getState().rollInitiative(0)

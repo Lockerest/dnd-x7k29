@@ -6,17 +6,29 @@ import { subscribe, type EventSourceFactory } from './stream'
 
 export const TICK = 'meta/tick'
 
-/** The same database, but each save is followed by a stamp on meta/tick. */
+/**
+ * The same database, but each save is followed by a stamp on meta/tick. It also counts this screen's saves, so a
+ * refresh that overlapped one can be thrown away instead of putting the old value back on screen.
+ */
 export function withPoke(db: Db): Db {
   const poke = () => void db.put(TICK, { '.sv': 'timestamp' }).catch(() => {})
+  let started = 0
+  let pending = 0
   const after =
     <A extends unknown[], R>(f: (...a: A) => Promise<R>) =>
     async (...a: A): Promise<R> => {
-      const r = await f(...a)
+      started++
+      pending++
+      let r: R
+      try {
+        r = await f(...a)
+      } finally {
+        pending--
+      }
       poke()
       return r
     }
-  return { ...db, put: after(db.put), patch: after(db.patch), post: after(db.post), del: after(db.del) }
+  return { ...db, put: after(db.put), patch: after(db.patch), post: after(db.post), del: after(db.del), writes: () => (pending ? -1 : started) }
 }
 
 /** Calls onPoke whenever any screen saves. Does nothing where the browser has no EventSource. */

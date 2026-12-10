@@ -52,8 +52,8 @@ export function InitiativePanel({ tables, dm, me, gmMap, actions }: InitiativePr
         <p className="note">Everyone rolls initiative first. Combat starts once all have rolled.</p>
         {tables.mb && (
           <p className="note">
-            Defier's Rules: enemies don't roll; you describe the move and each hero dodges, parries or takes it (against 10 + its attack bonus). One free dodge a round, then 20, 30, 40... stamina. Parry 15, or 25 with a
-            counter-attack. Armour soaks (AC - 10) x 5 of every hit. A hero's near miss grazes: miss by 1-2 = half damage, by 3-5 = the stat bonus.
+            Defier's Rules: enemies don't roll; you describe the move and each hero dodges, parries or braces (against 10 + its attack bonus). Dodges cost 5, then 15, 25, 35... stamina until the hero's next turn.
+            Parry 20, or 30 with a counter-attack. Brace is free: armour soaks 10 more and the hit can't push or knock them down. Armour soaks (AC - 10) x 5 of every hit. A hero's near miss grazes: miss by 1-2 = half damage, by 3-5 = the stat bonus.
           </p>
         )}
       </div>
@@ -81,7 +81,7 @@ export function InitiativePanel({ tables, dm, me, gmMap, actions }: InitiativePr
                 u.v == null ? (
                   <>
                     <span className="sub">waiting</span>{' '}
-                    {(u.k === mine || (dm && (t.e || tables.solo))) && (
+                    {(u.k === mine || dm) && (
                       <span className="mini">
                         <button onClick={() => void actions.rollInitiative(i)}>Roll</button>
                       </span>

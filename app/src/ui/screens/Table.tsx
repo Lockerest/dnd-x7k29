@@ -138,6 +138,9 @@ export function PortraitPeek({ name, src, onZoom }: { name: string; src: string 
   )
 }
 
+/** How long a tapped portrait stays before fading away (ms). */
+export const PEEK_MS = 6000
+
 /** A portrait filling the screen; any tap closes it. */
 export function PortraitZoom({ name, src, onClose }: { name: string; src: string; onClose: () => void }) {
   return (
@@ -575,6 +578,15 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
     document.addEventListener('pointerdown', away)
     return () => document.removeEventListener('pointerdown', away)
   }, [peek])
+  // A tapped portrait fades away after a few seconds, so it never sits over the map or the zoom buttons for long.
+  useEffect(() => {
+    if (!peek || !pinned || big) return
+    const t = setTimeout(() => {
+      setPeek(null)
+      setPinned(false)
+    }, PEEK_MS)
+    return () => clearTimeout(t)
+  }, [peek, pinned, big])
   const painting = tool === 'wall' || tool === 'rev' || tool === 'hid'
   const shown =
     draft && m
@@ -706,7 +718,17 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
       />
       </div>
       {peeked && <PortraitPeek name={String(peeked.name)} src={p.peekPortraits?.[peek!]} onZoom={pinned ? () => setBig(true) : undefined} />}
-      {peeked && big && p.peekPortraits?.[peek!] && <PortraitZoom name={String(peeked.name)} src={p.peekPortraits[peek!]!} onClose={() => setBig(false)} />}
+      {peeked && big && p.peekPortraits?.[peek!] && (
+        <PortraitZoom
+          name={String(peeked.name)}
+          src={p.peekPortraits[peek!]!}
+          onClose={() => {
+            setBig(false)
+            setPeek(null)
+            setPinned(false)
+          }}
+        />
+      )}
       <ActionMenu tables={tables} dm={dm} menu={p.menu ?? null} actions={actions} skillIcons={p.skillIcons} />
       <p className="note">
         {info}

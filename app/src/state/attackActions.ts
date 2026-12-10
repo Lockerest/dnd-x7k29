@@ -207,7 +207,7 @@ export function attackActions(get: Get, set: Set_, save: Save, db: () => Db | nu
     const waitSave = async (pre: 'dodge' | 'parry' | null, total: number, melee: boolean, crit: boolean) => {
       const qid = now()
       await save((d) => d.put('qte', { id: qid, tid: t.id, total, melee, par, from: an, ...(pre ? { pre } : {}), ...(get().tables.mb ? { dr: true } : {}) }))
-      await say(`${an} attacks ${tn}! ${pre ? `${tn} uses a readied ${pre}.` : `${tn} has 3 seconds to react.`}`)
+      await say(`${an} attacks ${tn}! ${pre ? `${tn} uses a readied ${pre}.` : `${tn} has ${get().tables.solo ? 12 : 3} seconds to react.`}`)
       const t0 = now()
       for (;;) {
         await sleep(350)

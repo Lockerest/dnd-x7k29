@@ -51,6 +51,17 @@ describe('withPoke', () => {
     const tick = `PUT ${TICK} {".sv":"timestamp"}`
     expect(calls).toEqual(['PUT chars/a 1', tick, 'PATCH enemies/b', tick, 'POST rolls', tick, 'DELETE maps/c', tick])
   })
+  it('counts saves: -1 while one is in flight, then a new number', async () => {
+    const { db } = fake()
+    let done = () => {}
+    const d = withPoke({ ...db, patch: () => new Promise((r) => (done = () => r(undefined))) })
+    expect(d.writes!()).toBe(0)
+    const p = d.patch('enemies/b', { hp: 2 })
+    expect(d.writes!()).toBe(-1)
+    done()
+    await p
+    expect(d.writes!()).toBe(1)
+  })
   it('a failed stamp is ignored; a failed save stamps nothing', async () => {
     const { db } = fake()
     const put = vi.fn(async (p: string) => {

@@ -54,7 +54,7 @@ describe('<InitiativePanel />', () => {
 
   it('rolling, for the GM: Roll buttons for monsters, values, and Begin once all have rolled', () => {
     const a = show(base({ ini: rolling }), true, 'gm')
-    expect(rows()).toEqual(['Lyra waiting ', 'Bram (12)', 'Wolf waiting Roll', 'Lurker (7)', 'Unplaced waiting Roll'])
+    expect(rows()).toEqual(['Lyra waiting Roll', 'Bram (12)', 'Wolf waiting Roll', 'Lurker (7)', 'Unplaced waiting Roll']) // the GM can roll for an absent player too
     fireEvent.click(within(screen.getAllByRole('listitem')[2]!).getByRole('button', { name: 'Roll' }))
     expect(a.rollInitiative).toHaveBeenCalledWith(2)
     expect(screen.getByRole('button', { name: 'Begin combat' })).toBeDisabled()

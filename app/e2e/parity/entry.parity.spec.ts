@@ -127,7 +127,10 @@ test('which screen and header buttons show, in every state', async ({ legacy }) 
       table: h.includes('<div class="tbl'),
     }
     const where = JSON.stringify(s)
-    if (screen === 'sheet') expect(Object.entries(marker).filter(([, v]) => v).map(([k]) => k), where).toEqual([])
+    // Changed on purpose (1.64.1): the GM viewing as a player with no hero sees the players' table; the old page showed character creation.
+    const gmPeek = s.role === 'gm' && !s.dm && !s.chars[s.me]
+    if (gmPeek) expect(screen, where).toBe('table')
+    else if (screen === 'sheet') expect(Object.entries(marker).filter(([, v]) => v).map(([k]) => k), where).toEqual([])
     else expect(marker[screen], `${where} -> ${screen}`).toBe(true)
     const head = headerFor({ role: s.role, dm: s.dm, canGM: s.role === 'gm', view: s.view, mine: s.chars[s.me] })
     expect({ role: head.roleLabel, leave: head.leave, tab: head.sheetTab, tab2: head.boardTab, sw: head.switchRole }, where).toEqual({

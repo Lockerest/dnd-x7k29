@@ -23,7 +23,7 @@ import type { GameState } from './store'
 export type InitiativeActions = {
   /** GM: everyone rolls initiative (combat pauses until it begins). */
   startInitiative: () => Promise<void>
-  /** Rolls unit i's initiative: a player their own hero (shared dice), the GM a monster. */
+  /** Rolls unit i's initiative: a player their own hero (shared dice), the GM any unit. */
   rollInitiative: (i: number) => Promise<void>
   /** GM: rolls every monster that has not rolled yet (in solo mode, every hero too). */
   rollMonsters: () => Promise<void>
@@ -101,7 +101,8 @@ export function initiativeActions(get: Get, set: Set_, save: Save, rand: () => n
         await setRoll(i, monsterInitiative(t.o, rand))
         return get().log(`${t.o.name} rolls initiative`)
       }
-      if (u!.k !== `c:${session?.me}` && !(dm && get().tables.solo)) return
+      // The GM can roll for any hero (an absent player, or solo mode).
+      if (u!.k !== `c:${session?.me}` && !dm) return
       const bonus = heroInitiativeBonus(t.o)
       const [r] = await get().roll([20], bonus)
       await setRoll(i, r! + bonus)

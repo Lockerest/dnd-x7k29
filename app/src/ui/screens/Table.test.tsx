@@ -9,7 +9,7 @@ import { createGameStore, emptyTables, type GameStore, type Tables } from '../..
 import { fakeDb } from '../../testing/fakeDb'
 import { FakeKit } from '../../testing/KitWrapper'
 import { lightHit } from '../../logic/sheet'
-import { TableScreen } from './Table'
+import { TableScreen, PEEK_MS } from './Table'
 
 afterEach(cleanup)
 // jsdom has no layout: the map is 500 x 400 pixels at the top left.
@@ -474,7 +474,23 @@ describe('<TableScreen /> big portraits and zoom', () => {
     fireEvent.pointerDown(big)
     fireEvent.click(big)
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(screen.getByRole('figure', { name: 'Portrait: Wolf' })).toBeInTheDocument()
+    expect(screen.queryByRole('figure')).toBeNull() // closing the big one puts both away
+  })
+
+  it('a tapped portrait fades away by itself after a few seconds', () => {
+    vi.useFakeTimers()
+    try {
+      setup({ chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 5, mx: 4, my: 2 } } })
+      const map = screen.getByRole('img', { name: 'Map: Crypt' })
+      fireEvent.pointerDown(map, at(4, 2))
+      fireEvent.pointerUp(map, at(4, 2))
+      act(() => void vi.advanceTimersByTime(PEEK_MS - 100))
+      expect(screen.getByRole('figure', { name: 'Portrait: Wolf' })).toBeInTheDocument()
+      act(() => void vi.advanceTimersByTime(200))
+      expect(screen.queryByRole('figure')).toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('zoom: remembered, wider map, centring, and taps only count when the finger lifts without sliding', () => {

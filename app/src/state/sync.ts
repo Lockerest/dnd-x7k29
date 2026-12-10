@@ -47,7 +47,11 @@ export type SyncResult = { changed: boolean; versions: AssetVersions }
 export async function refresh(store: GameStore, db: Db, migrated: Set<string>): Promise<SyncResult | null> {
   const { session, dm } = store.getState()
   if (!session) return null
+  const w0 = db.writes?.()
   const r = await Promise.all(refreshPaths(dm, session.me).map((p) => db.get<unknown>(p.path, p.query)))
+  // This screen saved something while (or just before) reading: the read may hold the old value. Skip it;
+  // the save's own stamp brings a fresh refresh right after.
+  if (w0 !== undefined && (w0 === -1 || db.writes!() !== w0)) return null
   const [chars, enemies, maps, cur, rolls, claims, combat, ini, build, board, mki, snd, thv, sp, abv, aic, skiv, mbg, solo, p5] = r as [
     Tables['chars'] | null,
     Tables['enemies'] | null,

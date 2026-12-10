@@ -99,6 +99,8 @@ export function EnemiesPanel({
   const field = (id: string, e: Enemy, f: string, v: string | boolean) => void actions.updateEnemy(id, enemyFieldChange(e, f, v))
 
   const waiting = waitingPhases(enemies)
+  /** The placed sheet at 0 HP whose next phase is this one. */
+  const prevAtZero = (id: string) => Object.keys(enemies).find((k) => enemies[k]!.nx === id && enemies[k]!.mx != null && (enemies[k]!.hp ?? 0) <= 0)
   const head = (
     <div className="row mini">
       <button className="tgl" aria-expanded={!shut} aria-label="Show or hide the Enemies list" onClick={() => onShut(!shut)}>
@@ -173,6 +175,12 @@ export function EnemiesPanel({
                       </button>
                     ))}
                   </div>
+                  {/* The phase before was brought to 0 by hand: this one is a tap away (a hero's killing blow swaps by itself). */}
+                  {e.mx == null && prevAtZero(id) && (
+                    <button className="pri" onClick={() => void actions.switchPhase(prevAtZero(id)!, null)}>
+                      Start this phase
+                    </button>
+                  )}
                 </>
               )}
               {isOpen && (

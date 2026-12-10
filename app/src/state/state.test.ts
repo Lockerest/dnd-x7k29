@@ -305,6 +305,16 @@ describe('sync', () => {
     expect(s.getState().tables).toMatchObject({ cur: 'm1', combat: true, board: null, sp: null, ini: { l: [{ k: 'c:a' }] } })
     expect(f.writes).toEqual([]) // players never migrate
   })
+  it("skips a refresh that overlapped one of this screen's saves (it may hold the old value)", async () => {
+    const f = fakeDb(tree())
+    const s = createGameStore(() => f.db)
+    s.getState().connect({ pin: 't', role: 'player', me: 'a' })
+    let n = 0
+    expect(await refresh(s, { ...f.db, writes: () => -1 }, new Set())).toBeNull() // a save in flight
+    expect(await refresh(s, { ...f.db, writes: () => n++ }, new Set())).toBeNull() // one started meanwhile
+    expect(s.getState().tables.cur).toBeNull()
+    expect(await refresh(s, { ...f.db, writes: () => 5 }, new Set())).not.toBeNull()
+  })
   it('reads the spoiler words as text', async () => {
     const f = fakeDb({ meta: { sp: 'golden,altar' } })
     const s = createGameStore(() => f.db)

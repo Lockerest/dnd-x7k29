@@ -306,7 +306,9 @@ describe('<Game /> Game Master', () => {
     type(/Game Master PIN/, 'secret')
     click('Open as Game Master')
     click(await screen.findByRole('button', { name: 'View as player' }).then((b) => b.textContent!))
-    expect(screen.getByRole('heading', { name: 'Create your character' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Create your character' })).toBeNull() // the players' table, no hero of their own
+    expect(screen.getByText('Player')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Start initiative' })).toBeNull()
     click('Back to GM')
     expect(screen.getByRole('heading', { name: 'Dice' })).toBeInTheDocument()
   })
@@ -761,7 +763,7 @@ describe('<Game /> enemies and cinematics', () => {
     expect(JSON.parse(storage.m.get('eop')!)).toEqual([])
     // Players never get the panel.
     click('View as player')
-    expect(screen.queryByRole('heading', { name: 'Enemies' })).toBeNull()
+    expect(screen.queryByRole('button', { name: "Show or hide Aethelric's settings" })).toBeNull()
   })
 
   it('a theme key without a known name shows the key', async () => {

@@ -70,7 +70,7 @@ describe('screenFor', () => {
     [{ chars: { p1: {} }, view: 'board' }, 'board'],
     [{ chars: { p1: {} }, view: 'ref' }, 'ref'],
     [{ role: 'gm', dm: true, me: 'gm' }, 'table'],
-    [{ role: 'gm', dm: false, me: 'gm' }, 'create'],
+    [{ role: 'gm', dm: false, me: 'gm' }, 'table'], // the GM viewing as a player sees the players' table
   ] as const)('%o -> %s', (over, out) => expect(screenFor({ ...base, ...over } as Parameters<typeof screenFor>[0])).toBe(out))
 })
 

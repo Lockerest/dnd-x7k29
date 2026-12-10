@@ -16,6 +16,8 @@ export function screenFor(s: {
   if (!s.role) return 'join'
   if (s.role === 'table') return 'table-display'
   const mine = s.chars[s.me]
+  // The GM viewing as a player has no hero of their own: they see the table as players do.
+  if (!s.dm && !mine && s.role === 'gm') return 'table'
   if (!s.dm && !mine) return s.claimPending ? 'claim-wait' : s.claimMode ? 'claim-form' : 'create'
   if (!s.dm && !isApproved(mine!)) return 'wait-approval'
   if (s.view === 'board') return 'board'

@@ -46,6 +46,8 @@ export type Db = {
   /** Adds a child with a generated key; returns that key. */
   post: (path: string, value: unknown) => Promise<string>
   del: (path: string) => Promise<unknown>
+  /** Changes whenever this screen starts or finishes a save; -1 while one is in flight (see withPoke). */
+  writes?: () => number
 }
 
 export function createDb(pin: string, opts: { base?: string; fetch?: typeof fetch } = {}): Db {

@@ -254,6 +254,14 @@ describe('<EnemiesPanel /> editor', () => {
     expect(f.writes).toHaveLength(n)
   })
 
+  it('a boss brought to 0 by hand: its next phase sheet offers to start', async () => {
+    const { store } = setup({ a: { name: 'Aethelric', max: 100, nx: 'b', mx: 1, my: 1 }, b: { name: 'First Defier', hp: 200, max: 200 }, c: { name: 'Imp', hp: 50, max: 50 } }, [])
+    expect(within(card('Imp')).queryByRole('button', { name: 'Start this phase' })).toBeNull()
+    fireEvent.click(within(card('First Defier')).getByRole('button', { name: 'Start this phase' }))
+    await vi.waitFor(() => expect(store.getState().tables.enemies.b!.mx).toBe(1))
+    expect(screen.queryByRole('button', { name: 'Start this phase' })).toBeNull() // now on the map
+  })
+
   it('next phase, gate reached, start phase 2, stun, remove', () => {
     const { f, store, confirm } = setup({ a: { name: 'Aethelric', hp: 75, max: 100, pg: 75, gr: 75, nx: 'b', mx: 1, my: 1 }, b: { name: 'Aethelric (phase 2)', max: 200 } }, ['a'])
     const c = card('Aethelric')
