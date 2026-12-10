@@ -79,7 +79,9 @@ the game's identity, art style and working habits the same from one chat to the 
   Don't wait for the "Deploy to GitHub Pages" run. Unpushed work can be lost if the chat sits idle
   for a long time, so remind him to say "push" before leaving.
 
-## Status (Dec 2026, version 1.64.1)
+## Status (Dec 2026, version 1.64.2)
+- 1.64.2 (Dec 9): attack scene backdrop darker (brightness .3) + wider solid portrait mask (his note: washed out); portraitImage now 720x960 <320 KB
+  (old ones stay 420x560 until he re-imports); Center on selected disabled until a unit is picked. He confirmed phone swipe-scroll and sounds work.
 - 1.64.0-1.64.1 (Dec 9): projector real-size view centres once then stays still (partyCentre; Center on party re-centres); tapped token pins
   its portrait with "Bigger" (full-screen PortraitZoom), fades after PEEK_MS 6 s; map zoom row (1-3x, per device 'mz', Center on me; zoomed =
   scroll box + tapOnRelease so a finger slide scrolls instead of moving). LIVE TEST (Dec 9, local build against his real table, GM + 4
