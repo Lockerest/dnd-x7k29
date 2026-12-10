@@ -526,6 +526,7 @@ describe('<TableScreen /> big portraits and zoom', () => {
     const storage = memory()
     storage.setItem('mz', '2')
     setup({ chars: { a: hero() }, enemies: { w: { name: 'Wolf', hp: 5, mx: 4, my: 2 } } }, { role: 'gm', me: 'gm', storage })
+    expect(screen.getByRole('button', { name: 'Center on selected' })).toBeDisabled() // nothing picked yet
     fireEvent.click(screen.getByRole('button', { name: /Wolf/ }))
     fireEvent.click(screen.getByRole('button', { name: 'Center on selected' }))
     fireEvent.click(screen.getByRole('button', { name: 'Lyra' }))

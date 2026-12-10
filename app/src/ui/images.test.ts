@@ -48,13 +48,13 @@ describe('token icons, portraits and boss art', () => {
     expect(drawn[0]).toEqual([96, 96, 'crop', 100, 0, 100, 100])
   })
 
-  it('a portrait covers 420 x 560, kept near its top; a big one is saved at lower quality', async () => {
-    const wide = kit(840, 560, (_w, q) => (q > 0.7 ? 200000 : 9))
+  it('a portrait covers 720 x 960, kept near its top; a big one is saved at lower quality', async () => {
+    const wide = kit(840, 560, (_w, q) => (q > 0.7 ? 400000 : 9))
     expect(await portraitImage(wide.k, 'src')).toBe(`image/jpeg:${'x'.repeat(9)}`)
-    expect(wide.drawn[0]).toEqual([420, 560, null, -210, 0, 840, 560])
-    const tall = kit(420, 1120, () => 7)
+    expect(wide.drawn[0]).toEqual([720, 960, null, -360, 0, 1440, 960])
+    const tall = kit(720, 1920, () => 7)
     expect(await portraitImage(tall.k, 'src')).toBe('image/jpeg:xxxxxxx')
-    expect(tall.drawn[0]).toEqual([420, 560, null, 0, -112, 420, 1120])
+    expect(tall.drawn[0]).toEqual([720, 960, null, 0, -192, 720, 1920])
   })
 
   it('boss art fits 900 x 1100 as WebP (PNG when the browser has no WebP), shrinking until under 1.4 MB', async () => {

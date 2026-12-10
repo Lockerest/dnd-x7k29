@@ -469,7 +469,7 @@ textarea {
 .scn.s25 .far{position:absolute;left:-6%;right:-6%;bottom:30%;height:34%;background:#17120e;clip-path:polygon(0 100%,0 62%,7% 40%,13% 58%,20% 22%,28% 55%,36% 34%,44% 60%,52% 18%,60% 52%,68% 30%,76% 58%,84% 26%,92% 54%,100% 36%,100% 100%);opacity:.9;animation:drf1 4s ease-in-out infinite alternate}
 .scn.s25 .mid{position:absolute;left:-10%;right:-10%;bottom:24%;height:30%;background:radial-gradient(ellipse 30% 55% at 20% 70%,#ffffff22,transparent),radial-gradient(ellipse 35% 50% at 62% 60%,#ffffff1a,transparent),radial-gradient(ellipse 28% 45% at 90% 75%,#ffffff22,transparent);filter:blur(6px);animation:drf2 3s ease-in-out infinite alternate}
 .scn.s25 .flr{position:absolute;left:-20%;right:-20%;bottom:0;height:34%;background:linear-gradient(#1d1712,#0b0908);transform-origin:50% 0;overflow:hidden;border-top:1px solid #fc63}
-.scn.s25 .fig img{border:none;border-radius:0;box-shadow:none;background:none;-webkit-mask-image:radial-gradient(ellipse 60% 66% at 50% 40%,#000 42%,transparent 100%);mask-image:radial-gradient(ellipse 60% 66% at 50% 40%,#000 42%,transparent 100%);animation:brth 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.scn.s25 .fig img{border:none;border-radius:0;box-shadow:none;background:none;-webkit-mask-image:radial-gradient(ellipse 72% 80% at 50% 42%,#000 64%,transparent 100%);mask-image:radial-gradient(ellipse 72% 80% at 50% 42%,#000 64%,transparent 100%);animation:brth 2.6s ease-in-out infinite;transform-origin:50% 100%}
 .scn.s25 .fig .em{border:none;background:radial-gradient(circle,#ffffff22,transparent 70%)}
 .scn.s25 .fig::after{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:14px;background:radial-gradient(ellipse,#000b,transparent 70%);z-index:-1}
 .scn.s25 .fig{width:min(29%,164px);bottom:30%}
@@ -480,7 +480,7 @@ textarea {
 .scn .fxg svg{width:100%;height:100%;fill:none;stroke:var(--gc,#fc6);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .scn .fxg.fly{animation:gfly 1.05s .3s both}
 .scn .fxg.pop{left:66%;animation:gpop .7s .55s both}
-.scn .bd{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(5px) brightness(.55) saturate(1.15);animation:bdz 3.2s ease-out both}
+.scn .bd{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(6px) brightness(.3) saturate(1.1) contrast(1.1);animation:bdz 3.2s ease-out both}
 .scn.s25 .bd~.flr{background:linear-gradient(#0000,#000b);border-top:none}
 .scn.s25 .dust{position:absolute;inset:0;background-image:radial-gradient(#fff7 1px,transparent 1.6px),radial-gradient(#fc69 1px,transparent 1.6px);background-size:90px 110px,140px 160px;background-position:0 0,40px 60px;animation:dust 6s linear infinite;opacity:.55;pointer-events:none}
 .scn.s25 .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#000b 100%);pointer-events:none}

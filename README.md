@@ -213,6 +213,7 @@ npm run build
    NPC music names now say Thubacaine, Seraphyn Noctis and Vesryn Noctis (1.63.1).
    The projector's real-size view no longer slides with the party (it centres once; Center on party re-centres); tapping a token pins its portrait with a "Bigger" button; phones get map zoom (−/+, Center on me) with scroll-safe taps (1.64.0).
    Live-test fixes: the GM can roll initiative for an absent player's hero; quick taps on HP buttons no longer get lost (a refresh that overlaps a save is skipped); a boss brought to 0 by hand shows "Start this phase" on its next sheet; "View as player" shows the players' table; a tapped portrait fades after 6 s; the Defier's Rules help text has the current dodge/parry/brace costs (1.64.1).
+   Attack scenes: darker blurred backdrop and more solid portraits (no more washed-out look); portraits are now saved at 720 x 960 so "Bigger" stays sharp (re-import pictures to upgrade old ones); "Center on selected" is greyed out until a unit is picked (1.64.2).
    French comes last, after the story and balancing.
 
 New bosses, skill sets, themes and ability sounds go in `app/src/data/` only. The parity

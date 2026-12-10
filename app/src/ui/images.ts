@@ -90,18 +90,18 @@ export async function tokenIcon(kit: ImageKit, src: string): Promise<string> {
   return c.toDataURL('image/jpeg', 0.8)
 }
 
-/** A portrait: 420 x 560, the picture covering it (kept near its top), as a JPEG under about 150 KB. */
+/** A portrait: 720 x 960 (sharp enough to open full screen on a phone), the picture covering it (kept near its top), as a JPEG under about 320 KB. */
 export async function portraitImage(kit: ImageKit, src: string): Promise<string> {
   const p = await kit.load(src)
-  const W = 420
-  const H = 560
+  const W = 720
+  const H = 960
   const c = kit.canvas(W, H)
   const sc = Math.max(W / p.width, H / p.height)
   const w = p.width * sc
   const h = p.height * sc
   c.draw(null, p, (W - w) / 2, (H - h) * 0.2, w, h)
   const d = c.toDataURL('image/jpeg', 0.8)
-  return d.length > 150000 ? c.toDataURL('image/jpeg', 0.6) : d
+  return d.length > 320000 ? c.toDataURL('image/jpeg', 0.6) : d
 }
 
 /** Boss art: at most 900 x 1100, WebP (PNG where WebP is missing), made smaller until under 1.4 MB. */

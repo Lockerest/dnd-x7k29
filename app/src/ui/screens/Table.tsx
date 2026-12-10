@@ -683,7 +683,11 @@ function MapPanel(p: TableProps & { sel: string | null; onSelect: (k: string | n
         <button aria-label="Zoom in" disabled={zoom >= 3} onClick={() => setZoom(Math.min(3, zoom + 0.5))}>
           +
         </button>
-        {zoom > 1 && <button onClick={centre}>{dm ? 'Center on selected' : 'Center on me'}</button>}
+        {zoom > 1 && (
+          <button onClick={centre} disabled={fx == null} title={fx == null ? 'Pick a unit first (tap its name or token)' : undefined}>
+            {dm ? 'Center on selected' : 'Center on me'}
+          </button>
+        )}
       </div>
       <div ref={box} className={zoom > 1 ? 'mapbox zoomed' : 'mapbox'}>
       <MapView
